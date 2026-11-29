@@ -23532,18 +23532,18 @@
 "ktship.ee": {
 "address": "Kadaka tee 72a",
 "city": "Tallinn",
-"co": 8,
+"co": 9,
 "country": "Estonia",
 "emails": [
 "ktship@ktship.ee"
 ],
 "first": "2026-11-03",
-"last": "2026-11-28",
+"last": "2026-11-29",
 "links": {
 "crewell": "https://crewell.net/en/companies/8851/"
 },
 "name": "KT Ship Ltd",
-"off": 10,
+"off": 12,
 "offshore_hint": false,
 "phones": [
 "+37256289419",
@@ -23551,6 +23551,7 @@
 ],
 "so": 1,
 "sources": [
+"@Crew_Radar",
 "@findseajobs",
 "@job_for_seaman",
 "@marinejobs",
@@ -23558,12 +23559,13 @@
 "crewell.net"
 ],
 "telegram": [],
-"total": 41,
+"total": 43,
 "vessels": [
 "Bulk",
 "Container",
 "Dredger",
 "General cargo",
+"LPG/LNG",
 "Offshore",
 "Tug"
 ],
@@ -32481,6 +32483,30 @@
 "telegram": [],
 "total": 0,
 "vessels": [],
+"website": ""
+},
+"name:dual": {
+"address": "",
+"city": "",
+"co": 0,
+"country": "",
+"emails": [],
+"first": "2026-11-29",
+"last": "2026-11-29",
+"links": {},
+"name": "Dual PLC",
+"off": 1,
+"offshore_hint": false,
+"phones": [],
+"so": 0,
+"sources": [
+"@Crew_Radar"
+],
+"telegram": [],
+"total": 1,
+"vessels": [
+"LPG/LNG"
+],
 "website": ""
 },
 "name:education marine": {
@@ -47289,7 +47315,7 @@
 "crewell.net"
 ],
 "telegram": [],
-"total": 234,
+"total": 236,
 "vessels": [
 "Bulk",
 "Chemical",
@@ -63300,6 +63326,7 @@
 "dream marine georgia offline georgia member since: mar 2023 no active vacancies view profile": "name:dream marine georgia offline georgia member since: mar 2023 no active vacancies view profile",
 "drill ship udya shipping": "udyashipping.com",
 "dsv dp2 udya shipping": "udyashipping.com",
+"dual": "name:dual",
 "duna marine shipmanagement": "dunamarine.com",
 "duna marine shipmanagement sia": "dunamarine.com",
 "duncan-azov maritime agency": "duncan-azov.com.ua",
@@ -64975,7 +65002,7 @@
 "ALPHACREW": 3599,
 "BSMCSCUKRAINE": 4482,
 "CREW_ARIA": 14333,
-"Crew_Radar": 3769,
+"Crew_Radar": 3772,
 "JobForMariners": 1215,
 "Merchant_Fleet": 686,
 "OffshoreFleetJob": 11113,
@@ -65010,7 +65037,7 @@
 "marineman_ltd": 48504,
 "maritimeforum": 260975,
 "merchantNavyrealjob": 265,
-"morehod_ru": 31374,
+"morehod_ru": 31376,
 "oceancrewjobs": 33030,
 "offshoreatsea": 26142,
 "offshorecv": 1631,
@@ -65019,7 +65046,7 @@
 "olive_crew": 2994,
 "onboard_su": 20900,
 "pervoemorskoe": 4548,
-"rekamore_su": 166474,
+"rekamore_su": 166475,
 "roster_marine": 1751,
 "seajobfinder": 42840,
 "seamenjob": 106790,
