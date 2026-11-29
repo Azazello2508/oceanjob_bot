@@ -34866,6 +34866,30 @@
 "vessels": [],
 "website": ""
 },
+"name:ls marine": {
+"address": "",
+"city": "",
+"co": 0,
+"country": "",
+"emails": [],
+"first": "2026-11-30",
+"last": "2026-11-30",
+"links": {},
+"name": "LS Marine",
+"off": 1,
+"offshore_hint": false,
+"phones": [],
+"so": 0,
+"sources": [
+"@seamenjob"
+],
+"telegram": [],
+"total": 1,
+"vessels": [
+"Offshore"
+],
+"website": ""
+},
 "name:lucent georgia 23 07 2026 georgia member since: jul 2026 no active vacancies lucent georgia — международная крюинговая компания специализирующаяся на подборе квалифицированных моряков для работы на судах мировых судоходных компаний мы предлагаем официальн view profile": {
 "address": "",
 "city": "",
@@ -63755,6 +63779,7 @@
 "lowland": "lowland.com",
 "lowland international": "lowland.com",
 "lpg tanker noddos marine": "noddosmarine.com",
+"ls marine": "name:ls marine",
 "lsc": "lscgroup.lv",
 "lsc sia": "lscgroup.lv",
 "lubeca marine management & kg": "lubeca-management.com",
@@ -65069,7 +65094,7 @@
 "rekamore_su": 166485,
 "roster_marine": 1751,
 "seajobfinder": 42840,
-"seamenjob": 106790,
+"seamenjob": 106792,
 "seamenvacancy": 1410,
 "seavacancies": 25275,
 "shipjobsindia": 420,
