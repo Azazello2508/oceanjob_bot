@@ -1,10 +1,32 @@
 {
 "date": "2026-11-29",
-"jobs": [],
-"msg_ids": [
-8834
+"jobs": [
+{
+"uk": "",
+"title": "2nd Officer on LPG",
+"url": "https://crewell.net/en/vacancies/468351/",
+"source": "crewell.net",
+"found": [],
+"fp": null,
+"offshore": false,
+"info": {
+"rank": "2nd Officer",
+"vessel": "LPG"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-11-29T02:59:10.744344+00:00",
+"junior_dp": false,
+"dp_officer": false
+}
 ],
-"last_list": "2026-11-28T20:40:58.581640+00:00",
-"cleared_upto": 8833,
-"last_msg_id": 8834
+"msg_ids": [
+8835,
+8836
+],
+"last_list": "2026-11-29T03:02:13.894048+00:00",
+"cleared_upto": 8834,
+"last_msg_id": 8836
 }
