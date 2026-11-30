@@ -2848,9 +2848,11 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": false,
-"time": "2026-11-30T09:08:29.338050+00:00"
+"time": "2026-11-30T09:08:29.338050+00:00",
+"junior_dp": false,
+"dp_officer": false
 },
 {
 "uk": "",
@@ -2865,9 +2867,11 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": false,
-"time": "2026-11-30T09:08:31.327939+00:00"
+"time": "2026-11-30T09:08:31.327939+00:00",
+"junior_dp": false,
+"dp_officer": false
 },
 {
 "uk": "",
@@ -2882,9 +2886,11 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": false,
-"time": "2026-11-30T09:08:32.423308+00:00"
+"time": "2026-11-30T09:08:32.423308+00:00",
+"junior_dp": false,
+"dp_officer": false
 },
 {
 "uk": "…e Cooks, 3 Stewards ✅ Must hold unrestricted UK Right to Work; share code required. No visa sponsorship. 🌊…",
@@ -2903,9 +2909,10 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": false,
-"time": "2026-11-30T09:05:25+00:00"
+"time": "2026-11-30T09:05:25+00:00",
+"junior_dp": false
 },
 {
 "uk": "",
@@ -2929,9 +2936,11 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": true,
-"time": "2026-11-30T09:01:02+00:00"
+"time": "2026-11-30T09:01:02+00:00",
+"junior_dp": false,
+"dp_officer": false
 },
 {
 "uk": "",
@@ -2954,9 +2963,11 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": false,
-"time": "2026-11-30T08:51:22+00:00"
+"time": "2026-11-30T08:51:22+00:00",
+"junior_dp": true,
+"dp_officer": false
 },
 {
 "uk": "",
@@ -2979,9 +2990,11 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": false,
-"time": "2026-11-30T08:52:28+00:00"
+"time": "2026-11-30T08:52:28+00:00",
+"junior_dp": false,
+"dp_officer": false
 },
 {
 "uk": "",
@@ -3004,9 +3017,11 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": false,
-"time": "2026-11-30T09:02:17+00:00"
+"time": "2026-11-30T09:02:17+00:00",
+"junior_dp": false,
+"dp_officer": false
 },
 {
 "uk": "",
@@ -3030,9 +3045,11 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": false,
-"time": "2026-11-30T09:08:56+00:00"
+"time": "2026-11-30T09:08:56+00:00",
+"junior_dp": true,
+"dp_officer": false
 },
 {
 "uk": "",
@@ -3053,9 +3070,11 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": true,
-"time": "2026-11-30T09:00:06+00:00"
+"time": "2026-11-30T09:00:06+00:00",
+"junior_dp": false,
+"dp_officer": false
 },
 {
 "uk": "",
@@ -3075,34 +3094,719 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": true,
-"time": "2026-11-30T09:00:10+00:00"
+"time": "2026-11-30T09:00:10+00:00",
+"junior_dp": false,
+"dp_officer": false
+},
+{
+"uk": "",
+"title": "2nd Officer on Tug",
+"url": "https://crewell.net/en/vacancies/468433/",
+"source": "crewell.net",
+"found": [],
+"fp": null,
+"offshore": false,
+"info": {
+"rank": "2nd Officer",
+"vessel": "Tug"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-11-30T09:59:01.044626+00:00",
+"junior_dp": false,
+"dp_officer": false
+},
+{
+"uk": "",
+"title": "2nd Officer on Oil/chemical tanker",
+"url": "https://crewell.net/en/vacancies/468454/",
+"source": "crewell.net",
+"found": [],
+"fp": null,
+"offshore": false,
+"info": {
+"rank": "2nd Officer",
+"vessel": "Chemical tanker"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-11-30T09:59:01.853806+00:00",
+"junior_dp": false,
+"dp_officer": false
+},
+{
+"uk": "",
+"title": "Chief Officer on Chemical tanker",
+"url": "https://crewell.net/en/vacancies/468435/",
+"source": "crewell.net",
+"found": [],
+"fp": null,
+"offshore": false,
+"info": {
+"rank": "Chief Officer",
+"vessel": "Chemical tanker"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-11-30T09:59:02.672998+00:00",
+"junior_dp": false,
+"dp_officer": false
+},
+{
+"uk": "",
+"title": "Chief Officer on Oil/chemical tanker",
+"url": "https://crewell.net/en/vacancies/468453/",
+"source": "crewell.net",
+"found": [],
+"fp": null,
+"offshore": false,
+"info": {
+"rank": "Chief Officer",
+"vessel": "Chemical tanker"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-11-30T09:59:03.499597+00:00",
+"junior_dp": false,
+"dp_officer": false
+},
+{
+"uk": "",
+"title": "2nd Officer",
+"url": "https://ukrcrewing.com.ua/en/vacancy/372004",
+"source": "ukrcrewing.com.ua",
+"found": [],
+"fp": null,
+"offshore": false,
+"info": {
+"rank": "2nd Officer"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-11-30T09:59:05.579440+00:00",
+"junior_dp": false,
+"dp_officer": false
+},
+{
+"uk": "",
+"title": "Chief Officer",
+"url": "https://ukrcrewing.com.ua/en/vacancy/372007",
+"source": "ukrcrewing.com.ua",
+"found": [],
+"fp": null,
+"offshore": false,
+"info": {
+"rank": "Chief Officer"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-11-30T09:59:06.622889+00:00",
+"junior_dp": false,
+"dp_officer": false
+},
+{
+"uk": "",
+"title": "Chief Officer",
+"url": "https://www.seacareer.com/i36922/chief-officer/",
+"source": "seacareer.com",
+"found": [],
+"fp": null,
+"offshore": false,
+"info": {
+"rank": "Chief Officer"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-11-30T09:59:14.431306+00:00",
+"junior_dp": false,
+"dp_officer": false
+},
+{
+"uk": "",
+"title": "2nd Officer for Offshore Heavy Lift Crane Vessel",
+"url": "https://balticcareer.eu/jobs/2nd-officer-for-offshore-heavy-lift-crane-vessel-2/",
+"source": "balticcareer.eu",
+"found": [],
+"fp": null,
+"offshore": true,
+"info": {
+"rank": "2nd Officer"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-11-30T10:00:47.193764+00:00",
+"junior_dp": false,
+"dp_officer": false
+},
+{
+"uk": "",
+"title": "Asap- vacancy for 2nd Officer- on Tug/Supply Crewing agency \"Saga\" Posted 2 minutes ago",
+"url": "https://balticcareer.eu/jobs/asap-vacancy-for-2nd-officer-on-tug-supply/",
+"source": "balticcareer.eu",
+"found": [],
+"fp": null,
+"offshore": false,
+"info": {
+"rank": "2nd Officer",
+"vessel": "Tug"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-11-30T10:00:47.931540+00:00",
+"junior_dp": false,
+"dp_officer": false
+},
+{
+"uk": "",
+"title": "WE NEED",
+"url": "https://t.me/maritimeforum/261088",
+"source": "Telegram: @maritimeforum",
+"found": [
+"2nd officer",
+"2nd off"
+],
+"fp": "fp-9fcffd796176eaa7",
+"offshore": false,
+"info": {
+"rank": "2nd Officer / AB",
+"joining": "ASAP",
+"salary": "8600 USD",
+"email": "info@staff-service-expert.com",
+"company": "staff-service-expert.com"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": true,
+"time": "2026-11-30T09:17:12+00:00",
+"junior_dp": false,
+"dp_officer": false
+},
+{
+"uk": "",
+"title": "VLGC FLEET",
+"url": "https://t.me/maritimeforum/261092",
+"source": "Telegram: @maritimeforum",
+"found": [
+"2nd off"
+],
+"fp": "fp-07c8fe8fe28f9ab0",
+"offshore": false,
+"info": {
+"rank": "2nd Officer / 3rd Officer / AB",
+"salary": "+ Bonus + HRA !!!",
+"joining": "Port: Singapore / South Korea",
+"email": "office@seamanwork.com",
+"company": "seamanwork.com"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": true,
+"time": "2026-11-30T09:20:02+00:00",
+"junior_dp": false,
+"dp_officer": false
+},
+{
+"uk": "",
+"title": "Container Ship",
+"url": "https://t.me/maritimeforum/261093",
+"source": "Telegram: @maritimeforum",
+"found": [
+"2nd off"
+],
+"fp": "fp-dd02c96e28258b53",
+"offshore": false,
+"info": {
+"rank": "2nd Officer / 3rd Officer",
+"vessel": "Container",
+"joining": "Port: Port Everglades, USA",
+"salary": "7 500 – 8 000 $",
+"email": "office@seamanwork.com",
+"company": "seamanwork.com"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": true,
+"time": "2026-11-30T09:20:02+00:00",
+"junior_dp": false,
+"dp_officer": false
+},
+{
+"uk": "",
+"title": "CRUDE OIL TANKER",
+"url": "https://t.me/maritimeforum/261094",
+"source": "Telegram: @maritimeforum",
+"found": [
+"2nd off"
+],
+"fp": "fp-44bc38dd75378b37",
+"offshore": false,
+"info": {
+"rank": "2nd Officer / 3rd Officer / AB",
+"vessel": "Crude oil tanker",
+"salary": "+ Bonus + HRA !!!",
+"email": "office@seamanwork.com",
+"company": "seamanwork.com"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": true,
+"time": "2026-11-30T09:20:03+00:00",
+"junior_dp": false,
+"dp_officer": false
+},
+{
+"uk": "",
+"title": "Flag: Malta",
+"url": "https://t.me/maritimeforum/261095",
+"source": "Telegram: @maritimeforum",
+"found": [
+"c/o"
+],
+"fp": "fp-7979493d5198f1b3",
+"offshore": false,
+"info": {
+"rank": "Chief Officer",
+"vessel": "LNG",
+"joining": "TBA",
+"salary": "22 000 - 24 000 $",
+"email": "office@seamanwork.com",
+"company": "seamanwork.com"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": true,
+"time": "2026-11-30T09:20:03+00:00",
+"junior_dp": false,
+"dp_officer": false
+},
+{
+"uk": "",
+"title": "VACANCY / ВАКАНСИЯ: TOP OFFICERS — GENERAL CARGO",
+"url": "https://t.me/maritimeforum/261101",
+"source": "Telegram: @maritimeforum",
+"found": [
+"chief officer",
+"старший помощник"
+],
+"fp": "fp-a0c3023a26c5175c",
+"offshore": false,
+"info": {
+"rank": "Chief Officer",
+"vessel": "General cargo",
+"salary": "s)",
+"contract": "а"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-11-30T09:25:27+00:00",
+"junior_dp": false,
+"dp_officer": false
+},
+{
+"uk": "",
+"title": "OPEN POSITIONS:",
+"url": "https://t.me/maritimeforum/261102",
+"source": "Telegram: @maritimeforum",
+"found": [
+"ch.off",
+"2/o"
+],
+"fp": "fp-446927ecafbfff57",
+"offshore": false,
+"info": {
+"rank": "2nd Officer / 3rd Officer",
+"vessel": "Chemical tanker",
+"joining": "End of December–beginning of J",
+"contract": "Pumpman — 5 +/- 1 months",
+"salary": "13,000 USD",
+"email": "cv@ariesnav.com",
+"company": "ariesnav.com"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-11-30T09:33:47+00:00",
+"junior_dp": false,
+"dp_officer": false
+},
+{
+"uk": "",
+"title": "Chief Officers",
+"url": "https://t.me/marinejobs/44270",
+"source": "Telegram: @marinejobs",
+"found": [
+"chief officer"
+],
+"fp": "fp-f19aab70973ba14d",
+"offshore": false,
+"info": {
+"rank": "Chief Officer",
+"vessel": "Bulk carrier",
+"salary": "$8,000 – $8,700 USD",
+"joining": "ASAP",
+"contract": "4 months"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-11-30T09:34:53+00:00",
+"junior_dp": false,
+"dp_officer": false
+},
+{
+"uk": "",
+"title": "Offshore Position",
+"url": "https://t.me/marinejobs/44272",
+"source": "Telegram: @marinejobs",
+"found": [
+"jdpo",
+"dpo",
+"jdpo"
+],
+"fp": "fp-e2a51e47d3c3d8e9",
+"offshore": true,
+"info": {
+"rank": "JDPO / 3rd Officer",
+"email": "ua-csc-ode-man@bs-shipmanagement.com",
+"company": "bs-shipmanagement.com"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-11-30T09:38:55+00:00",
+"junior_dp": true,
+"dp_officer": false
+},
+{
+"uk": "",
+"title": "Danica is looking for:",
+"url": "https://t.me/job_for_seaman/17152",
+"source": "Telegram: @job_for_seaman",
+"found": [
+"chief officer"
+],
+"fp": "fp-27deda2eb5a8e8a9",
+"offshore": false,
+"info": {
+"rank": "Chief Officer",
+"vessel": "Bulk carrier",
+"salary": "8000 - 8700 USD",
+"joining": "ASAP",
+"contract": "4 months"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-11-30T09:21:01+00:00",
+"junior_dp": false,
+"dp_officer": false
+},
+{
+"uk": "",
+"title": "VACANCY: CHIEF OFFICER",
+"url": "https://t.me/job_for_seaman/17153",
+"source": "Telegram: @job_for_seaman",
+"found": [
+"chief officer"
+],
+"fp": "fp-4ef3fab6886db64a",
+"offshore": false,
+"info": {
+"rank": "Chief Officer",
+"vessel": "Chemical tanker",
+"salary": "8000-10000 USD",
+"joining": "ASAP",
+"contract": "4+-1",
+"email": "crew@raymarinecrewing.com",
+"tg": "ArtemRayMarine",
+"company": "raymarinecrewing.com"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-11-30T09:48:11+00:00",
+"junior_dp": false,
+"dp_officer": false
+},
+{
+"uk": "",
+"title": "2ND OFFICER – OFFSHORE HEAVY LIFT CRANE VESSEL",
+"url": "https://t.me/balticcareer/6235",
+"source": "Telegram: @balticcareer",
+"found": [
+"2nd officer",
+"2nd off"
+],
+"fp": "fp-29edcf1ea595b763",
+"offshore": true,
+"info": {
+"rank": "2nd Officer",
+"salary": "10321 USD / month",
+"contract": "6 weeks - Rotation 6/6"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-11-30T09:21:38+00:00",
+"junior_dp": false,
+"dp_officer": false
+},
+{
+"uk": "",
+"title": "CHIEF OFFICER – HEAVY LIFT VESSEL",
+"url": "https://t.me/balticcareer/6236",
+"source": "Telegram: @balticcareer",
+"found": [
+"chief officer"
+],
+"fp": "fp-d26283ae14e05f15",
+"offshore": false,
+"info": {
+"rank": "Chief Officer",
+"vessel": "MPP",
+"salary": "8000 USD / month",
+"contract": "4 months +/-1"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-11-30T10:01:03+00:00",
+"junior_dp": false,
+"dp_officer": false
+},
+{
+"uk": "",
+"title": "ONLY UKRAINIAN NATIONALITY",
+"url": "https://t.me/BSMCSCUKRAINE/4506",
+"source": "Telegram: @BSMCSCUKRAINE",
+"found": [
+"jdpo",
+"dpo",
+"jdpo"
+],
+"fp": "fp-770687708e8fb823",
+"offshore": true,
+"info": {
+"rank": "JDPO",
+"joining": "07/02",
+"contract": "6 weeks on/off",
+"email": "ua-csc-ode-man@bs-shipmanagement.com",
+"company": "bs-shipmanagement.com"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-11-30T09:12:51+00:00",
+"junior_dp": true,
+"dp_officer": false
+},
+{
+"uk": "",
+"title": "ONLY UKRAINIAN NATIONALITY",
+"url": "https://t.me/BSMCSCUKRAINE/4508",
+"source": "Telegram: @BSMCSCUKRAINE",
+"found": [
+"jdpo",
+"dpo",
+"jdpo"
+],
+"fp": "fp-890730b23d85dea6",
+"offshore": true,
+"info": {
+"rank": "JDPO / 3rd Officer",
+"joining": "07/02",
+"contract": "6 weeks on/off",
+"email": "ua-csc-ode-man@bs-shipmanagement.com",
+"company": "bs-shipmanagement.com"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-11-30T09:15:15+00:00",
+"junior_dp": true,
+"dp_officer": false
+},
+{
+"uk": "",
+"title": "https://jobatsea.online/job/626540/2nd-officer-sdpo-psv-dp2-offshore-opportunities-at-tos-energy-maritime-crew/",
+"url": "https://t.me/offshorevacancies/47561",
+"source": "Telegram: @offshorevacancies",
+"found": [
+"2nd officer",
+"sdpo",
+"dpo",
+"2nd off"
+],
+"fp": "fp-8c3faef57a2a46a2",
+"offshore": true,
+"info": {
+"rank": "2nd Officer / SDPO",
+"vessel": "PSV",
+"company": "https://jobatsea.online/job/626540/…"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": true,
+"time": "2026-11-30T09:32:37+00:00",
+"junior_dp": false,
+"dp_officer": true
+},
+{
+"uk": "",
+"title": "Need Candidates for Oil Tanker Vessel",
+"url": "https://t.me/oceancrewjobs/33032",
+"source": "Telegram: @oceancrewjobs",
+"found": [
+"chief officer",
+"2nd officer",
+"2nd off"
+],
+"fp": "fp-34bbfdd3161b0f8f",
+"offshore": false,
+"info": {
+"rank": "Chief Officer / 2nd Officer / 3rd Officer",
+"vessel": "Tanker",
+"company": "https://oceancrew.org/vacancies/mer…"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-11-30T09:44:18+00:00",
+"junior_dp": false,
+"dp_officer": false
+},
+{
+"uk": "",
+"title": "Positions onboard AHTS Non-DP Vessels",
+"url": "https://t.me/oceancrewjobs/33033",
+"source": "Telegram: @oceancrewjobs",
+"found": [
+"chief officer"
+],
+"fp": "fp-71701bbfe57b8984",
+"offshore": true,
+"info": {
+"rank": "Chief Officer / AB",
+"vessel": "AHTS",
+"company": "https://oceancrew.org/vacancies/off…"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-11-30T09:44:33+00:00",
+"junior_dp": false,
+"dp_officer": false
+},
+{
+"uk": "",
+"title": "Need Candidates for Motor Yachts (Worldwide)",
+"url": "https://t.me/oceancrewjobs/33034",
+"source": "Telegram: @oceancrewjobs",
+"found": [
+"chief officer"
+],
+"fp": "fp-ee4dc0f8b277b30b",
+"offshore": false,
+"info": {
+"rank": "Chief Officer",
+"vessel": "AHTS, Cruise",
+"company": "https://oceancrew.org/vacancies/cru…"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-11-30T09:44:51+00:00",
+"junior_dp": false,
+"dp_officer": false
+},
+{
+"uk": "",
+"title": "Need Candidates  for Cruise Liner (Worldwide)",
+"url": "https://t.me/oceancrewjobs/33035",
+"source": "Telegram: @oceancrewjobs",
+"found": [
+"1st officer"
+],
+"fp": "fp-81d77a05cd451b1e",
+"offshore": false,
+"info": {
+"rank": "Chief Officer / 3rd Officer / AB",
+"vessel": "AHTS, Cruise",
+"company": "https://oceancrew.org/vacancies/cru…"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-11-30T09:45:17+00:00",
+"junior_dp": false,
+"dp_officer": false
 }
 ],
 "msg_ids": [
-8999,
-9000,
-9001,
-9002,
-9003,
-9004,
-9005,
-9006,
-9007,
-9008,
-9009,
-9010,
-9011,
-9012,
-9013,
-9014,
-9015,
-9016,
-9017,
-9018
+9019,
+9020,
+9021,
+9022,
+9023,
+9024,
+9025,
+9026,
+9027,
+9028,
+9029,
+9030,
+9031,
+9032,
+9033,
+9034,
+9035,
+9036,
+9037,
+9038,
+9039
 ],
-"last_list": "2026-11-30T08:52:09.298668+00:00",
-"cleared_upto": 8998,
-"last_msg_id": 9018
+"last_list": "2026-11-30T10:01:55.812591+00:00",
+"cleared_upto": 9018,
+"last_msg_id": 9039
 }
