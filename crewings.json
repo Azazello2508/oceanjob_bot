@@ -20633,7 +20633,7 @@
 "crew@i-muromets.ru"
 ],
 "first": "2026-11-03",
-"last": "2026-11-27",
+"last": "2026-11-30",
 "links": {
 "crewell": "https://crewell.net/en/companies/302158/"
 },
@@ -20653,7 +20653,7 @@
 "crewell.net"
 ],
 "telegram": [],
-"total": 34,
+"total": 35,
 "vessels": [
 "Chemical",
 "Tanker"
@@ -22650,7 +22650,7 @@
 "kormacheva@jsbunker.ru"
 ],
 "first": "2026-11-06",
-"last": "2026-11-27",
+"last": "2026-11-30",
 "links": {},
 "name": "АО «Бункерная компания»",
 "off": 0,
@@ -22664,7 +22664,7 @@
 "@rekamore_su"
 ],
 "telegram": [],
-"total": 27,
+"total": 28,
 "vessels": [
 "Tanker"
 ],
@@ -24054,14 +24054,14 @@
 "legacymarine.ru": {
 "address": "",
 "city": "",
-"co": 40,
+"co": 41,
 "country": "",
 "emails": [
 "crew.cv@legacymarine.ru",
 "crew2@legacymarine.ru"
 ],
 "first": "2026-11-03",
-"last": "2026-11-27",
+"last": "2026-11-30",
 "links": {},
 "name": "ООО \"Легаси Марин\"",
 "off": 0,
@@ -24080,7 +24080,7 @@
 "@vesselsea"
 ],
 "telegram": [],
-"total": 50,
+"total": 51,
 "vessels": [
 "Tanker"
 ],
@@ -28007,7 +28007,7 @@
 "mntp_staff@mail.ru"
 ],
 "first": "2026-11-03",
-"last": "2026-11-27",
+"last": "2026-11-30",
 "links": {},
 "name": "",
 "off": 0,
@@ -28019,7 +28019,7 @@
 "@rekamore_su"
 ],
 "telegram": [],
-"total": 14,
+"total": 15,
 "vessels": [
 "Bulk"
 ],
@@ -42666,7 +42666,7 @@
 "ok_flot@mail.ru"
 ],
 "first": "2026-11-03",
-"last": "2026-11-27",
+"last": "2026-11-30",
 "links": {},
 "name": "ООО \"СК ТРАНСФЛОТ\"",
 "off": 0,
@@ -42678,20 +42678,20 @@
 "@rekamore_su"
 ],
 "telegram": [],
-"total": 29,
+"total": 30,
 "vessels": [],
 "website": ""
 },
 "name:смарт шиппинг": {
 "address": "",
 "city": "",
-"co": 17,
+"co": 18,
 "country": "",
 "emails": [
 "anastasya_afanaseva@mail.ru"
 ],
 "first": "2026-11-05",
-"last": "2026-11-27",
+"last": "2026-11-30",
 "links": {},
 "name": "ООО «Смарт Шиппинг»",
 "off": 0,
@@ -42706,7 +42706,7 @@
 "@rekamore_su"
 ],
 "telegram": [],
-"total": 35,
+"total": 36,
 "vessels": [
 "Tanker"
 ],
@@ -48224,13 +48224,13 @@
 "polluks-star.com": {
 "address": "11 Varkausa str.",
 "city": "Petrozavodsk",
-"co": 20,
+"co": 21,
 "country": "Russia",
 "emails": [
 "info@polluks-star.com"
 ],
 "first": "2026-11-03",
-"last": "2026-11-27",
+"last": "2026-11-30",
 "links": {
 "crewell": "https://crewell.net/en/companies/161823/"
 },
@@ -48249,7 +48249,7 @@
 "crewell.net"
 ],
 "telegram": [],
-"total": 42,
+"total": 43,
 "vessels": [
 "General cargo"
 ],
@@ -50313,7 +50313,7 @@
 "zalikovaaa@rusgeology.ru"
 ],
 "first": "2026-11-03",
-"last": "2026-11-27",
+"last": "2026-11-30",
 "links": {
 "crewell": "https://crewell.net/en/companies/266347/"
 },
@@ -50328,7 +50328,7 @@
 "crewell.net"
 ],
 "telegram": [],
-"total": 41,
+"total": 42,
 "vessels": [],
 "website": "rusgeology.ru"
 },
@@ -50863,7 +50863,7 @@
 "hr@sakhpasflot.ru"
 ],
 "first": "2026-11-19",
-"last": "2026-11-27",
+"last": "2026-11-30",
 "links": {},
 "name": "АО “СахПасФлот”",
 "off": 0,
@@ -50876,7 +50876,7 @@
 "@rekamore_su"
 ],
 "telegram": [],
-"total": 17,
+"total": 18,
 "vessels": [
 "Passenger"
 ],
@@ -51233,7 +51233,7 @@
 "vacancy@scf-group.ru"
 ],
 "first": "2026-11-03",
-"last": "2026-11-26",
+"last": "2026-11-30",
 "links": {
 "crewell": "https://crewell.net/en/companies/264003/"
 },
@@ -51252,7 +51252,7 @@
 "crewell.net"
 ],
 "telegram": [],
-"total": 43,
+"total": 45,
 "vessels": [
 "LPG/LNG",
 "Tanker"
@@ -59209,6 +59209,33 @@
 ],
 "website": ""
 },
+"upt.ru": {
+"address": "",
+"city": "",
+"co": 0,
+"country": "",
+"emails": [
+"levitas@upt.ru"
+],
+"first": "2026-11-30",
+"last": "2026-11-30",
+"links": {},
+"name": "",
+"off": 1,
+"offshore_hint": false,
+"phones": [],
+"so": 0,
+"sources": [
+"@vesselsea"
+],
+"telegram": [],
+"total": 1,
+"vessels": [
+"Offshore",
+"Tug"
+],
+"website": ""
+},
 "urf.ua": {
 "address": "Kyiv, Electrykiv str. 8",
 "city": "Kyiv",
@@ -65077,7 +65104,7 @@
 "job_for_seaman": 17148,
 "jobfor_seamen": 12848,
 "marinecareerorg": 17779,
-"marinejobs": 44245,
+"marinejobs": 44247,
 "marinejobz": 194156,
 "marineman_ltd": 48512,
 "maritimeforum": 261050,
@@ -65091,20 +65118,20 @@
 "olive_crew": 2994,
 "onboard_su": 20906,
 "pervoemorskoe": 4551,
-"rekamore_su": 166485,
+"rekamore_su": 166495,
 "roster_marine": 1751,
 "seajobfinder": 42840,
-"seamenjob": 106792,
+"seamenjob": 106793,
 "seamenvacancy": 1410,
 "seavacancies": 25275,
 "shipjobsindia": 420,
 "shipscreweu": 16761,
 "sidantey": 399,
-"supermariner_ua": 3978,
+"supermariner_ua": 3979,
 "truemalina_offshore": 857,
 "ukrcrewing_official": 2401,
 "univis_crewing": 5057,
-"vesselsea": 3173,
+"vesselsea": 3175,
 "vshipsoffshore": 1070
 },
 "tg_low": {
