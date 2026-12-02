@@ -5687,14 +5687,14 @@
 "ukrcrewing": "https://ukrcrewing.com.ua/en/agency/anglo_eastern"
 },
 "name": "Advanced Marine",
-"off": 177,
+"off": 181,
 "offshore_hint": false,
 "phones": [
 "+37168688362",
 "+380487340787",
 "+380996409990+380930333042"
 ],
-"so": 53,
+"so": 57,
 "sources": [
 "@CREW_ARIA",
 "@OffshoreFleetJob",
@@ -5710,8 +5710,8 @@
 "@hotoffshorejobs"
 ],
 "telegram": [],
-"total": 212,
-"uk": 43,
+"total": 216,
+"uk": 46,
 "vessels": [
 "Bulk",
 "Chemical",
@@ -25366,24 +25366,26 @@
 "crewell": "https://crewell.net/en/companies/60385/"
 },
 "name": "LOWLAND INTERNATIONAL",
-"off": 29,
+"off": 38,
 "offshore_hint": false,
 "phones": [],
-"so": 9,
+"so": 13,
 "sources": [
 "@Offshore_Vacancies",
+"@OnlyOffshore",
 "@Sea_format",
+"@alla_mariner_vacancies",
 "@cvcrewcom",
 "@cvsenderseaman",
 "@galaxymaritimeua",
 "@gm_seaman_cv",
 "@help_seafarers",
+"@marinejobs",
 "@maritimeforum",
-"@offshoreatsea",
-"crewell.net"
+"@offshoreatsea"
 ],
 "telegram": [],
-"total": 31,
+"total": 40,
 "uk": 1,
 "vessels": [
 "Bulk",
@@ -40142,6 +40144,31 @@
 "so": 0,
 "sources": [
 "seajobs.ru"
+],
+"telegram": [],
+"total": 0,
+"vessels": [],
+"website": ""
+},
+"name:transocean": {
+"address": "",
+"city": "",
+"co": 0,
+"country": "",
+"emails": [],
+"first": "2026-12-02",
+"last": "2026-12-02",
+"li": 1,
+"links": {
+"linkedin": "https://ch.linkedin.com/company/transocean"
+},
+"name": "Transocean",
+"off": 0,
+"offshore_hint": false,
+"phones": [],
+"so": 0,
+"sources": [
+"LinkedIn"
 ],
 "telegram": [],
 "total": 0,
@@ -64204,7 +64231,8 @@
 "4486471564",
 "4478754218",
 "4478079217",
-"4496929624"
+"4496929624",
+"4478658321"
 ],
 "names": {
 "-tech solutions": "as-tech.pl",
@@ -66055,6 +66083,7 @@
 "transit express": "transit-express.com",
 "transit-express": "transit-express.com",
 "transitexpress": "transit-express.com",
+"transocean": "name:transocean",
 "transport & offshore services ukraine": "tospeople.com",
 "transship offline russian federation member since: nov 2016 no active vacancies компания трансшип была основана в 1994 году компания обладает всеми необходимыми сертификатами для трудоустройства моряков на суда под иностранным флагом основные направления view profile": "name:transship offline russian federation member since: nov 2016 no active vacancies компания трансшип была основана в 1994 году компания обладает всеми необходимыми сертификатами для трудоустройства моряков на суда под иностранным флагом основные направления view profile",
 "trident maritime": "trident-maritime.com",
@@ -66560,7 +66589,7 @@
 "Merchant_Fleet": 686,
 "OffshoreFleetJob": 11123,
 "Offshore_Vacancies": 1051,
-"OnlyOffshore": 39447,
+"OnlyOffshore": 39450,
 "OnlyYacht": 2367,
 "SM_job_center": 2554,
 "SeaSeaWorks": 3934,
@@ -66568,10 +66597,10 @@
 "Sea_format": 12369,
 "TSMexp": 885,
 "Yacht_Vacancies": 290,
-"alla_mariner_vacancies": 1187,
+"alla_mariner_vacancies": 1188,
 "allcrewing": 3838,
-"andreeyVstart": 1444,
-"balticcareer": 6386,
+"andreeyVstart": 1445,
+"balticcareer": 6387,
 "crewingua": 45268,
 "crs_vacancies": 3612,
 "cruiseshipjobs": 17,
@@ -66587,13 +66616,13 @@
 "job_for_seaman": 17168,
 "jobfor_seamen": 12884,
 "marinecareerorg": 17781,
-"marinejobs": 44464,
+"marinejobs": 44467,
 "marinejobz": 194158,
 "marineman_ltd": 48537,
-"maritimeforum": 261860,
+"maritimeforum": 261863,
 "merchantNavyrealjob": 265,
 "morehod_ru": 31483,
-"oceancrewjobs": 33078,
+"oceancrewjobs": 33081,
 "offshoreatsea": 26461,
 "offshorecv": 1638,
 "offshorevacancies": 47659,
@@ -66603,7 +66632,7 @@
 "pervoemorskoe": 4556,
 "rekamore_su": 166815,
 "roster_marine": 1753,
-"seajobfinder": 42890,
+"seajobfinder": 42893,
 "seamenjob": 106913,
 "seamenvacancy": 1419,
 "seavacancies": 25275,
