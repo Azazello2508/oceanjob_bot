@@ -653,7 +653,16 @@ def send(text, html_mode=False):
     data = {"chat_id": CHAT_ID, "text": text, "disable_web_page_preview": "true"}
     if html_mode:
         data["parse_mode"] = "HTML"
-    r = requests.post(f"https://api.telegram.org/bot{TOKEN}/sendMessage", data=data, timeout=30)
+    for _ in range(6):   # Telegram пускает ~20 сообщений в минуту; при лимите (429) ждём и повторяем
+        r = requests.post(f"https://api.telegram.org/bot{TOKEN}/sendMessage", data=data, timeout=30)
+        if r.status_code != 429:
+            break
+        try:
+            wait = int(r.json().get("parameters", {}).get("retry_after", 5))
+        except Exception:
+            wait = 5
+        print(f"Telegram просит подождать {wait} с")
+        time.sleep(min(wait, 60) + 1)
     if not r.ok:
         desc = r.json().get("description", r.text) if r.headers.get("content-type", "").startswith("application/json") else r.text
         print(f"Telegram не принял сообщение ({len(text)} знаков): {desc}")
@@ -1117,7 +1126,10 @@ def publish(day, report=None):
     parts = render(day) if day["jobs"] else ["📋 Вакансий за сегодня пока нет."]
     if report:  # отчёт о новых источниках — отдельным сообщением перед списком
         parts.insert(0, "Подключены новые источники:\n" + html.escape("\n".join(report)))
-    new_ids = [send(part, html_mode=True) for part in parts]
+    new_ids = []
+    for part in parts:
+        new_ids.append(send(part, html_mode=True))
+        time.sleep(1.5)   # не частим, чтобы не упереться в лимит Telegram
     # Удаляем из чата всё, что было до нового списка: старые списки, сообщения прошлых дней
     clear_chat(day.get("cleared_upto", 0) + 1, min(new_ids) - 1)
     day["cleared_upto"] = min(new_ids) - 1
