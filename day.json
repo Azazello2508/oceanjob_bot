@@ -385,9 +385,11 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": true,
-"time": "2026-12-02T04:42:04+00:00"
+"time": "2026-12-02T04:42:04+00:00",
+"junior_dp": false,
+"dp_officer": false
 },
 {
 "uk": "",
@@ -409,20 +411,275 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": true,
-"time": "2026-12-02T04:50:04+00:00"
+"time": "2026-12-02T04:50:04+00:00",
+"junior_dp": false,
+"dp_officer": false
+},
+{
+"uk": "",
+"title": "Открываем новое направление — танкеры и газовозы",
+"url": "https://t.me/truemalina_offshore/868",
+"source": "Telegram: @truemalina_offshore",
+"found": [
+"chief officer",
+"second officer",
+"старпом"
+],
+"fp": "fp-4090435ef0be33e5",
+"offshore": true,
+"info": {
+"rank": "Chief Officer / 2nd Officer / 3rd Officer",
+"vessel": "Tanker",
+"salary": "$10,500 - $14,500\n",
+"tg": "Malynovsky_Andriy"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-02T05:05:44+00:00",
+"junior_dp": false,
+"dp_officer": false
+},
+{
+"uk": "",
+"title": "Судоходная компания \"Eco Shipping\" приглашает на работу:",
+"url": "https://t.me/rekamore_su/166726",
+"source": "Telegram: @rekamore_su",
+"found": [
+"старший помощник"
+],
+"fp": "fp-d0884ddc780ff750",
+"offshore": false,
+"info": {
+"rank": "Chief Officer",
+"vessel": "General cargo",
+"salary": "365 000 рублей",
+"joining": "декабрь",
+"contract": "5/5 ( +/-1)",
+"email": "e.kievskaya@ecoshp.ru",
+"company": "ecoshp.ru"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": true,
+"time": "2026-12-02T04:52:12+00:00",
+"junior_dp": false,
+"dp_officer": false
+},
+{
+"uk": "",
+"title": "Компания ООО “ТК Северный проект” приглашает на работу:",
+"url": "https://t.me/rekamore_su/166729",
+"source": "Telegram: @rekamore_su",
+"found": [
+"старший помощник"
+],
+"fp": "fp-ebeb13f3c616dd74",
+"offshore": false,
+"info": {
+"rank": "Chief Officer",
+"vessel": "General cargo",
+"salary": "360 000 рублей ежемесячно + от…",
+"joining": "срочная",
+"contract": "4 месяца",
+"email": "rabota@ashipping.ru",
+"company": "ashipping.ru"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": true,
+"time": "2026-12-02T04:56:08+00:00",
+"junior_dp": false,
+"dp_officer": false
+},
+{
+"uk": "",
+"title": "Компания “Северный Альянс” приглашает на работу:",
+"url": "https://t.me/rekamore_su/166732",
+"source": "Telegram: @rekamore_su",
+"found": [
+"старший помощник"
+],
+"fp": "fp-576aac1a9f305200",
+"offshore": false,
+"info": {
+"rank": "Chief Officer",
+"vessel": "Tug",
+"salary": "109 148 р. (на руки)"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": true,
+"time": "2026-12-02T04:58:13+00:00",
+"junior_dp": false,
+"dp_officer": false
+},
+{
+"uk": "",
+"title": "Компания “Северный Альянс” приглашает на работу:",
+"url": "https://t.me/rekamore_su/166734",
+"source": "Telegram: @rekamore_su",
+"found": [
+"старший помощник"
+],
+"fp": "fp-83e520fc16825e8a",
+"offshore": false,
+"info": {
+"rank": "Chief Officer / AB",
+"vessel": "Tug",
+"salary": "396 900 р. (на руки)",
+"joining": "СРОЧНАЯ (Китай переход во Влад",
+"email": "vacancy@north-alliance.com",
+"company": "north-alliance.com"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": true,
+"time": "2026-12-02T04:58:20+00:00",
+"junior_dp": false,
+"dp_officer": false
+},
+{
+"uk": "",
+"title": "Компания ГК \"ОТЭКО\" приглашает на  работу:",
+"url": "https://t.me/rekamore_su/166737",
+"source": "Telegram: @rekamore_su",
+"found": [
+"старший помощник"
+],
+"fp": "fp-74a7f3c58da84381",
+"offshore": false,
+"info": {
+"rank": "Chief Officer",
+"vessel": "Tug",
+"contract": "ной основе",
+"email": "e.davydenko@oteko.ru",
+"company": "oteko.ru"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": true,
+"time": "2026-12-02T05:10:03+00:00",
+"junior_dp": false,
+"dp_officer": false
+},
+{
+"uk": "",
+"title": "Компания ООО “Трэвелер Шиппинг” приглашает на работу:",
+"url": "https://t.me/rekamore_su/166743",
+"source": "Telegram: @rekamore_su",
+"found": [
+"старший помощник"
+],
+"fp": "fp-f73df8b5d80918f0",
+"offshore": false,
+"info": {
+"rank": "Chief Officer",
+"vessel": "Chemical tanker",
+"joining": "декабрь 2026г",
+"email": "gavrilova_o@astonfleet.com",
+"company": "astonfleet.com"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": true,
+"time": "2026-12-02T05:18:06+00:00",
+"junior_dp": false,
+"dp_officer": false
+},
+{
+"uk": "",
+"title": "Компания  “Инмортерминал” приглашает на работу:",
+"url": "https://t.me/rekamore_su/166745",
+"source": "Telegram: @rekamore_su",
+"found": [
+"старший помощник"
+],
+"fp": "fp-f2075f0a0ec16e58",
+"offshore": false,
+"info": {
+"rank": "Chief Officer",
+"vessel": "Tanker",
+"salary": "418 252 рублей на руки, 480 99…"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": true,
+"time": "2026-12-02T05:20:07+00:00",
+"junior_dp": false,
+"dp_officer": false
+},
+{
+"uk": "",
+"title": "Need Candidates on Motor Yacht",
+"url": "https://t.me/oceancrewjobs/33065",
+"source": "Telegram: @oceancrewjobs",
+"found": [
+"chief officer"
+],
+"fp": "fp-cc402bef8f968e4b",
+"offshore": false,
+"info": {
+"rank": "Chief Officer",
+"vessel": "AHTS, Cruise",
+"company": "https://oceancrew.org/vacancies/cru…"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-02T05:28:54+00:00",
+"junior_dp": false,
+"dp_officer": false
+},
+{
+"uk": "",
+"title": "Crew for Drilling Vessel (Europe)",
+"url": "https://t.me/oceancrewjobs/33066",
+"source": "Telegram: @oceancrewjobs",
+"found": [
+"chief officer",
+"sdpo",
+"dpo"
+],
+"fp": "fp-cc1e16c469ace451",
+"offshore": true,
+"info": {
+"rank": "Chief Officer / SDPO",
+"company": "Crew for Drilling Vessel (Europe)"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-02T05:35:01+00:00",
+"junior_dp": false,
+"dp_officer": false
 }
 ],
 "msg_ids": [
-9661,
-9662,
-9663,
-9664,
-9665,
-9666
+9667,
+9668,
+9669,
+9670,
+9671,
+9672,
+9673,
+9674,
+9675,
+9676
 ],
-"last_list": "2026-12-02T04:27:29.177522+00:00",
-"cleared_upto": 9660,
-"last_msg_id": 9666
+"last_list": "2026-12-02T05:41:25.653715+00:00",
+"cleared_upto": 9666,
+"last_msg_id": 9676
 }
