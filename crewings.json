@@ -10758,7 +10758,7 @@
 "bs-shipmanagement.com": {
 "address": "Brīvības iela 97- 3",
 "city": "Rīga",
-"co": 56,
+"co": 58,
 "country": "Latvia",
 "emails": [
 "de-smc-man@bs-shipmanagement.com",
@@ -10770,12 +10770,12 @@
 "ua-csc-ode-man@bs-shipmanagement.com"
 ],
 "first": "2026-11-03",
-"last": "2026-12-01",
+"last": "2026-12-02",
 "links": {
 "crewell": "https://crewell.net/en/companies/283223/"
 },
 "name": "BSM Crewing",
-"off": 75,
+"off": 101,
 "offshore_hint": false,
 "phones": [
 "+380500169777",
@@ -10790,6 +10790,7 @@
 "@CREW_ARIA",
 "@Crew_Radar",
 "@Merchant_Fleet",
+"@OnlyOffshore",
 "@cvsenderseaman",
 "@job_for_seaman",
 "@marinejobs",
@@ -10799,7 +10800,7 @@
 "crewell.net"
 ],
 "telegram": [],
-"total": 820,
+"total": 846,
 "vessels": [
 "Bulk",
 "Chemical",
@@ -66241,7 +66242,7 @@
 "Merchant_Fleet": 686,
 "OffshoreFleetJob": 11117,
 "Offshore_Vacancies": 1051,
-"OnlyOffshore": 39398,
+"OnlyOffshore": 39424,
 "OnlyYacht": 2367,
 "SM_job_center": 2550,
 "SeaSeaWorks": 3934,
@@ -66256,7 +66257,7 @@
 "crs_vacancies": 3612,
 "cruiseshipjobs": 17,
 "cvcrewcom": 12916,
-"cvsenderseaman": 17776,
+"cvsenderseaman": 17777,
 "ecrewing": 3276,
 "findseajobs": 32575,
 "galaxymaritimeua": 1250,
