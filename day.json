@@ -7887,9 +7887,11 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": false,
-"time": "2026-12-02T17:07:46.304180+00:00"
+"time": "2026-12-02T17:07:46.304180+00:00",
+"junior_dp": false,
+"dp_officer": false
 },
 {
 "uk": "",
@@ -7906,9 +7908,11 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": false,
-"time": "2026-12-02T17:07:46.914091+00:00"
+"time": "2026-12-02T17:07:46.914091+00:00",
+"junior_dp": false,
+"dp_officer": false
 },
 {
 "uk": "",
@@ -7924,9 +7928,11 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": false,
-"time": "2026-12-02T17:07:47.538727+00:00"
+"time": "2026-12-02T17:07:47.538727+00:00",
+"junior_dp": false,
+"dp_officer": false
 },
 {
 "uk": "IMMEDIATE JOINING | 2O DPO | DSV | UK RIGHT TO WORK REQUIRED Anglo-Eastern Offshore is recruitin…",
@@ -7949,9 +7955,10 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": false,
-"time": "2026-12-02T17:03:23+00:00"
+"time": "2026-12-02T17:03:23+00:00",
+"junior_dp": false
 },
 {
 "uk": "…line/job/626931/immediate-joining-2o-dpo-dsv-uk-right-to-work-required-at-anglo-eastern-offshore/ IMMEDIAT…",
@@ -7970,37 +7977,779 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": false,
-"time": "2026-12-02T17:01:06+00:00"
+"time": "2026-12-02T17:01:06+00:00",
+"junior_dp": false
+},
+{
+"uk": "",
+"title": "Chief Officer",
+"url": "https://ukrcrewing.com.ua/en/vacancy/372467",
+"source": "ukrcrewing.com.ua",
+"found": [],
+"fp": null,
+"offshore": false,
+"info": {
+"rank": "Chief Officer"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-02T17:57:17.969928+00:00",
+"junior_dp": false,
+"dp_officer": false
+},
+{
+"uk": "",
+"title": "Chief Officer",
+"url": "https://seajobs.ru/ru/vacancy/18574/chief-officer-bulk-carrier",
+"source": "seajobs.ru",
+"found": [],
+"fp": null,
+"offshore": false,
+"info": {
+"rank": "Chief Officer",
+"vessel": "Bulk carrier"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-02T17:57:32.041427+00:00",
+"junior_dp": false,
+"dp_officer": false
+},
+{
+"uk": "",
+"title": "Second Officer on AHTS Alis Global Pvt. Ltd. ·  Deck AHTS Second Officer second officer ahts Competitive View Job 38 min ago",
+"url": "https://findseajobs.com/seajobs/484758.html",
+"source": "findseajobs.com",
+"found": [],
+"fp": null,
+"offshore": true,
+"info": {
+"rank": "2nd Officer",
+"vessel": "AHTS",
+"company": "Second Officer on AHTS Alis Global…"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-02T17:58:49.200433+00:00",
+"junior_dp": false,
+"dp_officer": false
+},
+{
+"uk": "",
+"title": "Second Officer on VLEC / Gas Carrier / Oil Tanker / Bulk Carrier / Container Vessel / Car Carrier Eastern Pacific Shipping ·  Deck Second Officer second officer…",
+"url": "https://findseajobs.com/seajobs/484779.html",
+"source": "findseajobs.com",
+"found": [],
+"fp": null,
+"offshore": false,
+"info": {
+"rank": "2nd Officer",
+"vessel": "Bulk carrier, Container",
+"company": "Second Officer on VLEC / Gas Carrie…"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-02T17:58:49.773453+00:00",
+"junior_dp": false,
+"dp_officer": false
+},
+{
+"uk": "",
+"title": "Second Officer on Liftboat Helix Energy Solutions Group ·  Deck Jack-Up Barge Second Officer second officer liftboat Competitive View Job 38 min ago",
+"url": "https://findseajobs.com/seajobs/484818.html",
+"source": "findseajobs.com",
+"found": [],
+"fp": null,
+"offshore": true,
+"info": {
+"rank": "2nd Officer",
+"vessel": "Jack-up, Barge"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-02T17:58:50.382363+00:00",
+"junior_dp": false,
+"dp_officer": false
+},
+{
+"uk": "",
+"title": "Second Officer on Cruise / Passenger Ship Magsaysay Careers ·  Deck Second Officer second officer cruise / passenger ship Competitive View Job 38 min ago",
+"url": "https://findseajobs.com/seajobs/484844.html",
+"source": "findseajobs.com",
+"found": [],
+"fp": null,
+"offshore": false,
+"info": {
+"rank": "2nd Officer",
+"vessel": "Cruise, Passenger"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-02T17:58:50.962607+00:00",
+"junior_dp": false,
+"dp_officer": false
+},
+{
+"uk": "",
+"title": "Second Officer DPO on Jack-Up Barge Treasg ·  Deck Jack-Up Barge Second Officer second officer 2o dpo jack-up DOE per month View Job 19 min ago",
+"url": "https://findseajobs.com/seajobs/484851.html",
+"source": "findseajobs.com",
+"found": [],
+"fp": null,
+"offshore": true,
+"info": {
+"rank": "2nd Officer / DPO",
+"vessel": "Jack-up, Barge"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-02T17:58:51.636752+00:00",
+"junior_dp": false,
+"dp_officer": true
+},
+{
+"uk": "",
+"title": "Second Officer on Bulk Carrier Eurocrew ·  Deck Bulk Carrier Second Officer second officer bulk carrier DOE (EUR) per month View Job 16 min ago",
+"url": "https://findseajobs.com/seajobs/484866.html",
+"source": "findseajobs.com",
+"found": [],
+"fp": null,
+"offshore": false,
+"info": {
+"rank": "2nd Officer",
+"vessel": "Bulk carrier"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-02T17:58:52.220758+00:00",
+"junior_dp": false,
+"dp_officer": false
+},
+{
+"uk": "",
+"title": "Second Officer on General Cargo Ship Marine Man Kherson ·  Deck General Cargo Second Officer second officer general cargo ship Competitive View Job 10 min ago",
+"url": "https://findseajobs.com/seajobs/484903.html",
+"source": "findseajobs.com",
+"found": [],
+"fp": null,
+"offshore": false,
+"info": {
+"rank": "2nd Officer",
+"vessel": "General cargo",
+"company": "Second Officer on General Cargo Shi…"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-02T17:58:52.904896+00:00",
+"junior_dp": false,
+"dp_officer": false
+},
+{
+"uk": "",
+"title": "Second Officer on Bulk Carrier Marine Man Kherson ·  Deck Bulk Carrier Second Officer second officer bulk carrier Competitive View Job 10 min ago",
+"url": "https://findseajobs.com/seajobs/484904.html",
+"source": "findseajobs.com",
+"found": [],
+"fp": null,
+"offshore": false,
+"info": {
+"rank": "2nd Officer",
+"vessel": "Bulk carrier",
+"company": "Second Officer on Bulk Carrier Mari…"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-02T17:58:53.529884+00:00",
+"junior_dp": false,
+"dp_officer": false
+},
+{
+"uk": "",
+"title": "Second Officer on Chemical/Oil Products Tanker Marine MAN / Marine MAN ·  Deck Chemical/Product Tanker Second Officer second officer chemical/oil products tanke…",
+"url": "https://findseajobs.com/seajobs/484939.html",
+"source": "findseajobs.com",
+"found": [],
+"fp": null,
+"offshore": false,
+"info": {
+"rank": "2nd Officer",
+"vessel": "Chemical tanker, Product tanker",
+"company": "Second Officer on Chemical/Oil Prod…"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-02T17:58:54.132184+00:00",
+"junior_dp": false,
+"dp_officer": false
+},
+{
+"uk": "",
+"title": "Second Officer on Container Ship Marine MAN / Marine MAN ·  Deck Container Vessel Second Officer second officer container ship Competitive View Job 10 min ago",
+"url": "https://findseajobs.com/seajobs/484940.html",
+"source": "findseajobs.com",
+"found": [],
+"fp": null,
+"offshore": false,
+"info": {
+"rank": "2nd Officer",
+"vessel": "Container",
+"company": "Second Officer on Container Ship Ma…"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-02T17:58:54.819958+00:00",
+"junior_dp": false,
+"dp_officer": false
+},
+{
+"uk": "",
+"title": "Chief Officer on Tug Boat Helder Maritiem ·  Deck Tug Boat Chief Officer chief officer tug boat Competitive View Job 38 min ago",
+"url": "https://findseajobs.com/seajobs/484767.html",
+"source": "findseajobs.com",
+"found": [],
+"fp": null,
+"offshore": false,
+"info": {
+"rank": "Chief Officer",
+"vessel": "Tug"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-02T17:58:55.397144+00:00",
+"junior_dp": false,
+"dp_officer": false
+},
+{
+"uk": "",
+"title": "Chief Officer on LPG Carrier / VLEC / Oil Tanker / Bulk Carrier / Container Vessel / Car Carrier Eastern Pacific Shipping ·  Deck Chief Officer chief officer lp…",
+"url": "https://findseajobs.com/seajobs/484776.html",
+"source": "findseajobs.com",
+"found": [],
+"fp": null,
+"offshore": false,
+"info": {
+"rank": "Chief Officer",
+"vessel": "LPG, Bulk carrier",
+"company": "Chief Officer on LPG Carrier / VLEC…"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-02T17:58:55.983407+00:00",
+"junior_dp": false,
+"dp_officer": false
+},
+{
+"uk": "",
+"title": "Chief Officer on Oil/Chemical Tanker or LPG Carrier VR Maritime ·  Deck Chief Officer chief officer oil/chemical tanker or lpg carrier Competitive View Job 38 m…",
+"url": "https://findseajobs.com/seajobs/484793.html",
+"source": "findseajobs.com",
+"found": [],
+"fp": null,
+"offshore": false,
+"info": {
+"rank": "Chief Officer",
+"vessel": "LPG, Chemical tanker",
+"company": "Chief Officer on Oil/Chemical Tanke…"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-02T17:58:56.556469+00:00",
+"junior_dp": false,
+"dp_officer": false
+},
+{
+"uk": "",
+"title": "Chief Officer on Liftboat Helix Energy Solutions Group ·  Deck Jack-Up Barge Chief Officer chief officer liftboat Competitive View Job 38 min ago",
+"url": "https://findseajobs.com/seajobs/484817.html",
+"source": "findseajobs.com",
+"found": [],
+"fp": null,
+"offshore": true,
+"info": {
+"rank": "Chief Officer",
+"vessel": "Jack-up, Barge"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-02T17:58:57.168429+00:00",
+"junior_dp": false,
+"dp_officer": false
+},
+{
+"uk": "",
+"title": "Chief Officer on Cruise / Passenger Ship Magsaysay Careers ·  Deck Chief Officer chief officer cruise / passenger ship Competitive View Job 37 min ago",
+"url": "https://findseajobs.com/seajobs/484843.html",
+"source": "findseajobs.com",
+"found": [],
+"fp": null,
+"offshore": false,
+"info": {
+"rank": "Chief Officer",
+"vessel": "Cruise, Passenger"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-02T17:58:57.751614+00:00",
+"junior_dp": false,
+"dp_officer": false
+},
+{
+"uk": "",
+"title": "Chief Officer on Bulk Carrier START ODESA SHIPPING ·  Deck Bulk Carrier Chief Officer chief officer bulk carrier merchant fleet urgent $7,800 - $8,000/month per…",
+"url": "https://findseajobs.com/seajobs/484846.html",
+"source": "findseajobs.com",
+"found": [],
+"fp": null,
+"offshore": false,
+"info": {
+"rank": "Chief Officer",
+"vessel": "Bulk carrier",
+"salary": "$7,800 - $8,000",
+"company": "Chief Officer on Bulk Carrier START…"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-02T17:58:58.373550+00:00",
+"junior_dp": false,
+"dp_officer": false
+},
+{
+"uk": "",
+"title": "Chief Officer on Container Vessel Eurocrew ·  Deck Container Vessel Chief Officer chief officer container vessel $8,500 per month View Job 16 min ago",
+"url": "https://findseajobs.com/seajobs/484858.html",
+"source": "findseajobs.com",
+"found": [],
+"fp": null,
+"offshore": false,
+"info": {
+"rank": "Chief Officer",
+"vessel": "Container",
+"salary": "$8,500"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-02T17:58:58.948659+00:00",
+"junior_dp": false,
+"dp_officer": false
+},
+{
+"uk": "",
+"title": "Chief Officer on Bulk Carrier Eurocrew ·  Deck Bulk Carrier Chief Officer chief officer bulk carrier DOE (EUR) per month View Job 16 min ago",
+"url": "https://findseajobs.com/seajobs/484865.html",
+"source": "findseajobs.com",
+"found": [],
+"fp": null,
+"offshore": false,
+"info": {
+"rank": "Chief Officer",
+"vessel": "Bulk carrier"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-02T17:58:59.545110+00:00",
+"junior_dp": false,
+"dp_officer": false
+},
+{
+"uk": "",
+"title": "Chief Officer on PSV OffshoreCrew ·  Deck PSV Chief Officer chief officer psv Competitive View Job 13 min ago",
+"url": "https://findseajobs.com/seajobs/484881.html",
+"source": "findseajobs.com",
+"found": [],
+"fp": null,
+"offshore": true,
+"info": {
+"rank": "Chief Officer",
+"vessel": "PSV"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-02T17:59:00.161506+00:00",
+"junior_dp": false,
+"dp_officer": false
+},
+{
+"uk": "",
+"title": "Chief Officer on Chemical/Product Tanker BSS ·  Deck Chemical/Product Tanker Chief Officer chief officer chemical/product tanker $9,500 - $10,500 + bonus per mo…",
+"url": "https://findseajobs.com/seajobs/484894.html",
+"source": "findseajobs.com",
+"found": [],
+"fp": null,
+"offshore": false,
+"info": {
+"rank": "Chief Officer",
+"vessel": "Chemical tanker, Product tanker",
+"salary": "$9,500 - $10,500"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-02T17:59:00.783500+00:00",
+"junior_dp": false,
+"dp_officer": false
+},
+{
+"uk": "",
+"title": "Chief Officer on General Cargo Ship Marine Man Kherson ·  Deck General Cargo Chief Officer chief officer general cargo ship Competitive View Job 10 min ago",
+"url": "https://findseajobs.com/seajobs/484900.html",
+"source": "findseajobs.com",
+"found": [],
+"fp": null,
+"offshore": false,
+"info": {
+"rank": "Chief Officer",
+"vessel": "General cargo",
+"company": "Chief Officer on General Cargo Ship…"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-02T17:59:01.450781+00:00",
+"junior_dp": false,
+"dp_officer": false
+},
+{
+"uk": "",
+"title": "Chief Officer on Chemical/Oil Products Tanker Marine Man Kherson ·  Deck Chemical/Product Tanker Chief Officer chief officer chemical/oil products tanker Compet…",
+"url": "https://findseajobs.com/seajobs/484901.html",
+"source": "findseajobs.com",
+"found": [],
+"fp": null,
+"offshore": false,
+"info": {
+"rank": "Chief Officer",
+"vessel": "Chemical tanker, Product tanker",
+"company": "Chief Officer on Chemical/Oil Produ…"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-02T17:59:02.041421+00:00",
+"junior_dp": false,
+"dp_officer": false
+},
+{
+"uk": "",
+"title": "Chief Officer on Bulk Carrier Marine Man Kherson ·  Deck Bulk Carrier Chief Officer chief officer bulk carrier Competitive View Job 10 min ago",
+"url": "https://findseajobs.com/seajobs/484902.html",
+"source": "findseajobs.com",
+"found": [],
+"fp": null,
+"offshore": false,
+"info": {
+"rank": "Chief Officer",
+"vessel": "Bulk carrier",
+"company": "Chief Officer on Bulk Carrier Marin…"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-02T17:59:02.656382+00:00",
+"junior_dp": false,
+"dp_officer": false
+},
+{
+"uk": "",
+"title": "Chief Officer on General Cargo Ship Marine MAN ·  Deck General Cargo Chief Officer chief officer general cargo ship $6,200 - $8,681 per month View Job 10 min ag…",
+"url": "https://findseajobs.com/seajobs/484933.html",
+"source": "findseajobs.com",
+"found": [],
+"fp": null,
+"offshore": false,
+"info": {
+"rank": "Chief Officer",
+"vessel": "General cargo",
+"salary": "$6,200 - $8,681",
+"company": "Chief Officer on General Cargo Ship…"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-02T17:59:03.223486+00:00",
+"junior_dp": false,
+"dp_officer": false
+},
+{
+"uk": "",
+"title": "Chief Officer on Container Ship Marine MAN / Marine MAN ·  Deck Container Vessel Chief Officer chief officer container ship Competitive View Job 10 min ago",
+"url": "https://findseajobs.com/seajobs/484938.html",
+"source": "findseajobs.com",
+"found": [],
+"fp": null,
+"offshore": false,
+"info": {
+"rank": "Chief Officer",
+"vessel": "Container",
+"company": "Chief Officer on Container Ship Mar…"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-02T17:59:03.831244+00:00",
+"junior_dp": false,
+"dp_officer": false
+},
+{
+"uk": "",
+"title": "Vacancy Code 01",
+"url": "https://t.me/maritimeforum/261751",
+"source": "Telegram: @maritimeforum",
+"found": [
+"chief officer"
+],
+"fp": "fp-21ebeadfe248f975",
+"offshore": true,
+"info": {
+"rank": "Chief Officer",
+"vessel": "Tug",
+"salary": "s – 315 USD per day",
+"joining": "ASAP",
+"contract": "60 days on/off",
+"email": "crew@navis.eu",
+"company": "navis.eu"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": true,
+"time": "2026-12-02T17:07:58+00:00",
+"junior_dp": false,
+"dp_officer": false
+},
+{
+"uk": "",
+"title": "Vacancy code 02.6",
+"url": "https://t.me/maritimeforum/261752",
+"source": "Telegram: @maritimeforum",
+"found": [
+"dpo",
+"2nd off"
+],
+"fp": "fp-0058d4a24f6436c8",
+"offshore": true,
+"info": {
+"rank": "2nd Officer / 3rd Officer / DPO",
+"vessel": "PSV, MPSV",
+"salary": "s – 250 EUR per day",
+"joining": "6th of January",
+"contract": "4 weeks",
+"email": "crew@navis.eu",
+"company": "navis.eu"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-02T17:08:08+00:00",
+"junior_dp": false,
+"dp_officer": true
+},
+{
+"uk": "",
+"title": "Chief Officer",
+"url": "https://t.me/maritimeforum/261803",
+"source": "Telegram: @maritimeforum",
+"found": [
+"chief officer"
+],
+"fp": "fp-e98cd105b8f73b28",
+"offshore": false,
+"info": {
+"rank": "Chief Officer",
+"vessel": "General cargo",
+"contract": "4 +/- 1",
+"email": "apply@olivecrew.com",
+"tg": "Elyzaveta_OliveCrew",
+"company": "olivecrew.com"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": true,
+"time": "2026-12-02T17:17:28+00:00",
+"junior_dp": false,
+"dp_officer": false
+},
+{
+"uk": "",
+"title": "Chief Officer",
+"url": "https://t.me/maritimeforum/261840",
+"source": "Telegram: @maritimeforum",
+"found": [
+"chief officer"
+],
+"fp": "fp-a72fa1f4814c6bde",
+"offshore": false,
+"info": {
+"rank": "Chief Officer",
+"vessel": "Bulk carrier",
+"contract": "4 months",
+"salary": "$7,600–7,800\n",
+"email": "applications@vitamaritime.com.ua",
+"company": "vitamaritime.com.ua"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-02T17:24:45+00:00",
+"junior_dp": false,
+"dp_officer": false
+},
+{
+"uk": "",
+"title": "Chief Officer",
+"url": "https://t.me/maritimeforum/261849",
+"source": "Telegram: @maritimeforum",
+"found": [
+"chief officer"
+],
+"fp": "fp-8a703207e7f74894",
+"offshore": false,
+"info": {
+"rank": "Chief Officer",
+"vessel": "Crude oil tanker",
+"contract": "3–5 months",
+"salary": "$11,200–11,800\n",
+"email": "inna.fidek@wilhelmsen.com",
+"company": "wilhelmsen.com"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-02T17:25:42+00:00",
+"junior_dp": false,
+"dp_officer": false
+},
+{
+"uk": "",
+"title": "2nd Officer",
+"url": "https://t.me/maritimeforum/261860",
+"source": "Telegram: @maritimeforum",
+"found": [
+"2nd officer",
+"2nd off"
+],
+"fp": "fp-ec3d941366dc7929",
+"offshore": false,
+"info": {
+"rank": "2nd Officer",
+"vessel": "Container",
+"contract": "6 months",
+"salary": "$3,700\n",
+"email": "cv@tbc-shipmanagement.com",
+"company": "tbc-shipmanagement.com"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-02T17:26:53+00:00",
+"junior_dp": false,
+"dp_officer": false
+},
+{
+"uk": "",
+"title": "Urgent opening for Chief Officer on a Chemical/Oil Products Tanker (20,000 DW)",
+"url": "https://t.me/marinejobs/44464",
+"source": "Telegram: @marinejobs",
+"found": [
+"chief officer"
+],
+"fp": "fp-83ffcb1a12edbbbc",
+"offshore": false,
+"info": {
+"rank": "Chief Officer",
+"vessel": "Chemical tanker",
+"salary": "9,500‑10,500$ + Bonus",
+"email": "bss.kherson1@gmail.com"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-02T17:30:50+00:00",
+"junior_dp": false,
+"dp_officer": false
 }
 ],
 "msg_ids": [
-9907,
-9908,
-9909,
-9910,
-9911,
-9912,
-9913,
-9914,
-9915,
-9916,
-9917,
-9918,
-9919,
-9920,
-9921,
-9922,
-9923,
-9924,
-9925,
-9926,
-9927,
-9928,
-9929
+9930,
+9931,
+9932,
+9933,
+9934,
+9935,
+9936,
+9937,
+9938,
+9939,
+9940,
+9941,
+9942,
+9943,
+9944,
+9945,
+9946,
+9947,
+9948,
+9949,
+9950,
+9951,
+9952
 ],
-"last_list": "2026-12-02T17:01:58.972200+00:00",
-"cleared_upto": 9906,
-"last_msg_id": 9929
+"last_list": "2026-12-02T18:01:34.976189+00:00",
+"cleared_upto": 9929,
+"last_msg_id": 9952
 }
