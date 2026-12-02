@@ -63,4 +63,9 @@ jobs:
         if: always()
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh workflow run check.yml --ref main --repo "$GITHUB_REPOSITORY"
+        run: |
+          for i in 1 2 3 4 5 6; do
+            gh workflow run check.yml --ref main --repo "$GITHUB_REPOSITORY" && exit 0
+            echo "не вышло, попытка $i, жду"; sleep 30
+          done
+          exit 1
