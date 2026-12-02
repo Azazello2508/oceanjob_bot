@@ -49,11 +49,12 @@ jobs:
               git add -A
               git diff --cached --quiet || git commit -q -m "Обновить список вакансий"
               ok=0
-              for i in 1 2 3; do
+              for i in 1 2 3 4 5 6; do
                 if git pull -q --rebase origin main && git push -q; then ok=1; break; fi
-                git rebase --abort 2>/dev/null; sleep 5
+                git rebase --abort 2>/dev/null; sleep 20
               done
-              [ $ok = 1 ] || { git fetch -q origin; git reset -q --hard origin/main; }
+              # если GitHub не принял сохранение — НЕ сбрасываем: коммит останется и уйдёт при следующей попытке
+              [ $ok = 1 ] || echo "Не удалось сохранить состояние, повторю в следующем цикле"
               last=$(date +%s)
             fi
             sleep 240
