@@ -10839,7 +10839,7 @@
 "+380503977776",
 "+78617308398"
 ],
-"so": 16,
+"so": 17,
 "sources": [
 "@BSMCSCUKRAINE",
 "@CREW_ARIA",
@@ -10855,7 +10855,7 @@
 "crewell.net"
 ],
 "telegram": [],
-"total": 894,
+"total": 901,
 "vessels": [
 "Bulk",
 "Chemical",
@@ -26391,7 +26391,7 @@
 "@marinemanapply",
 "@rudomyotova"
 ],
-"total": 275,
+"total": 280,
 "vessels": [
 "Bulk",
 "Chemical",
@@ -45099,7 +45099,7 @@
 "crewell": "https://crewell.net/en/companies/58901/"
 },
 "name": "Navis Crew Management",
-"off": 208,
+"off": 209,
 "offshore_hint": false,
 "phones": [
 "+380507055005",
@@ -45123,7 +45123,7 @@
 "@seajobfinder"
 ],
 "telegram": [],
-"total": 212,
+"total": 213,
 "uk": 3,
 "vessels": [
 "Bulk",
@@ -46967,7 +46967,7 @@
 "oceanicstarshipping.com": {
 "address": "Oceanic Star Shipping Pvt. Ltd. Real Tech Park, Office No. 602 / 603, Sector - 3",
 "city": "Navi Mumbai",
-"co": 3,
+"co": 5,
 "country": "India",
 "emails": [
 "crewing2@oceanicstarshipping.com",
@@ -46979,13 +46979,14 @@
 "crewell": "https://crewell.net/en/companies/206654/"
 },
 "name": "Oceanic Star Shipping Pvt Ltd",
-"off": 8,
+"off": 10,
 "offshore_hint": false,
 "phones": [
 "+919082882546"
 ],
 "so": 2,
 "sources": [
+"@alla_mariner_vacancies",
 "@cvsenderseaman",
 "@marinejobs",
 "@maritimeforum",
@@ -46994,7 +46995,7 @@
 "crewell.net"
 ],
 "telegram": [],
-"total": 14,
+"total": 16,
 "vessels": [
 "Chemical",
 "Offshore",
@@ -60723,14 +60724,14 @@
 "univis.com.ua": {
 "address": "",
 "city": "",
-"co": 75,
+"co": 76,
 "country": "",
 "emails": [
 "hr@univis.com.ua",
 "operator@univis.com.ua"
 ],
 "first": "2026-11-03",
-"last": "2026-12-02",
+"last": "2026-12-03",
 "links": {},
 "name": "",
 "off": 0,
@@ -60743,7 +60744,7 @@
 "+380983286698",
 "+380988328668"
 ],
-"so": 66,
+"so": 67,
 "sources": [
 "@SM_job_center",
 "@cvsenderseaman",
@@ -60756,7 +60757,7 @@
 "telegram": [
 "@univisltd"
 ],
-"total": 339,
+"total": 344,
 "vessels": [
 "Bulk",
 "Chemical",
@@ -65446,6 +65447,7 @@
 "jack-up at northern marine manning services": "jobatsea.online",
 "jack-up barge gulf marine": "gmsplc.com",
 "jack-up barge marpo crewing": "marpocrew.com.ua",
+"jack-up barge navis crew management": "navis.eu",
 "jak": "jak.net",
 "jasindo duta segara": "jasindods.com",
 "jawar al khaleej maritime l l c": "jak.net",
@@ -66868,7 +66870,7 @@
 "queue": [],
 "tg_hw": {
 "ALPHACREW": 3604,
-"BSMCSCUKRAINE": 4538,
+"BSMCSCUKRAINE": 4541,
 "CREW_ARIA": 14333,
 "Crew_Radar": 3856,
 "JobForMariners": 1220,
@@ -66880,10 +66882,10 @@
 "SM_job_center": 2558,
 "SeaSeaWorks": 3934,
 "SeaViewMaritime": 597,
-"Sea_format": 12369,
+"Sea_format": 12370,
 "TSMexp": 885,
 "Yacht_Vacancies": 290,
-"alla_mariner_vacancies": 1198,
+"alla_mariner_vacancies": 1199,
 "allcrewing": 3839,
 "andreeyVstart": 1446,
 "balticcareer": 6445,
@@ -66891,7 +66893,7 @@
 "crs_vacancies": 3615,
 "cruiseshipjobs": 17,
 "cvcrewcom": 12917,
-"cvsenderseaman": 18082,
+"cvsenderseaman": 18086,
 "ecrewing": 3284,
 "findseajobs": 32577,
 "galaxymaritimeua": 1250,
@@ -66902,21 +66904,21 @@
 "job_for_seaman": 17174,
 "jobfor_seamen": 12891,
 "marinecareerorg": 17782,
-"marinejobs": 44520,
+"marinejobs": 44525,
 "marinejobz": 194158,
-"marineman_ltd": 48540,
+"marineman_ltd": 48548,
 "maritimeforum": 262010,
 "merchantNavyrealjob": 265,
-"morehod_ru": 31513,
+"morehod_ru": 31516,
 "oceancrewjobs": 33097,
 "offshoreatsea": 26536,
 "offshorecv": 1639,
-"offshorevacancies": 47681,
+"offshorevacancies": 47684,
 "oilrigs": 778,
 "olive_crew": 3019,
 "onboard_su": 20935,
 "pervoemorskoe": 4557,
-"rekamore_su": 166914,
+"rekamore_su": 166916,
 "roster_marine": 1756,
 "seajobfinder": 42899,
 "seamenjob": 106945,
@@ -66928,7 +66930,7 @@
 "supermariner_ua": 3995,
 "truemalina_offshore": 874,
 "ukrcrewing_official": 2407,
-"univis_crewing": 5063,
+"univis_crewing": 5068,
 "vesselsea": 3186,
 "vshipsoffshore": 1070
 },
