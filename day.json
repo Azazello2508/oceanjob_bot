@@ -2490,30 +2490,480 @@
 "time": "2026-12-03T07:27:40+00:00",
 "junior_dp": false,
 "dp_officer": false
+},
+{
+"uk": "",
+"title": "2nd Officer",
+"url": "https://ukrcrewing.com.ua/en/vacancy/372501",
+"source": "ukrcrewing.com.ua",
+"found": [],
+"fp": null,
+"offshore": false,
+"info": {
+"rank": "2nd Officer"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-03T09:06:41.622289+00:00",
+"junior_dp": false,
+"dp_officer": false
+},
+{
+"uk": "",
+"title": "C/O na nowo budowanego kontenerowca 2400 TEU - LNG powered , ITALIAN flag",
+"url": "https://crewing.portalmorski.pl/en/sea-jobs/c-o-na-nowo-budowanego-kontenerowca-2400-teu-lng-powered-italian-flag/",
+"source": "portalmorski.pl",
+"found": [],
+"fp": null,
+"offshore": false,
+"info": {
+"rank": "Chief Officer",
+"vessel": "LNG"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-03T09:07:31.269628+00:00",
+"junior_dp": false,
+"dp_officer": false
+},
+{
+"uk": "",
+"title": "2/O na nowo budowanego kontenerowca 2400 TEU - LNG powered , ITALIAN flag",
+"url": "https://crewing.portalmorski.pl/en/sea-jobs/2-o-na-nowo-budowanego-kontenerowca-2400-teu-lng-powered-italian-flag/",
+"source": "portalmorski.pl",
+"found": [],
+"fp": null,
+"offshore": false,
+"info": {
+"rank": "2nd Officer",
+"vessel": "LNG"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-03T09:07:32.808076+00:00",
+"junior_dp": false,
+"dp_officer": false
+},
+{
+"uk": "",
+"title": "CHIEF MATE TO JOIN SMALL PRODUCT TANKER , TRADING AREA AEGEAN SEA, FOR FLEXIBLE CONTRACT",
+"url": "https://www.ainostri.ro/oferte/maritim/chief-mate-to-join-small-product-tanker-trading-area-aegean-sea-for-flexible-contract-14652",
+"source": "ainostri.ro",
+"found": [],
+"fp": null,
+"offshore": false,
+"info": {
+"rank": "Chief Officer",
+"vessel": "Product tanker",
+"contract": "chief mate to join small"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-03T09:07:37.188663+00:00",
+"junior_dp": false,
+"dp_officer": false
+},
+{
+"uk": "",
+"title": "SECOND OFFICER for small general cargo vessel",
+"url": "https://www.ainostri.ro/oferte/maritim/second-officer-for-small-general-cargo-vessel-14653",
+"source": "ainostri.ro",
+"found": [],
+"fp": null,
+"offshore": false,
+"info": {
+"rank": "2nd Officer",
+"vessel": "General cargo"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-03T09:07:38.011741+00:00",
+"junior_dp": false,
+"dp_officer": false
+},
+{
+"uk": "",
+"title": "1O Sdpo To Join Osv 400 Usd Day Net",
+"url": "https://ojcrew.com/vacancies/1o-sdpo-to-join-osv-400-usd-day-net/",
+"source": "ojcrew.com",
+"found": [],
+"fp": null,
+"offshore": true,
+"info": {
+"rank": "SDPO",
+"vessel": "OSV",
+"salary": "400 Usd"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-03T09:08:14.743939+00:00",
+"junior_dp": false,
+"dp_officer": false
+},
+{
+"uk": "",
+"title": "2O Dpo To Join Osv 380 Usd Day Net",
+"url": "https://ojcrew.com/vacancies/2o-dpo-to-join-osv-380-usd-day-net/",
+"source": "ojcrew.com",
+"found": [],
+"fp": null,
+"offshore": true,
+"info": {
+"rank": "DPO",
+"vessel": "OSV",
+"salary": "380 Usd"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-03T09:08:16.318958+00:00",
+"junior_dp": false,
+"dp_officer": true
+},
+{
+"uk": "",
+"title": "URGENT VACANCIES | LPG TANKER (2023)",
+"url": "https://t.me/maritimeforum/261910",
+"source": "Telegram: @maritimeforum",
+"found": [
+"2nd officer",
+"2nd off"
+],
+"fp": "fp-22dc5000f15d23a7",
+"offshore": false,
+"info": {
+"rank": "2nd Officer",
+"vessel": "LPG",
+"joining": "ASAP",
+"contract": "а",
+"salary": "$5,200"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": true,
+"time": "2026-12-03T08:54:23+00:00",
+"junior_dp": false,
+"dp_officer": false
+},
+{
+"uk": "",
+"title": "СРОЧНАЯ ВАКАНСИЯ: CHIEF OFFICER (Старший помощник капитана)Рассмотрим в старт Only Ukrainian",
+"url": "https://t.me/maritimeforum/261912",
+"source": "Telegram: @maritimeforum",
+"found": [
+"chief officer",
+"старший помощник"
+],
+"fp": "fp-2956241343f0abc3",
+"offshore": false,
+"info": {
+"rank": "Chief Officer",
+"vessel": "Chemical tanker",
+"salary": "9 500 USD",
+"contract": "а"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": true,
+"time": "2026-12-03T08:55:00+00:00",
+"junior_dp": false,
+"dp_officer": false
+},
+{
+"uk": "",
+"title": "СРОЧНАЯ ВАКАНСИЯ: 2nd OFFICER (LPG)",
+"url": "https://t.me/maritimeforum/261916",
+"source": "Telegram: @maritimeforum",
+"found": [
+"2nd officer",
+"2nd off"
+],
+"fp": "fp-df8b8c7c09c3f50d",
+"offshore": false,
+"info": {
+"rank": "2nd Officer",
+"vessel": "LPG",
+"salary": "5 200 USD",
+"joining": "05.01.2027",
+"contract": "а"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": true,
+"time": "2026-12-03T08:56:15+00:00",
+"junior_dp": false,
+"dp_officer": false
+},
+{
+"uk": "",
+"title": "OPENING VACANCIES | BITUMEN TANKER",
+"url": "https://t.me/maritimeforum/261924",
+"source": "Telegram: @maritimeforum",
+"found": [
+"chief officer",
+"2nd officer",
+"2nd off"
+],
+"fp": "fp-20148cbcb6afb5e6",
+"offshore": false,
+"info": {
+"rank": "Chief Officer / 2nd Officer",
+"vessel": "Tanker",
+"salary": "s",
+"joining": "Takeover"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": true,
+"time": "2026-12-03T08:58:22+00:00",
+"junior_dp": false,
+"dp_officer": false
+},
+{
+"uk": "",
+"title": "Columbia Shipmanagement St. Petersburg",
+"url": "https://t.me/onboard_su/20932",
+"source": "Telegram: @onboard_su",
+"found": [
+"chief officer"
+],
+"fp": "fp-87722c147e274c36",
+"offshore": false,
+"info": {
+"rank": "Chief Officer",
+"vessel": "Chemical tanker",
+"salary": "Negotiable",
+"joining": "ASAP",
+"contract": "4 +/-1 months",
+"email": "cv_csm_spb@mail.ru"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-03T08:22:42+00:00",
+"junior_dp": false,
+"dp_officer": false
+},
+{
+"uk": "",
+"title": "VITA MARITIME LTD.",
+"url": "https://t.me/crewingua/45277",
+"source": "Telegram: @crewingua",
+"found": [
+"chief officer"
+],
+"fp": "fp-97506bcadddd624a",
+"offshore": false,
+"info": {
+"rank": "Chief Officer",
+"vessel": "Bulk carrier",
+"salary": "7,800–8,000 USD",
+"joining": "ASAP",
+"company": "VITA MARITIME LTD"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-03T08:36:07+00:00",
+"junior_dp": false,
+"dp_officer": false
+},
+{
+"uk": "",
+"title": "Positions for AHTS DP2 and PSV DP2",
+"url": "https://t.me/seamenjob/106925",
+"source": "Telegram: @seamenjob",
+"found": [
+"2nd officer",
+"dpo",
+"2nd off"
+],
+"fp": "fp-c325b7a2bbaddb33",
+"offshore": true,
+"info": {
+"rank": "2nd Officer / DPO",
+"vessel": "PSV, AHTS",
+"email": "info.indonesia@tospeople.com",
+"company": "tospeople.com"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-03T08:30:41+00:00",
+"junior_dp": false,
+"dp_officer": true
+},
+{
+"uk": "",
+"title": "NEW PCTC VESSEL | DUAL FUEL | SENIOR OFFICERS",
+"url": "https://t.me/seamenjob/106926",
+"source": "Telegram: @seamenjob",
+"found": [
+"chief officer"
+],
+"fp": "fp-7934faac66a645ce",
+"offshore": false,
+"info": {
+"rank": "Chief Officer",
+"vessel": "Ro-Ro, PCTC",
+"joining": "mid of December 2026  – Top 4",
+"email": "forcv@csm-ua.com",
+"company": "csm-ua.com"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": true,
+"time": "2026-12-03T08:39:46+00:00",
+"junior_dp": false,
+"dp_officer": false
+},
+{
+"uk": "",
+"title": "NEW PCTC VESSEL | DUAL FUEL | SENIOR OFFICERS",
+"url": "https://t.me/seamenjob/106927",
+"source": "Telegram: @seamenjob",
+"found": [
+"chief officer"
+],
+"fp": "fp-5db962b78014c344",
+"offshore": false,
+"info": {
+"rank": "Chief Officer",
+"vessel": "Ro-Ro, PCTC",
+"joining": "15.12.2026 in Turkey  – Top 4",
+"email": "forcv@csm-ua.com",
+"company": "csm-ua.com"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-03T08:47:59+00:00",
+"junior_dp": false,
+"dp_officer": false
+},
+{
+"uk": "",
+"title": "CHIEF OFFICER | OIL / CHEMICAL TANKER",
+"url": "https://t.me/seamenjob/106929",
+"source": "Telegram: @seamenjob",
+"found": [
+"chief officer"
+],
+"fp": "fp-b8e82d512e98d4d5",
+"offshore": false,
+"info": {
+"rank": "Chief Officer",
+"vessel": "Chemical tanker",
+"salary": "Chief Officer — 9 500 USD",
+"joining": "ASAP",
+"contract": "Duration — 4 +/- 1 мес",
+"email": "crew@raymarinecrewing.com",
+"tg": "ArtemRayMarine",
+"company": "raymarinecrewing.com"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-03T09:01:38+00:00",
+"junior_dp": false,
+"dp_officer": false
+},
+{
+"uk": "",
+"title": "Компания ООО «Малое море» приглашает на работу:",
+"url": "https://t.me/rekamore_su/166894",
+"source": "Telegram: @rekamore_su",
+"found": [
+"старший помощник"
+],
+"fp": "fp-9fd3c1e5d06b1e85",
+"offshore": false,
+"info": {
+"rank": "Chief Officer",
+"vessel": "Bulk carrier, General cargo",
+"salary": "135 000 рублей первые 4 мес.,…",
+"joining": "первая декада декабря, п.Новор",
+"company": "ООО «Малое море»"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": true,
+"time": "2026-12-03T09:00:04+00:00",
+"junior_dp": false,
+"dp_officer": false
+},
+{
+"uk": "",
+"title": "АКТУАЛЬНЫЕ ВАКАНСИИ",
+"url": "https://t.me/rekamore_su/166895",
+"source": "Telegram: @rekamore_su",
+"found": [
+"старший помощник"
+],
+"fp": "fp-897459ff3ba03449",
+"offshore": true,
+"info": {
+"rank": "Chief Officer",
+"vessel": "AHTS, Tug",
+"email": "resume@ai.mwship.ru",
+"company": "ai.mwship.ru"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-03T09:00:08+00:00",
+"junior_dp": false,
+"dp_officer": false
 }
 ],
 "msg_ids": [
-10096,
-10097,
-10098,
-10099,
-10100,
-10101,
-10102,
-10103,
-10104,
-10105,
-10106,
-10107,
-10108,
-10109,
-10110,
-10111,
-10112,
-10113,
-10114
+10115,
+10116,
+10117,
+10118,
+10119,
+10120,
+10121,
+10122,
+10123,
+10124,
+10125,
+10126,
+10127,
+10128,
+10129,
+10130,
+10131,
+10132,
+10133,
+10134
 ],
-"last_list": "2026-12-03T08:18:32.881450+00:00",
-"cleared_upto": 10095,
-"last_msg_id": 10114
+"last_list": "2026-12-03T09:09:58.750375+00:00",
+"cleared_upto": 10114,
+"last_msg_id": 10134
 }
