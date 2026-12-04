@@ -6080,9 +6080,11 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": false,
-"time": "2026-12-04T12:30:29+00:00"
+"time": "2026-12-04T12:30:29+00:00",
+"junior_dp": false,
+"dp_officer": false
 },
 {
 "uk": "",
@@ -6105,9 +6107,11 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": false,
-"time": "2026-12-04T12:35:08+00:00"
+"time": "2026-12-04T12:35:08+00:00",
+"junior_dp": false,
+"dp_officer": true
 },
 {
 "uk": "",
@@ -6129,35 +6133,792 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": false,
-"time": "2026-12-04T12:40:28+00:00"
+"time": "2026-12-04T12:40:28+00:00",
+"junior_dp": false,
+"dp_officer": false
+},
+{
+"uk": "",
+"title": "2nd Officer",
+"url": "https://ukrcrewing.com.ua/en/vacancy/372689",
+"source": "ukrcrewing.com.ua",
+"found": [],
+"fp": null,
+"offshore": false,
+"info": {
+"rank": "2nd Officer"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-04T13:36:54.798518+00:00",
+"junior_dp": false,
+"dp_officer": false
+},
+{
+"uk": "",
+"title": "Chief Officer",
+"url": "https://ukrcrewing.com.ua/en/vacancy/372693",
+"source": "ukrcrewing.com.ua",
+"found": [],
+"fp": null,
+"offshore": false,
+"info": {
+"rank": "Chief Officer"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-04T13:36:56.128404+00:00",
+"junior_dp": false,
+"dp_officer": false
+},
+{
+"uk": "",
+"title": "2nd Officer",
+"url": "https://ukrcrewing.com.ua/en/vacancy/372695",
+"source": "ukrcrewing.com.ua",
+"found": [],
+"fp": null,
+"offshore": false,
+"info": {
+"rank": "2nd Officer"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-04T13:36:57.496304+00:00",
+"junior_dp": false,
+"dp_officer": false
+},
+{
+"uk": "",
+"title": "Second Officer on Chemical/Product Tanker Desecrew ·  Deck Chemical/Product Tanker Second Officer second officer chemical/product tanker $4,250 per month View J…",
+"url": "https://findseajobs.com/seajobs/485919.html",
+"source": "findseajobs.com",
+"found": [],
+"fp": null,
+"offshore": false,
+"info": {
+"rank": "2nd Officer",
+"vessel": "Chemical tanker, Product tanker",
+"salary": "$4,250"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-04T13:38:33.849803+00:00",
+"junior_dp": false,
+"dp_officer": false
+},
+{
+"uk": "",
+"title": "Second Officer on LPG Carrier Raymarine Crewing ·  Deck LPG Carrier Second Officer second officer lpg carrier $5,200 per month View Job 22 min ago",
+"url": "https://findseajobs.com/seajobs/485928.html",
+"source": "findseajobs.com",
+"found": [],
+"fp": null,
+"offshore": false,
+"info": {
+"rank": "2nd Officer",
+"vessel": "LPG",
+"salary": "$5,200"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-04T13:38:34.464928+00:00",
+"junior_dp": false,
+"dp_officer": false
+},
+{
+"uk": "",
+"title": "Second Officer on Coaster D&D Creving Services ·  Deck General Cargo Second Officer second officer coaster €4,000 per month View Job 22 min ago",
+"url": "https://findseajobs.com/seajobs/485935.html",
+"source": "findseajobs.com",
+"found": [],
+"fp": null,
+"offshore": false,
+"info": {
+"rank": "2nd Officer",
+"vessel": "General cargo",
+"salary": "€4,000"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-04T13:38:35.031761+00:00",
+"junior_dp": false,
+"dp_officer": false
+},
+{
+"uk": "",
+"title": "Second Officer on Bulk Carrier TBC Shipmanagement ·  Deck Bulk Carrier Second Officer second officer bulk carrier $3,500 - $3,700 per month View Job 22 min ago",
+"url": "https://findseajobs.com/seajobs/485945.html",
+"source": "findseajobs.com",
+"found": [],
+"fp": null,
+"offshore": false,
+"info": {
+"rank": "2nd Officer",
+"vessel": "Bulk carrier",
+"salary": "$3,500 - $3,700"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-04T13:38:35.667097+00:00",
+"junior_dp": false,
+"dp_officer": false
+},
+{
+"uk": "",
+"title": "Second Officer on Jack-Up Barge Jesseena Marine Services ·  Deck Jack-Up Barge Second Officer second officer jack-up barge Competitive View Job 19 min ago",
+"url": "https://findseajobs.com/seajobs/485959.html",
+"source": "findseajobs.com",
+"found": [],
+"fp": null,
+"offshore": true,
+"info": {
+"rank": "2nd Officer",
+"vessel": "Jack-up, Barge",
+"company": "Second Officer on Jack-Up Barge Jes…"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-04T13:38:36.299102+00:00",
+"junior_dp": false,
+"dp_officer": false
+},
+{
+"uk": "",
+"title": "Second Officer on LPG/LNG Maritime Universal ·  Deck LPG/LNG Second Officer second officer lpg/lng Competitive View Job 19 min ago",
+"url": "https://findseajobs.com/seajobs/485971.html",
+"source": "findseajobs.com",
+"found": [],
+"fp": null,
+"offshore": false,
+"info": {
+"rank": "2nd Officer",
+"vessel": "LPG, LNG",
+"company": "Second Officer on LPG/LNG Maritime…"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-04T13:38:36.986071+00:00",
+"junior_dp": false,
+"dp_officer": false
+},
+{
+"uk": "",
+"title": "Second Officer on Other Ship Type Nikolaev Maritime Agency ·  Deck Other Ship Type Second Officer second officer other ship type $4,000 - $4,300 per month View…",
+"url": "https://findseajobs.com/seajobs/486012.html",
+"source": "findseajobs.com",
+"found": [],
+"fp": null,
+"offshore": false,
+"info": {
+"rank": "2nd Officer",
+"salary": "$4,000 - $4,300",
+"company": "Second Officer on Other Ship Type N…"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-04T13:38:37.640120+00:00",
+"junior_dp": false,
+"dp_officer": false
+},
+{
+"uk": "",
+"title": "Second Officer on Offshore Tug / Supply Vessel Oceanic Star Fleet Ship Management LLC. ·  Deck Other Ship Type Second Officer second officer offshore tug / supp…",
+"url": "https://findseajobs.com/seajobs/486037.html",
+"source": "findseajobs.com",
+"found": [],
+"fp": null,
+"offshore": true,
+"info": {
+"rank": "2nd Officer",
+"vessel": "Tug",
+"salary": "$3,250",
+"company": "Second Officer on Offshore Tug / Su…"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-04T13:38:38.227103+00:00",
+"junior_dp": false,
+"dp_officer": false
+},
+{
+"uk": "",
+"title": "Chief Officer on VLGC Aquamarine Crew Agency ·  Deck LPG Carrier Chief Officer chief officer vlgc $12,250 per month View Job 24 min ago",
+"url": "https://findseajobs.com/seajobs/485897.html",
+"source": "findseajobs.com",
+"found": [],
+"fp": null,
+"offshore": false,
+"info": {
+"rank": "Chief Officer",
+"vessel": "LPG",
+"salary": "$12,250",
+"company": "Chief Officer on VLGC Aquamarine Cr…"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-04T13:38:38.869631+00:00",
+"junior_dp": false,
+"dp_officer": false
+},
+{
+"uk": "",
+"title": "Chief Officer on Bulk Carrier Aquamarine Crew Agency ·  Deck Bulk Carrier Chief Officer chief officer bulk carrier $8,000 per month View Job 24 min ago",
+"url": "https://findseajobs.com/seajobs/485909.html",
+"source": "findseajobs.com",
+"found": [],
+"fp": null,
+"offshore": false,
+"info": {
+"rank": "Chief Officer",
+"vessel": "Bulk carrier",
+"salary": "$8,000",
+"company": "Chief Officer on Bulk Carrier Aquam…"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-04T13:38:39.521925+00:00",
+"junior_dp": false,
+"dp_officer": false
+},
+{
+"uk": "",
+"title": "Chief Officer on ASD Tug Navis ·  Deck Tug Boat Chief Officer chief officer asd tug $220 per day per month View Job 22 min ago",
+"url": "https://findseajobs.com/seajobs/485943.html",
+"source": "findseajobs.com",
+"found": [],
+"fp": null,
+"offshore": true,
+"info": {
+"rank": "Chief Officer",
+"vessel": "Tug",
+"salary": "$220"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-04T13:38:40.147730+00:00",
+"junior_dp": false,
+"dp_officer": false
+},
+{
+"uk": "",
+"title": "Chief Officer on Bulk Carrier START ODESA SHIPPING ·  Deck Bulk Carrier Chief Officer chief officer bulk carrier $7,800 - $8,000 per month View Job 19 min ago",
+"url": "https://findseajobs.com/seajobs/485950.html",
+"source": "findseajobs.com",
+"found": [],
+"fp": null,
+"offshore": false,
+"info": {
+"rank": "Chief Officer",
+"vessel": "Bulk carrier",
+"salary": "$7,800 - $8,000",
+"company": "Chief Officer on Bulk Carrier START…"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-04T13:38:40.747725+00:00",
+"junior_dp": false,
+"dp_officer": false
+},
+{
+"uk": "",
+"title": "Chief Officer on Jack-Up Barge Jesseena Marine Services ·  Deck Jack-Up Barge Chief Officer chief officer jack-up barge Competitive View Job 19 min ago",
+"url": "https://findseajobs.com/seajobs/485958.html",
+"source": "findseajobs.com",
+"found": [],
+"fp": null,
+"offshore": true,
+"info": {
+"rank": "Chief Officer",
+"vessel": "Jack-up, Barge",
+"company": "Chief Officer on Jack-Up Barge Jess…"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-04T13:38:41.341240+00:00",
+"junior_dp": false,
+"dp_officer": false
+},
+{
+"uk": "",
+"title": "Chief Officer on Jack-Up Barge Ryan Ship Management ·  Deck Jack-Up Barge Chief Officer chief officer jack-up barge Competitive View Job 19 min ago",
+"url": "https://findseajobs.com/seajobs/485965.html",
+"source": "findseajobs.com",
+"found": [],
+"fp": null,
+"offshore": true,
+"info": {
+"rank": "Chief Officer",
+"vessel": "Jack-up, Barge",
+"company": "Chief Officer on Jack-Up Barge Ryan…"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-04T13:38:41.961067+00:00",
+"junior_dp": false,
+"dp_officer": false
+},
+{
+"uk": "",
+"title": "Chief Officer / SDPO on Supply Vessel OJ Crew ·  Deck Supply Vessel Chief Officer chief officer / sdpo supply vessel $400/day net per month View Job 19 min ago",
+"url": "https://findseajobs.com/seajobs/485966.html",
+"source": "findseajobs.com",
+"found": [],
+"fp": null,
+"offshore": true,
+"info": {
+"rank": "Chief Officer / SDPO",
+"salary": "$400",
+"company": "Chief Officer / SDPO on Supply Vess…"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-04T13:38:42.545198+00:00",
+"junior_dp": false,
+"dp_officer": false
+},
+{
+"uk": "",
+"title": "Chief Officer on LPG/LNG Maritime Universal ·  Deck LPG/LNG Chief Officer chief officer lpg/lng Competitive View Job 19 min ago",
+"url": "https://findseajobs.com/seajobs/485970.html",
+"source": "findseajobs.com",
+"found": [],
+"fp": null,
+"offshore": false,
+"info": {
+"rank": "Chief Officer",
+"vessel": "LPG, LNG",
+"company": "Chief Officer on LPG/LNG Maritime U…"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-04T13:38:43.235618+00:00",
+"junior_dp": false,
+"dp_officer": false
+},
+{
+"uk": "",
+"title": "Chief Officer on PSV Ogenus Offshore ·  Deck PSV Chief Officer chief officer psv Competitive View Job 19 min ago",
+"url": "https://findseajobs.com/seajobs/485993.html",
+"source": "findseajobs.com",
+"found": [],
+"fp": null,
+"offshore": true,
+"info": {
+"rank": "Chief Officer",
+"vessel": "PSV"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-04T13:38:43.890293+00:00",
+"junior_dp": false,
+"dp_officer": false
+},
+{
+"uk": "",
+"title": "Chief Officer / SDPO on AHTS TSM (Total Ship Management) ·  Deck AHTS Chief Officer chief officer / sdpo ahts $320/day per month View Job 19 min ago",
+"url": "https://findseajobs.com/seajobs/486001.html",
+"source": "findseajobs.com",
+"found": [],
+"fp": null,
+"offshore": true,
+"info": {
+"rank": "Chief Officer / SDPO",
+"vessel": "AHTS",
+"salary": "$320",
+"company": "Chief Officer / SDPO on AHTS TSM (T…"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-04T13:38:44.514603+00:00",
+"junior_dp": false,
+"dp_officer": false
+},
+{
+"uk": "",
+"title": "Chief Officer on Other Ship Type Nikolaev Maritime Agency ·  Deck Other Ship Type Chief Officer chief officer other ship type $7,500 - $8,000 per month View Job…",
+"url": "https://findseajobs.com/seajobs/486011.html",
+"source": "findseajobs.com",
+"found": [],
+"fp": null,
+"offshore": false,
+"info": {
+"rank": "Chief Officer",
+"salary": "$7,500 - $8,000",
+"company": "Chief Officer on Other Ship Type Ni…"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-04T13:38:45.119062+00:00",
+"junior_dp": false,
+"dp_officer": false
+},
+{
+"uk": "",
+"title": "Chief Officer on Geotechnical Drilling Vessel Gretimybe Ltd Crewing Agency ·  Deck Other Ship Type Chief Officer chief officer geotechnical drilling vessel Comp…",
+"url": "https://findseajobs.com/seajobs/486027.html",
+"source": "findseajobs.com",
+"found": [],
+"fp": null,
+"offshore": false,
+"info": {
+"rank": "Chief Officer",
+"company": "Chief Officer on Geotechnical Drill…"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-04T13:38:45.725448+00:00",
+"junior_dp": false,
+"dp_officer": false
+},
+{
+"uk": "",
+"title": "Chief Officer on Offshore Tug / Supply Vessel Oceanic Star Fleet Ship Management LLC. ·  Deck Other Ship Type Chief Officer chief officer offshore tug / supply…",
+"url": "https://findseajobs.com/seajobs/486036.html",
+"source": "findseajobs.com",
+"found": [],
+"fp": null,
+"offshore": true,
+"info": {
+"rank": "Chief Officer",
+"vessel": "Tug",
+"salary": "$6,000",
+"company": "Chief Officer on Offshore Tug / Sup…"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-04T13:38:46.368717+00:00",
+"junior_dp": false,
+"dp_officer": false
+},
+{
+"uk": "",
+"title": "Chief Officer on General Cargo / Bulk / Container MCT Indonesia ·  Deck Other Ship Type Chief Officer chief officer general cargo / bulk / container Competitive…",
+"url": "https://findseajobs.com/seajobs/486049.html",
+"source": "findseajobs.com",
+"found": [],
+"fp": null,
+"offshore": false,
+"info": {
+"rank": "Chief Officer",
+"vessel": "Bulk carrier, Container"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-04T13:38:47.009531+00:00",
+"junior_dp": false,
+"dp_officer": false
+},
+{
+"uk": "",
+"title": "URGENTLY REQUIRED",
+"url": "https://t.me/maritimeforum/262195",
+"source": "Telegram: @maritimeforum",
+"found": [
+"choff"
+],
+"fp": "fp-e260c36e5ddd6688",
+"offshore": false,
+"info": {
+"rank": "Chief Officer",
+"vessel": "Chemical tanker",
+"salary": "from",
+"joining": "2nd week of Dec",
+"contract": "rotation is",
+"email": "cv@tsmexp.com",
+"company": "tsmexp.com"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": true,
+"time": "2026-12-04T12:56:44+00:00",
+"junior_dp": false,
+"dp_officer": false
+},
+{
+"uk": "",
+"title": "URGENT",
+"url": "https://t.me/maritimeforum/262196",
+"source": "Telegram: @maritimeforum",
+"found": [
+"ch.off"
+],
+"fp": "fp-cfe6b35e5b7365f1",
+"offshore": false,
+"info": {
+"vessel": "Tanker",
+"joining": "ASAP",
+"contract": "4 Month(s)",
+"salary": "9,000 USD",
+"email": "cv@ariesnav.com",
+"company": "ariesnav.com"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-04T13:00:48+00:00",
+"junior_dp": false,
+"dp_officer": false
+},
+{
+"uk": "",
+"title": "https://jobatsea.online/job/626957/1o-sdpo-to-join-osv-vessel-at-oj-crew/",
+"url": "https://t.me/offshorevacancies/47703",
+"source": "Telegram: @offshorevacancies",
+"found": [
+"sdpo",
+"dpo"
+],
+"fp": null,
+"offshore": true,
+"info": {
+"rank": "SDPO",
+"vessel": "OSV",
+"company": "https://jobatsea.online/job/626957/…"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-04T12:50:40+00:00",
+"junior_dp": false,
+"dp_officer": false
+},
+{
+"uk": "…cerdpo-with-dsv-experience-at-accord-people/ Right to Work in the UK / Chief Officer, 1st Officer/SDPO and 2nd Of…",
+"title": "https://jobatsea.online/job/626970/right-to-work-in-the-uk-chief-officer-1st-officersdpo-and-2nd-officerdpo-with-dsv-experience-at-accord-people/",
+"url": "https://t.me/offshorevacancies/47705",
+"source": "Telegram: @offshorevacancies",
+"found": [
+"chief officer",
+"1st officer",
+"2nd officer",
+"sdpo",
+"dpo",
+"2nd off"
+],
+"fp": "fp-7adf68ece4cb8313",
+"offshore": true,
+"info": {
+"rank": "Chief Officer / 2nd Officer / SDPO",
+"vessel": "DSV"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-04T13:14:06+00:00",
+"junior_dp": false
+},
+{
+"uk": "",
+"title": "Vessel",
+"url": "https://t.me/cvsenderseaman/18143",
+"source": "Telegram: @cvsenderseaman",
+"found": [],
+"fp": "fp-f40d7aa9a14392c5",
+"offshore": true,
+"info": {
+"rank": "AB",
+"vessel": "Jack-up",
+"salary": "Negotiable",
+"joining": "mid",
+"contract": "8 weeks on / 8 weeks off",
+"email": "ruel.b@worldwide-rs.com",
+"company": "worldwide-rs.com"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-04T12:55:50+00:00",
+"junior_dp": false,
+"dp_officer": false
+},
+{
+"uk": "",
+"title": "CHIEF OFFICER",
+"url": "https://t.me/cvsenderseaman/18144",
+"source": "Telegram: @cvsenderseaman",
+"found": [
+"chief officer"
+],
+"fp": "fp-689e49245ad1eb56",
+"offshore": true,
+"info": {
+"rank": "Chief Officer",
+"salary": "Negotiable",
+"joining": "15.12",
+"contract": "4 weeks",
+"email": "marta.lewandowska@stodig.no",
+"company": "stodig.no"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-04T12:57:50+00:00",
+"junior_dp": false,
+"dp_officer": false
+},
+{
+"uk": "",
+"title": "CHIEF OFFICER",
+"url": "https://t.me/cvsenderseaman/18150",
+"source": "Telegram: @cvsenderseaman",
+"found": [
+"chief officer"
+],
+"fp": "fp-e8928549d307cb4a",
+"offshore": false,
+"info": {
+"rank": "Chief Officer",
+"vessel": "Bulk carrier",
+"salary": "7300 USD / month",
+"joining": "22.12.2026",
+"email": "apply@staff-centre.com",
+"company": "staff-centre.com"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-04T13:19:12+00:00",
+"junior_dp": false,
+"dp_officer": false
+},
+{
+"uk": "",
+"title": "CHIEF OFFICER",
+"url": "https://t.me/cvsenderseaman/18152",
+"source": "Telegram: @cvsenderseaman",
+"found": [
+"chief officer"
+],
+"fp": "fp-31b840865ee8bf36",
+"offshore": false,
+"info": {
+"rank": "Chief Officer",
+"vessel": "Container",
+"salary": "7313 USD / month",
+"joining": "21.12.2026",
+"email": "apply@staff-centre.com",
+"company": "staff-centre.com"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-04T13:23:52+00:00",
+"junior_dp": false,
+"dp_officer": false
+},
+{
+"uk": "",
+"title": "CHIEF OFFICER",
+"url": "https://t.me/cvsenderseaman/18155",
+"source": "Telegram: @cvsenderseaman",
+"found": [
+"chief officer"
+],
+"fp": "fp-4fa0e76de2f42db8",
+"offshore": false,
+"info": {
+"rank": "Chief Officer",
+"vessel": "Bulk carrier",
+"salary": "7500 USD",
+"joining": "10.12.2026",
+"contract": "5+/-1 months",
+"email": "apply@olivecrew.com",
+"company": "olivecrew.com"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-04T13:35:51+00:00",
+"junior_dp": false,
+"dp_officer": false
 }
 ],
 "msg_ids": [
-10590,
-10591,
-10592,
-10593,
-10594,
-10595,
-10596,
-10597,
-10598,
-10599,
-10600,
-10601,
-10602,
-10603,
-10604,
-10605,
-10606,
-10607,
-10608,
-10609,
-10610
+10611,
+10612,
+10613,
+10614,
+10615,
+10616,
+10617,
+10618,
+10619,
+10620,
+10621,
+10622,
+10623,
+10624,
+10625,
+10626,
+10627,
+10628,
+10629,
+10630,
+10631
 ],
-"last_list": "2026-12-04T12:29:18.919651+00:00",
-"cleared_upto": 10589,
-"last_msg_id": 10610
+"last_list": "2026-12-04T13:40:55.745981+00:00",
+"cleared_upto": 10610,
+"last_msg_id": 10631
 }
