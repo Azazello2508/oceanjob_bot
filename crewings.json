@@ -4629,7 +4629,7 @@
 "ukrcrewing": "https://ukrcrewing.com.ua/en/agency/alpha_crew"
 },
 "name": "AlphaCrew Maritime",
-"off": 728,
+"off": 729,
 "offshore_hint": true,
 "phones": [
 "+35726000899",
@@ -4665,7 +4665,7 @@
 "@Olga_Alpha_Crew",
 "@irina_alpha"
 ],
-"total": 791,
+"total": 792,
 "uk": 25,
 "vessels": [
 "Bulk",
@@ -14189,7 +14189,7 @@
 "telegram": [
 "@sitelia_world"
 ],
-"total": 396,
+"total": 397,
 "vessels": [
 "Bulk",
 "Chemical",
@@ -23207,7 +23207,7 @@
 "crewell": "https://crewell.net/en/companies/79751/"
 },
 "name": "Jesseena Marine Services Pvt. Ltd",
-"off": 28,
+"off": 29,
 "offshore_hint": false,
 "phones": [],
 "so": 2,
@@ -23222,9 +23222,10 @@
 "crewell.net"
 ],
 "telegram": [],
-"total": 28,
+"total": 29,
 "vessels": [
-"Offshore"
+"Offshore",
+"Tug"
 ],
 "website": "jesseena.com"
 },
@@ -23357,7 +23358,7 @@
 "ukrcrewing.com.ua"
 ],
 "telegram": [],
-"total": 157,
+"total": 158,
 "uk": 1,
 "vessels": [
 "Dredger",
@@ -47778,7 +47779,7 @@
 "crewell": "https://crewell.net/en/companies/384531/"
 },
 "name": "Offshore Operations Limited",
-"off": 142,
+"off": 143,
 "offshore_hint": false,
 "phones": [
 "+380674264056"
@@ -47799,7 +47800,7 @@
 "@seamenjob"
 ],
 "telegram": [],
-"total": 142,
+"total": 143,
 "uk": 41,
 "vessels": [
 "Dredger",
@@ -47974,7 +47975,7 @@
 "crewell": "https://crewell.net/en/companies/296784/"
 },
 "name": "OJ Crew Poland",
-"off": 257,
+"off": 258,
 "offshore_hint": false,
 "phones": [],
 "so": 30,
@@ -47993,7 +47994,7 @@
 "@maritimeforum"
 ],
 "telegram": [],
-"total": 374,
+"total": 375,
 "uk": 14,
 "vessels": [
 "Bulk",
@@ -48088,7 +48089,7 @@
 "@Sofia_OliveCrew",
 "@Svetlana_OliveCrew"
 ],
-"total": 551,
+"total": 552,
 "vessels": [
 "Bulk",
 "Chemical",
@@ -51677,20 +51678,21 @@
 "crewell": "https://crewell.net/en/companies/66536/"
 },
 "name": "Romanov Crewing",
-"off": 4,
+"off": 5,
 "offshore_hint": false,
 "phones": [
 "+380636568288"
 ],
-"so": 1,
+"so": 2,
 "sources": [
 "@OffshoreFleetJob",
 "@Offshore_Vacancies",
 "@alla_mariner_vacancies",
+"@cvsenderseaman",
 "crewell.net"
 ],
 "telegram": [],
-"total": 4,
+"total": 5,
 "vessels": [
 "Offshore"
 ],
@@ -55162,13 +55164,13 @@
 "crewell": "https://crewell.net/en/companies/64960/"
 },
 "name": "Advance Global Recruitment Ltd",
-"off": 877,
+"off": 878,
 "offshore_hint": false,
 "phones": [
 "+971505804690",
 "+971585312348"
 ],
-"so": 79,
+"so": 80,
 "sources": [
 "@CREW_ARIA",
 "@Offshore_Vacancies",
@@ -55186,7 +55188,7 @@
 "telegram": [
 "@cvpro_mailing"
 ],
-"total": 878,
+"total": 879,
 "uk": 100,
 "vessels": [
 "Bulk",
@@ -56970,7 +56972,7 @@
 "@supermariner_ua"
 ],
 "telegram": [],
-"total": 451,
+"total": 452,
 "vessels": [
 "Bulk",
 "Chemical",
@@ -57388,7 +57390,7 @@
 "@maritimeforum"
 ],
 "telegram": [],
-"total": 318,
+"total": 320,
 "vessels": [
 "Bulk",
 "Chemical",
@@ -59436,7 +59438,7 @@
 "crewell": "https://crewell.net/en/companies/194804/"
 },
 "name": "Transport & Offshore Services Ukraine",
-"off": 445,
+"off": 446,
 "offshore_hint": false,
 "phones": [
 "+380672802995"
@@ -59457,7 +59459,7 @@
 "@marinejobs"
 ],
 "telegram": [],
-"total": 499,
+"total": 500,
 "uk": 21,
 "vessels": [
 "Bulk",
@@ -60267,12 +60269,12 @@
 "crewell": "https://crewell.net/en/companies/208402/"
 },
 "name": "UDYA SHIPPING SERVICES PVT. LTD",
-"off": 40,
+"off": 42,
 "offshore_hint": false,
 "phones": [
 "+919326626527"
 ],
-"so": 6,
+"so": 7,
 "sources": [
 "@cvsenderseaman",
 "@maritimeforum",
@@ -60283,7 +60285,7 @@
 "crewell.net"
 ],
 "telegram": [],
-"total": 50,
+"total": 52,
 "vessels": [
 "Container",
 "Offshore",
@@ -63849,7 +63851,7 @@
 "@maritimeforum"
 ],
 "telegram": [],
-"total": 405,
+"total": 406,
 "uk": 47,
 "vessels": [
 "Dredger",
@@ -65623,6 +65625,7 @@
 "dream marine georgia offline georgia member since: mar 2023 no active vacancies view profile": "name:dream marine georgia offline georgia member since: mar 2023 no active vacancies view profile",
 "drill ship udya shipping": "udyashipping.com",
 "drilling vessel black sea at offshorecrew": "jobatsea.online",
+"dsv dp-2 udya shipping": "udyashipping.com",
 "dsv dp2 udya shipping": "udyashipping.com",
 "dual": "name:dual",
 "duna marine shipmanagement": "dunamarine.com",
@@ -66207,6 +66210,7 @@
 "mjs management & logistics int": "mjsml.com.ua",
 "mka prime offline russian federation member since: nov 2016 no active vacancies морское кадровое агенство мка прайм - находится на самом западе россии в городе калининград мка прайм - это крюинговое агентство которое оказывает комплекс услуг для view profile": "name:mka prime offline russian federation member since: nov 2016 no active vacancies морское кадровое агенство мка прайм - находится на самом западе россии в городе калининград мка прайм - это крюинговое агентство которое оказывает комплекс услуг для view profile",
 "mkgroup": "crewmkg.com",
+"mmh malta": "jobatsea.online",
 "mnr": "mnrltd.com",
 "mnvlad": "marlownavigation.com",
 "mobicacrew": "mobicacrew.com",
@@ -66783,6 +66787,7 @@
 "supply vessel 12256 eur at gretimybe": "jobatsea.online",
 "support us maritime": "name:support us maritime",
 "support vessel orca crew services": "orca-crew.com",
+"support vessel romanov crewing agency": "romanov-crewing.com",
 "support vessel stargate crewing agency": "stargate-agency.ro",
 "supramax danica crewing services": "danica-crewing.com",
 "survey vessel navis crew management": "navis.eu",
@@ -67385,15 +67390,15 @@
 "Sea_format": 12370,
 "TSMexp": 887,
 "Yacht_Vacancies": 290,
-"alla_mariner_vacancies": 1207,
+"alla_mariner_vacancies": 1208,
 "allcrewing": 3840,
-"andreeyVstart": 1449,
-"balticcareer": 6477,
+"andreeyVstart": 1450,
+"balticcareer": 6479,
 "crewingua": 45309,
 "crs_vacancies": 3615,
 "cruiseshipjobs": 17,
 "cvcrewcom": 12917,
-"cvsenderseaman": 18131,
+"cvsenderseaman": 18139,
 "ecrewing": 3285,
 "findseajobs": 32578,
 "galaxymaritimeua": 1250,
@@ -67404,24 +67409,24 @@
 "job_for_seaman": 17178,
 "jobfor_seamen": 12903,
 "marinecareerorg": 17783,
-"marinejobs": 44564,
+"marinejobs": 44565,
 "marinejobz": 194158,
 "marineman_ltd": 48550,
-"maritimeforum": 262192,
+"maritimeforum": 262194,
 "merchantNavyrealjob": 265,
 "morehod_ru": 31533,
 "oceancrewjobs": 33111,
 "offshoreatsea": 26619,
 "offshorecv": 1639,
-"offshorevacancies": 47701,
+"offshorevacancies": 47702,
 "oilrigs": 778,
-"olive_crew": 3020,
-"onboard_su": 20941,
+"olive_crew": 3021,
+"onboard_su": 20942,
 "pervoemorskoe": 4558,
 "rekamore_su": 166995,
 "roster_marine": 1757,
 "seajobfinder": 42907,
-"seamenjob": 106965,
+"seamenjob": 106966,
 "seamenvacancy": 1419,
 "seavacancies": 25275,
 "shipjobsindia": 420,
