@@ -34825,6 +34825,33 @@
 "vessels": [],
 "website": ""
 },
+"name:global shipping": {
+"address": "",
+"city": "",
+"co": 0,
+"country": "",
+"emails": [],
+"first": "2026-12-04",
+"last": "2026-12-04",
+"links": {},
+"name": "Global Shipping",
+"off": 1,
+"offshore_hint": false,
+"phones": [],
+"so": 0,
+"sources": [
+"@seamenjob"
+],
+"telegram": [],
+"total": 1,
+"vessels": [
+"Bulk",
+"Container",
+"Offshore",
+"Tanker"
+],
+"website": ""
+},
 "name:go marine ports management offline united arab emirates member since: jun 2018 no active vacancies we are managing of marine projects we coordinate and carry out activities in marine industry in middle east and around world our central office is located view profile": {
 "address": "",
 "city": "",
@@ -65908,6 +65935,7 @@
 "global seaways novorossiysk": "globalseaways.com",
 "global seaways odessa": "globalseaways.com",
 "global service": "globalservice.od.ua",
+"global shipping": "name:global shipping",
 "glomar offshore b v": "glomaroffshore.com",
 "gloria maritime and agency incorporated": "gloriamaritime.com",
 "gloriousmarine": "gloriousmarine.com",
@@ -67542,7 +67570,7 @@
 "maritimeforum": 262319,
 "merchantNavyrealjob": 265,
 "morehod_ru": 31539,
-"oceancrewjobs": 33111,
+"oceancrewjobs": 33123,
 "offshoreatsea": 26619,
 "offshorecv": 1639,
 "offshorevacancies": 47714,
@@ -67553,7 +67581,7 @@
 "rekamore_su": 167001,
 "roster_marine": 1757,
 "seajobfinder": 42916,
-"seamenjob": 106978,
+"seamenjob": 106979,
 "seamenvacancy": 1419,
 "seavacancies": 25275,
 "shipjobsindia": 420,
