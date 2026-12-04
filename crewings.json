@@ -4189,7 +4189,7 @@
 "crewell.net"
 ],
 "telegram": [],
-"total": 263,
+"total": 264,
 "vessels": [
 "Bulk",
 "Chemical",
@@ -4630,7 +4630,7 @@
 "ukrcrewing": "https://ukrcrewing.com.ua/en/agency/alpha_crew"
 },
 "name": "AlphaCrew Maritime",
-"off": 736,
+"off": 737,
 "offshore_hint": true,
 "phones": [
 "+35726000899",
@@ -4666,7 +4666,7 @@
 "@Olga_Alpha_Crew",
 "@irina_alpha"
 ],
-"total": 799,
+"total": 800,
 "uk": 25,
 "vessels": [
 "Bulk",
@@ -22567,7 +22567,7 @@
 "@maritimeforum"
 ],
 "telegram": [],
-"total": 393,
+"total": 398,
 "vessels": [
 "Bulk",
 "Container",
@@ -50929,17 +50929,18 @@
 "last": "2026-12-04",
 "links": {},
 "name": "",
-"off": 3,
+"off": 5,
 "offshore_hint": false,
 "phones": [],
 "so": 0,
 "sources": [
 "@OnlyOffshore",
+"@marinejobs",
 "@maritimeforum",
 "@seajobfinder"
 ],
 "telegram": [],
-"total": 3,
+"total": 5,
 "vessels": [
 "Offshore"
 ],
@@ -55453,7 +55454,7 @@
 "@shipscreweu"
 ],
 "telegram": [],
-"total": 89,
+"total": 90,
 "vessels": [
 "Offshore",
 "Passenger"
@@ -60178,7 +60179,7 @@
 "tsmexp.com": {
 "address": "11 Polskiy Descent, \"Marine Business Center-2\", 6th floor (left side), office 6,",
 "city": "Odessa",
-"co": 86,
+"co": 87,
 "country": "Ukraine",
 "emails": [
 "cv@tsmexp.com",
@@ -60190,7 +60191,7 @@
 "crewell": "https://crewell.net/en/companies/59670/"
 },
 "name": "Total Ship Management",
-"off": 366,
+"off": 367,
 "offshore_hint": false,
 "phones": [
 "+380504924364",
@@ -60216,7 +60217,7 @@
 "@seajobfinder"
 ],
 "telegram": [],
-"total": 444,
+"total": 445,
 "vessels": [
 "Bulk",
 "Chemical",
@@ -61312,7 +61313,7 @@
 "telegram": [
 "@univisltd"
 ],
-"total": 357,
+"total": 359,
 "vessels": [
 "Bulk",
 "Chemical",
@@ -67507,7 +67508,7 @@
 "OffshoreFleetJob": 11126,
 "Offshore_Vacancies": 1051,
 "OnlyOffshore": 39466,
-"OnlyYacht": 2375,
+"OnlyYacht": 2377,
 "SM_job_center": 2562,
 "SeaSeaWorks": 3934,
 "SeaViewMaritime": 598,
@@ -67533,10 +67534,10 @@
 "job_for_seaman": 17178,
 "jobfor_seamen": 12903,
 "marinecareerorg": 17783,
-"marinejobs": 44572,
+"marinejobs": 44578,
 "marinejobz": 194158,
 "marineman_ltd": 48558,
-"maritimeforum": 262279,
+"maritimeforum": 262319,
 "merchantNavyrealjob": 265,
 "morehod_ru": 31539,
 "oceancrewjobs": 33111,
@@ -67547,7 +67548,7 @@
 "olive_crew": 3022,
 "onboard_su": 20942,
 "pervoemorskoe": 4558,
-"rekamore_su": 167000,
+"rekamore_su": 167001,
 "roster_marine": 1757,
 "seajobfinder": 42913,
 "seamenjob": 106978,
