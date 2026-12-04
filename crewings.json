@@ -7939,14 +7939,14 @@
 "astonfleet.com": {
 "address": "",
 "city": "",
-"co": 40,
+"co": 41,
 "country": "",
 "emails": [
 "evtushenko_a@astonfleet.com",
 "gavrilova_o@astonfleet.com"
 ],
 "first": "2026-11-03",
-"last": "2026-12-03",
+"last": "2026-12-04",
 "links": {},
 "name": "ООО “Трэвелер Шиппинг”",
 "off": 0,
@@ -7958,7 +7958,7 @@
 "@rekamore_su"
 ],
 "telegram": [],
-"total": 40,
+"total": 41,
 "vessels": [
 "Tanker"
 ],
@@ -12691,7 +12691,7 @@
 "crew.dep@conaro.com"
 ],
 "first": "2026-11-28",
-"last": "2026-12-03",
+"last": "2026-12-04",
 "links": {},
 "name": "АО \"Конаро-Шиппинг\"",
 "off": 0,
@@ -12703,7 +12703,7 @@
 "@rekamore_su"
 ],
 "telegram": [],
-"total": 10,
+"total": 11,
 "vessels": [
 "Tanker"
 ],
@@ -13162,6 +13162,32 @@
 "Bulk",
 "LPG/LNG"
 ],
+"website": ""
+},
+"crew-srs@yandex.ru": {
+"address": "",
+"city": "",
+"co": 0,
+"country": "",
+"emails": [
+"crew-srs@yandex.ru"
+],
+"first": "2026-12-04",
+"last": "2026-12-04",
+"links": {},
+"name": "",
+"off": 0,
+"offshore_hint": false,
+"phones": [
+"+79081829623"
+],
+"so": 0,
+"sources": [
+"@rekamore_su"
+],
+"telegram": [],
+"total": 1,
+"vessels": [],
 "website": ""
 },
 "crew-tide.com": {
@@ -15629,7 +15655,7 @@
 "crew@donmastershipping.ru"
 ],
 "first": "2026-11-03",
-"last": "2026-12-03",
+"last": "2026-12-04",
 "links": {},
 "name": "ООО \"Донмастер\"",
 "off": 0,
@@ -15646,7 +15672,7 @@
 "@seamenjob"
 ],
 "telegram": [],
-"total": 51,
+"total": 52,
 "vessels": [
 "General cargo"
 ],
@@ -21559,13 +21585,13 @@
 "imt-mgt.com": {
 "address": "",
 "city": "",
-"co": 25,
+"co": 26,
 "country": "",
 "emails": [
 "ok@imt-mgt.com"
 ],
 "first": "2026-11-05",
-"last": "2026-12-03",
+"last": "2026-12-04",
 "links": {},
 "name": "",
 "off": 0,
@@ -21580,7 +21606,7 @@
 "@rekamore_su"
 ],
 "telegram": [],
-"total": 46,
+"total": 48,
 "vessels": [
 "Tanker"
 ],
@@ -23397,7 +23423,7 @@
 "kormacheva@jsbunker.ru"
 ],
 "first": "2026-11-06",
-"last": "2026-12-03",
+"last": "2026-12-04",
 "links": {},
 "name": "АО «Бункерная компания»",
 "off": 0,
@@ -23411,7 +23437,7 @@
 "@rekamore_su"
 ],
 "telegram": [],
-"total": 34,
+"total": 35,
 "vessels": [
 "Tanker"
 ],
@@ -51735,7 +51761,7 @@
 "crewell.net"
 ],
 "telegram": [],
-"total": 53,
+"total": 54,
 "vessels": [],
 "website": "rusgeology.ru"
 },
@@ -51769,13 +51795,13 @@
 "rusship.com": {
 "address": "",
 "city": "",
-"co": 22,
+"co": 23,
 "country": "",
 "emails": [
 "crew@rusship.com"
 ],
 "first": "2026-11-03",
-"last": "2026-12-03",
+"last": "2026-12-04",
 "links": {},
 "name": "ООО \"Руссшип\"",
 "off": 0,
@@ -51789,7 +51815,7 @@
 "@rekamore_su"
 ],
 "telegram": [],
-"total": 60,
+"total": 61,
 "vessels": [],
 "website": ""
 },
@@ -67006,7 +67032,7 @@
 "maritimeforum": 262139,
 "merchantNavyrealjob": 265,
 "morehod_ru": 31518,
-"oceancrewjobs": 33104,
+"oceancrewjobs": 33106,
 "offshoreatsea": 26536,
 "offshorecv": 1639,
 "offshorevacancies": 47685,
@@ -67014,7 +67040,7 @@
 "olive_crew": 3019,
 "onboard_su": 20935,
 "pervoemorskoe": 4558,
-"rekamore_su": 166948,
+"rekamore_su": 166957,
 "roster_marine": 1756,
 "seajobfinder": 42907,
 "seamenjob": 106948,
@@ -67027,7 +67053,7 @@
 "truemalina_offshore": 875,
 "ukrcrewing_official": 2407,
 "univis_crewing": 5068,
-"vesselsea": 3194,
+"vesselsea": 3196,
 "vshipsoffshore": 1070
 },
 "tg_low": {
