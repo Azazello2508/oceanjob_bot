@@ -2729,9 +2729,11 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": false,
-"time": "2026-12-04T07:07:46+00:00"
+"time": "2026-12-04T07:07:46+00:00",
+"junior_dp": false,
+"dp_officer": false
 },
 {
 "uk": "",
@@ -2753,9 +2755,11 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": false,
-"time": "2026-12-04T07:08:20+00:00"
+"time": "2026-12-04T07:08:20+00:00",
+"junior_dp": false,
+"dp_officer": false
 },
 {
 "uk": "",
@@ -2776,9 +2780,11 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": false,
-"time": "2026-12-04T07:08:48+00:00"
+"time": "2026-12-04T07:08:48+00:00",
+"junior_dp": false,
+"dp_officer": false
 },
 {
 "uk": "",
@@ -2800,31 +2806,501 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": false,
-"time": "2026-12-04T07:02:49+00:00"
+"time": "2026-12-04T07:02:49+00:00",
+"junior_dp": false,
+"dp_officer": false
+},
+{
+"uk": "",
+"title": "Second Officer DPO for DP2 DSV Vessel",
+"url": "https://www.seacareer.com/i36954/second-officer-dpo-for-dp2-dsv-vessel/",
+"source": "seacareer.com",
+"found": [],
+"fp": null,
+"offshore": true,
+"info": {
+"rank": "2nd Officer / DPO",
+"vessel": "DSV"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-04T08:08:51.424507+00:00",
+"junior_dp": false,
+"dp_officer": true
+},
+{
+"uk": "",
+"title": "Chief Officer — PSV, DP-2",
+"url": "https://seajobs.pro/jobs/chief-officer-psv-dp-2-d14cdd67-7e61-4b50-91a6-dc0e8aae335f",
+"source": "seajobs.pro",
+"found": [],
+"fp": null,
+"offshore": true,
+"info": {
+"rank": "Chief Officer",
+"vessel": "PSV"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-04T08:09:27.715881+00:00",
+"junior_dp": false,
+"dp_officer": false
+},
+{
+"uk": "",
+"title": "2nd Officer — PSV, DP-2",
+"url": "https://seajobs.pro/jobs/2nd-officer-psv-dp-2-76ca9d25-652a-4a96-9203-c0f02e5ef150",
+"source": "seajobs.pro",
+"found": [],
+"fp": null,
+"offshore": true,
+"info": {
+"rank": "2nd Officer",
+"vessel": "PSV"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-04T08:09:27.943867+00:00",
+"junior_dp": false,
+"dp_officer": true
+},
+{
+"uk": "",
+"title": "2/O | AURORA CHALLENGER | 09.12.2026 | AHTS | North Sea",
+"url": "https://crewing.portalmorski.pl/en/sea-jobs/2-o-aurora-challenger-09-12-2026-ahts-north-sea-2/",
+"source": "portalmorski.pl",
+"found": [],
+"fp": null,
+"offshore": true,
+"info": {
+"rank": "2nd Officer",
+"vessel": "AHTS"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-04T08:09:34.415222+00:00",
+"junior_dp": false,
+"dp_officer": false
+},
+{
+"uk": "",
+"title": "СРОЧНАЯ ВАКАНСИЯ: CHIEF OFFICER (Старший помощник капитана)Рассмотрим в старт Only Ukrainian",
+"url": "https://t.me/maritimeforum/262144",
+"source": "Telegram: @maritimeforum",
+"found": [
+"chief officer",
+"старший помощник"
+],
+"fp": "fp-2956241343f0abc3",
+"offshore": false,
+"info": {
+"rank": "Chief Officer",
+"vessel": "Chemical tanker",
+"salary": "9 500 USD",
+"contract": "а"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": true,
+"time": "2026-12-04T08:02:52+00:00",
+"junior_dp": false,
+"dp_officer": false
+},
+{
+"uk": "",
+"title": "URGENT VACANCIES | LPG TANKER (2023)",
+"url": "https://t.me/maritimeforum/262145",
+"source": "Telegram: @maritimeforum",
+"found": [
+"2nd officer",
+"2nd off"
+],
+"fp": "fp-22dc5000f15d23a7",
+"offshore": false,
+"info": {
+"rank": "2nd Officer",
+"vessel": "LPG",
+"joining": "ASAP",
+"contract": "а",
+"salary": "$5,200"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": true,
+"time": "2026-12-04T08:03:21+00:00",
+"junior_dp": false,
+"dp_officer": false
+},
+{
+"uk": "",
+"title": "WE NEED",
+"url": "https://t.me/maritimeforum/262149",
+"source": "Telegram: @maritimeforum",
+"found": [
+"2nd officer",
+"2nd off"
+],
+"fp": "fp-763f3f3c894d5651",
+"offshore": false,
+"info": {
+"rank": "2nd Officer / 3rd Officer / AB",
+"vessel": "Chemical tanker",
+"joining": "ASAP",
+"contract": "4 Month(s)",
+"salary": "10500 USD",
+"email": "info@staff-service-expert.com",
+"company": "staff-service-expert.com"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": true,
+"time": "2026-12-04T08:05:48+00:00",
+"junior_dp": false,
+"dp_officer": false
+},
+{
+"uk": "",
+"title": "СРОЧНАЯ ВАКАНСИЯ: 2nd OFFICER (LPG)",
+"url": "https://t.me/maritimeforum/262151",
+"source": "Telegram: @maritimeforum",
+"found": [
+"2nd officer",
+"2nd off"
+],
+"fp": "fp-df8b8c7c09c3f50d",
+"offshore": false,
+"info": {
+"rank": "2nd Officer",
+"vessel": "LPG",
+"salary": "5 200 USD",
+"joining": "05.01.2027",
+"contract": "а"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": true,
+"time": "2026-12-04T08:08:00+00:00",
+"junior_dp": false,
+"dp_officer": false
+},
+{
+"uk": "",
+"title": "Crewing Update",
+"url": "https://t.me/marinejobs/44538",
+"source": "Telegram: @marinejobs",
+"found": [
+"chief officer"
+],
+"fp": "fp-855e4f1d4b2fac3f",
+"offshore": false,
+"info": {
+"rank": "Chief Officer",
+"vessel": "General cargo",
+"joining": "immediately",
+"contract": "4 +/- 1 month",
+"email": "crew@raymarinecrewing.com",
+"company": "raymarinecrewing.com"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-04T08:04:27+00:00",
+"junior_dp": false,
+"dp_officer": false
+},
+{
+"uk": "",
+"title": "AQUAMARINE SHIPPING LLC",
+"url": "https://t.me/crewingua/45294",
+"source": "Telegram: @crewingua",
+"found": [
+"chief officer",
+"2nd officer",
+"2nd off"
+],
+"fp": "fp-5dfc37f5148786f5",
+"offshore": false,
+"info": {
+"rank": "Chief Officer / 2nd Officer / 3rd Officer",
+"email": "application@aquamarine-crew.com",
+"company": "aquamarine-crew.com"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": true,
+"time": "2026-12-04T07:23:40+00:00",
+"junior_dp": false,
+"dp_officer": false
+},
+{
+"uk": "",
+"title": "AQUAMARINE SHIPPING LLC",
+"url": "https://t.me/crewingua/45297",
+"source": "Telegram: @crewingua",
+"found": [
+"chief officer"
+],
+"fp": "fp-891c1351a04c05bf",
+"offshore": false,
+"info": {
+"rank": "Chief Officer",
+"vessel": "Bulk carrier",
+"joining": "URGENT",
+"email": "application@aquamarine-crew.com",
+"company": "aquamarine-crew.com"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": true,
+"time": "2026-12-04T07:25:39+00:00",
+"junior_dp": false,
+"dp_officer": false
+},
+{
+"uk": "",
+"title": "VACANCY: SECOND OFFICER",
+"url": "https://t.me/jobfor_seamen/12894",
+"source": "Telegram: @jobfor_seamen",
+"found": [
+"second officer"
+],
+"fp": "fp-b34fa920461d23fa",
+"offshore": false,
+"info": {
+"rank": "2nd Officer",
+"vessel": "LPG",
+"salary": "5200",
+"joining": "asap",
+"contract": "4 +/- 1 months",
+"email": "crew@raymarinecrewing.com",
+"tg": "MaksRaymarine",
+"company": "raymarinecrewing.com"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-04T07:48:20+00:00",
+"junior_dp": false,
+"dp_officer": false
+},
+{
+"uk": "",
+"title": "VACANCY: CHIEF ENGINEER",
+"url": "https://t.me/jobfor_seamen/12897",
+"source": "Telegram: @jobfor_seamen",
+"found": [
+"chief officer"
+],
+"fp": "fp-989d651609906317",
+"offshore": false,
+"info": {
+"rank": "Chief Officer",
+"vessel": "General cargo",
+"salary": "7500-8000",
+"joining": "asap",
+"contract": "4 +/- 1 months",
+"email": "crew@raymarinecrewing.com",
+"tg": "igorraymarine",
+"company": "raymarinecrewing.com"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": true,
+"time": "2026-12-04T07:49:04+00:00",
+"junior_dp": false,
+"dp_officer": false
+},
+{
+"uk": "",
+"title": "Full Crew for PSV DP2",
+"url": "https://t.me/seamenjob/106954",
+"source": "Telegram: @seamenjob",
+"found": [
+"chief officer"
+],
+"fp": "fp-4968cd0bc6081816",
+"offshore": true,
+"info": {
+"rank": "Chief Officer / AB",
+"vessel": "PSV",
+"contract": "al basis. Candidates must",
+"email": "oreznikova@ogenusoffshore.com",
+"company": "ogenusoffshore.com"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-04T08:00:40+00:00",
+"junior_dp": false,
+"dp_officer": false
+},
+{
+"uk": "",
+"title": "VACANCY – CHIEF OFFICER",
+"url": "https://t.me/andreeyVstart/1447",
+"source": "Telegram: @andreeyVstart",
+"found": [
+"chief officer"
+],
+"fp": "fp-293f2991ea8bcf45",
+"offshore": false,
+"info": {
+"rank": "Chief Officer",
+"vessel": "Bulk carrier",
+"salary": "NEGOTIABLE",
+"joining": "URGENT",
+"email": "ops@start-manning.com",
+"company": "start-manning.com"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-04T08:10:45+00:00",
+"junior_dp": false,
+"dp_officer": false
+},
+{
+"uk": "",
+"title": "ERRV VACANCIES",
+"url": "https://t.me/help_seafarers/4945",
+"source": "Telegram: @help_seafarers",
+"found": [],
+"fp": "fp-913cb0522b836ab6",
+"offshore": false,
+"info": {
+"contract": "Required Certs: CoC, Usua",
+"email": "Shelly.Mountain@Crewingservices.co.uk",
+"company": "crewingservices.co.uk"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-04T07:52:28+00:00",
+"junior_dp": false,
+"dp_officer": false
+},
+{
+"uk": "",
+"title": "Ребятки, у нас целый пучок новых заявок в офшор!",
+"url": "https://t.me/truemalina_offshore/876",
+"source": "Telegram: @truemalina_offshore",
+"found": [
+"second officer",
+"dp induction"
+],
+"fp": "fp-370b905b21846769",
+"offshore": true,
+"info": {
+"rank": "2nd Officer / DP Basic/Induction",
+"vessel": "PSV, AHTS",
+"tg": "Malynovsky_Andriy"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-04T08:04:40+00:00",
+"junior_dp": true,
+"dp_officer": false
+},
+{
+"uk": "",
+"title": "OFFICER НА AHTS | РАССМОТРЯТ С DP BASIC",
+"url": "https://t.me/truemalina_offshore/877",
+"source": "Telegram: @truemalina_offshore",
+"found": [
+"dp basic"
+],
+"fp": "fp-1e4b901f206baecf",
+"offshore": true,
+"info": {
+"rank": "DP Basic/Induction",
+"vessel": "AHTS",
+"salary": "$350/day",
+"joining": "13 Dec",
+"contract": "5 weeks ± 2 weeks"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-04T08:07:59+00:00",
+"junior_dp": true,
+"dp_officer": false
+},
+{
+"uk": "",
+"title": "04-12-2026",
+"url": "https://t.me/TSMexp/886",
+"source": "Telegram: @TSMexp",
+"found": [
+"chief officer",
+"sdpo",
+"dpo"
+],
+"fp": "fp-ee2fbcf416281776",
+"offshore": true,
+"info": {
+"rank": "Chief Officer / SDPO",
+"vessel": "AHTS",
+"salary": "320 USD p/day",
+"joining": "beg December",
+"contract": "2 months",
+"email": "cv@tsmexp.com",
+"company": "tsmexp.com"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-04T08:03:36+00:00",
+"junior_dp": false,
+"dp_officer": false
 }
 ],
 "msg_ids": [
-10480,
-10481,
-10482,
-10483,
-10484,
-10485,
-10486,
-10487,
-10488,
-10489,
-10490,
-10491,
-10492,
-10493,
-10494,
-10495,
-10496
+10497,
+10498,
+10499,
+10500,
+10501,
+10502,
+10503,
+10504,
+10505,
+10506,
+10507,
+10508,
+10509,
+10510,
+10511,
+10512,
+10513,
+10514
 ],
-"last_list": "2026-12-04T06:57:21.382791+00:00",
-"cleared_upto": 10479,
-"last_msg_id": 10496
+"last_list": "2026-12-04T08:12:06.935152+00:00",
+"cleared_upto": 10496,
+"last_msg_id": 10514
 }
