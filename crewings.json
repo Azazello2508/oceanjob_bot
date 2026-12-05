@@ -13222,7 +13222,7 @@
 "alteam@crew-alteam.com"
 ],
 "first": "2026-11-03",
-"last": "2026-12-04",
+"last": "2026-12-05",
 "links": {
 "ukrcrewing": "https://ukrcrewing.com.ua/en/agency/crew_alteam"
 },
@@ -13243,7 +13243,7 @@
 "ukrcrewing.com.ua"
 ],
 "telegram": [],
-"total": 42,
+"total": 43,
 "vessels": [],
 "website": "crew-alteam.com"
 },
@@ -28804,7 +28804,7 @@
 "cd@metship.org"
 ],
 "first": "2026-12-01",
-"last": "2026-12-04",
+"last": "2026-12-05",
 "links": {},
 "name": "ООО «Метшип»",
 "off": 0,
@@ -28819,7 +28819,7 @@
 "@seamenjob"
 ],
 "telegram": [],
-"total": 9,
+"total": 10,
 "vessels": [
 "General cargo"
 ],
@@ -32677,7 +32677,7 @@
 "country": "",
 "emails": [],
 "first": "2026-11-04",
-"last": "2026-12-04",
+"last": "2026-12-05",
 "links": {},
 "name": "Bermuda Maritime",
 "off": 0,
@@ -32692,7 +32692,7 @@
 "telegram": [
 "@AndreyVStart"
 ],
-"total": 29,
+"total": 30,
 "vessels": [],
 "website": ""
 },
@@ -35017,6 +35017,31 @@
 "so": 0,
 "sources": [
 "seajobs.ru"
+],
+"telegram": [],
+"total": 0,
+"vessels": [],
+"website": ""
+},
+"name:gulf drilling international": {
+"address": "",
+"city": "",
+"co": 0,
+"country": "",
+"emails": [],
+"first": "2026-12-05",
+"last": "2026-12-05",
+"li": 1,
+"links": {
+"linkedin": "https://qa.linkedin.com/company/gulf-drilling-international"
+},
+"name": "Gulf Drilling International",
+"off": 0,
+"offshore_hint": false,
+"phones": [],
+"so": 0,
+"sources": [
+"LinkedIn"
 ],
 "telegram": [],
 "total": 0,
@@ -57172,7 +57197,7 @@
 "vinfo@staff-service-expert.com"
 ],
 "first": "2026-11-03",
-"last": "2026-12-04",
+"last": "2026-12-05",
 "links": {},
 "name": "",
 "off": 56,
@@ -57193,7 +57218,7 @@
 "@supermariner_ua"
 ],
 "telegram": [],
-"total": 455,
+"total": 457,
 "vessels": [
 "Bulk",
 "Chemical",
@@ -65218,7 +65243,8 @@
 "4496929624",
 "4478658321",
 "4495471210",
-"4496175047"
+"4496175047",
+"4498888885"
 ],
 "names": {
 "-tech solutions": "as-tech.pl",
@@ -66049,6 +66075,7 @@
 "gretimybe": "gretimybe.lt",
 "grt shipping pvt": "grtshipping.com",
 "gtc oilfield service": "gtcoilfield.com",
+"gulf drilling international": "name:gulf drilling international",
 "gulf marine services": "gmsplc.com",
 "gulfstream": "gulfstream-shipping.com.ua",
 "h&p crewing": "name:h&p crewing",
@@ -67627,7 +67654,7 @@
 "allcrewing": 3840,
 "andreeyVstart": 1450,
 "balticcareer": 6484,
-"crewingua": 45316,
+"crewingua": 45317,
 "crs_vacancies": 3615,
 "cruiseshipjobs": 17,
 "cvcrewcom": 12917,
@@ -67645,7 +67672,7 @@
 "marinejobs": 44587,
 "marinejobz": 194158,
 "marineman_ltd": 48558,
-"maritimeforum": 262357,
+"maritimeforum": 262359,
 "merchantNavyrealjob": 265,
 "morehod_ru": 31541,
 "oceancrewjobs": 33123,
@@ -67656,7 +67683,7 @@
 "olive_crew": 3022,
 "onboard_su": 20942,
 "pervoemorskoe": 4558,
-"rekamore_su": 167013,
+"rekamore_su": 167015,
 "roster_marine": 1757,
 "seajobfinder": 42916,
 "seamenjob": 106979,
