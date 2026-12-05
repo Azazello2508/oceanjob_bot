@@ -15631,10 +15631,10 @@
 "crew@dncoffshore.com"
 ],
 "first": "2026-11-27",
-"last": "2026-12-04",
+"last": "2026-12-05",
 "links": {},
 "name": "",
-"off": 11,
+"off": 13,
 "offshore_hint": false,
 "phones": [],
 "so": 1,
@@ -15648,7 +15648,7 @@
 "@seajobfinder"
 ],
 "telegram": [],
-"total": 11,
+"total": 13,
 "vessels": [
 "Offshore"
 ],
@@ -22582,7 +22582,7 @@
 "country": "",
 "emails": [],
 "first": "2026-11-03",
-"last": "2026-12-04",
+"last": "2026-12-05",
 "links": {},
 "name": "",
 "off": 0,
@@ -22595,7 +22595,7 @@
 "@maritimeforum"
 ],
 "telegram": [],
-"total": 398,
+"total": 403,
 "vessels": [
 "Bulk",
 "Container",
@@ -23484,22 +23484,22 @@
 "jobs.nmms.co.uk": {
 "address": "",
 "city": "",
-"co": 26,
+"co": 28,
 "country": "",
 "emails": [],
 "first": "2026-11-03",
-"last": "2026-12-04",
+"last": "2026-12-05",
 "links": {},
 "name": "Northern Marine Manning Services",
-"off": 70,
+"off": 73,
 "offshore_hint": false,
 "phones": [],
-"so": 3,
+"so": 5,
 "sources": [
 "@Crew_Radar"
 ],
 "telegram": [],
-"total": 119,
+"total": 127,
 "vessels": [
 "Chemical",
 "LPG/LNG",
@@ -25637,10 +25637,10 @@
 "country": "",
 "emails": [],
 "first": "2026-11-06",
-"last": "2026-11-17",
+"last": "2026-12-05",
 "links": {},
 "name": "Clyde Marine",
-"off": 4,
+"off": 5,
 "offshore_hint": false,
 "phones": [
 "+380504955422"
@@ -25649,11 +25649,12 @@
 "sources": [
 "@Crew_Radar",
 "@OnlyOffshore",
+"@hotoffshorejobs",
 "@seajobfinder"
 ],
 "telegram": [],
-"total": 4,
-"uk": 1,
+"total": 5,
+"uk": 2,
 "vessels": [
 "LPG/LNG",
 "Offshore",
@@ -37777,6 +37778,30 @@
 "telegram": [],
 "total": 0,
 "vessels": [],
+"website": ""
+},
+"name:northern marine group": {
+"address": "",
+"city": "",
+"co": 0,
+"country": "",
+"emails": [],
+"first": "2026-12-05",
+"last": "2026-12-05",
+"links": {},
+"name": "Northern Marine Group",
+"off": 0,
+"offshore_hint": false,
+"phones": [],
+"so": 0,
+"sources": [
+"@Crew_Radar"
+],
+"telegram": [],
+"total": 1,
+"vessels": [
+"LPG/LNG"
+],
 "website": ""
 },
 "name:norwegian cruise line holdings": {
@@ -52318,12 +52343,12 @@
 "crewing@sailinga.lt"
 ],
 "first": "2026-11-03",
-"last": "2026-12-04",
+"last": "2026-12-05",
 "links": {
 "crewell": "https://crewell.net/en/companies/265326/"
 },
 "name": "Ryan Ship Management Pvt. Ltd",
-"off": 182,
+"off": 184,
 "offshore_hint": true,
 "phones": [
 "+40750898682",
@@ -52333,7 +52358,7 @@
 "+918879641818",
 "+918879970031"
 ],
-"so": 27,
+"so": 29,
 "sources": [
 "@CREW_ARIA",
 "@Crew_Radar",
@@ -52349,7 +52374,7 @@
 "@seajobfinder"
 ],
 "telegram": [],
-"total": 191,
+"total": 193,
 "uk": 2,
 "vessels": [
 "Bulk",
@@ -54519,10 +54544,10 @@
 "operations@oakoffshore.com"
 ],
 "first": "2026-11-03",
-"last": "2026-12-03",
+"last": "2026-12-05",
 "links": {},
 "name": "",
-"off": 65,
+"off": 66,
 "offshore_hint": false,
 "phones": [],
 "so": 1,
@@ -54533,6 +54558,7 @@
 "@cvsenderseaman",
 "@gm_seaman_cv",
 "@help_seafarers",
+"@hotoffshorejobs",
 "@marinejobs",
 "@maritimeforum",
 "@offshoreatsea",
@@ -54540,8 +54566,8 @@
 "@shipscreweu"
 ],
 "telegram": [],
-"total": 75,
-"uk": 39,
+"total": 76,
+"uk": 40,
 "vessels": [
 "Dredger",
 "Offshore",
@@ -61365,7 +61391,7 @@
 "operator@univis.com.ua"
 ],
 "first": "2026-11-03",
-"last": "2026-12-04",
+"last": "2026-12-05",
 "links": {},
 "name": "",
 "off": 0,
@@ -61391,7 +61417,7 @@
 "telegram": [
 "@univisltd"
 ],
-"total": 359,
+"total": 361,
 "vessels": [
 "Bulk",
 "Chemical",
@@ -66508,6 +66534,7 @@
 "northern agency offline russian federation member since: nov 2016 no active vacancies трудоустройство моряков на суда иностранных судовладельцев view profile": "name:northern agency offline russian federation member since: nov 2016 no active vacancies трудоустройство моряков на суда иностранных судовладельцев view profile",
 "northern light": "northernlight.com.ua",
 "northern marine": "jobs.nmms.co.uk",
+"northern marine group": "name:northern marine group",
 "northern marine manning services": "jobs.nmms.co.uk",
 "northern shipping": "ansc.ru",
 "norway area navis crew management": "wayatsea.com",
@@ -67583,7 +67610,7 @@
 "ALPHACREW": 3608,
 "BSMCSCUKRAINE": 4542,
 "CREW_ARIA": 14333,
-"Crew_Radar": 3895,
+"Crew_Radar": 3911,
 "JobForMariners": 1222,
 "Merchant_Fleet": 686,
 "OffshoreFleetJob": 11126,
@@ -67610,7 +67637,7 @@
 "galaxymaritimeua": 1250,
 "gm_seaman_cv": 2814,
 "help_seafarers": 4945,
-"hotoffshorejobs": 1186,
+"hotoffshorejobs": 1188,
 "ismira_agency": 440,
 "job_for_seaman": 17178,
 "jobfor_seamen": 12903,
@@ -67618,7 +67645,7 @@
 "marinejobs": 44587,
 "marinejobz": 194158,
 "marineman_ltd": 48558,
-"maritimeforum": 262327,
+"maritimeforum": 262357,
 "merchantNavyrealjob": 265,
 "morehod_ru": 31541,
 "oceancrewjobs": 33123,
