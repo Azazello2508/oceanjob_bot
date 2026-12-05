@@ -586,7 +586,7 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": false,
 "time": "2026-12-05T12:24:21+00:00",
 "junior_dp": false,
@@ -612,7 +612,7 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": false,
 "time": "2026-12-05T12:24:37+00:00",
 "junior_dp": false,
@@ -638,27 +638,132 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": false,
 "time": "2026-12-05T12:24:44+00:00",
+"junior_dp": false,
+"dp_officer": false
+},
+{
+"uk": "",
+"title": "URGENT VACANCIES | LPG TANKER (2023)",
+"url": "https://t.me/maritimeforum/262369",
+"source": "Telegram: @maritimeforum",
+"found": [
+"2nd officer",
+"2nd off"
+],
+"fp": "fp-22dc5000f15d23a7",
+"offshore": false,
+"info": {
+"rank": "2nd Officer",
+"vessel": "LPG",
+"joining": "ASAP",
+"contract": "а",
+"salary": "$5,200"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": true,
+"time": "2026-12-05T13:40:22+00:00",
+"junior_dp": false,
+"dp_officer": false
+},
+{
+"uk": "",
+"title": "СРОЧНАЯ ВАКАНСИЯ: CHIEF OFFICER (Старший помощник капитана)Рассмотрим в старт Only Ukrainian",
+"url": "https://t.me/maritimeforum/262370",
+"source": "Telegram: @maritimeforum",
+"found": [
+"chief officer",
+"старший помощник"
+],
+"fp": "fp-2956241343f0abc3",
+"offshore": false,
+"info": {
+"rank": "Chief Officer",
+"vessel": "Chemical tanker",
+"salary": "9 500 USD",
+"contract": "а"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": true,
+"time": "2026-12-05T13:41:40+00:00",
+"junior_dp": false,
+"dp_officer": false
+},
+{
+"uk": "",
+"title": "СРОЧНАЯ ВАКАНСИЯ: 2nd OFFICER (LPG)",
+"url": "https://t.me/maritimeforum/262372",
+"source": "Telegram: @maritimeforum",
+"found": [
+"2nd officer",
+"2nd off"
+],
+"fp": "fp-df8b8c7c09c3f50d",
+"offshore": false,
+"info": {
+"rank": "2nd Officer",
+"vessel": "LPG",
+"salary": "5 200 USD",
+"joining": "asap",
+"contract": "а"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": true,
+"time": "2026-12-05T13:43:27+00:00",
+"junior_dp": false,
+"dp_officer": false
+},
+{
+"uk": "",
+"title": "WE NEED",
+"url": "https://t.me/maritimeforum/262374",
+"source": "Telegram: @maritimeforum",
+"found": [
+"2nd officer",
+"2nd off"
+],
+"fp": "fp-0f50e575d2787b10",
+"offshore": false,
+"info": {
+"rank": "2nd Officer / 3rd Officer",
+"vessel": "Container",
+"joining": "ASAP",
+"salary": "9300-9600 USD",
+"email": "info@staff-service-expert.com",
+"company": "staff-service-expert.com"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": true,
+"time": "2026-12-05T13:44:34+00:00",
 "junior_dp": false,
 "dp_officer": false
 }
 ],
 "msg_ids": [
-10827,
-10828,
-10829,
-10830,
-10831,
-10832,
-10833,
-10834,
-10835,
-10836,
-10837
+10844,
+10845,
+10846,
+10847,
+10848,
+10849,
+10850,
+10851,
+10852,
+10853,
+10854,
+10855
 ],
-"last_list": "2026-12-05T12:18:10.378157+00:00",
-"cleared_upto": 10826,
-"last_msg_id": 10843
+"last_list": "2026-12-05T14:00:30.551871+00:00",
+"cleared_upto": 10843,
+"last_msg_id": 10855
 }
