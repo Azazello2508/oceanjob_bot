@@ -33204,6 +33204,32 @@
 "vessels": [],
 "website": ""
 },
+"name:buy shipping": {
+"address": "",
+"city": "",
+"co": 0,
+"country": "",
+"emails": [],
+"first": "2026-12-07",
+"last": "2026-12-07",
+"links": {},
+"name": "Buy Shipping",
+"off": 0,
+"offshore_hint": false,
+"phones": [],
+"so": 0,
+"sources": [
+"@seamenjob"
+],
+"telegram": [],
+"total": 1,
+"vessels": [
+"Bulk",
+"Ro-Ro/PCTC",
+"Tanker"
+],
+"website": ""
+},
 "name:c s m fze offline united arab emirates member since: oct 2023 no active vacancies view profile": {
 "address": "",
 "city": "",
@@ -65729,6 +65755,7 @@
 "bulnav manning": "bulnav-manning.com",
 "bunkering tanker noddos marine": "noddosmarine.com",
 "burak schiffahrts & kg": "burakgmbh.com",
+"buy shipping": "name:buy shipping",
 "c o s crew management s r o": "crewmanagement.cz",
 "c s m fze offline united arab emirates member since: oct 2023 no active vacancies view profile": "name:c s m fze offline united arab emirates member since: oct 2023 no active vacancies view profile",
 "c-crew management": "c-crewmanagement.com",
@@ -67716,7 +67743,7 @@
 "rekamore_su": 167031,
 "roster_marine": 1757,
 "seajobfinder": 42916,
-"seamenjob": 106979,
+"seamenjob": 106981,
 "seamenvacancy": 1419,
 "seavacancies": 25275,
 "shipjobsindia": 420,
