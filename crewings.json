@@ -6339,14 +6339,14 @@
 "aquamarine-crew.com": {
 "address": "Polskyi descent 11",
 "city": "Odessa",
-"co": 56,
+"co": 57,
 "country": "Ukraine",
 "emails": [
 "application@aquamarine-crew.com",
 "application@aquamarine-shipping.ae"
 ],
 "first": "2026-11-03",
-"last": "2026-12-04",
+"last": "2026-12-06",
 "links": {
 "crewell": "https://crewell.net/en/companies/161628/",
 "ukrcrewing": "https://ukrcrewing.com.ua/en/agency/aquamarine_odessa"
@@ -6362,13 +6362,14 @@
 ],
 "so": 28,
 "sources": [
+"@Crew_Radar",
 "@crewingua",
 "@cvsenderseaman",
 "crewell.net",
 "ukrcrewing.com.ua"
 ],
 "telegram": [],
-"total": 98,
+"total": 101,
 "vessels": [
 "Bulk",
 "Chemical",
@@ -6750,7 +6751,7 @@
 "ukrcrewing.com.ua"
 ],
 "telegram": [],
-"total": 121,
+"total": 124,
 "vessels": [
 "Bulk",
 "Chemical",
@@ -13520,13 +13521,13 @@
 "recruitment@intermarine.bg"
 ],
 "first": "2026-11-03",
-"last": "2026-12-05",
+"last": "2026-12-06",
 "links": {
 "crewell": "https://crewell.net/en/companies/277744/",
 "ukrcrewing": "https://ukrcrewing.com.ua/en/agency/all_crew_llc"
 },
 "name": "Wilhelmsen Marine",
-"off": 73,
+"off": 74,
 "offshore_hint": true,
 "phones": [
 "+74012799806+79637376536"
@@ -13540,7 +13541,7 @@
 "ukrcrewing.com.ua"
 ],
 "telegram": [],
-"total": 90,
+"total": 91,
 "vessels": [
 "Bulk",
 "Container",
@@ -13999,22 +14000,22 @@
 "crewradar.net": {
 "address": "",
 "city": "",
-"co": 9,
+"co": 10,
 "country": "",
 "emails": [],
 "first": "2026-11-03",
-"last": "2026-12-03",
+"last": "2026-12-06",
 "links": {},
 "name": "Marie Shipping Ltd",
-"off": 25,
+"off": 26,
 "offshore_hint": false,
 "phones": [],
-"so": 2,
+"so": 3,
 "sources": [
 "@Crew_Radar"
 ],
 "telegram": [],
-"total": 49,
+"total": 50,
 "vessels": [
 "LPG/LNG",
 "Offshore",
@@ -36416,21 +36417,23 @@
 "country": "",
 "emails": [],
 "first": "2026-12-04",
-"last": "2026-12-04",
+"last": "2026-12-06",
 "links": {},
 "name": "LSC Shipmanagement",
 "off": 0,
 "offshore_hint": false,
 "phones": [],
-"so": 0,
+"so": 1,
 "sources": [
 "@Crew_Radar"
 ],
 "telegram": [
 "@teamLSCofficial"
 ],
-"total": 1,
-"vessels": [],
+"total": 4,
+"vessels": [
+"LPG/LNG"
+],
 "website": ""
 },
 "name:lucent georgia 23 07 2026 georgia member since: jul 2026 no active vacancies lucent georgia — международная крюинговая компания специализирующаяся на подборе квалифицированных моряков для работы на судах мировых судоходных компаний мы предлагаем официальн view profile": {
@@ -45583,7 +45586,7 @@
 "crewell": "https://crewell.net/en/companies/58901/"
 },
 "name": "Navis Crew Management",
-"off": 218,
+"off": 219,
 "offshore_hint": false,
 "phones": [
 "+380507055005",
@@ -45607,7 +45610,7 @@
 "@seajobfinder"
 ],
 "telegram": [],
-"total": 224,
+"total": 225,
 "uk": 3,
 "vessels": [
 "Bulk",
@@ -67664,7 +67667,7 @@
 "ALPHACREW": 3608,
 "BSMCSCUKRAINE": 4542,
 "CREW_ARIA": 14333,
-"Crew_Radar": 3923,
+"Crew_Radar": 3935,
 "JobForMariners": 1222,
 "Merchant_Fleet": 686,
 "OffshoreFleetJob": 11126,
@@ -67679,14 +67682,14 @@
 "Yacht_Vacancies": 290,
 "alla_mariner_vacancies": 1212,
 "allcrewing": 3840,
-"andreeyVstart": 1451,
+"andreeyVstart": 1452,
 "balticcareer": 6485,
 "crewingua": 45319,
 "crs_vacancies": 3615,
 "cruiseshipjobs": 17,
 "cvcrewcom": 12917,
 "cvsenderseaman": 18178,
-"ecrewing": 3289,
+"ecrewing": 3290,
 "findseajobs": 32578,
 "galaxymaritimeua": 1250,
 "gm_seaman_cv": 2814,
@@ -67696,7 +67699,7 @@
 "job_for_seaman": 17180,
 "jobfor_seamen": 12903,
 "marinecareerorg": 17785,
-"marinejobs": 44595,
+"marinejobs": 44599,
 "marinejobz": 194158,
 "marineman_ltd": 48566,
 "maritimeforum": 262431,

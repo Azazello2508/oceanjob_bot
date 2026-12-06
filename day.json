@@ -74,15 +74,144 @@
 "time": "2026-12-06T08:54:46+00:00",
 "junior_dp": false,
 "dp_officer": false
+},
+{
+"uk": "",
+"title": "Chief Officer — PSV/MPSV",
+"url": "https://t.me/Crew_Radar/3924",
+"source": "Telegram: @Crew_Radar",
+"found": [
+"chief officer"
+],
+"fp": "fp-9e5f511afc577656",
+"offshore": true,
+"info": {
+"rank": "Chief Officer",
+"vessel": "PSV, MPSV",
+"salary": "Not stated",
+"joining": "Not stated",
+"contract": "Not stated"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-06T11:40:22+00:00",
+"junior_dp": false,
+"dp_officer": false
+},
+{
+"uk": "",
+"title": "3rd Officer / DPO — MPSV DP3",
+"url": "https://t.me/Crew_Radar/3925",
+"source": "Telegram: @Crew_Radar",
+"found": [
+"dpo"
+],
+"fp": "fp-6f93c39a7b2da26c",
+"offshore": true,
+"info": {
+"rank": "3rd Officer / DPO",
+"vessel": "PSV, MPSV",
+"salary": "EUR 240/day",
+"joining": "18.11.2026",
+"contract": "4 weeks"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-06T11:40:25+00:00",
+"junior_dp": false,
+"dp_officer": true
+},
+{
+"uk": "",
+"title": "2nd Officer — LPG Carrier",
+"url": "https://t.me/Crew_Radar/3931",
+"source": "Telegram: @Crew_Radar",
+"found": [
+"2nd officer",
+"2nd off"
+],
+"fp": "fp-45fbaed358fe49e7",
+"offshore": false,
+"info": {
+"rank": "2nd Officer",
+"vessel": "LPG",
+"salary": "Segment-leading USD",
+"joining": "December 2026",
+"contract": "4±1 months",
+"tg": "teamLSCofficial"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-06T11:40:39+00:00",
+"junior_dp": false,
+"dp_officer": false
+},
+{
+"uk": "",
+"title": "Chief Officer — VLGC",
+"url": "https://t.me/Crew_Radar/3933",
+"source": "Telegram: @Crew_Radar",
+"found": [
+"chief officer"
+],
+"fp": "fp-eab15e5d97185ccd",
+"offshore": false,
+"info": {
+"rank": "Chief Officer",
+"salary": "$12,250/month",
+"joining": "Urgent",
+"contract": "3 months"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-06T11:40:44+00:00",
+"junior_dp": false,
+"dp_officer": false
+},
+{
+"uk": "",
+"title": "Dec 6 Recovery Batch — All Direct Apply",
+"url": "https://t.me/Crew_Radar/3935",
+"source": "Telegram: @Crew_Radar",
+"found": [
+"chief officer",
+"2nd officer",
+"dpo",
+"2nd off"
+],
+"fp": "fp-ac297ced38393dd8",
+"offshore": true,
+"info": {
+"rank": "Chief Officer / 2nd Officer / 3rd Officer",
+"vessel": "LPG, PSV",
+"company": "3rd Officer / DPO — MPSV DP3 — Navi…"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-06T11:41:20+00:00",
+"junior_dp": false,
+"dp_officer": true
 }
 ],
 "msg_ids": [
-10895,
-10896,
-10897,
-10898
+10899,
+10900,
+10901,
+10902,
+10903,
+10904
 ],
-"last_list": "2026-12-06T09:12:18.222556+00:00",
-"cleared_upto": 10894,
-"last_msg_id": 10898
+"last_list": "2026-12-06T11:42:24.520513+00:00",
+"cleared_upto": 10898,
+"last_msg_id": 10904
 }
