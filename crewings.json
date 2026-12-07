@@ -4664,7 +4664,7 @@
 "alphacrew.com": {
 "address": "17, Rishelievskaya, 2 floor",
 "city": "Odessa",
-"co": 70,
+"co": 71,
 "country": "Ukraine",
 "emails": [
 "crewing@alphacrew.com",
@@ -4683,7 +4683,7 @@
 "ukrcrewing": "https://ukrcrewing.com.ua/en/agency/alpha_crew"
 },
 "name": "AlphaCrew Maritime",
-"off": 765,
+"off": 772,
 "offshore_hint": true,
 "phones": [
 "+35726000899",
@@ -4695,7 +4695,7 @@
 "+380487373885",
 "+380735343111"
 ],
-"so": 39,
+"so": 40,
 "sources": [
 "@ALPHACREW",
 "@OffshoreFleetJob",
@@ -4719,7 +4719,7 @@
 "@Olga_Alpha_Crew",
 "@irina_alpha"
 ],
-"total": 832,
+"total": 839,
 "uk": 34,
 "vessels": [
 "Bulk",
@@ -49910,7 +49910,7 @@
 "crewell": "https://crewell.net/en/companies/37890/"
 },
 "name": "PG Global Ltd",
-"off": 105,
+"off": 106,
 "offshore_hint": false,
 "phones": [],
 "so": 5,
@@ -49929,7 +49929,7 @@
 "@seajobfinder"
 ],
 "telegram": [],
-"total": 119,
+"total": 120,
 "vessels": [
 "Offshore"
 ],
@@ -55141,23 +55141,28 @@
 "application@abacrew.com",
 "d9supt@marlowgroup.com",
 "info@gretimybe.lt",
+"pbottu@seaspancorp.com",
 "ru-csc-vla-man@bs-shipmanagement.com",
 "seaspan_recruitment@ceyline.lk",
 "singhab@angloeastern.com"
 ],
 "first": "2026-11-19",
-"last": "2026-11-19",
+"last": "2026-12-07",
 "links": {},
 "name": "",
 "off": 0,
 "offshore_hint": false,
-"phones": [],
+"phones": [
+"+917710987194"
+],
 "so": 1,
 "sources": [
-"@cvcrewcom"
+"@OnlyOffshore",
+"@cvcrewcom",
+"@seajobfinder"
 ],
 "telegram": [],
-"total": 1,
+"total": 3,
 "vessels": [
 "Bulk",
 "Chemical",
@@ -55703,7 +55708,7 @@
 "crewell": "https://crewell.net/en/companies/64960/"
 },
 "name": "Advance Global Recruitment Ltd",
-"off": 899,
+"off": 901,
 "offshore_hint": false,
 "phones": [
 "+971505804690",
@@ -55727,7 +55732,7 @@
 "telegram": [
 "@cvpro_mailing"
 ],
-"total": 900,
+"total": 902,
 "uk": 109,
 "vessels": [
 "Bulk",
@@ -59974,12 +59979,12 @@
 "emails": [
 "a.gulabyan@tospeople.com",
 "a.kusumaning@tospeople.com",
+"a.siwiec@tospeople.com",
 "aaliyah.thurkettle@selectoffshore.com",
 "alfie.smart@selectoffshore.com",
 "alyona@tospeople.com",
 "amackay@ogenusoffshore.com",
-"anna.k@desecrew.com",
-"application@maritime.pl"
+"anna.k@desecrew.com"
 ],
 "first": "2026-11-03",
 "last": "2026-12-07",
@@ -60008,7 +60013,7 @@
 "@marinejobs"
 ],
 "telegram": [],
-"total": 526,
+"total": 528,
 "uk": 22,
 "vessels": [
 "Bulk",
@@ -64427,7 +64432,7 @@
 "@marinejobs"
 ],
 "telegram": [],
-"total": 434,
+"total": 436,
 "uk": 47,
 "vessels": [
 "Dredger",
@@ -67996,7 +68001,7 @@
 "Merchant_Fleet": 686,
 "OffshoreFleetJob": 11128,
 "Offshore_Vacancies": 1051,
-"OnlyOffshore": 39497,
+"OnlyOffshore": 39504,
 "OnlyYacht": 2382,
 "SM_job_center": 2566,
 "SeaSeaWorks": 3934,
@@ -68004,7 +68009,7 @@
 "Sea_format": 12373,
 "TSMexp": 888,
 "Yacht_Vacancies": 290,
-"alla_mariner_vacancies": 1236,
+"alla_mariner_vacancies": 1241,
 "allcrewing": 3842,
 "andreeyVstart": 1455,
 "balticcareer": 6557,
@@ -68037,9 +68042,9 @@
 "olive_crew": 3029,
 "onboard_su": 20947,
 "pervoemorskoe": 4559,
-"rekamore_su": 167137,
+"rekamore_su": 167138,
 "roster_marine": 1758,
-"seajobfinder": 42944,
+"seajobfinder": 42950,
 "seamenjob": 107020,
 "seamenvacancy": 1421,
 "seavacancies": 25275,
