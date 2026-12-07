@@ -63,6 +63,29 @@ for p in parts:
     assert visible(p) <= 4096, f"сообщение длиннее лимита Telegram: {visible(p)}"
 print(f"Список: {len(day['jobs'])} вакансий → {len(parts)} сообщений")
 
+# --- новые сайты: разбор образцов страниц (как их видел зонд 08.12.2026) ---
+SAMPLES = {
+    "atlasnextwave.com": """<a href="https://atlasnextwave.com/job/chief-officer-dpo-3/">Chief Officer DPO Tunisia • Temporary •
+        December 6th, 2026 We are looking for a Chief Officer with DP experience</a>
+        <a href="https://atlasnextwave.com/job/ab-deckhand-uk-work-permit/">AB/ Deckhand (UK Work Permit) United Kingdom •
+        Contract • January 1st, 2027 We are looking for</a>
+        <a href="https://atlasnextwave.com/job/cook/">Cook United Kingdom • Contract • January 1st, 2027 chief officer</a>
+        <a href="https://atlasnextwave.com/jobs/job-category/offshore-marine/page/2/#jobs">2</a>""",
+    "spinnaker-global.com": """<a href="https://spinnaker-global.com/job/96057-crewing-superintendent-csov-europe-96057/">View Job</a>
+        <a href="https://spinnaker-global.com/job/96060-chief-officer-dp2-psv-96060/">View Job</a>""",
+}
+real_get = bot.http_get
+for name, sample in SAMPLES.items():
+    class _R:
+        text = sample
+    bot.http_get = lambda url, **kw: _R()
+    jobs = bot.get_site(name)
+    titles = [j["title"] for j in jobs]
+    print(f"{name}: {titles}")
+    assert titles and all("cook" not in t.lower() and "superintendent" not in t.lower() for t in titles), titles
+    assert all("We are looking" not in t for t in titles), "описание не обрезано"
+bot.http_get = real_get
+
 # --- статистика ---
 stats = {"weeks": {}, "last_sent": ""}
 features.collect(stats, day["jobs"], datetime(2026, 12, 7))

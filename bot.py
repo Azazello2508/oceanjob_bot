@@ -415,6 +415,23 @@ SITES = {
         "base": "https://balticcareer.eu",
         "clean": r"(?i)\s*balticcareer\s+posted.*$",   # в ссылке после названия идёт «BalticCareer Posted 5 minutes ago»
     },
+    # --- добавлены 08.12.2026 (проверены зондом на серверах GitHub) ---
+    "atlasnextwave.com": {        # Atlas NextWave: оффшор/марин, есть «(UK Work Permit)» и Chief Officer DPO
+        "pages": ["https://atlasnextwave.com/jobs/job-category/offshore-marine/"]
+                 + [f"https://atlasnextwave.com/jobs/job-category/offshore-marine/page/{n}/" for n in (2, 3, 4)],
+        "pattern": r"atlasnextwave\.com/job/([\w-]+)/?$",
+        "base": "https://atlasnextwave.com",
+        "clean": r"(?<=\d{4})\s.*$",   # в ссылке после «страна • тип • дата» идёт описание — убираем
+        "offshore": True,
+    },
+    "spinnaker-global.com": {     # Spinnaker (UK): в основном береговые, но бывают морские офицеры
+        "pages": ["https://spinnaker-global.com/jobseekers/search/"]
+                 + [f"https://spinnaker-global.com/jobseekers/search/page/{n}/" for n in (2, 3)],   # новые — вверху
+        "pattern": r"spinnaker-global\.com/job/(\d+-[\w-]+?)/?$",
+        "base": "https://spinnaker-global.com",
+        "slug_title": True,       # текст ссылки — «View Job», название берём из адреса
+        "clean": r"^\d+\s+|\s+\d+$",   # «96060 Chief Officer Dp2 Psv 96060» → «Chief Officer Dp2 Psv»
+    },
     "huntukvisasponsors.com": {   # вакансии от компаний с лицензией спонсора виз UK
         "pages": ["https://huntukvisasponsors.com/uk-visa-occupation-eligibility/3512-ship-and-hovercraft-officers"],
         "pattern": r"/job/([\w-]+)/?$",   # страница профессии «офицеры судов» — вакансии там уже морские
@@ -435,7 +452,7 @@ JUNK_TITLES = {"details & apply", "details", "apply", "view", "view & apply »",
 SEQUENTIAL = {"crewell", "ukrcrewing", "seajobs.ru", "seacareer.com", "maritime-union.com",
               "crewlinker.com", "rigzone.com", "seafarerjobs.com", "findajob.dwp.gov.uk",
               "northstarshipping.co.uk", "osmthome.com", "ainostri.ro", "findseajobs.com",
-              "bourbonoffshore.com", "kuokmaritime.com"}
+              "bourbonoffshore.com", "kuokmaritime.com", "spinnaker-global.com"}
 
 
 def get_site(name):

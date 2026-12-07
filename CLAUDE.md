@@ -45,8 +45,8 @@ GitHub часто пропускает запуски по расписанию,
 
 ## Источники — заметки
 - Не читаются ботом (JS, 403, SSL и т.п.): Atlas Professionals, Solstad, DOF, Boskalis, Esvagt, DEME, Subsea7, Tidewater, Olympic, Østensjø, Bibby, Select Offshore, Allseas, Maersk Supply, Edda Wind, Jooble, Energy Jobline, NES Fircroft, maritime-zone, orca-crew, maritime-connector, allmarinejobs, oilandgasjobsearch, viking, seajob.net.
-- Не доделаны: Vroon, Island Offshore, Havila, Spinnaker, Airswift, Halcyon.
-- Возможный новый источник: Atlas NextWave — atlasnextwave.com/jobs/job-category/offshore-marine/ (4 страницы, ссылки `/job/...`).
+- Подключены 08.12.2026: Atlas NextWave (4 страницы offshore-marine), Spinnaker (spinnaker-global.com, в основном береговые — берём только морские должности).
+- Проверены зондом 08.12.2026 и не подходят: Vroon (битый SSL-сертификат), Halcyon (домен продаётся), Island Offshore (нет списка вакансий, только формы анкеты), Airswift (только инженеры). Havila Shipping — havilashipping.no/career/vacancies сейчас пустая, перепроверить позже.
 
 ## Фильтры и статистика (сделано 08.12.2026)
 - Фильтры применяются в `render()`: скрытые вакансии остаются в `day.json`, в шапке «🙈 Скрыто фильтрами: N». Вакансии без зарплаты/даты посадки не скрываются.
