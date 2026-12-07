@@ -6019,15 +6019,16 @@
 "last": "2026-12-07",
 "links": {},
 "name": "",
-"off": 1,
+"off": 2,
 "offshore_hint": false,
 "phones": [],
 "so": 0,
 "sources": [
+"@marinejobs",
 "@seamenjob"
 ],
 "telegram": [],
-"total": 1,
+"total": 2,
 "vessels": [
 "Offshore",
 "Tug"
@@ -7500,7 +7501,7 @@
 "@seamenjob"
 ],
 "telegram": [],
-"total": 82,
+"total": 83,
 "vessels": [
 "General cargo",
 "Tanker"
@@ -8048,7 +8049,7 @@
 "astonfleet.com": {
 "address": "",
 "city": "",
-"co": 42,
+"co": 43,
 "country": "",
 "emails": [
 "evtushenko_a@astonfleet.com",
@@ -8067,8 +8068,9 @@
 "@rekamore_su"
 ],
 "telegram": [],
-"total": 42,
+"total": 43,
 "vessels": [
+"General cargo",
 "Tanker"
 ],
 "website": ""
@@ -9498,7 +9500,7 @@
 "crewell.net"
 ],
 "telegram": [],
-"total": 64,
+"total": 65,
 "vessels": [
 "Bulk",
 "Tanker"
@@ -11088,7 +11090,7 @@
 "kadry@bsklogistic.ru"
 ],
 "first": "2026-11-03",
-"last": "2026-12-04",
+"last": "2026-12-07",
 "links": {},
 "name": "ООО «Борская судоходная компания»",
 "off": 0,
@@ -11102,7 +11104,7 @@
 "@rekamore_su"
 ],
 "telegram": [],
-"total": 44,
+"total": 45,
 "vessels": [],
 "website": ""
 },
@@ -12010,7 +12012,7 @@
 "personal@cdc.business"
 ],
 "first": "2026-11-03",
-"last": "2026-12-04",
+"last": "2026-12-07",
 "links": {},
 "name": "ООО «Строительная дноуглубительная компания»",
 "off": 0,
@@ -12024,7 +12026,7 @@
 "@seamenjob"
 ],
 "telegram": [],
-"total": 43,
+"total": 44,
 "vessels": [
 "Dredger"
 ],
@@ -13277,7 +13279,7 @@
 "alteam@crew-alteam.com"
 ],
 "first": "2026-11-03",
-"last": "2026-12-05",
+"last": "2026-12-07",
 "links": {
 "ukrcrewing": "https://ukrcrewing.com.ua/en/agency/crew_alteam"
 },
@@ -13298,7 +13300,7 @@
 "ukrcrewing.com.ua"
 ],
 "telegram": [],
-"total": 43,
+"total": 44,
 "vessels": [],
 "website": "crew-alteam.com"
 },
@@ -13488,6 +13490,34 @@
 "total": 0,
 "vessels": [],
 "website": "crew7seas.com"
+},
+"crewazimuth@gmail.com": {
+"address": "",
+"city": "",
+"co": 0,
+"country": "",
+"emails": [
+"crewazimuth@gmail.com"
+],
+"first": "2026-12-07",
+"last": "2026-12-07",
+"links": {},
+"name": "",
+"off": 0,
+"offshore_hint": false,
+"phones": [
+"+79881771415"
+],
+"so": 0,
+"sources": [
+"@rekamore_su"
+],
+"telegram": [],
+"total": 1,
+"vessels": [
+"General cargo"
+],
+"website": ""
 },
 "crewcloud.com": {
 "address": "",
@@ -14648,7 +14678,7 @@
 "phones": [
 "+380994853436"
 ],
-"so": 31,
+"so": 32,
 "sources": [
 "@cvsenderseaman",
 "@job_for_seaman",
@@ -14658,7 +14688,7 @@
 "telegram": [
 "@DanaosUkraine"
 ],
-"total": 34,
+"total": 35,
 "vessels": [
 "Bulk",
 "Container"
@@ -16408,7 +16438,7 @@
 "@vesselsea"
 ],
 "telegram": [],
-"total": 74,
+"total": 75,
 "vessels": [
 "General cargo"
 ],
@@ -23955,7 +23985,7 @@
 "@rekamore_su"
 ],
 "telegram": [],
-"total": 76,
+"total": 77,
 "vessels": [
 "Tug"
 ],
@@ -24246,7 +24276,7 @@
 "recruitment@kjcm.com.ph"
 ],
 "first": "2026-11-03",
-"last": "2026-11-26",
+"last": "2026-12-07",
 "links": {},
 "name": "JOB DESCRIPTION KJCM Maritime",
 "off": 0,
@@ -24258,7 +24288,7 @@
 "@seamenjob"
 ],
 "telegram": [],
-"total": 4,
+"total": 5,
 "vessels": [
 "Bulk",
 "Chemical",
@@ -44387,7 +44417,7 @@
 "name:смарт шиппинг": {
 "address": "",
 "city": "",
-"co": 27,
+"co": 29,
 "country": "",
 "emails": [
 "anastasya_afanaseva@mail.ru"
@@ -44408,7 +44438,7 @@
 "@rekamore_su"
 ],
 "telegram": [],
-"total": 45,
+"total": 47,
 "vessels": [
 "Tanker"
 ],
@@ -45871,7 +45901,7 @@
 "@seamenjob"
 ],
 "telegram": [],
-"total": 46,
+"total": 47,
 "vessels": [
 "Reefer"
 ],
@@ -46344,7 +46374,7 @@
 "nkcrew@nkflot.ru"
 ],
 "first": "2026-11-03",
-"last": "2026-12-04",
+"last": "2026-12-07",
 "links": {},
 "name": "ООО \"НК-Флот\"",
 "off": 0,
@@ -46358,7 +46388,7 @@
 "@seamenjob"
 ],
 "telegram": [],
-"total": 61,
+"total": 62,
 "vessels": [
 "Tanker",
 "Tug"
@@ -51335,7 +51365,7 @@
 "hr@rechflot.ru"
 ],
 "first": "2026-11-03",
-"last": "2026-12-04",
+"last": "2026-12-07",
 "links": {},
 "name": "ООО \"Речфлот\"",
 "off": 0,
@@ -51348,7 +51378,7 @@
 "@seamenjob"
 ],
 "telegram": [],
-"total": 48,
+"total": 50,
 "vessels": [
 "Passenger"
 ],
@@ -51357,13 +51387,13 @@
 "rechmortrans.ru": {
 "address": "",
 "city": "",
-"co": 29,
+"co": 30,
 "country": "",
 "emails": [
 "okrmt@rechmortrans.ru"
 ],
 "first": "2026-11-03",
-"last": "2026-12-04",
+"last": "2026-12-07",
 "links": {},
 "name": "",
 "off": 0,
@@ -51375,7 +51405,7 @@
 "@rekamore_su"
 ],
 "telegram": [],
-"total": 64,
+"total": 65,
 "vessels": [
 "General cargo"
 ],
@@ -55487,12 +55517,12 @@
 "anketa@nordvegr.ru"
 ],
 "first": "2026-11-03",
-"last": "2026-12-04",
+"last": "2026-12-07",
 "links": {
 "crewell": "https://crewell.net/en/companies/64960/"
 },
 "name": "Advance Global Recruitment Ltd",
-"off": 887,
+"off": 888,
 "offshore_hint": false,
 "phones": [
 "+971505804690",
@@ -55516,8 +55546,8 @@
 "telegram": [
 "@cvpro_mailing"
 ],
-"total": 888,
-"uk": 101,
+"total": 889,
+"uk": 102,
 "vessels": [
 "Bulk",
 "Chemical",
@@ -62763,7 +62793,7 @@
 "n.yakusheva@volgaflot.com"
 ],
 "first": "2026-11-03",
-"last": "2026-12-04",
+"last": "2026-12-07",
 "links": {},
 "name": "АО \"Судоходная компания \"",
 "off": 0,
@@ -62779,7 +62809,7 @@
 "@seamenjob"
 ],
 "telegram": [],
-"total": 26,
+"total": 27,
 "vessels": [
 "General cargo"
 ],
@@ -64903,20 +64933,20 @@
 "hannah@yoacrew.com"
 ],
 "first": "2026-11-03",
-"last": "2026-12-03",
+"last": "2026-12-07",
 "links": {},
 "name": "",
-"off": 8,
+"off": 9,
 "offshore_hint": false,
 "phones": [],
-"so": 5,
+"so": 6,
 "sources": [
 "@CREW_ARIA",
 "@OnlyYacht",
 "@Yacht_Vacancies"
 ],
 "telegram": [],
-"total": 75,
+"total": 77,
 "vessels": [
 "Chemical",
 "Offshore",
@@ -66322,6 +66352,7 @@
 "kisamos shipping dmcc": "kisamos-shipping.com",
 "kisamos shipping dmcc 29 07 2026 united arab emirates member since: feb 2024 no active vacancies view profile": "name:kisamos shipping dmcc 29 07 2026 united arab emirates member since: feb 2024 no active vacancies view profile",
 "kiwa shipping": "kiwashipping.com",
+"kjcm maritime": "kjcm.com.ph",
 "klip marine shipmanagement": "klipmarine.eu",
 "klipmarine shipmanagement oü 28 07 2026 estonia member since: jul 2024 no active vacancies view profile": "name:klipmarine shipmanagement oü 28 07 2026 estonia member since: jul 2024 no active vacancies view profile",
 "knowledge of": "alphacrew.com",
@@ -67727,7 +67758,7 @@
 "OffshoreFleetJob": 11126,
 "Offshore_Vacancies": 1051,
 "OnlyOffshore": 39469,
-"OnlyYacht": 2378,
+"OnlyYacht": 2380,
 "SM_job_center": 2564,
 "SeaSeaWorks": 3934,
 "SeaViewMaritime": 598,
@@ -67738,7 +67769,7 @@
 "allcrewing": 3840,
 "andreeyVstart": 1452,
 "balticcareer": 6486,
-"crewingua": 45319,
+"crewingua": 45320,
 "crs_vacancies": 3615,
 "cruiseshipjobs": 17,
 "cvcrewcom": 12917,
@@ -67748,17 +67779,17 @@
 "galaxymaritimeua": 1250,
 "gm_seaman_cv": 2814,
 "help_seafarers": 4945,
-"hotoffshorejobs": 1193,
+"hotoffshorejobs": 1194,
 "ismira_agency": 440,
 "job_for_seaman": 17181,
 "jobfor_seamen": 12903,
 "marinecareerorg": 17786,
-"marinejobs": 44602,
+"marinejobs": 44605,
 "marinejobz": 194158,
 "marineman_ltd": 48574,
 "maritimeforum": 262497,
 "merchantNavyrealjob": 265,
-"morehod_ru": 31563,
+"morehod_ru": 31565,
 "oceancrewjobs": 33123,
 "offshoreatsea": 26619,
 "offshorecv": 1642,
@@ -67767,10 +67798,10 @@
 "olive_crew": 3022,
 "onboard_su": 20944,
 "pervoemorskoe": 4559,
-"rekamore_su": 167076,
+"rekamore_su": 167090,
 "roster_marine": 1757,
 "seajobfinder": 42916,
-"seamenjob": 106986,
+"seamenjob": 106987,
 "seamenvacancy": 1419,
 "seavacancies": 25275,
 "shipjobsindia": 420,
