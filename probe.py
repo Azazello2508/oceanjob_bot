@@ -1,28 +1,36 @@
-import os, re, time
-os.environ.setdefault("TELEGRAM_TOKEN", "x"); os.environ.setdefault("TELEGRAM_CHAT_ID", "1")
-import bot, requests
+"""Временный зонд: открывает страницы-кандидаты и печатает ссылки, похожие на вакансии."""
+import re, requests
 from bs4 import BeautifulSoup
-Q = ['"Dynamic Positioning Officer"', '"Dynamic Positioning Operator"', '"DPO" offshore vessel', 'DPO PSV', '"Second Officer" DPO',
-     '"2nd Officer" offshore', '"Second Officer" offshore', '"Chief Officer" offshore vessel', '"Chief Mate" offshore',
-     '"Junior DPO"', '"Trainee DPO"', '"DP Trainee"', 'deck officer DP vessel offshore', '"Second Mate" DP', '"Chief Mate"', '"Second Officer" vessel']
-seen = set()
-for q in Q:
-    got, good = 0, []
-    for start in (0, 10, 20):
-        r = requests.get(bot.LINKEDIN_URL, headers=bot.HEADERS, timeout=30, params={"keywords": q, "location": "Worldwide", "geoId": "92000000", "f_TPR": "r604800", "sortBy": "DD", "start": start})
-        if r.status_code != 200:
-            print("   status", r.status_code); break
-        cards = [c for c in BeautifulSoup(r.text, "html.parser").find_all("li") if c.find("a", href=re.compile(r"/jobs/view/"))]
-        got += len(cards)
-        for c in cards:
-            h3, h4 = c.find("h3"), c.find("h4"); a = c.find("a", href=re.compile(r"/jobs/view/"))
-            t = h3.get_text(" ", strip=True) if h3 else ""; co = h4.get_text(" ", strip=True) if h4 else ""
-            m = re.search(r"(\d+)(?:\?|$)", a["href"]); i = m.group(1) if m else t
-            if re.search(r"\bofficer\b|\bmate\b|\bdpo\b|dynamic pos|\bmaster\b", t, re.I) and not bot.LINKEDIN_SKIP_RE.search(t + " " + co) and bot.wanted(t):
-                good.append((i in seen, t[:55], co[:25])); seen.add(i)
-        time.sleep(2)
-        if len(cards) < 10: break
-    print(f"### {q}: cards {got}, wanted-title {len(good)}, new {sum(not g[0] for g in good)}")
-    for g in [x for x in good if not x[0]][:7]:
-        print("     +", g[1], "|", g[2])
-print("### unique wanted:", len(seen))
+H = {"User-Agent": "Mozilla/5.0 (oceanjob_bot; personal job alerts)"}
+URLS = """
+https://atlasnextwave.com/jobs/job-category/offshore-marine/
+https://atlasnextwave.com/jobs/job-category/offshore-marine/page/2/
+https://www.vroon.com/careers/vacancies/
+https://www.vroon.com/vacancies/
+https://careers.vroon.com/
+https://www.islandoffshore.com/career
+https://www.islandoffshore.com/careers
+https://havila.no/en/career
+https://www.havilashipping.no/career
+https://www.spinnaker-global.com/jobs
+https://www.spinnakerglobal.com/jobs/
+https://www.airswift.com/jobs?search=marine
+https://www.airswift.com/jobs?search=dpo
+https://www.halcyonrecruitment.co.uk/jobs/
+https://www.halcyonoffshore.com/jobs/
+""".split()
+for u in URLS:
+    try:
+        r = requests.get(u, headers=H, timeout=30)
+        soup = BeautifulSoup(r.text, "html.parser")
+        t = soup.title.get_text(strip=True)[:60] if soup.title else ""
+        links = [(a["href"], a.get_text(" ", strip=True)[:70]) for a in soup.find_all("a", href=True)
+                 if re.search(r"job|vacan|career|position|stilling|opening", a["href"], re.I)]
+        print(f"\n### {u} -> {r.status_code} {r.url} len={len(r.text)} title={t!r} links={len(links)}")
+        seen = set()
+        for h, x in links:
+            if h in seen: continue
+            seen.add(h); print("   ", h[:120], "|", x)
+            if len(seen) >= 30: break
+    except Exception as e:
+        print(f"\n### {u} -> ERROR {e}")
