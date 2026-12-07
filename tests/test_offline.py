@@ -102,7 +102,7 @@ ev = match.evaluate(good, P, mkt, T)
 assert ev["score"] >= 85 and ev["watch"] and not ev["blocked"], ev
 bad = dict(good, req=match.requirements("Only Indian nationals. US visa C1/D required"), company="")
 ev2 = match.evaluate(bad, P, mkt, T)
-assert ev2["blocked"] and ev2["score"] < ev["score"], ev2
+assert ev2["blocked"] and ev2["score"] < ev["score"], ev2   # блок — только по гражданству
 scam = dict(good, flags=["просят деньги"], company="")
 assert match.evaluate(scam, P, mkt, T)["flag"]
 assert commands.handle("/profile", "", s)[0].startswith("📝")

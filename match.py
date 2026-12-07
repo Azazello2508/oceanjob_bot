@@ -1,4 +1,5 @@
-"""Подбор вакансий под владельца.
+"""Подбор вакансий под владельца. Анкета — ориентир: главный критерий — должность,
+остальное даёт небольшие плюсы/минусы и пометки ⚠️; «❌ не подходит» — только явное ограничение по гражданству.
 
 - Анкета владельца (должности, DP-сертификат, суда, зарплата, гражданство, визы…) хранится
   ЗАШИФРОВАННОЙ в profile.enc: репозиторий открытый, а ключ — из секрета TELEGRAM_TOKEN.
@@ -382,7 +383,7 @@ def evaluate(job, p, mkt, today=None):
     """Оценка «подходит мне» 0–100 и причины. job — вакансия из day.json."""
     info = features.tidy_info(job.get("info") or {})
     text = " ".join([job.get("title", ""), job.get("full", ""), info.get("vessel", ""), job.get("company", "")]).lower()
-    reasons, score, blocked = [], 40, False
+    reasons, score, blocked = [], 30, False
     good = lambda s: reasons.append("✅ " + s)
     warn = lambda s: reasons.append("⚠️ " + s)
     bad = lambda s: reasons.append("❌ " + s)
@@ -391,11 +392,11 @@ def evaluate(job, p, mkt, today=None):
     ranks = [r.strip() for r in (info.get("rank") or "").split("/") if r.strip()]
     junior = job.get("junior_dp")
     wanted = [r for r in ranks if any(r.startswith(w) for w in p["ranks"])]
-    if wanted:
-        score += 15
+    if wanted:                                  # должность — главный критерий
+        score += 30
         good(wanted[0])
     elif ranks:
-        score -= 20
+        score -= 30
         warn(f"должность {ranks[0]} — не из анкеты")
     if junior and p["dp_cert"] in ("", "induction", "simulator") and (
             {"JDPO", "DP Trainee"} & set(p["ranks"])):
@@ -410,11 +411,11 @@ def evaluate(job, p, mkt, today=None):
     liked = [g for g in groups if g in p["like"]]
     avoided = [g for g in groups if g in p["avoid"]]
     if liked:
-        score += 12
+        score += 8
         good(liked[0])
     if avoided and not liked:
-        score -= 25
-        bad(f"{avoided[0]} — в списке «не хочу»")
+        score -= 12
+        warn(f"{avoided[0]} — в списке «не хочу»")
     elif not groups and job.get("offshore") and OFFSHORE_GROUPS & set(p["like"]):
         score += 5
 
@@ -423,24 +424,24 @@ def evaluate(job, p, mkt, today=None):
     pct, med = market_compare(usd, ranks[0] if ranks else "", job.get("offshore"), mkt)
     if pct is not None:
         if pct >= 5:
-            score += min(18, 6 + pct // 3)
+            score += min(12, 4 + pct // 4)
             good(f"зарплата на {pct}% выше рынка")
         elif pct <= -10:
-            score -= min(15, -pct // 3)
+            score -= min(8, -pct // 4)
             warn(f"зарплата на {-pct}% ниже рынка")
     if usd and p["min_salary"] and usd < p["min_salary"]:
-        score -= 30
-        bad(f"зарплата ниже твоего минимума (${p['min_salary']:,})".replace(",", " "))
+        score -= 8
+        warn(f"зарплата ниже твоего ориентира (${p['min_salary']:,})".replace(",", " "))
     elif usd and p["min_salary"]:
         score += 5
 
     # UK Work Permit
     if job.get("uk"):
         if "UK" in p["docs"]:
-            score += 10
+            score += 6
             good("UK — у тебя есть право работать")
         elif p["filled"]:
-            score -= 10
+            score -= 5
             warn("нужно право работать в UK — проверь условия")
 
     # Условия из текста
@@ -458,26 +459,23 @@ def evaluate(job, p, mkt, today=None):
             if r["need"] in p["docs"] or (r["need"] == "Schengen" and "EU" in p["docs"]):
                 good(f"нужна виза {r['need']} — у тебя есть")
             elif p["filled"]:
-                score -= 30
-                blocked = True
-                bad(f"нужна виза {r['need']}")
+                score -= 10
+                warn(f"нужна виза {r['need']}")
             else:
                 warn(f"нужна виза {r['need']}")
         elif r["kind"] == "dp":
             need = DP_LEVELS.index(r["need"])
             if p["filled"] and level < need and not junior:
-                score -= 30
-                blocked = True
-                bad(f"нужен DP {r['need'].title()}")
+                score -= 10
+                warn(f"нужен DP {r['need'].title()}")
         elif r["kind"] == "exp" and p.get("years"):
             if p["years"] < r["need"]:
-                score -= 15
+                score -= 5
                 warn(f"просят опыт {r['need']} г.")
         elif r["kind"] == "age" and p.get("age"):
             if p["age"] > r["need"]:
-                score -= 40
-                blocked = True
-                bad(f"возраст до {r['need']}")
+                score -= 10
+                warn(f"возраст до {r['need']}")
 
     # Мошенники и «вечные» вакансии
     for f in job.get("flags") or []:
@@ -492,12 +490,12 @@ def evaluate(job, p, mkt, today=None):
     # Компании
     watch = has_word(" " + text + " ", p["watch"]) if p["watch"] else ""
     if watch:
-        score += 20
+        score += 15
         reasons.insert(0, f"👀 {watch.title()} — компания из твоего списка")
     avoid = has_word(" " + text + " ", p["avoid_words"]) if p["avoid_words"] else ""
     if avoid:
-        score -= 30
-        bad(f"«{avoid}» — в списке «не нравится»")
+        score -= 15
+        warn(f"«{avoid}» — в списке «не нравится»")
 
     order = {"👀": 0, "❌": 1, "🚩": 2, "✅": 3, "⚠️": 4}
     reasons.sort(key=lambda s: order.get(s.split(" ")[0], 5))
