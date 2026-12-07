@@ -12,8 +12,11 @@ from pathlib import Path
 
 import requests
 from bs4 import BeautifulSoup
+from requests.adapters import HTTPAdapter
+from urllib3.util.retry import Retry
 
 import crewings
+import features
 
 TOKEN = os.environ["TELEGRAM_TOKEN"]
 CHAT_ID = os.environ["TELEGRAM_CHAT_ID"]
@@ -102,6 +105,54 @@ SEEN_FILE = Path("seen.json")
 
 HEADERS = {"User-Agent": "Mozilla/5.0 (oceanjob_bot; personal job alerts)"}
 
+# ---------- Сеть: повторные попытки ----------
+# Сайты иногда «моргают» (обрыв связи, ошибка 502/503). Вместо того чтобы сразу считать
+# источник сломанным, пробуем ещё раз — с паузой 2 с, потом 4 с.
+SESSION = requests.Session()
+_retry = Retry(total=2, connect=2, read=1, status=2, backoff_factor=2,
+               status_forcelist=[500, 502, 503, 504], allowed_methods=["GET"], raise_on_status=False)
+SESSION.mount("https://", HTTPAdapter(max_retries=_retry))
+SESSION.mount("http://", HTTPAdapter(max_retries=_retry))
+
+
+def http_get(url, **kw):
+    """requests.get с повторными попытками и нашим User-Agent."""
+    kw.setdefault("headers", HEADERS)
+    kw.setdefault("timeout", 30)
+    return SESSION.get(url, **kw)
+
+
+def tg(method, timeout=30, tries=6, **kw):
+    """Запрос к Telegram с повторами. Обрыв связи и ошибки 5xx — ждём (5, 10, 20… с) и пробуем снова;
+    «слишком часто» (429) — ждём столько, сколько просит Telegram. Возвращает последний ответ."""
+    url = f"https://api.telegram.org/bot{TOKEN}/{method}"
+    r, err = None, None
+    for attempt in range(tries):
+        try:
+            r = requests.post(url, timeout=timeout, **kw)
+            err = None
+        except (requests.ConnectionError, requests.Timeout) as e:
+            err = e
+            print(f"Telegram ({method}): нет связи, попытка {attempt + 1}: {e}")
+            time.sleep(min(5 * 2 ** attempt, 60))
+            continue
+        if r.status_code == 429:
+            try:
+                wait = int(r.json().get("parameters", {}).get("retry_after", 5))
+            except Exception:
+                wait = 5
+            print(f"Telegram просит подождать {wait} с")
+            time.sleep(min(wait, 60) + 1)
+            continue
+        if r.status_code >= 500:
+            print(f"Telegram ({method}): ошибка сервера {r.status_code}, попытка {attempt + 1}")
+            time.sleep(min(5 * 2 ** attempt, 60))
+            continue
+        return r
+    if r is None:
+        raise err
+    return r
+
 
 def load_seen():
     if SEEN_FILE.exists():
@@ -117,7 +168,7 @@ def get_crewell():
     """Возвращает список вакансий: [{'id', 'title', 'url'}], новые сверху."""
     links = []
     for page in CREWELL_URLS:
-        html = requests.get(page, headers=HEADERS, timeout=30).text
+        html = http_get(page, timeout=30).text
         links += BeautifulSoup(html, "html.parser").find_all("a", href=True)
     jobs, ids = [], set()
     for a in links:
@@ -139,7 +190,7 @@ def get_crewell():
 
 def get_ukrcrewing():
     """Блок «New Vacancies» на главной ukrcrewing: 10 самых свежих вакансий."""
-    html = requests.get("https://ukrcrewing.com.ua/en", headers=HEADERS, timeout=30).text
+    html = http_get("https://ukrcrewing.com.ua/en", timeout=30).text
     soup = BeautifulSoup(html, "html.parser")
     jobs, ids = [], set()
     for a in soup.find_all("a", href=True):
@@ -392,7 +443,7 @@ def get_site(name):
     site = SITES[name]
     jobs, ids = [], set()
     for page in site["pages"]:
-        html = requests.get(page, headers=HEADERS, timeout=30).text
+        html = http_get(page, timeout=30).text
         for a in BeautifulSoup(html, "html.parser").find_all("a", href=True):
             m = re.search(site["pattern"], a["href"])
             title = a.get_text(" ", strip=True)
@@ -439,7 +490,7 @@ def linkedin_deep(job_id, state):
         return ""
     state["left"] -= 1
     time.sleep(2)
-    r = requests.get(LINKEDIN_JOB_URL + job_id, headers=HEADERS, timeout=30)
+    r = http_get(LINKEDIN_JOB_URL + job_id, timeout=30)
     if r.status_code != 200:
         state["left"] = 0    # LinkedIn не отдаёт описания — в эту проверку больше не пробуем
         return ""
@@ -469,7 +520,7 @@ def linkedin_kind(job_id, state):
         return None
     state["left"] -= 1
     time.sleep(2)
-    r = requests.get(LINKEDIN_JOB_URL + job_id, headers=HEADERS, timeout=30)
+    r = http_get(LINKEDIN_JOB_URL + job_id, timeout=30)
     if r.status_code != 200:
         state["left"] = 0
         return None
@@ -503,7 +554,7 @@ def get_linkedin():
     for n, q in enumerate(LINKEDIN_QUERIES):
         if n:
             time.sleep(2)   # не частим
-        r = requests.get(LINKEDIN_URL, headers=HEADERS, timeout=30,
+        r = http_get(LINKEDIN_URL, timeout=30,
                          params={"keywords": q, "location": "Worldwide", "geoId": "92000000",
                                  "f_TPR": "r604800", "sortBy": "DD", "start": 0})   # за неделю, новые сверху
         if r.status_code != 200:
@@ -609,7 +660,7 @@ def get_channel(name, max_pages=6):
     url = f"https://t.me/s/{name}"
     messages = []
     for _ in range(max_pages):
-        html_page = requests.get(url, headers=HEADERS, timeout=30).text
+        html_page = http_get(url, timeout=30).text
         page = BeautifulSoup(html_page, "html.parser").select("div.tgme_widget_message[data-post]")
         if not page:
             break
@@ -653,16 +704,7 @@ def send(text, html_mode=False):
     data = {"chat_id": CHAT_ID, "text": text, "disable_web_page_preview": "true"}
     if html_mode:
         data["parse_mode"] = "HTML"
-    for _ in range(6):   # Telegram пускает ~20 сообщений в минуту; при лимите (429) ждём и повторяем
-        r = requests.post(f"https://api.telegram.org/bot{TOKEN}/sendMessage", data=data, timeout=30)
-        if r.status_code != 429:
-            break
-        try:
-            wait = int(r.json().get("parameters", {}).get("retry_after", 5))
-        except Exception:
-            wait = 5
-        print(f"Telegram просит подождать {wait} с")
-        time.sleep(min(wait, 60) + 1)
+    r = tg("sendMessage", data=data)
     if not r.ok:
         desc = r.json().get("description", r.text) if r.headers.get("content-type", "").startswith("application/json") else r.text
         print(f"Telegram не принял сообщение ({len(text)} знаков): {desc}")
@@ -690,8 +732,7 @@ def clear_chat(from_id, to_id):
     for i in range(0, len(ids), 100):
         batch = ids[i:i + 100]
         try:
-            r = requests.post(f"https://api.telegram.org/bot{TOKEN}/deleteMessages",
-                              json={"chat_id": CHAT_ID, "message_ids": batch}, timeout=30)
+            r = tg("deleteMessages", json={"chat_id": CHAT_ID, "message_ids": batch})
             ok = r.json().get("ok")
         except Exception as e:
             print(f"Пакетное удаление не сработало: {e}")
@@ -703,10 +744,45 @@ def clear_chat(from_id, to_id):
 
 def delete(message_id):
     try:
-        requests.post(f"https://api.telegram.org/bot{TOKEN}/deleteMessage",
-                      data={"chat_id": CHAT_ID, "message_id": message_id}, timeout=30)
+        tg("deleteMessage", tries=3, data={"chat_id": CHAT_ID, "message_id": message_id})
     except Exception as e:
         print(f"Не удалось удалить сообщение {message_id}: {e}")
+
+
+# ---------- Здоровье источников ----------
+# health.json (пишет сам бот): для каждого источника — когда он последний раз открылся.
+# Если источник, который раньше работал, не открывается 2 дня подряд — сообщаем один раз,
+# а когда он заработает снова — тоже сообщаем.
+HEALTH_FILE = Path("health.json")
+HEALTH_DAYS = 2
+
+
+def load_health():
+    try:
+        return json.loads(HEALTH_FILE.read_text())
+    except Exception:
+        return {}
+
+
+def health_ok(health, key, label, today, report):
+    h = health.setdefault(key, {})
+    if h.get("warned"):
+        report.append(f"✅ {label} — снова работает")
+        h.pop("warned")
+    h["ok"] = today
+    h.pop("fail_since", None)
+
+
+def health_fail(health, key, label, today, report):
+    h = health.setdefault(key, {})
+    h.setdefault("fail_since", today)
+    if not h.get("ok") or h.get("warned"):
+        return                     # ещё ни разу не работал (о таком уже сказано) или уже предупредили
+    days = (datetime.fromisoformat(today) - datetime.fromisoformat(h["ok"])).days
+    if days >= HEALTH_DAYS:
+        d = h["ok"]
+        report.append(f"⚠️ {label} — не открывается уже {days} дн. (последний раз работал {d[8:10]}.{d[5:7]})")
+        h["warned"] = True
 
 
 # ---------- Список вакансий за день ----------
@@ -831,7 +907,7 @@ def deep_uk_check(url):
         return ""
     DEEP_BUDGET -= 1
     try:
-        page = requests.get(url, headers=HEADERS, timeout=15).text
+        page = http_get(url, timeout=15).text
         text = BeautifulSoup(page, "html.parser").get_text(" ", strip=True)
         PAGE_TEXT[url] = text      # тот же текст потом смотрим на «DP Induction / DP Basic»
         return uk_permit(text)
@@ -1011,6 +1087,13 @@ MERCHANT_GROUPS = [
 def render(day):
     """Готовит текст списка (может получиться несколько сообщений).
     Сначала — оффшорные вакансии, потом остальные; в каждой части новые сверху."""
+    # Фильтры владельца (/exclude, /salary, /joining): скрытые вакансии остаются в day.json,
+    # просто не показываются — если фильтр снять, они вернутся в список
+    settings = features.load_settings()
+    today = datetime.now(LOCAL_TZ).date()
+    shown = [j for j in day["jobs"] if not features.hidden_reason(j, settings, today)]
+    n_hidden = len(day["jobs"]) - len(shown)
+    day = dict(day, jobs=shown)
     for j in day["jobs"]:
         j.setdefault("offshore", is_offshore(j["title"]))
     order = lambda j: (not j["new"], -datetime.fromisoformat(j["time"]).timestamp())
@@ -1037,7 +1120,8 @@ def render(day):
             + (f"🎯 Помощники на DP-судах: {len(dpo)} · " if dpo else "")
             + (f"🔗 LinkedIn: {len(lin)} · " if lin else "")
             + f"🛢 Оффшор: {len(off)} · 🚢 Торговый флот: {len(rest)}\n"
-            f"(обновлено в {datetime.now(LOCAL_TZ):%H:%M})\n")
+            + (f"🙈 Скрыто фильтрами: {n_hidden} (/settings)\n" if n_hidden else "")
+            + f"(обновлено в {datetime.now(LOCAL_TZ):%H:%M})\n")
 
     def block(j):
         """Компактная карточка: 1-я строка — что за вакансия, 2-я — откуда и ссылки."""
@@ -1125,7 +1209,7 @@ def render(day):
 def publish(day, report=None):
     parts = render(day) if day["jobs"] else ["📋 Вакансий за сегодня пока нет."]
     if report:  # отчёт о новых источниках — отдельным сообщением перед списком
-        parts.insert(0, "Подключены новые источники:\n" + html.escape("\n".join(report)))
+        parts.insert(0, "Источники:\n" + html.escape("\n".join(report)))
     new_ids = []
     for part in parts:
         new_ids.append(send(part, html_mode=True))
@@ -1154,6 +1238,17 @@ FREE_MAIL = {"gmail.com", "yahoo.com", "hotmail.com", "outlook.com", "mail.ru", 
              "yandex.ru", "i.ua", "icloud.com", "bk.ru", "inbox.ru", "list.ru", "meta.ua", "yandex.ua"}
 
 
+def send_stats(stats, week):
+    """Отправляет статистику зарплат; сообщение не стирается при обновлении списка (до следующей недели)."""
+    text = features.report(stats, week)
+    if not text:
+        return
+    mid = send(text, html_mode=True)
+    if stats.get("msg") and stats["msg"] != mid:
+        delete(stats["msg"])          # прошлая статистика (если она моложе 48 ч, иначе останется в истории)
+    stats["msg"] = mid
+
+
 def main():
     seen = load_seen() or set()
     force_now = Path("force.txt").exists()   # «обнови сейчас»: файл кладут вручную
@@ -1165,6 +1260,8 @@ def main():
         crew["send_now"] = True
     if crew.get("file_msg"):
         KEEP_IDS.append(crew["file_msg"])
+    if features.load_stats().get("msg"):     # статистика зарплат держится в чате неделю
+        KEEP_IDS.append(features.load_stats()["msg"])
     day = load_day()
     today = datetime.now(LOCAL_TZ).strftime("%Y-%m-%d")
     new_day = day["date"] != today
@@ -1182,7 +1279,8 @@ def main():
                 for c in CHANNELS]
 
     sent = 0
-    report = []  # отчёт о новых источниках — придёт одним сообщением
+    report = []  # отчёт об источниках (новые, сломались, заработали) — придёт одним сообщением
+    health = load_health()
     for key, label, fetch, prefix in sources:
         # Версия набора ключевых слов. При смене слов увеличиваем её — тогда
         # все источники подключаются заново и старые посты не присылаются разом.
@@ -1195,11 +1293,13 @@ def main():
             jobs = fetch()
         except Exception as e:  # один сломавшийся источник не должен ломать остальные
             print(f"Ошибка в источнике {label}: {e}")
+            health_fail(health, key, label, today, report)
             if marker not in seen and "fail-" + key not in seen:
                 report.append(f"❌ {label} — не открылся (сообщу об этом один раз)")
                 seen.add("fail-" + key)
             continue
         print(f"{label}: найдено {len(jobs)}")
+        health_ok(health, key, label, today, report)
 
         is_channel = key.startswith("tg:")
         first_time = marker not in seen
@@ -1271,7 +1371,9 @@ def main():
 
 
     # Список обновляем раз в 45 минут, и только если появились новые вакансии
-    has_new = any(j["new"] for j in day["jobs"])
+    settings = features.load_settings()
+    has_new = any(j["new"] and not features.hidden_reason(j, settings, datetime.now(LOCAL_TZ).date())
+                  for j in day["jobs"])
     last = datetime.fromisoformat(day["last_list"]) if day["last_list"] else None
     due = last is None or datetime.now(timezone.utc) - last >= LIST_EVERY - timedelta(minutes=10)
     if (has_new and due) or report or day.pop("force", False) or force_now:
@@ -1298,9 +1400,8 @@ def main():
     # Справочник всегда закреплён вверху чата
     if crew.get("file_msg") and crew.get("pinned") != crew["file_msg"]:
         try:
-            r = requests.post(f"https://api.telegram.org/bot{TOKEN}/pinChatMessage",
-                              data={"chat_id": CHAT_ID, "message_id": crew["file_msg"],
-                                    "disable_notification": "true"}, timeout=30)
+            r = tg("pinChatMessage", data={"chat_id": CHAT_ID, "message_id": crew["file_msg"],
+                                           "disable_notification": "true"})
             if r.ok:
                 crew["pinned"] = crew["file_msg"]
             else:
@@ -1309,10 +1410,24 @@ def main():
             print(f"Не удалось закрепить справочник: {e}")
     crewings.save(crew)
 
+    # Статистика зарплат: копим за неделю, по понедельникам (после 9:00) присылаем итог прошлой недели
+    stats = features.load_stats()
+    features.collect(stats, day["jobs"], now)
+    last_week = features.week_of(now - timedelta(days=7))
+    if (now.weekday() == 0 and now.hour >= 9 and stats.get("last_sent") != last_week
+            and settings.get("weekly_stats", True) and stats["weeks"].get(last_week)):
+        try:
+            send_stats(stats, last_week)
+            stats["last_sent"] = last_week
+        except Exception as e:
+            print(f"Не удалось отправить статистику: {e}")
+    features.save_stats(stats)
+
     if LAST_SENT:
         day["last_msg_id"] = LAST_SENT
     save_day(day)
     save_seen(seen)
+    HEALTH_FILE.write_text(json.dumps(health, ensure_ascii=False, indent=0, sort_keys=True))
     print(f"Новых вакансий: {sent}")
 
 

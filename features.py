@@ -1,0 +1,248 @@
+"""Настройки владельца (фильтры) и недельная статистика зарплат.
+
+settings.json — настройки. Их меняют командами в чате бота (/exclude, /salary, /joining…),
+см. commands.py. stats.json — зарплаты по неделям (пишет сам бот, руками не править).
+"""
+
+import json
+import re
+import statistics
+from datetime import date, datetime, timedelta
+from pathlib import Path
+
+SETTINGS_FILE = Path("settings.json")
+STATS_FILE = Path("stats.json")
+
+DEFAULT_SETTINGS = {
+    "exclude": [],          # слова-исключения: вакансия с таким словом не показывается
+    "min_salary": 0,        # минимальная зарплата, $ в месяц (0 — фильтр выключен)
+    "joining_days": 0,      # посадка не позже чем через N дней (0 — фильтр выключен)
+    "weekly_stats": True,   # присылать статистику зарплат по понедельникам
+}
+
+
+def load_settings():
+    s = dict(DEFAULT_SETTINGS)
+    try:
+        s.update(json.loads(SETTINGS_FILE.read_text(encoding="utf-8")))
+    except Exception:
+        pass
+    return s
+
+
+def save_settings(s):
+    SETTINGS_FILE.write_text(json.dumps(s, ensure_ascii=False, indent=1), encoding="utf-8")
+
+
+# ---------- Зарплата ----------
+EUR_USD = 1.08     # примерный курс, для фильтра и статистики точность не важна
+GBP_USD = 1.27
+DAILY_RE = re.compile(r"/\s*d(?:ay)?\b|per\s*day|a\s*day|daily|day\s*rate|в\s*день|/\s*сут|/\s*день|p/?d\b", re.I)
+NUM_RE = re.compile(r"(\d[\d\s,.]*\d|\d)\s*(k\b)?")
+
+
+def _number(raw, k=False):
+    """'9 000' / '9,000' / '9.000' / '9.5' + k → 9000.0"""
+    raw = re.sub(r"\s+", "", raw)
+    if re.fullmatch(r"\d{1,3}([,.]\d{3})+", raw):          # разделители тысяч
+        raw = re.sub(r"[,.]", "", raw)
+    else:
+        raw = raw.replace(",", ".")
+        if raw.count(".") > 1:
+            raw = raw.replace(".", "")
+    try:
+        v = float(raw)
+    except ValueError:
+        return None
+    return v * 1000 if k and v < 100 else v
+
+
+def salary_usd_month(text):
+    """Зарплата в $ в месяц из строки вида «$9000», «8500-9500 USD», «€350/day», «9k».
+    Берём верхнюю границу диапазона. None — если разобрать не удалось (рубли, «по договорённости»…)."""
+    if not text:
+        return None
+    low = text.lower()
+    if re.search(r"руб|₽|rub|грн|uah|inr|₹", low):
+        return None
+    nums = [n for n in (_number(m.group(1), bool(m.group(2))) for m in NUM_RE.finditer(low)) if n]
+    nums = [n for n in nums if n >= 50]          # «28/28», «4 months» и т.п. сюда не попадут, но и не нужны
+    if not nums:
+        return None
+    v = max(nums[:2])
+    daily = bool(DAILY_RE.search(low)) or 50 <= v < 1000    # 350–900 без «в месяц» — это дневная ставка
+    if daily:
+        v *= 30
+    if "€" in low or "eur" in low:
+        v *= EUR_USD
+    elif "£" in low or "gbp" in low:
+        v *= GBP_USD
+    if not 1500 <= v <= 60000:                   # явно не месячная зарплата моряка — не доверяем
+        return None
+    return round(v)
+
+
+# ---------- Дата посадки ----------
+MONTHS = {"jan": 1, "feb": 2, "mar": 3, "apr": 4, "may": 5, "jun": 6, "jul": 7, "aug": 8, "sep": 9,
+          "oct": 10, "nov": 11, "dec": 12,
+          "янв": 1, "фев": 2, "мар": 3, "апр": 4, "мая": 5, "май": 5, "июн": 6, "июл": 7, "авг": 8,
+          "сен": 9, "окт": 10, "ноя": 11, "дек": 12}
+ASAP_RE = re.compile(r"asap|a\.s\.a\.p|immediate|urgent|\bnow\b|срочн|немедленн|сейчас", re.I)
+
+
+def joining_date(text, today=None):
+    """Дата посадки из строки «ASAP», «15.12», «15/12/2026», «mid January», «конец января».
+    None — если дату понять нельзя."""
+    if not text:
+        return None
+    today = today or date.today()
+    low = text.lower()
+    if ASAP_RE.search(low):
+        return today
+    m = re.search(r"\b(\d{1,2})[./-](\d{1,2})(?:[./-](\d{2,4}))?\b", low)
+    if m:
+        d, mo, y = int(m.group(1)), int(m.group(2)), m.group(3)
+        if mo > 12 and d <= 12:                  # «12/15» — американский порядок
+            d, mo = mo, d
+        year = (int(y) + 2000 if len(y) == 2 else int(y)) if y else today.year
+        try:
+            when = date(year, mo, d)
+            if not y and when < today - timedelta(days=60):
+                when = when.replace(year=year + 1)  # «10.01» в декабре — это январь следующего года
+            return when
+        except ValueError:
+            pass                                 # «15-20 декабря» — не дата, ищем месяц словом
+    for word, mo in MONTHS.items():
+        if re.search(rf"(?<![a-zа-я]){word}", low):
+            day = 1
+            if re.search(r"mid|middle|середи", low):
+                day = 15
+            elif re.search(r"end|late|конец|конце|кон\.", low):
+                day = 25
+            dm = re.search(r"\b(\d{1,2})(?:st|nd|rd|th)?\b", low)
+            if dm and 1 <= int(dm.group(1)) <= 31:
+                day = int(dm.group(1))
+            year = today.year
+            try:
+                when = date(year, mo, day)
+            except ValueError:
+                when = date(year, mo, 1)
+            if when < today - timedelta(days=60):
+                when = when.replace(year=year + 1)
+            return when
+    return None
+
+
+# ---------- Фильтр ----------
+def hidden_reason(job, settings, today=None):
+    """Почему вакансия скрыта настройками ('' — показываем). Вакансии, где зарплата или дата
+    не указаны, НЕ скрываются: лучше показать лишнее, чем пропустить нужное."""
+    info = job.get("info") or {}
+    text = " ".join([job.get("title", ""), job.get("url", ""), job.get("company", ""),
+                     info.get("vessel", ""), info.get("company", ""), info.get("rank", "")]).lower()
+    for w in settings.get("exclude") or []:
+        if w and w.lower() in text:
+            return "exclude"
+    if settings.get("min_salary"):
+        usd = salary_usd_month(info.get("salary"))
+        if usd is not None and usd < settings["min_salary"]:
+            return "salary"
+    if settings.get("joining_days"):
+        today = today or date.today()
+        when = joining_date(info.get("joining"), today)
+        if when and when > today + timedelta(days=settings["joining_days"]):
+            return "joining"
+    return ""
+
+
+def describe(settings):
+    """Текст «текущие настройки» для чата (HTML)."""
+    ex = settings.get("exclude") or []
+    lines = ["⚙️ <b>Настройки</b>",
+             "🚫 Слова-исключения: " + (", ".join(f"<code>{w}</code>" for w in ex) if ex else "нет"),
+             "💰 Мин. зарплата: " + (f"${settings['min_salary']:,}/мес".replace(",", " ")
+                                     if settings.get("min_salary") else "не задана"),
+             "📅 Посадка: " + (f"не позже чем через {settings['joining_days']} дн."
+                              if settings.get("joining_days") else "любая"),
+             "📊 Статистика по понедельникам: " + ("вкл" if settings.get("weekly_stats", True) else "выкл"),
+             "",
+             "Вакансии без зарплаты или без даты посадки фильтры не скрывают."]
+    return "\n".join(lines)
+
+
+# ---------- Статистика зарплат ----------
+STAT_RANKS = ["Chief Officer", "2nd Officer", "3rd Officer", "SDPO", "DPO", "JDPO", "DP Trainee", "AB"]
+
+
+def stat_rank(rank):
+    for r in STAT_RANKS:
+        if (rank or "").startswith(r):
+            return r
+    return ""
+
+
+def load_stats():
+    try:
+        return json.loads(STATS_FILE.read_text(encoding="utf-8"))
+    except Exception:
+        return {"weeks": {}, "last_sent": ""}
+
+
+def save_stats(stats):
+    STATS_FILE.write_text(json.dumps(stats, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+
+
+def week_of(dt):
+    return dt.strftime("%G-%V")
+
+
+def collect(stats, jobs, now):
+    """Запоминает вакансии дня в статистике недели: ссылка → должность, оффшор ли, зарплата."""
+    week = stats["weeks"].setdefault(week_of(now), {})
+    for j in jobs:
+        info = j.get("info") or {}
+        ranks = [r.strip() for r in (info.get("rank") or "").split("/") if r.strip()]
+        rank = stat_rank(ranks[0]) if len(ranks) == 1 else ""   # пост на несколько должностей — чья зарплата, непонятно
+        week[j["url"]] = [rank, 1 if j.get("offshore") else 0, salary_usd_month(info.get("salary")) if rank else None]
+    for w in sorted(stats["weeks"])[:-9]:          # храним последние 9 недель
+        del stats["weeks"][w]
+
+
+def _fmt(v):
+    return f"${v:,.0f}".replace(",", " ")
+
+
+def report(stats, week):
+    """Текст статистики за неделю (HTML)."""
+    data = stats["weeks"].get(week, {})
+    if not data:
+        return ""
+    y, w = week.split("-")
+    start = date.fromisocalendar(int(y), int(w), 1)
+    prev_key = week_of(datetime.combine(start - timedelta(days=7), datetime.min.time()))
+    prev = stats["weeks"].get(prev_key, {})
+    with_salary = [v for v in data.values() if v[2]]
+    lines = [f"📊 <b>Зарплаты за неделю {start:%d.%m}–{start + timedelta(days=6):%d.%m}</b>",
+             f"Вакансий: <b>{len(data)}</b>" + (f" (неделей раньше {len(prev)})" if prev else "")
+             + f", с указанной зарплатой: {len(with_salary)}", ""]
+    for off, title in ((1, "🛢 Оффшор"), (0, "🚢 Торговый флот")):
+        block = []
+        for rank in STAT_RANKS:
+            vals = [v[2] for v in data.values() if v[0] == rank and v[1] == off and v[2]]
+            if not vals:
+                continue
+            med = statistics.median(vals)
+            line = f"• {rank}: медиана <b>{_fmt(med)}</b>/мес"
+            if len(vals) > 1:
+                line += f" ({_fmt(min(vals))}–{_fmt(max(vals))})"
+            line += f", {len(vals)} шт."
+            pv = [v[2] for v in prev.values() if v[0] == rank and v[1] == off and v[2]]
+            if len(pv) >= 3 and len(vals) >= 3:
+                ch = (med - statistics.median(pv)) / statistics.median(pv) * 100
+                if abs(ch) >= 1:
+                    line += f" {'↑' if ch > 0 else '↓'}{abs(ch):.0f}%"
+            block.append(line)
+        if block:
+            lines += [f"<b>{title}</b>"] + block + [""]
+    lines.append("<i>Зарплата — верхняя граница, дневные ставки ×30, € и £ пересчитаны в $ примерно.</i>")
+    return "\n".join(lines)

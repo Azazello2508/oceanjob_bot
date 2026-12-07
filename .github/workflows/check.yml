@@ -37,24 +37,44 @@ jobs:
         run: |
           git config user.name "oceanjob-bot"
           git config user.email "oceanjob-bot@users.noreply.github.com"
-          start=$(date +%s); last=0
+          # сохранить данные в репозиторий (если GitHub не принял — коммит останется и уйдёт в следующий раз)
+          save_state() {
+            git add -A
+            git diff --cached --quiet || git commit -q -m "$1"
+            [ "$(git rev-list --count origin/main..HEAD)" = 0 ] && return 0     # нечего отправлять
+            for i in 1 2 3 4 5 6; do
+              if git pull -q --rebase origin main && git push -q; then return 0; fi
+              git rebase --abort 2>/dev/null; sleep 20
+            done
+            echo "Не удалось сохранить состояние, повторю в следующем цикле"
+          }
+          # сообщение владельцу, если бот падает (без подробностей — их смотреть в логе на GitHub)
+          alert() {
+            curl -s -o /dev/null --max-time 30 "https://api.telegram.org/bot${TELEGRAM_TOKEN}/sendMessage" \
+              --data-urlencode "chat_id=${TELEGRAM_CHAT_ID}" --data-urlencode "text=$1" || true
+          }
+          start=$(date +%s); last=0; fails=0
           while [ $(( $(date +%s) - start )) -lt 19500 ]; do      # ~5 ч 25 мин
             git pull -q --rebase origin main || { git rebase --abort 2>/dev/null; git fetch -q origin; git reset -q --hard origin/main; }
+            # команды из чата (/settings, /exclude, /salary…) — каждые 4 минуты
+            python commands.py || echo "Команды: ошибка"
+            save_state "Команды из чата"
             now=$(date +%s)
             # проверка раз в 45 минут или сразу, если появился файл force.txt («обнови сейчас»)
             if [ $(( now - last )) -ge 2700 ] || [ -f force.txt ]; then
               echo "=== Проверка $(date -u +%H:%M) UTC ==="
               pip install -q -r requirements.txt || true
-              python bot.py || echo "Проверка завершилась с ошибкой"
-              git add -A
-              git diff --cached --quiet || git commit -q -m "Обновить список вакансий"
-              ok=0
-              for i in 1 2 3 4 5 6; do
-                if git pull -q --rebase origin main && git push -q; then ok=1; break; fi
-                git rebase --abort 2>/dev/null; sleep 20
-              done
-              # если GitHub не принял сохранение — НЕ сбрасываем: коммит останется и уйдёт при следующей попытке
-              [ $ok = 1 ] || echo "Не удалось сохранить состояние, повторю в следующем цикле"
+              if python bot.py; then
+                fails=0
+              else
+                echo "Проверка завершилась с ошибкой"
+                fails=$((fails + 1))
+                rm -f force.txt     # чтобы не перезапускать сломанную проверку каждые 4 минуты
+                if [ $fails = 2 ]; then
+                  alert "⚠️ Бот вакансий дважды подряд завершился с ошибкой. Список может не обновляться. Напишите Claude: «бот упал»."
+                fi
+              fi
+              save_state "Обновить список вакансий"
               last=$(date +%s)
             fi
             sleep 240

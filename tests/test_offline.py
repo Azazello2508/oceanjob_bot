@@ -1,0 +1,71 @@
+"""Офлайн-проверка бота: без интернета и без отправки в Telegram.
+Запуск: python tests/test_offline.py  (из корня репозитория). Падает с ошибкой, если что-то сломано."""
+
+import json
+import os
+import sys
+from datetime import date, datetime, timezone
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+os.chdir(ROOT)
+os.environ.setdefault("TELEGRAM_TOKEN", "test")
+os.environ.setdefault("TELEGRAM_CHAT_ID", "1")
+
+import bot        # noqa: E402
+import commands   # noqa: E402
+import features   # noqa: E402
+
+T = date(2026, 12, 7)
+
+# --- зарплата ---
+for text, want in [("$9000", 9000), ("8500-9500 USD", 9500), ("€350/day", 11340), ("9k", 9000),
+                   ("9 000 $", 9000), ("USD 12,000", 12000), ("5000 руб", None), ("by agreement", None),
+                   ("$ 11.000", 11000), ("28/28", None)]:
+    got = features.salary_usd_month(text)
+    assert got == want, f"зарплата {text!r}: {got} вместо {want}"
+
+# --- дата посадки ---
+for text, want in [("ASAP", T), ("15.12", date(2026, 12, 15)), ("10.01", date(2027, 1, 10)),
+                   ("mid January", date(2027, 1, 15)), ("конец января", date(2027, 1, 25)),
+                   ("known later", None), ("prompt", None)]:
+    got = features.joining_date(text, T)
+    assert got == want, f"посадка {text!r}: {got} вместо {want}"
+
+# --- фильтры ---
+job = {"title": "Chief Officer — Cruise vessel", "url": "x", "info": {"salary": "$7000", "joining": "15.03"}}
+assert features.hidden_reason(job, {"exclude": ["cruise"]}, T) == "exclude"
+assert features.hidden_reason(job, {"min_salary": 9000}, T) == "salary"
+assert features.hidden_reason(job, {"min_salary": 6000}, T) == ""
+assert features.hidden_reason(job, {"joining_days": 30}, T) == "joining"
+assert features.hidden_reason({"title": "2nd Officer", "url": "y"}, {"min_salary": 9000, "joining_days": 5}, T) == "", \
+    "вакансии без зарплаты и даты не должны скрываться"
+
+# --- команды ---
+s = dict(features.DEFAULT_SETTINGS, exclude=[])
+assert commands.handle("/exclude", "Cruise, yacht", s)[1] and s["exclude"] == ["cruise", "yacht"]
+assert commands.handle("/include", "cruise", s)[1] and s["exclude"] == ["yacht"]
+assert commands.handle("/salary", "9k", s)[1] and s["min_salary"] == 9000
+assert commands.handle("/salary", "off", s)[1] and s["min_salary"] == 0
+assert not commands.handle("/salary", "много", s)[1]
+assert commands.handle("/joining", "30", s)[1] and s["joining_days"] == 30
+assert "Не знаю" in commands.handle("/xyz", "", s)[0]
+
+# --- список: собирается из настоящего day.json, каждое сообщение в лимитах Telegram ---
+day = json.loads(Path("day.json").read_text()) if Path("day.json").exists() else {"date": "2026-12-07", "jobs": []}
+if not day["jobs"]:
+    day["jobs"] = [{"title": "Chief Officer PSV DP2 salary $9000 joining ASAP", "url": "https://e.x/1",
+                    "source": "test", "new": True, "time": datetime.now(timezone.utc).isoformat()}]
+parts = bot.render(day)
+visible = lambda t: len(bot.html.unescape(bot.re.sub(r"<[^>]+>", "", t)).encode("utf-16-le")) // 2
+for p in parts:
+    assert visible(p) <= 4096, f"сообщение длиннее лимита Telegram: {visible(p)}"
+print(f"Список: {len(day['jobs'])} вакансий → {len(parts)} сообщений")
+
+# --- статистика ---
+stats = {"weeks": {}, "last_sent": ""}
+features.collect(stats, day["jobs"], datetime(2026, 12, 7))
+features.report(stats, "2026-50")
+
+print("Все проверки пройдены ✅")
