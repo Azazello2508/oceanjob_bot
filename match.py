@@ -68,6 +68,45 @@ def _fernet():
     return Fernet(key)
 
 
+# «Почтовый ящик с замком»: бот публикует открытый ключ (profile_pubkey.txt). Анкету можно зашифровать
+# этим ключом где угодно и положить в репозиторий как profile_import.json — открыть её может только бот.
+PUBKEY_FILE = Path("profile_pubkey.txt")
+IMPORT_FILE = Path("profile_import.json")
+
+
+def _x25519():
+    from cryptography.hazmat.primitives.asymmetric.x25519 import X25519PrivateKey
+    seed = hashlib.sha256(("oceanjob-x25519:" + os.environ.get("TELEGRAM_TOKEN", "")).encode()).digest()
+    return X25519PrivateKey.from_private_bytes(seed)
+
+
+def public_key():
+    from cryptography.hazmat.primitives import serialization
+    raw = _x25519().public_key().public_bytes(serialization.Encoding.Raw, serialization.PublicFormat.Raw)
+    return base64.b64encode(raw).decode()
+
+
+def seal(data, pub_b64):
+    """Шифрует данные открытым ключом бота (используется вне бота)."""
+    from cryptography.fernet import Fernet
+    from cryptography.hazmat.primitives import serialization
+    from cryptography.hazmat.primitives.asymmetric.x25519 import X25519PrivateKey, X25519PublicKey
+    eph = X25519PrivateKey.generate()
+    epk = eph.public_key().public_bytes(serialization.Encoding.Raw, serialization.PublicFormat.Raw)
+    shared = eph.exchange(X25519PublicKey.from_public_bytes(base64.b64decode(pub_b64)))
+    key = base64.urlsafe_b64encode(hashlib.sha256(shared + epk).digest())
+    return {"epk": base64.b64encode(epk).decode(), "data": Fernet(key).encrypt(data.encode()).decode()}
+
+
+def unseal(box):
+    from cryptography.fernet import Fernet
+    from cryptography.hazmat.primitives.asymmetric.x25519 import X25519PublicKey
+    epk = base64.b64decode(box["epk"])
+    shared = _x25519().exchange(X25519PublicKey.from_public_bytes(epk))
+    key = base64.urlsafe_b64encode(hashlib.sha256(shared + epk).digest())
+    return Fernet(key).decrypt(box["data"].encode()).decode()
+
+
 def load_profile():
     p = dict(DEFAULT_PROFILE)
     if PROFILE_FILE.exists():

@@ -106,6 +106,7 @@ assert ev2["blocked"] and ev2["score"] < ev["score"], ev2
 scam = dict(good, flags=["просят деньги"], company="")
 assert match.evaluate(scam, P, mkt, T)["flag"]
 assert commands.handle("/profile", "", s)[0].startswith("📝")
+assert json.loads(match.unseal(match.seal(json.dumps({"ranks": ["AB"]}), match.public_key())))["ranks"] == ["AB"]
 
 # --- статистика ---
 stats = {"weeks": {}, "last_sent": ""}

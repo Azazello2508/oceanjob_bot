@@ -157,7 +157,30 @@ def profile_keyboard():
             "resize_keyboard": True, "one_time_keyboard": True}
 
 
+def mailbox():
+    """Публикует открытый ключ и забирает зашифрованную анкету, если её положили в репозиторий."""
+    pub = match.public_key()
+    if not match.PUBKEY_FILE.exists() or match.PUBKEY_FILE.read_text().strip() != pub:
+        match.PUBKEY_FILE.write_text(pub + "\n")
+    if not match.IMPORT_FILE.exists():
+        return
+    try:
+        raw = json.loads(match.unseal(json.loads(match.IMPORT_FILE.read_text())))
+        p = match.clean_profile(raw)
+        match.save_profile(p)
+        Path("force.txt").write_text("1")
+        bot.send("✅ Анкета сохранена (зашифрована).\n\n" + match.describe(p)
+                 + "\nСписок с оценками «подходит мне» обновится через несколько минут.", html_mode=True)
+    except Exception as e:
+        print(f"Анкета из репозитория не открылась: {e}")
+    match.IMPORT_FILE.unlink()
+
+
 def main():
+    try:
+        mailbox()
+    except Exception as e:
+        print(f"Почтовый ящик анкеты: {e}")
     state = load_state()
     if state.get("menu") != MENU_VERSION:        # меню команд (кнопка «/» в Telegram)
         r = bot.tg("setMyCommands", tries=2,
