@@ -14,10 +14,11 @@ Telegram-бот, который собирает морские вакансии
 - `docs/app.html` — страница-приложение (Telegram Mini App) со всеми вакансиями: фильтры, поиск, сортировка по зарплате, «отложить/откликнулся» (хранится в localStorage телефона), вкладки «Зарплаты» и «Фильтры». Данные — `docs/jobs.json`, пишет `export_app()` при каждом обновлении списка (руками не править).
 - `docs/mail.html` — страница на GitHub Pages, открывает Gmail (iPhone) с готовым письмом (ссылки mailto: в Telegram не кликаются).
 - `features.py` — фильтры владельца (слова-исключения, мин. зарплата, срок посадки) и недельная статистика зарплат.
+- `match.py` — подбор под владельца: анкета (зашифрована в `profile.enc` ключом из TELEGRAM_TOKEN — репозиторий открытый!), `requirements()` (гражданство, визы US/Schengen, уровень DP, опыт, возраст из полного текста), `red_flags()` (деньги за трудоустройство, gmail у «крупной компании»), `market()` (медианы из stats.json), `evaluate()` → оценка 0–100 и причины ✅⚠️❌🚩👀. Базовая оценка 40; высокая — только при зарплате выше рынка / начальном DP / компании из списка.
 - `commands.py` — команды в чате (/settings, /exclude, /include, /salary, /joining, /stats, /refresh, /crewings, /help); запускается вахтой каждые 4 минуты, читает `getUpdates` только из чата `TELEGRAM_CHAT_ID`.
 - `tests/test_offline.py` — офлайн-тест (без сети и Telegram); `.github/workflows/tests.yml` гоняет его при каждом изменении `.py`. Перед пушем в main: `python tests/test_offline.py`.
 - `.github/workflows/check.yml` — запуск «вахтами».
-- **Данные пишет сам бот — руками не править** (будут конфликты при rebase): `seen.json`, `day.json`, `crewings.json`, `linkedin_checked.json`, `health.json`, `stats.json`, `commands.json`, `settings.json` (меняется командами из чата).
+- **Данные пишет сам бот — руками не править** (будут конфликты при rebase): `seen.json`, `day.json`, `crewings.json`, `linkedin_checked.json`, `health.json`, `stats.json`, `commands.json`, `history.json` (дата первого появления вакансии — «вечные» вакансии), `docs/jobs.json`, `profile.enc` (анкета, зашифрована), `settings.json` (меняется командами из чата).
 
 ## Файлы-команды
 - Положить в main `force.txt` → бот обновит список в течение ~5 минут.
@@ -49,6 +50,12 @@ GitHub часто пропускает запуски по расписанию,
 - Не читаются ботом (JS, 403, SSL и т.п.): Atlas Professionals, Solstad, DOF, Boskalis, Esvagt, DEME, Subsea7, Tidewater, Olympic, Østensjø, Bibby, Select Offshore, Allseas, Maersk Supply, Edda Wind, Jooble, Energy Jobline, NES Fircroft, maritime-zone, orca-crew, maritime-connector, allmarinejobs, oilandgasjobsearch, viking, seajob.net.
 - Подключены 08.12.2026: Atlas NextWave (4 страницы offshore-marine), Spinnaker (spinnaker-global.com, в основном береговые — берём только морские должности).
 - Проверены зондом 08.12.2026 и не подходят: Vroon (битый SSL-сертификат), Halcyon (домен продаётся), Island Offshore (нет списка вакансий, только формы анкеты), Airswift (только инженеры). Havila Shipping — havilashipping.no/career/vacancies сейчас пустая, перепроверить позже.
+
+## Подбор (сделано 08.12.2026)
+- Анкета: `/profile` (шаблон текстом или кнопка «📝 Анкета» — reply-keyboard web_app, форма `docs/app.html#profile=<base64>` → `sendData` → `web_app_data` в commands.py). `/watch`, `/unwatch` — компании.
+- Проверка каждые 15 минут; LinkedIn и справочник крюингов — раз в ~40 минут (`full_run`). Список в чате — не чаще LIST_EVERY (45 мин) и **без звука**; со звуком — только 🔔 оповещения (оценка ≥ 85 или компания из списка, не больше 5 за проверку, хранятся в чате до конца дня — `day["alert_ids"]`).
+- У новых вакансий в day.json есть `full` (400 знаков текста), `req`, `flags`, `first_seen`; оценка (`ev`) пересчитывается при каждом показе и в day.json не пишется.
+- Отклики (✅) и «отложить» (⭐) хранятся в localStorage телефона; через 5 дней вкладка «Отклики» предлагает повторное письмо (mail.html с параметрами su/body).
 
 ## Фильтры и статистика (сделано 08.12.2026)
 - Фильтры применяются в `render()`: скрытые вакансии остаются в `day.json`, в шапке «🙈 Скрыто фильтрами: N». Вакансии без зарплаты/даты посадки не скрываются.

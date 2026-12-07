@@ -13,10 +13,13 @@ from pathlib import Path
 
 import bot
 import features
+import match
 
 STATE_FILE = Path("commands.json")
-MENU_VERSION = 1
+MENU_VERSION = 2
 MENU = [
+    ("profile", "Моя анкета — по ней бот оценивает вакансии"),
+    ("watch", "Следить за компанией: /watch Bourbon"),
     ("settings", "Текущие настройки и фильтры"),
     ("exclude", "Скрывать вакансии со словом: /exclude cruise, yacht"),
     ("include", "Убрать слово-исключение: /include cruise"),
@@ -29,6 +32,8 @@ MENU = [
 ]
 
 HELP = """🤖 <b>Команды</b>
+/profile — твоя анкета: по ней бот ставит каждой вакансии оценку «подходит мне» 0–100 и присылает лучшие сразу 🔔
+/watch <i>компания</i> — сразу сообщать о вакансиях этой компании (<code>/unwatch</code> — перестать)
 /settings — текущие настройки
 /exclude <i>слово</i> — скрывать вакансии с этим словом (можно несколько через запятую: <code>/exclude cruise, yacht, tanker</code>)
 /include <i>слово</i> — убрать слово из исключений (<code>/include all</code> — убрать все)
@@ -64,6 +69,32 @@ def handle(cmd, arg, settings):
     """Выполняет команду. Возвращает (ответ, изменились_ли_настройки)."""
     if cmd in ("/start", "/help"):
         return HELP, False
+    if cmd in ("/profile", "/anketa", "/анкета"):
+        if not arg.strip():
+            p = match.load_profile()
+            return (match.describe(p) + "\n\n<b>Как заполнить:</b> скопируйте шаблон, впишите свои ответы и отправьте боту "
+                    "одним сообщением (лишние пункты можно удалить):\n<pre>" + html.escape(match.TEMPLATE) + "</pre>"
+                    "\nИли нажмите кнопку «📝 Анкета» под полем ввода — откроется форма."), False
+        raw = match.parse_template(arg)
+        if not raw:
+            return "Не понял анкету. Пришлите её по шаблону: /profile", False
+        old = match.load_profile()
+        if old.get("filled"):
+            raw = {**{k: v for k, v in old.items()}, **raw}
+        p = match.clean_profile(raw)
+        match.save_profile(p)
+        return "✅ Анкета сохранена (зашифрована).\n\n" + match.describe(p), True
+    if cmd in ("/watch", "/unwatch"):
+        p = match.load_profile()
+        words = [w.strip().lower() for w in re.split(r"[,;\n]", arg) if w.strip()]
+        if not words:
+            return "👀 Слежу за: " + (", ".join(p["watch"]) or "ни за кем") + "\nДобавить: <code>/watch Bourbon</code>", False
+        if cmd == "/watch":
+            p["watch"] += [w for w in words if w not in p["watch"]]
+        else:
+            p["watch"] = [w for w in p["watch"] if w not in words]
+        match.save_profile(p)
+        return "👀 Слежу за: " + (", ".join(p["watch"]) or "ни за кем"), True
     if cmd == "/settings":
         return features.describe(settings), False
     if cmd == "/exclude":
@@ -116,6 +147,16 @@ def handle(cmd, arg, settings):
     return "Не знаю такой команды. Список команд: /help", False
 
 
+def profile_keyboard():
+    """Кнопка «📝 Анкета» под полем ввода: открывает форму, форма возвращает ответы боту (sendData).
+    Текущая анкета передаётся в адресе после «#» — эта часть адреса на сервер не уходит."""
+    import base64
+    p = match.load_profile()
+    blob = base64.urlsafe_b64encode(json.dumps(p, ensure_ascii=False).encode()).decode()
+    return {"keyboard": [[{"text": "📝 Анкета", "web_app": {"url": bot.APP_URL + "#profile=" + blob}}]],
+            "resize_keyboard": True, "one_time_keyboard": True}
+
+
 def main():
     state = load_state()
     if state.get("menu") != MENU_VERSION:        # меню команд (кнопка «/» в Telegram)
@@ -135,10 +176,19 @@ def main():
         msg = u.get("message") or {}
         if str(msg.get("chat", {}).get("id")) != str(bot.CHAT_ID):
             continue                              # чужие чаты не слушаем
+        if msg.get("web_app_data"):               # анкета из формы (кнопка «📝 Анкета»)
+            try:
+                p = match.clean_profile(json.loads(msg["web_app_data"]["data"]))
+                match.save_profile(p)
+                answer, changed_any = "✅ Анкета сохранена (зашифрована).\n\n" + match.describe(p), True
+            except Exception as e:
+                answer = f"Не получилось сохранить анкету: {html.escape(str(e))}"
+            bot.send(answer + "\nСписок обновится через несколько минут.", html_mode=True)
+            continue
         text = (msg.get("text") or "").strip()
         if not text.startswith("/"):
             continue
-        cmd, _, arg = text.partition(" ")
+        cmd, arg = (re.split(r"\s", text, maxsplit=1) + [""])[:2]
         cmd = cmd.split("@")[0].lower()
         print(f"Команда: {cmd}")
         try:
@@ -149,7 +199,10 @@ def main():
             changed_any = True
             answer += "\nСписок обновится через несколько минут."
         try:
-            bot.send(answer, html_mode=True)
+            if cmd in ("/profile", "/anketa", "/анкета"):   # кнопка формы анкеты под полем ввода
+                bot.send(answer, html_mode=True, markup=profile_keyboard())
+            else:
+                bot.send(answer, html_mode=True)
         except Exception as e:
             print(f"Команды: не отправил ответ: {e}")
     if changed_any or settings != features.load_settings():

@@ -76,6 +76,22 @@
   .up { color: var(--money); } .down { color: var(--uk); }
   code { background: var(--bg); padding: 2px 6px; border-radius: 6px; font-size: 14px; }
   .hint { color: var(--muted); font-size: 14px; margin: 6px 0 0; }
+  .score { margin-left: auto; flex: none; text-align: center; min-width: 46px; }
+  .score b { display: block; font-size: 19px; line-height: 1; }
+  .score small { font-size: 10.5px; color: var(--muted); }
+  .s-hi b { color: var(--money); } .s-mid b { color: var(--accent); } .s-lo b { color: var(--muted); }
+  .why { margin-top: 10px; font-size: 13.5px; line-height: 1.45; }
+  .why div { padding: 1px 0; }
+  .blocked { opacity: .6; }
+  .form label { display: block; font-weight: 600; margin: 14px 0 6px; }
+  .form input[type=text], .form input[type=number] { width: 100%; border: 1px solid var(--line); background: var(--bg);
+    color: var(--text); border-radius: 10px; padding: 10px; font-size: 16px; }
+  .opts { display: flex; flex-wrap: wrap; gap: 6px; }
+  .opt { border: 1px solid var(--line); background: var(--bg); color: var(--text); border-radius: 999px; padding: 7px 12px; font-size: 14px; }
+  .opt.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .opt.no { background: var(--uk); border-color: var(--uk); color: #fff; }
+  .save { width: 100%; margin-top: 18px; padding: 14px; font-size: 16px; }
+  .remind { color: var(--new); font-weight: 600; font-size: 14px; margin-top: 8px; }
   .empty { text-align: center; color: var(--muted); padding: 40px 0; }
 </style>
 </head>
@@ -83,11 +99,11 @@
 <header>
   <h1 id="h1">⚓ Вакансии</h1>
   <div class="sub" id="sub">загружаю…</div>
-  <div class="tabs"><button class="tab" data-tab="jobs">Вакансии</button><button class="tab" data-tab="stats">📊 Зарплаты</button><button class="tab" data-tab="settings">⚙️ Фильтры</button></div>
+  <div class="tabs"><button class="tab" data-tab="jobs">Вакансии</button><button class="tab" data-tab="stats">📊 Зарплаты</button><button class="tab" data-tab="applied">✅ Отклики</button><button class="tab" data-tab="settings">⚙️ Ещё</button></div>
   <div id="jobsbar">
   <div class="search">
     <input id="q" placeholder="Поиск: PSV, Bourbon, DP2…">
-    <select id="sort"><option value="new">Сначала новые</option><option value="pay">Больше зарплата</option></select>
+    <select id="sort"><option value="fit">Подходит мне</option><option value="new">Сначала новые</option><option value="pay">Больше зарплата</option></select>
   </div>
   <div class="chips" id="chips"></div>
   </div>
@@ -98,11 +114,15 @@ const tg = window.Telegram && Telegram.WebApp;
 if (tg) { tg.ready(); tg.expand(); }
 let DATA = {jobs: []}, JOBS = [];
 const store = k => new Set(JSON.parse(localStorage.getItem(k) || "[]"));
-const saved = store("saved"), applied = store("applied");
-const keep = () => { localStorage.setItem("saved", JSON.stringify([...saved])); localStorage.setItem("applied", JSON.stringify([...applied])); };
+const saved = store("saved");
+// отклики: ссылка → {дата, должность, судно, компания, почта} — хранятся на телефоне
+const APPLIED = JSON.parse(localStorage.getItem("applied2") || "{}");
+const applied = { has: u => u in APPLIED };
+const keep = () => { localStorage.setItem("saved", JSON.stringify([...saved])); localStorage.setItem("applied2", JSON.stringify(APPLIED)); };
 const FILTERS = [
   ["all", "Все", () => true],
-  ["top", "⭐ Главное", j => j.score >= 2],
+  ["top", "⭐ Лучшее для меня", j => j.score >= 70 && !j.blocked && !j.flag],
+  ["watch", "👀 Мои компании", j => j.watch],
   ["dp", "🎓 JDPO / DP", j => j.dp],
   ["uk", "🇬🇧 UK permit", j => j.uk],
   ["off", "🛢 Оффшор", j => j.off],
@@ -110,11 +130,11 @@ const FILTERS = [
   ["2o", "2nd Officer", j => j.rank.includes("2nd Officer")],
   ["pay", "💰 С зарплатой", j => j.usd],
   ["saved", "⭐ Отложенные", j => saved.has(j.url)],
-  ["applied", "✅ Откликнулся", j => applied.has(j.url)],
+  ["bad", "❌ Не подходят", j => j.blocked || j.flag],
 ];
 const VESSEL_ICON = [["PSV","🚢"],["AHTS","⚓"],["AHT","⚓"],["DSV","🤿"],["Jack-up","🏗"],["Tug","⛴"],["LNG","🔥"],
   ["LPG","🔥"],["anker","🛢"],["Bulk","🪨"],["Container","📦"],["Cruise","🛳"],["Passenger","🛳"],["Dredger","🏗"]];
-let active = "all", tab = (location.hash || "#jobs").slice(1);
+let active = "all", tab = (location.hash || "#jobs").slice(1).split("=")[0];
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const icon = j => (VESSEL_ICON.find(([k]) => (j.vessel || "").includes(k)) || [0, j.off ? "🛢" : "🚢"])[1];
 const hhmm = iso => new Date(iso).toLocaleTimeString("ru-RU", {hour: "2-digit", minute: "2-digit", timeZone: "Asia/Tbilisi"});
@@ -134,10 +154,14 @@ function card(j) {
     j.contract && `<div class="fact"><small>Контракт</small><span>${esc(j.contract)}</span></div>`,
     j.place && `<div class="fact"><small>Где</small><span>${esc(j.place)}</span></div>`].filter(Boolean).join("");
   const sub = j.vessel || (!j.salary ? j.text.slice(0, 80) : "тип судна не указан");
-  return `<div class="card ${applied.has(j.url) ? "done" : ""}">
+  const sc = j.flag ? "🚩" : j.blocked ? "❌" : j.score;
+  const scls = j.blocked || j.flag ? "s-lo" : j.score >= 70 ? "s-hi" : j.score >= 50 ? "s-mid" : "s-lo";
+  const why = (j.why || []).slice(0, 5).map(w => `<div>${esc(w)}</div>`).join("");
+  return `<div class="card ${applied.has(j.url) ? "done" : ""} ${j.blocked || j.flag ? "blocked" : ""}">
     <div class="top"><div class="icon ${j.off ? "off" : ""}">${icon(j)}</div>
-      <div><div class="title">${esc(j.rank)}</div><div class="vessel">${esc(sub)}</div></div>
-      <div class="time">${hhmm(j.time)}</div></div>
+      <div><div class="title">${esc(j.rank)}</div><div class="vessel">${esc(sub)} · ${hhmm(j.time)}</div></div>
+      <div class="score ${scls}"><b>${sc}</b><small>подходит</small></div></div>
+    ${why ? `<div class="why">${why}</div>` : ""}
     ${tags ? `<div class="tags">${tags}</div>` : ""}
     ${facts ? `<div class="facts">${facts}</div>` : ""}
     ${j.uk && j.uk.length > 3 ? `<div class="ukq">🇬🇧 ${esc(j.uk)}</div>` : ""}
@@ -153,7 +177,10 @@ function drawJobs() {
   const q = document.getElementById("q").value.trim().toLowerCase();
   const f = FILTERS.find(x => x[0] === active)[2];
   let list = JOBS.filter(f).filter(j => !q || JSON.stringify(j).toLowerCase().includes(q));
-  if (document.getElementById("sort").value === "pay") list = [...list].sort((a, b) => (b.usd || 0) - (a.usd || 0));
+  const how = document.getElementById("sort").value;
+  const rank = j => (j.blocked || j.flag) ? -1 : j.score;
+  if (how === "pay") list = [...list].sort((a, b) => (b.usd || 0) - (a.usd || 0));
+  else if (how === "fit") list = [...list].sort((a, b) => rank(b) - rank(a) || (b.new - a.new));
   else list = [...list].sort((a, b) => (b.new - a.new) || b.time.localeCompare(a.time));
   document.getElementById("chips").innerHTML = FILTERS.map(([k, name, fn]) => {
     const n = JOBS.filter(fn).length;
@@ -187,7 +214,9 @@ function drawSettings() {
     <div class="srow"><div>💰 Мин. зарплата</div><div>${s.min_salary ? money(s.min_salary) + "/мес" : "нет"}</div></div>
     <div class="srow"><div>📅 Посадка</div><div>${s.joining_days ? "до " + s.joining_days + " дн." : "любая"}</div></div>
     <div class="srow"><div>🙈 Скрыто сегодня</div><div>${DATA.hidden || 0}</div></div></div>
-    <div class="panel"><h2>Как изменить</h2>Напишите боту в чат одну из команд:
+    <div class="panel"><h2>📝 Анкета</h2>Отправь боту <code>/profile</code> — под полем ввода появится кнопка «📝 Анкета» с формой.
+    По анкете бот ставит каждой вакансии оценку «подходит мне» и сразу присылает лучшие 🔔.</div>
+    <div class="panel"><h2>Фильтры</h2>Напишите боту в чат одну из команд:
     <div class="srow"><code>/exclude cruise, yacht</code><small>скрывать слова</small></div>
     <div class="srow"><code>/include cruise</code><small>вернуть слово</small></div>
     <div class="srow"><code>/salary 9000</code><small>от $9000/мес</small></div>
@@ -196,10 +225,79 @@ function drawSettings() {
     <p class="hint">Бот применит настройку в течение ~5 минут. Вакансии без зарплаты или без даты посадки не скрываются.</p></div>`;
 }
 
+function followUp(a) {
+  if (!a.mail) return "";
+  const u = new URL(a.mail);
+  u.searchParams.set("su", "Follow-up: application for " + (a.rank || "Officer") + (a.vessel ? " – " + a.vessel : ""));
+  u.searchParams.set("body", "Good day!\n\nOn " + a.d.split("-").reverse().join(".") + " I applied for the " + (a.rank || "Officer") +
+    " position" + (a.vessel ? " on " + a.vessel : "") + ". I would like to confirm that I am still very interested and available.\n\n" +
+    "Please let me know if you need any additional documents.\n\nBest regards,");
+  return u.toString();
+}
+
+function drawApplied() {
+  const items = Object.entries(APPLIED).sort((a, b) => b[1].d.localeCompare(a[1].d));
+  if (!items.length) { document.getElementById("list").innerHTML = '<div class="empty">Здесь будут вакансии, на которые ты откликнулся.<br>Нажми ✅ на карточке вакансии.</div>'; return; }
+  const today = new Date();
+  document.getElementById("list").innerHTML = items.map(([url, a]) => {
+    const days = Math.floor((today - new Date(a.d)) / 864e5);
+    const fu = followUp(a);
+    return `<div class="card"><div class="title">${esc(a.rank || "Вакансия")}</div>
+      <div class="vessel">${esc([a.vessel, a.company].filter(Boolean).join(" · "))}</div>
+      <div class="from">Откликнулся ${a.d.split("-").reverse().join(".")} · ${days} дн. назад</div>
+      ${days >= 5 ? '<div class="remind">⏰ Пора напомнить о себе — напиши повторно</div>' : ""}
+      <div class="actions"><button class="btn" data-open="${esc(url)}">Вакансия</button>
+        ${fu ? `<button class="btn main" data-open="${esc(fu)}">📧 Написать повторно</button>` : ""}
+        <button class="btn icon-only" data-applied="${esc(url)}" title="Убрать">🗑</button></div></div>`;
+  }).join("") + '<p class="hint">Отклики хранятся на этом телефоне. Через 5 дней после отклика появится напоминание и готовое повторное письмо.</p>';
+}
+
+const RANKS = ["Chief Officer", "2nd Officer", "3rd Officer", "SDPO", "DPO", "JDPO", "DP Trainee", "AB"];
+const DPS = [["", "Нет"], ["induction", "Induction"], ["simulator", "Simulator"], ["limited", "Limited"], ["unlimited", "Unlimited"]];
+const VESSELS = ["PSV / OSV", "AHTS", "MPSV / DSV / Subsea", "SOV / CSOV / ветер", "Jack-up / Rig", "Буксиры", "Земснаряды",
+  "Танкеры", "Газовозы", "Балкеры", "Контейнеровозы", "Генгруз / MPP", "Ro-Ro / PCTC", "Круиз / пассажирские"];
+const DOCS = [["UK", "🇬🇧 UK permit"], ["EU", "🇪🇺 EU паспорт"], ["Schengen", "Шенген"], ["US", "🇺🇸 US C1/D"]];
+let PROF = null;
+
+function drawProfile() {
+  if (!PROF) {
+    try { PROF = JSON.parse(decodeURIComponent(escape(atob(location.hash.split("profile=")[1].replace(/-/g, "+").replace(/_/g, "/"))))); }
+    catch (e) { PROF = {ranks: [], dp_cert: "", like: [], avoid: [], docs: [], watch: [], avoid_words: []}; }
+  }
+  const P = PROF;
+  const multi = (key, opts) => opts.map(o => { const [v, n] = Array.isArray(o) ? o : [o, o];
+    return `<button class="opt ${P[key].includes(v) ? "on" : ""}" data-m="${key}" data-v="${esc(v)}">${esc(n)}</button>`; }).join("");
+  const vs = VESSELS.map(v => `<button class="opt ${P.like.includes(v) ? "on" : P.avoid.includes(v) ? "no" : ""}" data-ves="${esc(v)}">${P.avoid.includes(v) ? "✕ " : ""}${esc(v)}</button>`).join("");
+  document.getElementById("list").innerHTML = `<div class="panel form"><h2>📝 Анкета</h2>
+    <p class="hint">По ней бот ставит каждой вакансии оценку «подходит мне» и сразу присылает лучшие 🔔. Хранится зашифрованной.</p>
+    <label>Какие должности ищешь</label><div class="opts">${multi("ranks", RANKS)}</div>
+    <label>DP-сертификат</label><div class="opts">${DPS.map(([v, n]) => `<button class="opt ${P.dp_cert === v ? "on" : ""}" data-dp="${v}">${n}</button>`).join("")}</div>
+    <label>Суда (1 касание — хочу, 2 — не хочу ✕)</label><div class="opts">${vs}</div>
+    <label>Минимальная зарплата, $ в месяц</label><input type="number" id="f_min" value="${P.min_salary || ""}" placeholder="например 7000">
+    <label>Гражданство</label><input type="text" id="f_cit" value="${esc(P.citizenship || "")}" placeholder="например Georgia">
+    <label>Документы</label><div class="opts">${multi("docs", DOCS)}</div>
+    <label>Опыт в нынешней должности, лет</label><input type="number" id="f_years" value="${P.years || ""}">
+    <label>Возраст</label><input type="number" id="f_age" value="${P.age || ""}">
+    <label>Следить за компаниями (через запятую)</label><input type="text" id="f_watch" value="${esc((P.watch || []).join(", "))}" placeholder="Bourbon, Tidewater">
+    <label>Не нравится: компании, регионы (через запятую)</label><input type="text" id="f_avoid" value="${esc((P.avoid_words || []).join(", "))}">
+    <button class="btn main save" id="f_save">Сохранить анкету</button>
+    ${tg && tg.sendData && tg.initData !== undefined ? "" : '<p class="hint">Сохранить можно, только если форма открыта кнопкой «📝 Анкета» в чате бота (команда /profile).</p>'}
+  </div>`;
+}
+
+function readForm() {
+  const v = id => document.getElementById(id).value;
+  const list = id => v(id).split(",").map(x => x.trim()).filter(Boolean);
+  return Object.assign({}, PROF, {min_salary: +v("f_min") || 0, citizenship: v("f_cit").trim(), years: +v("f_years") || 0,
+    age: +v("f_age") || 0, watch: list("f_watch"), avoid_words: list("f_avoid")});
+}
+
 function draw() {
   document.querySelectorAll(".tab").forEach(b => b.classList.toggle("on", b.dataset.tab === tab));
   document.getElementById("jobsbar").style.display = tab === "jobs" ? "" : "none";
-  (tab === "stats" ? drawStats : tab === "settings" ? drawSettings : drawJobs)();
+  document.querySelector(".tabs").style.display = tab === "profile" ? "none" : "";
+  const view = {stats: drawStats, settings: drawSettings, applied: drawApplied, profile: drawProfile}[tab] || drawJobs;
+  view();
 }
 
 document.addEventListener("click", e => {
@@ -209,7 +307,27 @@ document.addEventListener("click", e => {
   const s = e.target.closest("[data-save]");
   if (s) { const u = s.dataset.save; saved.has(u) ? saved.delete(u) : saved.add(u); keep(); draw(); }
   const a = e.target.closest("[data-applied]");
-  if (a) { const u = a.dataset.applied; applied.has(u) ? applied.delete(u) : applied.add(u); keep(); draw(); }
+  if (a) { const u = a.dataset.applied;
+    if (u in APPLIED) delete APPLIED[u];
+    else { const j = JOBS.find(x => x.url === u) || {}; APPLIED[u] = {d: new Date().toISOString().slice(0, 10), rank: j.rank, vessel: j.vessel, company: j.company || j.source, mail: j.mail}; }
+    keep(); draw(); }
+});
+document.addEventListener("click", e => {
+  if (tab !== "profile") return;
+  const f = { ...readForm() }; Object.assign(PROF, f);
+  const m = e.target.closest("[data-m]");
+  if (m) { const k = m.dataset.m, v = m.dataset.v; PROF[k] = PROF[k].includes(v) ? PROF[k].filter(x => x !== v) : [...PROF[k], v]; drawProfile(); }
+  const d = e.target.closest("[data-dp]"); if (d) { PROF.dp_cert = d.dataset.dp; drawProfile(); }
+  const ve = e.target.closest("[data-ves]");
+  if (ve) { const v = ve.dataset.ves;
+    if (PROF.like.includes(v)) { PROF.like = PROF.like.filter(x => x !== v); PROF.avoid.push(v); }
+    else if (PROF.avoid.includes(v)) PROF.avoid = PROF.avoid.filter(x => x !== v);
+    else PROF.like.push(v);
+    drawProfile(); }
+  if (e.target.id === "f_save") {
+    if (tg && tg.sendData) tg.sendData(JSON.stringify(PROF));
+    else alert("Откройте форму кнопкой «📝 Анкета» в чате бота (команда /profile)");
+  }
 });
 document.getElementById("q").oninput = draw;
 document.getElementById("sort").onchange = draw;

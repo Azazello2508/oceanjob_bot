@@ -30,7 +30,7 @@ jobs:
 
       - run: pip install -r requirements.txt
 
-      - name: Вахта — проверка вакансий каждые 45 минут
+      - name: Вахта — проверка вакансий каждые 15 минут
         env:
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
@@ -60,8 +60,9 @@ jobs:
             python commands.py || echo "Команды: ошибка"
             save_state "Команды из чата"
             now=$(date +%s)
-            # проверка раз в 45 минут или сразу, если появился файл force.txt («обнови сейчас»)
-            if [ $(( now - last )) -ge 2700 ] || [ -f force.txt ]; then
+            # проверка раз в 15 минут (лучшие вакансии — сразу оповещением) или сразу при force.txt;
+            # список в чате бот всё равно обновляет не чаще раза в 45 минут
+            if [ $(( now - last )) -ge 840 ] || [ -f force.txt ]; then
               echo "=== Проверка $(date -u +%H:%M) UTC ==="
               pip install -q -r requirements.txt || true
               if python bot.py; then

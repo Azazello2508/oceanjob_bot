@@ -17,6 +17,7 @@ from urllib3.util.retry import Retry
 
 import crewings
 import features
+import match
 
 TOKEN = os.environ["TELEGRAM_TOKEN"]
 CHAT_ID = os.environ["TELEGRAM_CHAT_ID"]
@@ -715,7 +716,7 @@ def get_channel(name, max_pages=6):
     return jobs
 
 
-def send(text, html_mode=False, markup=None, strict=False):
+def send(text, html_mode=False, markup=None, strict=False, loud=False):
     """Отправляет сообщение. Если Telegram его не принял — пробует разбить или упростить,
     чтобы из-за одной ошибки не пропал весь список. strict=True — не упрощать, а сообщить об ошибке."""
     data = {"chat_id": CHAT_ID, "text": text, "disable_web_page_preview": "true"}
@@ -723,6 +724,8 @@ def send(text, html_mode=False, markup=None, strict=False):
         data["parse_mode"] = "HTML"
     if markup:
         data["reply_markup"] = json.dumps(markup)
+    if not loud:
+        data["disable_notification"] = "true"   # список приходит тихо; со звуком — только срочные оповещения
     r = tg("sendMessage", data=data)
     if not r.ok and strict:
         raise RuntimeError(r.text[:200])
@@ -731,10 +734,10 @@ def send(text, html_mode=False, markup=None, strict=False):
         print(f"Telegram не принял сообщение ({len(text)} знаков): {desc}")
         cut = text.rfind("\n\n", 0, len(text) // 2 + 1)
         if cut > 0 and len(text) > 500:          # слишком длинное — делим пополам по пустой строке
-            send(text[:cut], html_mode)
-            return send(text[cut:], html_mode)
+            send(text[:cut], html_mode, loud=loud)
+            return send(text[cut:], html_mode, loud=loud)
         if html_mode:                            # проблема с разметкой — отправляем простым текстом
-            return send(html.unescape(re.sub(r"<[^>]+>", "", text)), False)
+            return send(html.unescape(re.sub(r"<[^>]+>", "", text)), False, loud=loud)
         r.raise_for_status()
     global LAST_SENT
     LAST_SENT = r.json()["result"]["message_id"]
@@ -768,6 +771,53 @@ def delete(message_id):
         tg("deleteMessage", tries=3, data={"chat_id": CHAT_ID, "message_id": message_id})
     except Exception as e:
         print(f"Не удалось удалить сообщение {message_id}: {e}")
+
+
+# ---------- История: когда вакансию увидели впервые («вечные» вакансии) ----------
+HISTORY_FILE = Path("history.json")   # отпечаток/ссылка → дата первого появления (пишет сам бот)
+HISTORY = {}
+
+
+def load_history():
+    try:
+        HISTORY.update(json.loads(HISTORY_FILE.read_text()))
+    except Exception:
+        pass
+
+
+def save_history():
+    cut = (datetime.now(LOCAL_TZ) - timedelta(days=120)).strftime("%Y-%m-%d")
+    keep = {k: v for k, v in HISTORY.items() if v >= cut}
+    HISTORY_FILE.write_text(json.dumps(keep, separators=(",", ":")))
+
+
+# ---------- Срочные оповещения о лучших вакансиях ----------
+ALERT_SCORE = 85      # оценка «подходит мне», с которой вакансия приходит отдельным сообщением со звуком
+ALERTS_PER_RUN = 5
+
+
+def send_alerts(day):
+    """Новые вакансии с высокой оценкой (или от компаний из списка «следить») — сразу отдельным сообщением."""
+    prof, mkt = match.load_profile(), match.market(features.load_stats())
+    settings = features.load_settings()
+    today = datetime.now(LOCAL_TZ).date()
+    classify(day)
+    cands = []
+    for j in day["jobs"]:
+        if not j["new"] or j.get("alerted") or features.hidden_reason(j, settings, today):
+            continue
+        ev = j["ev"] = match.evaluate(j, prof, mkt, today)
+        if (ev["score"] >= ALERT_SCORE or ev["watch"]) and not ev["blocked"] and not ev["flag"]:
+            cands.append((ev["score"], j, ev))
+    for score, j, ev in sorted(cands, key=lambda x: -x[0])[:ALERTS_PER_RUN]:
+        why = "\n".join(ev["reasons"][:4])
+        text = f"🔔 <b>Подходит тебе: {score}/100</b>\n{card_line(j)}\n\n<i>{html.escape(why)}</i>"
+        try:
+            mid = send(text, html_mode=True, loud=True)
+            day.setdefault("alert_ids", []).append(mid)
+            j["alerted"] = True
+        except Exception as e:
+            print(f"Не отправил оповещение: {e}")
 
 
 # ---------- Здоровье источников ----------
@@ -820,6 +870,9 @@ def load_day():
 
 
 def save_day(day):
+    for j in day["jobs"]:              # оценка пересчитывается при каждом показе — в файл не пишем
+        for k in ("ev", "score"):
+            j.pop(k, None)
     DAY_FILE.write_text(json.dumps(day, ensure_ascii=False, indent=0))
 
 
@@ -1117,19 +1170,22 @@ def classify(day):
         t = j["title"] + " " + " ".join(j.get("found") or []) + " " + (j.get("info") or {}).get("rank", "")
         j["junior_dp"] = is_junior_dp(t)
         j["dp_officer"] = not j["junior_dp"] and is_dp_officer(t)
-        rank = (j.get("info") or {}).get("rank", "")
-        main_rank = "Chief Officer" in rank or "2nd Officer" in rank
-        # «Главное»: JDPO/DP и UK — самое ценное, затем DP-помощники и оффшорные старпом/2-й
-        j["score"] = (3 if j["junior_dp"] or j.get("uk") else 2 if j["dp_officer"] or (j["offshore"] and main_rank)
-                      else 0)
 
 
-def card_line(j):
-    """Карточка в одну-две строки: время, должность, судно, зарплата, посадка, компания, ссылки."""
+def card_line(j, why=False):
+    """Карточка в одну-две строки: оценка, время, должность, судно, зарплата, посадка, компания, ссылки.
+    why=True — третьей строкой главные причины оценки."""
     e = html.escape
+    ev = j.get("ev") or {}
     i = features.tidy_info(j.get("info") or summarize(j["title"]))
     when = datetime.fromisoformat(j["time"]).astimezone(LOCAL_TZ).strftime("%H:%M")
     mark = ("🆕 " if j["new"] else "") + ("🔁 " if j.get("repeat") else "") + ("🇬🇧 " if j.get("uk") else "")
+    if ev.get("flag"):
+        mark = "🚩 " + mark
+    elif ev.get("blocked"):
+        mark = "❌ " + mark
+    elif ev.get("score", 0) >= 70:
+        mark = f"⭐{ev['score']} " + mark
     rank = e(i.get("rank") or ", ".join(j.get("found") or []) or "Вакансия")
     bits = [f"<b>{rank}</b>"] + ([e(i["vessel"])] if i.get("vessel") else [])
     if i.get("salary"):
@@ -1139,8 +1195,11 @@ def card_line(j):
     if not i.get("vessel") and not i.get("salary"):
         bits.append(f"<i>{e(short(j['title'], 60))}</i>")
     company = j.get("company") or i.get("company") or j["source"].replace("Telegram: ", "")
-    return (f"{mark}{when} " + " · ".join(bits) + f"\n   {e(company[:30])} · <a href=\"{e(j['url'])}\">открыть</a>"
+    line = (f"{mark}{when} " + " · ".join(bits) + f"\n   {e(company[:30])} · <a href=\"{e(j['url'])}\">открыть</a>"
             + gmail_link(j, i))
+    if why and ev.get("reasons"):
+        line += "\n   <i>" + e(" · ".join(ev["reasons"][:3])) + "</i>"
+    return line
 
 
 def render(day):
@@ -1154,6 +1213,9 @@ def render(day):
     n_hidden = len(day["jobs"]) - len(shown)
     day = dict(day, jobs=shown)
     classify(day)
+    prof, mkt = match.load_profile(), match.market(features.load_stats())
+    for j in shown:
+        j["ev"] = match.evaluate(j, prof, mkt, today)
     order = lambda j: (not j["new"], -datetime.fromisoformat(j["time"]).timestamp())
 
     lin = sorted([j for j in shown if j["source"] == "LinkedIn"], key=order)
@@ -1200,13 +1262,14 @@ def render(day):
             + f"<i>обновлено в {datetime.now(LOCAL_TZ):%H:%M}</i>")
     parts = [head]
 
-    top = sorted([j for j in shown if j["score"]], key=lambda j: (not j["new"], -j["score"],
-                                                                 -datetime.fromisoformat(j["time"]).timestamp()))
-    top = top[:TOP_MAX]
+    # «Главное» — лучшие по оценке «подходит мне» (без ❌ и 🚩); новые — вперёд при равной оценке
+    good = [j for j in shown if j["ev"]["score"] >= 60 and not j["ev"]["blocked"] and not j["ev"]["flag"]]
+    top = sorted(good, key=lambda j: (-j["ev"]["score"], not j["new"]))[:TOP_MAX]
     if top:
-        title = f"⭐ <b>Главное — {sum(j['new'] for j in top)} новых</b>" if any(j["new"] for j in top) \
-            else "⭐ <b>Главное за сегодня</b>"
-        parts.append(title + "\n━━━━━━━━━━━━━━\n" + "\n\n".join(card_line(j) for j in top))
+        nn = sum(j["new"] for j in top)
+        title = "⭐ <b>Лучшее для тебя</b>" + (f" · 🆕 {nn}" if nn else "")
+        hint = "" if prof.get("filled") else "\n<i>оценка по настройкам по умолчанию — заполни анкету: /profile</i>"
+        parts.append(title + hint + "\n━━━━━━━━━━━━━━\n" + "\n\n".join(card_line(j, why=True) for j in top))
 
     # Длина так, как её считает Telegram: без тегов и ссылок, эмодзи = 2 знака (UTF-16)
     visible = lambda t: len(html.unescape(re.sub(r"<[^>]+>", "", t)).encode("utf-16-le")) // 2
@@ -1253,7 +1316,9 @@ def export_app(day, settings, n_hidden):
                      "url": j["url"], "mail": mail, "uk": j.get("uk", ""), "text": j["title"][:300],
                      "time": j["time"], "new": bool(j["new"]), "repeat": bool(j.get("repeat")),
                      "off": bool(j["offshore"]), "dp": bool(j["junior_dp"] or j["dp_officer"]),
-                     "jdpo": bool(j["junior_dp"]), "score": j["score"]})
+                     "jdpo": bool(j["junior_dp"]), "score": j["ev"]["score"], "why": j["ev"]["reasons"],
+                     "blocked": j["ev"]["blocked"], "flag": j["ev"]["flag"], "watch": j["ev"]["watch"],
+                     "first_seen": j.get("first_seen", "")})
     stats = features.load_stats()
     now = datetime.now(LOCAL_TZ)
     data = {"date": day["date"], "updated": now.isoformat(timespec="minutes"), "hidden": n_hidden,
@@ -1342,12 +1407,14 @@ def main():
     if features.load_stats().get("msg"):     # статистика зарплат держится в чате неделю
         KEEP_IDS.append(features.load_stats()["msg"])
     day = load_day()
+    load_history()
     today = datetime.now(LOCAL_TZ).strftime("%Y-%m-%d")
     new_day = day["date"] != today
     if new_day:
         # Новый день: очищаем чат за прошлые дни и начинаем новый список
         day = {"date": today, "jobs": [], "msg_ids": [], "last_list": "",
                "cleared_upto": day.get("cleared_upto", 0), "force": True}
+    KEEP_IDS.extend(day.get("alert_ids", []))   # оповещения дня чистка не трогает (на новый день — удаляются)
 
     # (ключ, подпись, функция, начало id вакансий этого источника)
     sources = [("crewell", "crewell.net", get_crewell, "crewell-"),
@@ -1357,6 +1424,15 @@ def main():
     sources += [(f"tg:{c}", f"Telegram: @{c}", lambda c=c: get_channel(c), f"tg-{c}/")
                 for c in CHANNELS]
 
+    # Проверка идёт каждые 15 минут, но LinkedIn и справочник крюингов — раз в ~45 минут («полная» проверка),
+    # чтобы LinkedIn не блокировал, а проверка оставалась быстрой
+    last_full = datetime.fromisoformat(day["last_full"]) if day.get("last_full") else None
+    full_run = force_now or last_full is None or datetime.now(timezone.utc) - last_full >= timedelta(minutes=40)
+    if full_run:
+        day["last_full"] = datetime.now(timezone.utc).isoformat()
+    else:
+        sources = [x for x in sources if x[0] != "linkedin"]
+        print("Быстрая проверка: без LinkedIn и справочника")
     sent = 0
     report = []  # отчёт об источниках (новые, сломались, заработали) — придёт одним сообщением
     health = load_health()
@@ -1422,7 +1498,14 @@ def main():
                   or ("UK в названии вакансии" if not is_channel and UK_WORD_RE.search(job["title"]) else ""))
             if not is_channel:
                 job["title"] += deep_dp_note(job, key)
+            # Полный текст (пост канала или открытая страница сайта): условия и признаки мошенников
+            full = job["title"] if is_channel else PAGE_TEXT.get(job["url"], job["title"])
+            hist_key = fp or job["url"]
+            first_seen = HISTORY.setdefault(hist_key, today)
             day["jobs"].append({
+                "full": re.sub(r"\s+", " ", full)[:400],
+                "req": match.requirements(full), "flags": match.red_flags(full),
+                "first_seen": first_seen,
                 "uk": uk,
                 "title": short(job["title"]), "url": job["url"], "source": label,
                 "found": job.get("found") or [], "fp": fp,
@@ -1449,6 +1532,8 @@ def main():
         seen.add(f"cov|{key}|{today}")
 
 
+    send_alerts(day)
+
     # Список обновляем раз в 45 минут, и только если появились новые вакансии
     settings = features.load_settings()
     has_new = any(j["new"] and not features.hidden_reason(j, settings, datetime.now(LOCAL_TZ).date())
@@ -1464,7 +1549,8 @@ def main():
 
     now = datetime.now(LOCAL_TZ)
     this_week = now.strftime("%G-%V")
-    crewings.update(sys.modules[__name__], crew, ALL_POSTS, seconds=240)
+    if full_run:
+        crewings.update(sys.modules[__name__], crew, ALL_POSTS, seconds=240)
     if (now.weekday() == 0 and now.hour >= 9 and crew["last_file"] != this_week
             and crew["companies"]) or crew.pop("send_now", False):
         try:
@@ -1506,6 +1592,7 @@ def main():
         day["last_msg_id"] = LAST_SENT
     save_day(day)
     save_seen(seen)
+    save_history()
     HEALTH_FILE.write_text(json.dumps(health, ensure_ascii=False, indent=0, sort_keys=True))
     print(f"Новых вакансий: {sent}")
 

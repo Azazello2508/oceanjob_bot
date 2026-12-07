@@ -16,6 +16,7 @@ os.environ.setdefault("TELEGRAM_CHAT_ID", "1")
 import bot        # noqa: E402
 import commands   # noqa: E402
 import features   # noqa: E402
+import match      # noqa: E402
 
 T = date(2026, 12, 7)
 
@@ -85,6 +86,26 @@ for name, sample in SAMPLES.items():
     assert titles and all("cook" not in t.lower() and "superintendent" not in t.lower() for t in titles), titles
     assert all("We are looking" not in t for t in titles), "описание не обрезано"
 bot.http_get = real_get
+
+# --- подбор: анкета, требования, мошенники, оценка ---
+P = match.clean_profile(match.parse_template(match.TEMPLATE))
+assert P["ranks"] == ["Chief Officer", "2nd Officer", "JDPO"] and P["dp_cert"] == "induction" and "UK" in P["docs"], P
+nat = lambda t: [match._nation_ok(r["text"], P) for r in match.requirements(t) if r["kind"] == "nation"]
+assert nat("Only EU citizens.") == [False] and nat("Georgian nationals only") == [True]
+assert nat("Only British or EU candidates") == [True] and nat("2nd Officer, any nationality") == []
+assert match.red_flags("Bourbon hiring, write bourbon.jobs@gmail.com, processing fee 200 USD")
+assert not match.red_flags("No placement fee. Bourbon")
+good = {"title": "2nd Officer DPO PSV DP2", "info": {"rank": "2nd Officer", "vessel": "PSV", "salary": "$9000"},
+        "offshore": True, "dp_officer": True, "company": "Bourbon", "req": [], "flags": []}
+mkt = {("2nd Officer", 1): 6000}
+ev = match.evaluate(good, P, mkt, T)
+assert ev["score"] >= 85 and ev["watch"] and not ev["blocked"], ev
+bad = dict(good, req=match.requirements("Only Indian nationals. US visa C1/D required"), company="")
+ev2 = match.evaluate(bad, P, mkt, T)
+assert ev2["blocked"] and ev2["score"] < ev["score"], ev2
+scam = dict(good, flags=["просят деньги"], company="")
+assert match.evaluate(scam, P, mkt, T)["flag"]
+assert commands.handle("/profile", "", s)[0].startswith("📝")
 
 # --- статистика ---
 stats = {"weeks": {}, "last_sent": ""}
