@@ -267,7 +267,7 @@ def backfill(bot, crew, deadline, field="backfill_left", uk_only=False):
         url = f"https://t.me/s/{ch}"
         try:
             for _ in range(BACKFILL_PAGES):
-                page = bot.BeautifulSoup(bot.requests.get(url, headers=bot.HEADERS, timeout=30).text, "html.parser")
+                page = bot.BeautifulSoup(bot.http_get(url, timeout=30).text, "html.parser")
                 msgs = page.select("div.tgme_widget_message[data-post]")
                 if not msgs:
                     break
@@ -435,7 +435,7 @@ def catalogs(bot, crew, deadline):
         if url in crew["queue"]:
             continue
         try:
-            r = bot.requests.get(url, headers=bot.HEADERS, timeout=30)
+            r = bot.http_get(url, timeout=30)
             soup = bot.BeautifulSoup(r.text, "html.parser")
             for rx, fn in PARSERS:
                 if rx.search(url):
@@ -565,10 +565,8 @@ def send_file(bot, crew):
                f"упоминают UK Work Permit: {n_uk}, с вакансиями на LinkedIn: {n_li}.\n"
                "Листы «Оффшор», «UK Work Permit» и «LinkedIn» — отдельные подборки. На листе «Все компании» "
                "оффшор выделен голубым, UK Work Permit — жёлтым, LinkedIn — зелёным.")
-    r = bot.requests.post(f"https://api.telegram.org/bot{bot.TOKEN}/sendDocument",
-                          data={"chat_id": bot.CHAT_ID, "caption": caption},
-                          files={"document": (name, data,
-                                              "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet")},
-                          timeout=60)
+    r = bot.tg("sendDocument", timeout=60, data={"chat_id": bot.CHAT_ID, "caption": caption},
+               files={"document": (name, data,
+                                   "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet")})
     r.raise_for_status()
     return r.json()["result"]["message_id"]
