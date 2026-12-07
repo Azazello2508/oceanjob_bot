@@ -133,6 +133,29 @@ def joining_date(text, today=None):
     return None
 
 
+# ---------- Чистка полей карточки ----------
+CONTRACT_RE = re.compile(r"\d|month|week|мес|нед|permanent|rotation|ротац", re.I)
+
+
+def tidy_info(info, today=None):
+    """Оставляет в карточке только осмысленные поля: зарплата — если в ней есть сумма,
+    посадка — если в ней есть дата или «срочно», контракт — если есть срок. Иначе поле не показываем
+    (раньше туда попадали обрывки вроде «opportunities!» или «s – 870 USD»)."""
+    out = dict(info or {})
+    sal = out.get("salary", "")
+    if sal:
+        m = re.search(r"[$€£]|\d", sal)
+        sal = sal[m.start():] if m else ""          # «s – 870 USD per day» → «870 USD per day»
+        if not (re.search(r"\d{3}|\dk\b", sal, re.I) and (salary_usd_month(sal) or re.search(r"руб|₽|rub", sal, re.I))):
+            sal = ""
+    out["salary"] = sal
+    if out.get("joining") and not joining_date(out["joining"], today or date.today()):
+        out["joining"] = ""
+    if out.get("contract") and not CONTRACT_RE.search(out["contract"]):
+        out["contract"] = ""
+    return {k: v for k, v in out.items() if v}
+
+
 # ---------- Фильтр ----------
 def hidden_reason(job, settings, today=None):
     """Почему вакансия скрыта настройками ('' — показываем). Вакансии, где зарплата или дата
@@ -212,37 +235,53 @@ def _fmt(v):
     return f"${v:,.0f}".replace(",", " ")
 
 
-def report(stats, week):
-    """Текст статистики за неделю (HTML)."""
+def summary(stats, week):
+    """Статистика недели в виде данных: {'start', 'end', 'total', 'with_salary', 'groups': [...]}."""
     data = stats["weeks"].get(week, {})
     if not data:
-        return ""
+        return None
     y, w = week.split("-")
     start = date.fromisocalendar(int(y), int(w), 1)
-    prev_key = week_of(datetime.combine(start - timedelta(days=7), datetime.min.time()))
-    prev = stats["weeks"].get(prev_key, {})
-    with_salary = [v for v in data.values() if v[2]]
-    lines = [f"📊 <b>Зарплаты за неделю {start:%d.%m}–{start + timedelta(days=6):%d.%m}</b>",
-             f"Вакансий: <b>{len(data)}</b>" + (f" (неделей раньше {len(prev)})" if prev else "")
-             + f", с указанной зарплатой: {len(with_salary)}", ""]
+    prev = stats["weeks"].get(week_of(datetime.combine(start - timedelta(days=7), datetime.min.time())), {})
+    groups = []
     for off, title in ((1, "🛢 Оффшор"), (0, "🚢 Торговый флот")):
-        block = []
+        rows = []
         for rank in STAT_RANKS:
             vals = [v[2] for v in data.values() if v[0] == rank and v[1] == off and v[2]]
             if not vals:
                 continue
             med = statistics.median(vals)
-            line = f"• {rank}: медиана <b>{_fmt(med)}</b>/мес"
-            if len(vals) > 1:
-                line += f" ({_fmt(min(vals))}–{_fmt(max(vals))})"
-            line += f", {len(vals)} шт."
             pv = [v[2] for v in prev.values() if v[0] == rank and v[1] == off and v[2]]
+            change = None
             if len(pv) >= 3 and len(vals) >= 3:
-                ch = (med - statistics.median(pv)) / statistics.median(pv) * 100
-                if abs(ch) >= 1:
-                    line += f" {'↑' if ch > 0 else '↓'}{abs(ch):.0f}%"
-            block.append(line)
-        if block:
-            lines += [f"<b>{title}</b>"] + block + [""]
+                change = round((med - statistics.median(pv)) / statistics.median(pv) * 100)
+            rows.append({"rank": rank, "median": round(med), "min": min(vals), "max": max(vals),
+                         "n": len(vals), "change": change})
+        if rows:
+            groups.append({"title": title, "rows": rows})
+    return {"start": start.isoformat(), "end": (start + timedelta(days=6)).isoformat(), "total": len(data),
+            "prev_total": len(prev), "with_salary": sum(1 for v in data.values() if v[2]), "groups": groups}
+
+
+def report(stats, week):
+    """Текст статистики за неделю (HTML)."""
+    s = summary(stats, week)
+    if not s:
+        return ""
+    start, end = date.fromisoformat(s["start"]), date.fromisoformat(s["end"])
+    lines = [f"📊 <b>Зарплаты за неделю {start:%d.%m}–{end:%d.%m}</b>",
+             f"Вакансий: <b>{s['total']}</b>" + (f" (неделей раньше {s['prev_total']})" if s["prev_total"] else "")
+             + f", с указанной зарплатой: {s['with_salary']}", ""]
+    for g in s["groups"]:
+        lines.append(f"<b>{g['title']}</b>")
+        for r in g["rows"]:
+            line = f"• {r['rank']}: медиана <b>{_fmt(r['median'])}</b>/мес"
+            if r["n"] > 1:
+                line += f" ({_fmt(r['min'])}–{_fmt(r['max'])})"
+            line += f", {r['n']} шт."
+            if r["change"] and abs(r["change"]) >= 1:
+                line += f" {'↑' if r['change'] > 0 else '↓'}{abs(r['change'])}%"
+            lines.append(line)
+        lines.append("")
     lines.append("<i>Зарплата — верхняя граница, дневные ставки ×30, € и £ пересчитаны в $ примерно.</i>")
     return "\n".join(lines)

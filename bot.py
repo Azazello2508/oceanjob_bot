@@ -715,13 +715,17 @@ def get_channel(name, max_pages=6):
     return jobs
 
 
-def send(text, html_mode=False):
+def send(text, html_mode=False, markup=None, strict=False):
     """Отправляет сообщение. Если Telegram его не принял — пробует разбить или упростить,
-    чтобы из-за одной ошибки не пропал весь список."""
+    чтобы из-за одной ошибки не пропал весь список. strict=True — не упрощать, а сообщить об ошибке."""
     data = {"chat_id": CHAT_ID, "text": text, "disable_web_page_preview": "true"}
     if html_mode:
         data["parse_mode"] = "HTML"
+    if markup:
+        data["reply_markup"] = json.dumps(markup)
     r = tg("sendMessage", data=data)
+    if not r.ok and strict:
+        raise RuntimeError(r.text[:200])
     if not r.ok:
         desc = r.json().get("description", r.text) if r.headers.get("content-type", "").startswith("application/json") else r.text
         print(f"Telegram не принял сообщение ({len(text)} знаков): {desc}")
@@ -1101,9 +1105,47 @@ MERCHANT_GROUPS = [
 ]
 
 
+APP_URL = "https://azazello2508.github.io/oceanjob_bot/app.html"
+APP_DATA = Path("docs/jobs.json")   # данные для страницы-приложения (пишет сам бот)
+TOP_MAX = 8                         # сколько вакансий в «⭐ Главное»
+
+
+def classify(day):
+    """Проставляет каждой вакансии признаки: оффшор, JDPO/DP, помощник на DP-судне, «важность»."""
+    for j in day["jobs"]:
+        j.setdefault("offshore", is_offshore(j["title"]))
+        t = j["title"] + " " + " ".join(j.get("found") or []) + " " + (j.get("info") or {}).get("rank", "")
+        j["junior_dp"] = is_junior_dp(t)
+        j["dp_officer"] = not j["junior_dp"] and is_dp_officer(t)
+        rank = (j.get("info") or {}).get("rank", "")
+        main_rank = "Chief Officer" in rank or "2nd Officer" in rank
+        # «Главное»: JDPO/DP и UK — самое ценное, затем DP-помощники и оффшорные старпом/2-й
+        j["score"] = (3 if j["junior_dp"] or j.get("uk") else 2 if j["dp_officer"] or (j["offshore"] and main_rank)
+                      else 0)
+
+
+def card_line(j):
+    """Карточка в одну-две строки: время, должность, судно, зарплата, посадка, компания, ссылки."""
+    e = html.escape
+    i = features.tidy_info(j.get("info") or summarize(j["title"]))
+    when = datetime.fromisoformat(j["time"]).astimezone(LOCAL_TZ).strftime("%H:%M")
+    mark = ("🆕 " if j["new"] else "") + ("🔁 " if j.get("repeat") else "") + ("🇬🇧 " if j.get("uk") else "")
+    rank = e(i.get("rank") or ", ".join(j.get("found") or []) or "Вакансия")
+    bits = [f"<b>{rank}</b>"] + ([e(i["vessel"])] if i.get("vessel") else [])
+    if i.get("salary"):
+        bits.append(f"💰 {e(i['salary'])}")
+    if i.get("joining"):
+        bits.append(f"📅 {e(i['joining'])}")
+    if not i.get("vessel") and not i.get("salary"):
+        bits.append(f"<i>{e(short(j['title'], 60))}</i>")
+    company = j.get("company") or i.get("company") or j["source"].replace("Telegram: ", "")
+    return (f"{mark}{when} " + " · ".join(bits) + f"\n   {e(company[:30])} · <a href=\"{e(j['url'])}\">открыть</a>"
+            + gmail_link(j, i))
+
+
 def render(day):
-    """Готовит текст списка (может получиться несколько сообщений).
-    Сначала — оффшорные вакансии, потом остальные; в каждой части новые сверху."""
+    """Список в чате: шапка (с кнопками), «⭐ Главное», затем крупные свёрнутые блоки.
+    Возвращает список сообщений; кнопки к шапке добавляет publish()."""
     # Фильтры владельца (/exclude, /salary, /joining): скрытые вакансии остаются в day.json,
     # просто не показываются — если фильтр снять, они вернутся в список
     settings = features.load_settings()
@@ -1111,108 +1153,79 @@ def render(day):
     shown = [j for j in day["jobs"] if not features.hidden_reason(j, settings, today)]
     n_hidden = len(day["jobs"]) - len(shown)
     day = dict(day, jobs=shown)
-    for j in day["jobs"]:
-        j.setdefault("offshore", is_offshore(j["title"]))
+    classify(day)
     order = lambda j: (not j["new"], -datetime.fromisoformat(j["time"]).timestamp())
-    for j in day["jobs"]:
-        j["junior_dp"] = is_junior_dp(j["title"] + " " + " ".join(j.get("found") or []) + " "
-                                      + (j.get("info") or {}).get("rank", ""))
-    lin = sorted([j for j in day["jobs"] if j["source"] == "LinkedIn"], key=order)   # LinkedIn — отдельный раздел
-    others = [j for j in day["jobs"] if j["source"] != "LinkedIn"]
+
+    lin = sorted([j for j in shown if j["source"] == "LinkedIn"], key=order)
+    others = [j for j in shown if j["source"] != "LinkedIn"]
     uk = sorted([j for j in others if j.get("uk")], key=order)
-    plain = [j for j in others if not j.get("uk")]   # UK-вакансии показываем отдельным разделом
-    jdp = sorted([j for j in plain if j["junior_dp"]], key=order)
-    for j in plain:
-        j["dp_officer"] = not j["junior_dp"] and is_dp_officer(
-            j["title"] + " " + " ".join(j.get("found") or []) + " " + (j.get("info") or {}).get("rank", ""))
-    dpo = sorted([j for j in plain if j["dp_officer"]], key=order)
-    special = lambda j: j["junior_dp"] or j["dp_officer"]
-    off = sorted([j for j in plain if j["offshore"] and not special(j)], key=order)
-    rest = sorted([j for j in plain if not j["offshore"] and not special(j)], key=order)
-    n_new = sum(j["new"] for j in day["jobs"])
-    head = (f"📋 <b>Вакансии за {day['date'][8:10]}.{day['date'][5:7]}</b>\n"
-            f"Всего: <b>{len(day['jobs'])}</b>" + (f" · 🆕 новых: <b>{n_new}</b>" if n_new else "") + "\n"
-            + (f"🇬🇧 UK Work Permit: {len(uk)} · " if uk else "")
-            + (f"🎓 JDPO / DP: {len(jdp)} · " if jdp else "")
-            + (f"🎯 Помощники на DP-судах: {len(dpo)} · " if dpo else "")
-            + (f"🔗 LinkedIn: {len(lin)} · " if lin else "")
-            + f"🛢 Оффшор: {len(off)} · 🚢 Торговый флот: {len(rest)}\n"
-            + (f"🙈 Скрыто фильтрами: {n_hidden} (/settings)\n" if n_hidden else "")
-            + f"(обновлено в {datetime.now(LOCAL_TZ):%H:%M})\n")
+    plain = [j for j in others if not j.get("uk")]
+    jdp = sorted([j for j in plain if j["junior_dp"] or j["dp_officer"]], key=order)
+    off = sorted([j for j in plain if j["offshore"] and not (j["junior_dp"] or j["dp_officer"])], key=order)
+    rest = sorted([j for j in plain if not j["offshore"] and not (j["junior_dp"] or j["dp_officer"])], key=order)
+    n_new = sum(j["new"] for j in shown)
 
-    def block(j):
-        """Компактная карточка: 1-я строка — что за вакансия, 2-я — откуда и ссылки."""
-        e = html.escape
-        i = j.get("info") or summarize(j["title"])
-        when = datetime.fromisoformat(j["time"]).astimezone(LOCAL_TZ).strftime("%H:%M")
-        mark = ("🆕 " if j["new"] else "") + ("🔁 " if j.get("repeat") else "")
-        rank = e(i.get("rank") or ", ".join(j.get("found") or []) or "Вакансия")
-        what = f"<b>{rank}</b>" + (f" — {e(i['vessel'])}" if i.get("vessel") else "")
-        extra = [f"💰 {e(i['salary'])}" if i.get("salary") else "",
-                 f"📅 {e(i['joining'])}" if i.get("joining") else "",
-                 f"⏳ {e(i['contract'])}" if i.get("contract") else "",
-                 f"📍 {e(j['place'][:40])}" if j.get("place") else ""]
-        extra = " · ".join(x for x in extra if x)
-        if not i.get("vessel") and not extra:   # ничего не разобрали — покажем начало текста
-            extra = f"<i>{e(j['title'][:70])}</i>"
-        line1 = f"{mark}{when} {what}" + (f"\n{extra}" if extra else "")
-        if j.get("uk"):   # цитата из вакансии про UK permit
-            line1 += f"\n🇬🇧 <i>{e(j['uk'])}</i>"
-        company = j.get("company") or i.get("company")
-        company = f"{e(company[:30])} · " if company else ""
-        return (f"{line1}\n{company}{e(j['source'].replace('Telegram: ', ''))} · "
-                f"<a href=\"{e(j['url'])}\">открыть</a>{gmail_link(j, i)}")
-
-    # Торговый флот — по типам судов
-    def category(j):
+    def sub_name(j, groups, other):
         v = ((j.get("info") or {}).get("vessel") or "").lower() + " " + j["title"].lower()
-        for name, words in MERCHANT_GROUPS:
-            if any(w in v for w in words):
-                return name
-        return "❔ Прочие / тип не указан"
+        return next((n for n, ws in groups if any(w in v for w in ws)), other)
 
-    sections = []
-    if uk:
-        sections.append(("🇬🇧 UK WORK PERMIT / ВИЗА UK", uk))
-    if jdp:
-        sections.append(("🎓 JDPO / DP TRAINEE / DP BASIC", jdp))
-    if dpo:
-        sections.append(("🎯 2nd/3rd OFFICER НА DP-СУДАХ", dpo))
-    if lin:
-        sections.append(("🔗 LINKEDIN", lin))
-    if off:
+    def grouped(js, groups, other):
+        """Блок с подзаголовками по типам судов: [(подзаголовок, [вакансии])]."""
         sub = {}
-        for j in off:
-            v = ((j.get("info") or {}).get("vessel") or "").lower() + " " + j["title"].lower()
-            name = next((n for n, ws in OFFSHORE_GROUPS if any(w in v for w in ws)), "🛢 Оффшор · прочие")
-            sub.setdefault(name, []).append(j)
-        for name, _ in OFFSHORE_GROUPS + [("🛢 Оффшор · прочие", [])]:
-            if sub.get(name):
-                sections.append((name, sub[name]))
-    groups = {}
-    for j in rest:
-        groups.setdefault(category(j), []).append(j)
-    for name, _ in MERCHANT_GROUPS + [("❔ Прочие / тип не указан", [])]:
-        if groups.get(name):
-            sections.append((name, groups[name]))
+        for j in js:
+            sub.setdefault(sub_name(j, groups, other), []).append(j)
+        return [(n, sub[n]) for n, _ in groups + [(other, [])] if sub.get(n)]
+
+    off_groups = [(n.replace("🛢 Оффшор · ", ""), ws) for n, ws in OFFSHORE_GROUPS]
+    blocks = []   # (заголовок, [(подзаголовок или "", [вакансии])])
+    if jdp:
+        blocks.append(("🎓 JDPO / DP-ДОЛЖНОСТИ", [("", jdp)]))
+    if uk:
+        blocks.append(("🇬🇧 UK WORK PERMIT", [("", uk)]))
+    if lin:
+        blocks.append(("🔗 LINKEDIN · ОФФШОР / DP", [("", lin)]))
+    if off:
+        blocks.append(("🛢 ОФФШОР", grouped(off, off_groups, "прочие")))
+    if rest:
+        blocks.append(("🚢 ТОРГОВЫЙ ФЛОТ", grouped(rest, MERCHANT_GROUPS, "❔ тип не указан")))
+
+    date_ru = f"{day['date'][8:10]}.{day['date'][5:7]}"
+    head = (f"⚓ <b>Вакансии · {date_ru}</b>\n━━━━━━━━━━━━━━\n"
+            + (f"🆕 <b>{n_new} новых</b> · " if n_new else "") + f"всего <b>{len(shown)}</b>\n"
+            + " · ".join(x for x in [f"🎓 JDPO/DP <b>{len(jdp)}</b>" if jdp else "",
+                                     f"🇬🇧 UK <b>{len(uk)}</b>" if uk else "",
+                                     f"🛢 Оффшор <b>{len(off)}</b>" if off else "",
+                                     f"🚢 Торговый <b>{len(rest)}</b>" if rest else ""] if x) + "\n"
+            + (f"🙈 скрыто фильтрами: {n_hidden} (/settings)\n" if n_hidden else "")
+            + f"<i>обновлено в {datetime.now(LOCAL_TZ):%H:%M}</i>")
+    parts = [head]
+
+    top = sorted([j for j in shown if j["score"]], key=lambda j: (not j["new"], -j["score"],
+                                                                 -datetime.fromisoformat(j["time"]).timestamp()))
+    top = top[:TOP_MAX]
+    if top:
+        title = f"⭐ <b>Главное — {sum(j['new'] for j in top)} новых</b>" if any(j["new"] for j in top) \
+            else "⭐ <b>Главное за сегодня</b>"
+        parts.append(title + "\n━━━━━━━━━━━━━━\n" + "\n\n".join(card_line(j) for j in top))
 
     # Длина так, как её считает Telegram: без тегов и ссылок, эмодзи = 2 знака (UTF-16)
     visible = lambda t: len(html.unescape(re.sub(r"<[^>]+>", "", t)).encode("utf-16-le")) // 2
-    summary = "\n".join(f"{name}: {len(js)}" + (f" (🆕 {sum(x['new'] for x in js)})"
-                                                if any(x["new"] for x in js) else "")
-                        for name, js in sections)
-    parts = [head + "\n" + summary + "\n\n👇 Нажмите на раздел ниже, чтобы раскрыть список"]
+    for name, subs in blocks:
+        total = sum(len(js) for _, js in subs)
+        nn = sum(x["new"] for _, js in subs for x in js)
+        overview = " · ".join(f"{n} {len(js)}" for n, js in subs if n)
+        title = f"<b>{name} — {total}</b>" + (f" · 🆕 {nn}" if nn else "") + (f"\n<i>{overview}</i>" if overview else "")
+        lines = []
+        for n, js in subs:
+            if n:
+                lines.append(f"<b>▸ {n}</b>")
+            lines += [card_line(j) for j in js]
+        chunk, k = [], 0
 
-    # Каждый раздел — отдельное сообщение со сворачиваемым списком.
-    # Если раздел не помещается в одно сообщение — продолжение идёт следующим.
-    for name, js in sections:
-        n_new = sum(x["new"] for x in js)
-        title = f"<b>{name} — {len(js)}</b>" + (f" · 🆕 новых {n_new}" if n_new else "")
-        cards, chunk, k = [block(j) for j in js], [], 0
         def flush(chunk, k):
-            t = title if not k else f"<b>{name}</b> · часть {k + 1}"
-            return t + "\n<blockquote expandable>" + "\n\n".join(chunk) + "</blockquote>"
-        for c in cards:
+            t = title if not k else f"<b>{name}</b> · продолжение {k + 1}"
+            return t + "\n<blockquote expandable>" + "\n".join(chunk) + "</blockquote>"
+        for c in lines:
             trial = flush(chunk + [c], k)
             if chunk and (visible(trial) > MAX_LEN or len(trial) > 8000 or trial.count("<a ") > 90):
                 parts.append(flush(chunk, k))
@@ -1220,16 +1233,65 @@ def render(day):
             chunk.append(c)
         if chunk:
             parts.append(flush(chunk, k))
+    export_app(day, settings, n_hidden)
     return parts
+
+
+def export_app(day, settings, n_hidden):
+    """docs/jobs.json — данные для страницы-приложения (docs/app.html на GitHub Pages)."""
+    from urllib.parse import urlencode
+    jobs = []
+    for j in day["jobs"]:
+        i = features.tidy_info(j.get("info") or summarize(j["title"]))
+        mail = (MAIL_PAGE + "?" + urlencode({"to": i["email"], "r": apply_rank(i), "v": apply_vessel(i)})
+                if i.get("email") else "")
+        jobs.append({"rank": i.get("rank") or "Вакансия", "vessel": i.get("vessel", ""),
+                     "salary": i.get("salary", ""), "usd": features.salary_usd_month(i.get("salary")),
+                     "joining": i.get("joining", ""), "contract": i.get("contract", ""),
+                     "company": (j.get("company") or i.get("company") or "")[:40],
+                     "source": j["source"].replace("Telegram: ", ""), "place": j.get("place", ""),
+                     "url": j["url"], "mail": mail, "uk": j.get("uk", ""), "text": j["title"][:300],
+                     "time": j["time"], "new": bool(j["new"]), "repeat": bool(j.get("repeat")),
+                     "off": bool(j["offshore"]), "dp": bool(j["junior_dp"] or j["dp_officer"]),
+                     "jdpo": bool(j["junior_dp"]), "score": j["score"]})
+    stats = features.load_stats()
+    now = datetime.now(LOCAL_TZ)
+    data = {"date": day["date"], "updated": now.isoformat(timespec="minutes"), "hidden": n_hidden,
+            "settings": {k: settings.get(k) for k in ("exclude", "min_salary", "joining_days")},
+            "stats": features.summary(stats, features.week_of(now))
+            or features.summary(stats, features.week_of(now - timedelta(days=7))),
+            "jobs": jobs}
+    try:
+        APP_DATA.parent.mkdir(exist_ok=True)
+        APP_DATA.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    except Exception as e:
+        print(f"Не сохранил данные для приложения: {e}")
+
+
+def keyboard(web_app=True):
+    """Кнопки под шапкой. web_app — открывать страницу внутри Telegram (работает в личном чате);
+    если Telegram такую кнопку не принял — обычная ссылка."""
+    btn = lambda text, frag: ({"text": text, "web_app": {"url": APP_URL + frag}} if web_app
+                              else {"text": text, "url": APP_URL + frag})
+    return {"inline_keyboard": [[btn("📱 Открыть все вакансии", "")],
+                                [btn("📊 Зарплаты", "#stats"), btn("⚙️ Фильтры", "#settings")]]}
 
 
 def publish(day, report=None):
     parts = render(day) if day["jobs"] else ["📋 Вакансий за сегодня пока нет."]
-    if report:  # отчёт о новых источниках — отдельным сообщением перед списком
-        parts.insert(0, "Источники:\n" + html.escape("\n".join(report)))
     new_ids = []
-    for part in parts:
-        new_ids.append(send(part, html_mode=True))
+    if report:  # отчёт об источниках — отдельным сообщением перед списком
+        new_ids.append(send("Источники:\n" + html.escape("\n".join(report)), html_mode=True))
+        time.sleep(1.5)
+    for n, part in enumerate(parts):
+        if n == 0 and day["jobs"]:
+            try:
+                new_ids.append(send(part, html_mode=True, markup=keyboard(True), strict=True))
+            except Exception as e:
+                print(f"Кнопка-приложение не прошла ({e}), отправляю обычной ссылкой")
+                new_ids.append(send(part, html_mode=True, markup=keyboard(False)))
+        else:
+            new_ids.append(send(part, html_mode=True))
         time.sleep(1.5)   # не частим, чтобы не упереться в лимит Telegram
     # Удаляем из чата всё, что было до нового списка: старые списки, сообщения прошлых дней
     clear_chat(day.get("cleared_upto", 0) + 1, min(new_ids) - 1)
