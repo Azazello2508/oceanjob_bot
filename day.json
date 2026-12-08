@@ -9105,7 +9105,7 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": false,
 "time": "2026-12-08T15:26:11.270161+00:00",
 "entry_seen": true,
@@ -9133,7 +9133,7 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": false,
 "time": "2026-12-08T15:15:28+00:00",
 "entry_seen": true,
@@ -9162,7 +9162,7 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": true,
 "time": "2026-12-08T15:16:03+00:00",
 "entry_seen": true,
@@ -9191,29 +9191,190 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": true,
 "time": "2026-12-08T15:12:13+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false
+},
+{
+"full": "Vacancy Chief Officer on LPG Tanker EN RU UA Registration | Forgot your password? Vacancies Seafarers’ CVs Articles for Seafarers Employers Employers on Maps Training Centers For Seafarers For Employers Support Service seafarers employers CV Vacancies Position All positions Master Chief Officer 1st Officer 2nd Officer 3rd Officer Junior Officer Chief Engineer Single Engineer 1st Engineer 2nd Engin",
+"req": [
+{
+"kind": "visa",
+"need": "Schengen",
+"text": "Experienced USA visa Yes --- Schengen Yes --- Fleet Any Merchant fl"
+},
+{
+"kind": "exp",
+"need": 25,
+"text": "m Ukraine, Russia and Belarus 25 years of experience, P&I Club certificates, yello"
+}
+],
+"flags": [],
+"first_seen": "2026-12-08",
+"uk": "",
+"title": "Chief Officer",
+"url": "https://ukrcrewing.com.ua/en/vacancy/373237",
+"source": "ukrcrewing.com.ua",
+"found": [],
+"fp": null,
+"offshore": false,
+"info": {
+"rank": "Chief Officer"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-08T15:44:46.445778+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false
+},
+{
+"full": "Vacancy Chief Officer on General Cargo EN RU UA Registration | Forgot your password? Vacancies Seafarers’ CVs Articles for Seafarers Employers Employers on Maps Training Centers For Seafarers For Employers Support Service seafarers employers CV Vacancies Position All positions Master Chief Officer 1st Officer 2nd Officer 3rd Officer Junior Officer Chief Engineer Single Engineer 1st Engineer 2nd En",
+"req": [
+{
+"kind": "visa",
+"need": "Schengen",
+"text": "Experienced USA visa Yes --- Schengen Yes --- Fleet Any Merchant fl"
+},
+{
+"kind": "exp",
+"need": 25,
+"text": "m Ukraine, Russia and Belarus 25 years of experience, P&I Club certificates, yello"
+}
+],
+"flags": [],
+"first_seen": "2026-12-08",
+"uk": "",
+"title": "Chief Officer",
+"url": "https://ukrcrewing.com.ua/en/vacancy/373239",
+"source": "ukrcrewing.com.ua",
+"found": [],
+"fp": null,
+"offshore": false,
+"info": {
+"rank": "Chief Officer"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-08T15:44:46.857406+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false
+},
+{
+"full": "Vacancy Chief Officer on General Cargo EN RU UA Registration | Forgot your password? Vacancies Seafarers’ CVs Articles for Seafarers Employers Employers on Maps Training Centers For Seafarers For Employers Support Service seafarers employers CV Vacancies Position All positions Master Chief Officer 1st Officer 2nd Officer 3rd Officer Junior Officer Chief Engineer Single Engineer 1st Engineer 2nd En",
+"req": [
+{
+"kind": "visa",
+"need": "Schengen",
+"text": "Experienced USA visa Yes --- Schengen Yes --- Fleet Any Merchant fl"
+},
+{
+"kind": "exp",
+"need": 25,
+"text": "m Ukraine, Russia and Belarus 25 years of experience, P&I Club certificates, yello"
+}
+],
+"flags": [],
+"first_seen": "2026-12-08",
+"uk": "",
+"title": "Chief Officer",
+"url": "https://ukrcrewing.com.ua/en/vacancy/373240",
+"source": "ukrcrewing.com.ua",
+"found": [],
+"fp": null,
+"offshore": false,
+"info": {
+"rank": "Chief Officer"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-08T15:44:47.223779+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false
+},
+{
+"full": "https://jobatsea.online/job/627157/chief-officer-to-join-a-osv-at-wrs/ Chief Officer to join a OSV at WRS",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-08",
+"uk": "",
+"title": "https://jobatsea.online/job/627157/chief-officer-to-join-a-osv-at-wrs/",
+"url": "https://t.me/offshorevacancies/47785",
+"source": "Telegram: @offshorevacancies",
+"found": [
+"chief officer"
+],
+"fp": null,
+"offshore": true,
+"info": {
+"rank": "Chief Officer",
+"vessel": "OSV"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-08T15:44:34+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false
+},
+{
+"full": "⚓ Able Seaman 🚢 Vessel: Multi-Purpose Vessel 🌍 Region: UK 📅 Date: 2026-12-16 📄 Documents/Certificates: • AB Certificate ✅ Requirements: • UK residence ℹ️ Temporary 3 week trip from 16 December 2026 to 6 January 2027. 📩 Contact: Cherry.Hicks@arm.co.uk #AB #MPV #OffshoreFleet 🔗 @EasyWayAtSea_bot",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-08",
+"uk": "",
+"title": "Able Seaman",
+"url": "https://t.me/offshoreatsea/26696",
+"source": "Telegram: @offshoreatsea",
+"found": [],
+"fp": "fp-02b0ab47967ed147",
+"offshore": true,
+"info": {
+"rank": "AB",
+"vessel": "MPP",
+"email": "Cherry.Hicks@arm.co.uk",
+"company": "arm.co.uk"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-08T15:45:13+00:00",
 "entry_seen": true,
 "junior_dp": false,
 "dp_officer": false
 }
 ],
 "msg_ids": [
-11410,
-11411,
-11412,
-11413,
-11414,
-11415,
-11416,
-11417,
-11418,
-11419,
-11420
+11421,
+11422,
+11423,
+11424,
+11425,
+11426,
+11427,
+11428,
+11429,
+11430,
+11431,
+11432,
+11433
 ],
-"last_list": "2026-12-08T15:09:55.225457+00:00",
-"cleared_upto": 11409,
-"last_msg_id": 11420,
+"last_list": "2026-12-08T15:48:11.276296+00:00",
+"cleared_upto": 11420,
+"last_msg_id": 11433,
 "last_full": "2026-12-08T15:26:01.032786+00:00"
 }
