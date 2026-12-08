@@ -227,6 +227,13 @@ REACHMEE = {   # компания → страница списка ваканс
 }
 
 
+# Оффшорные компании, чьи сайты читает бот: их открытые вакансии всегда в ленте дня
+# (не только новые) и они в списке «👀 слежу» (новая вакансия → 🔔 со звуком).
+# V.Group и BSM сюда не входят: там в основном танкеры и балкеры, были бы сотни оповещений.
+TRACKED_COMPANIES = ["DOF", "Olympic", "Havila Shipping", "Allseas", "Subsea7", "Boskalis", "Windcat",
+                     "Bourbon", "Van Oord", "Jan De Nul", "Kuok Maritime (POSH)"]
+
+
 def company_wanted(title):
     return wanted(title) or bool(COMPANY_EXTRA_RE.search(title)) and not NON_DECK_RE.search(title)
 
@@ -449,6 +456,7 @@ SITES = {
         "pattern": r"/vacancies/([\w-]+-\d+(?:en|nl)?)/?$",
         "base": "https://careers.vanoord.com",
         "offshore": True,
+        "company": "Van Oord",
     },
     "bourbonoffshore.com": {      # Bourbon: PSV, AHTS, crew boats
         "pages": [f"https://bourbon-career.talent-soft.com/job/list-of-all-jobs.aspx?page={n}&LCID=2057"
@@ -456,12 +464,14 @@ SITES = {
         "pattern": r"/job/job-[\w-]+_(\d+)\.aspx",
         "base": "https://bourbon-career.talent-soft.com",
         "offshore": True,
+        "company": "Bourbon",
     },
     "kuokmaritime.com": {         # Kuok Maritime Group (POSH): AHTS, PSV, MUV
         "pages": ["https://kuokmaritimegroup.teamtailor.com/jobs"],
         "pattern": r"/jobs/(\d+)-[\w-]+",
         "base": "https://kuokmaritimegroup.teamtailor.com",
         "offshore": True,
+        "company": "Kuok Maritime (POSH)",
     },
     "ipspowerfulpeople.com": {    # IPS: агентство — оффшор, ветропарки, дноуглубление, буксиры
         "pages": ["https://ipspowerfulpeople.com/vacancies/",
@@ -477,6 +487,7 @@ SITES = {
         "pattern": r"^/jobs/([a-z0-9][a-z0-9-]{7,})$",
         "base": "https://jobs.jandenul.com",
         "offshore": True,
+        "company": "Jan De Nul",
     },
     "worldwide-rs.com": {         # WRS: агентство, раздел Maritime (оффшорные суда, баржи, ROV)
         "pages": ["https://jobs.worldwide-rs.com/marine/"],
@@ -583,7 +594,7 @@ def get_site(name):
                 continue
             ids.add(job_id)
             url = a["href"] if a["href"].startswith("http") else site["base"] + a["href"]
-            jobs.append({"id": job_id, "title": title, "url": url})
+            jobs.append({"id": job_id, "title": title, "url": url, "company": site.get("company", "")})
     return jobs
 
 
@@ -1661,11 +1672,12 @@ def main():
             else:
                 # У сайтов даты нет — «сегодняшняя» = впервые увидели сегодня.
                 # При первом подключении сайта его старые вакансии не берём.
-                if first_time and not was_connected:
+                always = job.get("company") in TRACKED_COMPANIES   # открытые вакансии компании — всегда в ленте
+                if first_time and not was_connected and not always:
                     continue
-                if known and job["id"] not in day.get("today_ids", []):
+                if known and not always and job["id"] not in day.get("today_ids", []):
                     continue
-                if not known and key in SEQUENTIAL and num(job["id"]) <= site_max:
+                if not known and not always and key in SEQUENTIAL and num(job["id"]) <= site_max:
                     continue  # старая вакансия, которую сайт снова показал — не сегодняшняя
                 when = datetime.now(timezone.utc)
             fp = job.get("fp")

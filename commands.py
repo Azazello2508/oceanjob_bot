@@ -19,6 +19,10 @@ import tracker
 
 STATE_FILE = Path("commands.json")
 MENU_VERSION = 6
+# Компании с сайтов (bot.TRACKED_COMPANIES) — как их искать в тексте вакансии; при изменении списка +1 к версии
+WATCH_VERSION = 1
+WATCH_COMPANIES = ["dof", "olympic", "havila", "allseas", "subsea7", "boskalis", "windcat",
+                   "bourbon", "van oord", "jan de nul", "kuok", "posh"]
 MENU = [
     ("profile", "Моя анкета — по ней бот оценивает вакансии"),
     ("applied", "Мои отклики и напоминания"),
@@ -295,8 +299,20 @@ def main():
             bot.send(tracker.companies_text(), html_mode=True)
         except Exception as e:
             print(f"Список сайтов компаний: {e}")
+    if state.get("watch_v") != WATCH_VERSION:    # одноразово: компании с сайтов → в список «👀 слежу»
+        try:
+            p = match.load_profile()
+            if p.get("filled"):
+                add = [w for w in WATCH_COMPANIES if w not in p["watch"]]
+                p["watch"] += add
+                match.save_profile(p)
+                if add:
+                    bot.send("👀 Добавил в список «слежу»: " + ", ".join(add) + "\nВсе: /watch, убрать: /unwatch имя")
+                state["watch_v"] = WATCH_VERSION
+        except Exception as e:
+            print(f"Список компаний: {e}")
     try:
-        tracker.daily(state)                      # напоминания об откликах, 1-го числа — программы для новичков
+        tracker.daily(state)                    # напоминания об откликах, 1-го числа — программы для новичков
     except Exception as e:
         print(f"Ежедневные напоминания: {e}")
     r = bot.tg("getUpdates", tries=2, data={"offset": state.get("offset", 0), "timeout": 0,
