@@ -8,6 +8,7 @@ import json
 import os
 from datetime import datetime, timedelta, timezone
 import re
+import xml.etree.ElementTree as ET
 from pathlib import Path
 
 import requests
@@ -17,6 +18,7 @@ from urllib3.util.retry import Retry
 
 import crewings
 import discover
+import sitefinder
 import features
 import match
 
@@ -97,6 +99,7 @@ CHANNELS = [
 ]
 # Каналы, подключённые из чата командой /addchannel (их находит discover.py)
 CHANNELS += [c for c in discover.extra_channels() if c.lower() not in {x.lower() for x in CHANNELS}]
+CHANNELS = [c for c in CHANNELS if c.lower() not in discover.removed_channels()]   # убранные через /removechannel
 
 # Страницы crewell: старшие офицеры (Chief Officer) и вахтенные (2nd Officer)
 CREWELL_URLS = [
@@ -225,6 +228,13 @@ REACHMEE = {   # компания → страница списка ваканс
 }
 
 
+# Оффшорные компании, чьи сайты читает бот: их открытые вакансии всегда в ленте дня
+# (не только новые) и они в списке «👀 слежу» (новая вакансия → 🔔 со звуком).
+# V.Group и BSM сюда не входят: там в основном танкеры и балкеры, были бы сотни оповещений.
+TRACKED_COMPANIES = ["DOF", "Olympic", "Havila Shipping", "Allseas", "Subsea7", "Boskalis", "Windcat",
+                     "Bourbon", "Van Oord", "Jan De Nul", "Kuok Maritime (POSH)"]
+
+
 def company_wanted(title):
     return wanted(title) or bool(COMPANY_EXTRA_RE.search(title)) and not NON_DECK_RE.search(title)
 
@@ -280,6 +290,28 @@ def get_companies():
             add("Boskalis", f"boskalis-{x['id']}", x["title"], "https://careers.boskalis.com/vacancies/" + x["slug"])
     except Exception as e:
         errors.append(f"Boskalis: {e}")
+    try:   # V.Group (V.Ships): ~300 вакансий, много Chief/2nd Officer (зонд 08.12.2026)
+        d = http_get("https://vgroup.pinpointhq.com/postings.json", timeout=60).json()
+        for x in d.get("data", []):
+            add("V.Group", f"vgroup-{x['id']}", x["title"].strip(), x.get("url") or
+                "https://vgroup.pinpointhq.com" + x.get("path", ""))
+    except Exception as e:
+        errors.append(f"V.Group: {e}")
+    try:   # BSM (Bernhard Schulte): Teamtailor RSS, большей частью береговые — фильтр оставит морские
+        root = ET.fromstring(http_get("https://bsm.teamtailor.com/jobs.rss", timeout=30).content)
+        for it in root.iter("item"):
+            link = it.findtext("link") or ""
+            m = re.search(r"/jobs/(\d+)", link)
+            if m:
+                add("BSM", "bsm-" + m.group(1), (it.findtext("title") or "").strip(), link)
+    except Exception as e:
+        errors.append(f"BSM: {e}")
+    try:   # Windcat: суда обслуживания ветропарков (CTV)
+        d = http_get("https://windcat.recruitee.com/api/offers/", timeout=30).json()
+        for x in d.get("offers", []):
+            add("Windcat", f"windcat-{x['id']}", x["title"], x.get("careers_url") or "https://windcat.recruitee.com/")
+    except Exception as e:
+        errors.append(f"Windcat: {e}")
     for e in errors:
         print(f"Сайты компаний — {e}")
     if errors and not jobs and len(errors) >= 5:
@@ -425,6 +457,7 @@ SITES = {
         "pattern": r"/vacancies/([\w-]+-\d+(?:en|nl)?)/?$",
         "base": "https://careers.vanoord.com",
         "offshore": True,
+        "company": "Van Oord",
     },
     "bourbonoffshore.com": {      # Bourbon: PSV, AHTS, crew boats
         "pages": [f"https://bourbon-career.talent-soft.com/job/list-of-all-jobs.aspx?page={n}&LCID=2057"
@@ -432,12 +465,14 @@ SITES = {
         "pattern": r"/job/job-[\w-]+_(\d+)\.aspx",
         "base": "https://bourbon-career.talent-soft.com",
         "offshore": True,
+        "company": "Bourbon",
     },
     "kuokmaritime.com": {         # Kuok Maritime Group (POSH): AHTS, PSV, MUV
         "pages": ["https://kuokmaritimegroup.teamtailor.com/jobs"],
         "pattern": r"/jobs/(\d+)-[\w-]+",
         "base": "https://kuokmaritimegroup.teamtailor.com",
         "offshore": True,
+        "company": "Kuok Maritime (POSH)",
     },
     "ipspowerfulpeople.com": {    # IPS: агентство — оффшор, ветропарки, дноуглубление, буксиры
         "pages": ["https://ipspowerfulpeople.com/vacancies/",
@@ -453,6 +488,7 @@ SITES = {
         "pattern": r"^/jobs/([a-z0-9][a-z0-9-]{7,})$",
         "base": "https://jobs.jandenul.com",
         "offshore": True,
+        "company": "Jan De Nul",
     },
     "worldwide-rs.com": {         # WRS: агентство, раздел Maritime (оффшорные суда, баржи, ROV)
         "pages": ["https://jobs.worldwide-rs.com/marine/"],
@@ -559,7 +595,7 @@ def get_site(name):
                 continue
             ids.add(job_id)
             url = a["href"] if a["href"].startswith("http") else site["base"] + a["href"]
-            jobs.append({"id": job_id, "title": title, "url": url})
+            jobs.append({"id": job_id, "title": title, "url": url, "company": site.get("company", "")})
     return jobs
 
 
@@ -567,15 +603,17 @@ def get_site(name):
 # Открытая страница поиска вакансий LinkedIn (без входа в аккаунт), вакансии за последнюю неделю, весь мир.
 # LinkedIn может не отвечать серверам GitHub — тогда источник просто пропускается.
 LINKEDIN_URL = "https://www.linkedin.com/jobs-guest/jobs/api/seeMoreJobPostings/search"
-# LinkedIn отвечает «слишком часто» (429), если задать много вопросов подряд (зонд 08.12.2026: 23 из 30).
-# Поэтому за одну проверку (каждые 15 минут) — только LINKEDIN_PER_RUN запросов с паузой, по кругу.
+# LinkedIn отвечает «слишком часто» (429), если задать много вопросов подряд, и быстро запоминает сервер,
+# который спрашивает часами (зонд 08.12.2026). Поэтому LinkedIn опрашивает отдельная задача linkedin.yml
+# раз в час на новом сервере (linkedin.py → linkedin_cache.json), а бот берёт вакансии из этого файла.
 LINKEDIN_QUERIES = ['"Junior DPO"', '"DP Trainee"', '"2nd Officer" offshore', '"Chief Officer" offshore vessel',
                     '"Dynamic Positioning Officer"', '"Trainee DPO"', '"Third Officer" offshore', '"Chief Mate" offshore',
                     '"DP Operator"', '"2nd Officer" DPO', '"Second Mate" DP', '"Junior Officer" offshore',
                     '"Chief Officer" DPO', 'deck officer DP vessel offshore', '"DP Officer"', '"Second Officer" vessel',
                     '"Officer of the Watch" offshore', '"Deck Officer" offshore']
-LINKEDIN_PER_RUN = 3
-LINKEDIN_PAUSE = 8     # секунд между запросами
+LINKEDIN_PER_RUN = 3   # если вызвать fetch_linkedin() без списка запросов
+LINKEDIN_PAUSE = 12    # секунд между запросами
+LINKEDIN_CACHE = Path("linkedin_cache.json")   # пишет linkedin.py (задача linkedin.yml)
 # DP Basic / Induction / Trainee часто написаны не в названии, а внутри вакансии. Поэтому у палубных
 # вакансий с неподходящим названием бот открывает описание и ищет там эти слова (понемногу за проверку).
 LINKEDIN_JOB_URL = "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/"
@@ -590,7 +628,7 @@ def linkedin_deep(job_id, state):
     if job_id in state["checked"] or state["left"] <= 0:
         return ""
     state["left"] -= 1
-    time.sleep(2)
+    time.sleep(LINKEDIN_PAUSE / 2)
     r = http_get(LINKEDIN_JOB_URL + job_id, timeout=30)
     if r.status_code != 200:
         state["left"] = 0    # LinkedIn не отдаёт описания — в эту проверку больше не пробуем
@@ -620,7 +658,7 @@ def linkedin_kind(job_id, state):
     if state["left"] <= 0:
         return None
     state["left"] -= 1
-    time.sleep(2)
+    time.sleep(LINKEDIN_PAUSE / 2)
     r = http_get(LINKEDIN_JOB_URL + job_id, timeout=30)
     if r.status_code != 200:
         state["left"] = 0
@@ -642,7 +680,21 @@ LINKEDIN_SURE = ["chief mate", "first mate", "1st mate", "second mate", "2nd mat
 
 
 def get_linkedin():
-    """Вакансии LinkedIn: [{'id', 'title', 'url', 'company', 'place'}]."""
+    """Вакансии LinkedIn из linkedin_cache.json (его пишет linkedin.py раз в час на отдельном сервере)."""
+    LINKEDIN_CARDS.clear()
+    try:
+        cache = json.loads(LINKEDIN_CACHE.read_text())
+    except Exception:
+        raise RuntimeError("нет linkedin_cache.json — задача linkedin.yml ещё не отработала")
+    age = datetime.now(timezone.utc) - datetime.fromisoformat(cache["ok"])
+    if age > timedelta(hours=12):
+        raise RuntimeError(f"LinkedIn не отвечал {age.total_seconds() // 3600:.0f} ч")
+    LINKEDIN_CARDS.extend(cache.get("cards", []))
+    return cache.get("jobs", [])
+
+
+def fetch_linkedin(queries=None):
+    """Спрашивает LinkedIn. Вакансии: [{'id', 'title', 'url', 'company', 'place'}], ответило запросов, всего."""
     jobs, ids, errors = [], set(), []
     LINKEDIN_CARDS.clear()
     try:
@@ -653,8 +705,10 @@ def get_linkedin():
         saved = {"checked": saved}
     state = {"checked": saved.get("checked", []), "kind": saved.get("kind", {}), "left": LINKEDIN_DEEP_PER_RUN}
     nxt = saved.get("next", 0) % len(LINKEDIN_QUERIES)
-    queries = [LINKEDIN_QUERIES[(nxt + i) % len(LINKEDIN_QUERIES)] for i in range(LINKEDIN_PER_RUN)]
-    asked = 0
+    rotate = queries is None
+    if rotate:
+        queries = [LINKEDIN_QUERIES[(nxt + i) % len(LINKEDIN_QUERIES)] for i in range(LINKEDIN_PER_RUN)]
+    asked, answered = 0, 0
     for n, q in enumerate(queries):
         if n:
             time.sleep(LINKEDIN_PAUSE)   # не частим
@@ -663,12 +717,16 @@ def get_linkedin():
                                  "f_TPR": "r604800", "sortBy": "DD", "start": 0})   # за неделю, новые сверху
         if r.status_code != 200:
             errors.append(str(r.status_code))
-            if r.status_code == 429:
+            if r.status_code == 429 and rotate:
                 print(f"LinkedIn: «слишком часто» на запросе {q} — продолжу в следующую проверку")
                 break
             asked += 1
+            print(f"LinkedIn: {q} → {r.status_code}")
+            if r.status_code == 429:
+                time.sleep(LINKEDIN_PAUSE * 3)   # переждать
             continue
         asked += 1
+        answered += 1
         for card in BeautifulSoup(r.text, "html.parser").find_all("li"):
             a = card.find("a", href=re.compile(r"/jobs/view/"))
             m = re.search(r"/jobs/view/(?:[^/?]*-)?(\d+)", a["href"]) if a else None
@@ -724,14 +782,12 @@ def get_linkedin():
                          "company": company, "place": place})
     try:
         LINKEDIN_CHECKED_FILE.write_text(json.dumps({
-            "next": (nxt + asked) % len(LINKEDIN_QUERIES),
+            "next": (nxt + asked) % len(LINKEDIN_QUERIES) if rotate else nxt,
             "checked": state["checked"][-3000:],
             "kind": dict(list(state["kind"].items())[-3000:])}))
     except Exception as e:
         print(f"LinkedIn: не сохранил список проверенных описаний: {e}")
-    if errors and not asked:
-        raise RuntimeError("LinkedIn не отвечает, коды: " + ", ".join(errors))
-    return jobs
+    return jobs, answered, len(queries)
 
 
 def fingerprint(text):
@@ -748,6 +804,8 @@ def fingerprint(text):
 LAST_POST = {}
 # Все посты, прочитанные в каналах за эту проверку (для справочника крюингов)
 ALL_POSTS = {}
+# Пересланные посты: канал → [(номер поста, из какого канала переслан)] — для поиска новых каналов
+FORWARDS = {}
 # До какого номера поста листать канал назад (если сегодня канал уже читали)
 STOP_AT = {}
 
@@ -794,6 +852,10 @@ def get_channel(name, max_pages=6):
         ids.add(post)
         text = box.get_text("\n", strip=True)
         ALL_POSTS.setdefault(name, []).append((num(post), text))
+        fwd = msg.select_one("a.tgme_widget_message_forwarded_from_name[href]")
+        m = re.search(r"t\.me/([A-Za-z]\w{3,31})", fwd["href"]) if fwd else None
+        if m:
+            FORWARDS.setdefault(name, []).append((num(post), m.group(1)))
         if wanted(text):
             t = msg.select_one("a.tgme_widget_message_date time[datetime]") or msg.select_one("time[datetime]")
             jobs.append({
@@ -1556,6 +1618,7 @@ def main():
                ("companies", "Сайты компаний", get_companies, "co-")]
     sources += [(n, n, lambda n=n: get_site(n), f"{n}-") for n in SITES]
     sources += [("linkedin", "LinkedIn", get_linkedin, "linkedin-")]
+    sources += [("agencies", "Сайты агентств", lambda: sitefinder.get_agencies(sys.modules[__name__]), "ag-")]
     sources += [(f"tg:{c}", f"Telegram: @{c}", lambda c=c: get_channel(c), f"tg-{c}/")
                 for c in CHANNELS]
 
@@ -1611,11 +1674,12 @@ def main():
             else:
                 # У сайтов даты нет — «сегодняшняя» = впервые увидели сегодня.
                 # При первом подключении сайта его старые вакансии не берём.
-                if first_time and not was_connected:
+                always = job.get("company") in TRACKED_COMPANIES   # открытые вакансии компании — всегда в ленте
+                if first_time and not was_connected and not always:
                     continue
-                if known and job["id"] not in day.get("today_ids", []):
+                if known and not always and job["id"] not in day.get("today_ids", []):
                     continue
-                if not known and key in SEQUENTIAL and num(job["id"]) <= site_max:
+                if not known and not always and key in SEQUENTIAL and num(job["id"]) <= site_max:
                     continue  # старая вакансия, которую сайт снова показал — не сегодняшняя
                 when = datetime.now(timezone.utc)
             fp = job.get("fp")
@@ -1699,6 +1763,10 @@ def main():
             discover.run(sys.modules[__name__], day)   # новые каналы, на которые ссылаются в постах
         except Exception as e:
             print(f"Поиск новых каналов: {e}")
+        try:
+            sitefinder.run(sys.modules[__name__], crew, day)   # страницы вакансий на сайтах агентств
+        except Exception as e:
+            print(f"Поиск сайтов агентств: {e}")
     if (now.weekday() == 0 and now.hour >= 9 and crew["last_file"] != this_week
             and crew["companies"]) or crew.pop("send_now", False):
         try:

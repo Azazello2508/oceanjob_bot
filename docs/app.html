@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Вакансии</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+  :root {
+    --bg: #f2f4f7; --card: #fff; --text: #14202e; --muted: #6b7785; --line: #e6e9ee;
+    --accent: #0a6cbd; --accent-soft: #e5f1fb;
+    --off: #0b7a75; --off-soft: #e2f5f3; --uk: #b4232c; --uk-soft: #fdeceb;
+    --dp: #6a3fc1; --dp-soft: #efe9fb; --new: #e07b00; --new-soft: #fff1df; --money: #1d7a35;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #0f1720; --card: #18222e; --text: #e8edf3; --muted: #8b98a7; --line: #243140;
+      --accent: #4fa8ef; --accent-soft: #15324a; --off: #4cc7bf; --off-soft: #123532; --uk: #ff7b82;
+      --uk-soft: #3a1c1f; --dp: #b394ff; --dp-soft: #2a2145; --new: #ffaa45; --new-soft: #3a2a12; --money: #5fd07a; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+    font: 16px/1.4 -apple-system, "SF Pro Text", "Segoe UI", Roboto, sans-serif; }
+  header { position: sticky; top: 0; z-index: 2; background: var(--bg); padding: 14px 14px 8px; }
+  h1 { margin: 0; font-size: 22px; letter-spacing: -.3px; }
+  .sub { color: var(--muted); font-size: 14px; margin-top: 2px; }
+  .search { margin-top: 10px; display: flex; gap: 8px; }
+  .search input { flex: 1; border: 1px solid var(--line); background: var(--card); color: var(--text);
+    border-radius: 12px; padding: 10px 12px; font-size: 16px; }
+  .search select { border: 1px solid var(--line); background: var(--card); color: var(--text);
+    border-radius: 12px; padding: 0 10px; font-size: 14px; }
+  .chips { display: flex; gap: 8px; overflow-x: auto; padding: 10px 0 4px; scrollbar-width: none; }
+  .chip { flex: none; border: 1px solid var(--line); background: var(--card); color: var(--text);
+    border-radius: 999px; padding: 7px 13px; font-size: 14px; font-weight: 500; }
+  .chip.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .chip b { font-weight: 600; opacity: .7; margin-left: 3px; }
+  main { padding: 4px 14px 30px; }
+  .card { background: var(--card); border-radius: 16px; padding: 14px; margin-bottom: 10px;
+    box-shadow: 0 1px 2px rgba(0,0,0,.06); }
+  .top { display: flex; align-items: flex-start; gap: 10px; }
+  .icon { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; font-size: 21px;
+    flex: none; background: var(--accent-soft); }
+  .icon.off { background: var(--off-soft); }
+  .title { font-weight: 650; font-size: 17px; line-height: 1.25; }
+  .vessel { color: var(--muted); font-size: 14px; margin-top: 1px; }
+  .time { margin-left: auto; color: var(--muted); font-size: 13px; flex: none; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .tag { font-size: 12.5px; font-weight: 600; padding: 3px 8px; border-radius: 7px; }
+  .t-new { background: var(--new-soft); color: var(--new); }
+  .t-off { background: var(--off-soft); color: var(--off); }
+  .t-uk { background: var(--uk-soft); color: var(--uk); }
+  .t-dp { background: var(--dp-soft); color: var(--dp); }
+  .facts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
+  .fact { background: var(--bg); border-radius: 10px; padding: 7px 10px; }
+  .fact small { display: block; color: var(--muted); font-size: 11.5px; text-transform: uppercase; letter-spacing: .3px; }
+  .fact span { font-weight: 600; font-size: 15px; }
+  .fact .money { color: var(--money); }
+  .from { color: var(--muted); font-size: 13.5px; margin-top: 10px; }
+  .actions { display: flex; gap: 8px; margin-top: 12px; }
+  .btn { flex: 1; text-align: center; border-radius: 11px; padding: 10px 6px; font-weight: 600; font-size: 14.5px;
+    background: var(--accent-soft); color: var(--accent); text-decoration: none; border: 0; }
+  .btn.main { background: var(--accent); color: #fff; }
+  .btn.icon-only { flex: 0 0 46px; font-size: 17px; padding: 8px 0; }
+  .tabs { display: flex; gap: 4px; background: var(--line); border-radius: 12px; padding: 3px; margin-top: 10px; }
+  .tab { flex: 1; border: 0; background: transparent; color: var(--text); border-radius: 9px; padding: 8px 4px;
+    font-size: 14.5px; font-weight: 600; }
+  .tab.on { background: var(--card); box-shadow: 0 1px 2px rgba(0,0,0,.1); }
+  .ukq { margin-top: 10px; font-size: 13.5px; color: var(--uk); background: var(--uk-soft); border-radius: 10px; padding: 7px 10px; }
+  .done { opacity: .55; }
+  .btn.on { background: var(--off); color: #fff; }
+  .panel { background: var(--card); border-radius: 16px; padding: 14px; margin-bottom: 10px; }
+  .panel h2 { margin: 0 0 8px; font-size: 17px; }
+  .srow { display: flex; justify-content: space-between; gap: 10px; padding: 8px 0; border-top: 1px solid var(--line); }
+  .srow:first-of-type { border-top: 0; }
+  .srow .m { font-weight: 700; color: var(--money); }
+  .srow small { color: var(--muted); display: block; }
+  .up { color: var(--money); } .down { color: var(--uk); }
+  code { background: var(--bg); padding: 2px 6px; border-radius: 6px; font-size: 14px; }
+  .hint { color: var(--muted); font-size: 14px; margin: 6px 0 0; }
+  .score { margin-left: auto; flex: none; text-align: center; min-width: 46px; }
+  .score b { display: block; font-size: 19px; line-height: 1; }
+  .score small { font-size: 10.5px; color: var(--muted); }
+  .s-hi b { color: var(--money); } .s-mid b { color: var(--accent); } .s-lo b { color: var(--muted); }
+  .why { margin-top: 10px; font-size: 13.5px; line-height: 1.45; }
+  .why div { padding: 1px 0; }
+  .blocked { opacity: .6; }
+  .form label { display: block; font-weight: 600; margin: 14px 0 6px; }
+  .form input[type=text], .form input[type=number], .form textarea { width: 100%; border: 1px solid var(--line); background: var(--bg);
+    color: var(--text); border-radius: 10px; padding: 10px; font-size: 16px; }
+  .opts { display: flex; flex-wrap: wrap; gap: 6px; }
+  .opt { border: 1px solid var(--line); background: var(--bg); color: var(--text); border-radius: 999px; padding: 7px 12px; font-size: 14px; }
+  .opt.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .opt.no { background: var(--uk); border-color: var(--uk); color: #fff; }
+  .save { width: 100%; margin-top: 18px; padding: 14px; font-size: 16px; }
+  .remind { color: var(--new); font-weight: 600; font-size: 14px; margin-top: 8px; }
+  .empty { text-align: center; color: var(--muted); padding: 40px 0; }
+</style>
+</head>
+<body>
+<header>
+  <h1 id="h1">⚓ Вакансии</h1>
+  <div class="sub" id="sub">загружаю…</div>
+  <div class="tabs"><button class="tab" data-tab="jobs">Вакансии</button><button class="tab" data-tab="stats">📊 Зарплаты</button><button class="tab" data-tab="applied">✅ Отклики</button><button class="tab" data-tab="settings">⚙️ Ещё</button></div>
+  <div id="jobsbar">
+  <div class="search">
+    <input id="q" placeholder="Поиск: PSV, Bourbon, DP2…">
+    <select id="sort"><option value="fit">Подходит мне</option><option value="new">Сначала новые</option><option value="pay">Больше зарплата</option></select>
+  </div>
+  <div class="chips" id="chips"></div>
+  </div>
+</header>
+<main id="list"></main>
+<script>
+const tg = window.Telegram && Telegram.WebApp;
+if (tg) { tg.ready(); tg.expand(); }
+let DATA = {jobs: []}, JOBS = [];
+const store = k => new Set(JSON.parse(localStorage.getItem(k) || "[]"));
+const saved = store("saved");
+// отклики: ссылка → {дата, должность, судно, компания, почта} — хранятся на телефоне
+const APPLIED = JSON.parse(localStorage.getItem("applied2") || "{}");
+const applied = { has: u => u in APPLIED };
+const keep = () => { localStorage.setItem("saved", JSON.stringify([...saved])); localStorage.setItem("applied2", JSON.stringify(APPLIED)); };
+const FILTERS = [
+  ["all", "Все", () => true],
+  ["top", "⭐ Лучшее для меня", j => j.score >= 70 && !j.blocked && !j.flag],
+  ["dp", "🎓 JDPO / DP", j => j.dp],
+  ["entry", "🚪 Вход в оффшор", j => j.entry],
+  ["watch", "👀 Мои компании", j => j.watch],
+  ["uk", "🇬🇧 UK permit", j => j.uk],
+  ["off", "🛢 Оффшор", j => j.off],
+  ["co", "Chief Officer", j => j.rank.includes("Chief Officer")],
+  ["2o", "2nd Officer", j => j.rank.includes("2nd Officer")],
+  ["pay", "💰 С зарплатой", j => j.usd],
+  ["saved", "⭐ Отложенные", j => saved.has(j.url)],
+  ["bad", "❌ Не подходят", j => j.blocked || j.flag],
+];
+const VESSEL_ICON = [["PSV","🚢"],["AHTS","⚓"],["AHT","⚓"],["DSV","🤿"],["Jack-up","🏗"],["Tug","⛴"],["LNG","🔥"],
+  ["LPG","🔥"],["anker","🛢"],["Bulk","🪨"],["Container","📦"],["Cruise","🛳"],["Passenger","🛳"],["Dredger","🏗"]];
+let active = "all", tab = (location.hash || "#jobs").slice(1).split("=")[0];
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const icon = j => (VESSEL_ICON.find(([k]) => (j.vessel || "").includes(k)) || [0, j.off ? "🛢" : "🚢"])[1];
+const hhmm = iso => new Date(iso).toLocaleTimeString("ru-RU", {hour: "2-digit", minute: "2-digit", timeZone: "Asia/Tbilisi"});
+const money = v => "$" + Math.round(v).toLocaleString("ru-RU");
+
+function withMe(url) {
+  if (!/\/mail\.html\?/.test(url)) return url;
+  const u = new URL(url), me = localStorage.getItem("l_me"), sig = localStorage.getItem("l_sig");
+  if (me) u.searchParams.set("me", me);
+  if (sig) u.searchParams.set("sig", sig);
+  return u.toString();
+}
+
+function open(url) {
+  url = withMe(url);
+  if (tg && /^https:\/\/t\.me\//.test(url)) tg.openTelegramLink(url);
+  else if (tg) tg.openLink(url); else window.open(url, "_blank");
+}
+
+function card(j) {
+  const tags = [j.new && '<span class="tag t-new">🆕 Новая</span>', j.repeat && '<span class="tag t-new">🔁 Повтор</span>',
+    j.jdpo && '<span class="tag t-dp">🎓 JDPO / DP</span>', !j.jdpo && j.dp && '<span class="tag t-dp">🎯 DP-судно</span>',
+    j.entry && '<span class="tag t-dp">🚪 Вход в оффшор</span>', j.uk && '<span class="tag t-uk">🇬🇧 UK permit</span>', j.off && '<span class="tag t-off">🛢 Оффшор</span>'].filter(Boolean).join("");
+  const facts = [j.salary && `<div class="fact"><small>Зарплата</small><span class="money">${esc(j.salary)}</span></div>`,
+    j.joining && `<div class="fact"><small>Посадка</small><span>${esc(j.joining)}</span></div>`,
+    j.contract && `<div class="fact"><small>Контракт</small><span>${esc(j.contract)}</span></div>`,
+    j.place && `<div class="fact"><small>Где</small><span>${esc(j.place)}</span></div>`].filter(Boolean).join("");
+  const sub = j.vessel || (!j.salary ? j.text.slice(0, 80) : "тип судна не указан");
+  const sc = j.flag ? "🚩" : j.blocked ? "❌" : j.score;
+  const scls = j.blocked || j.flag ? "s-lo" : j.score >= 70 ? "s-hi" : j.score >= 50 ? "s-mid" : "s-lo";
+  const why = (j.why || []).slice(0, 5).map(w => `<div>${esc(w)}</div>`).join("");
+  return `<div class="card ${applied.has(j.url) ? "done" : ""} ${j.blocked || j.flag ? "blocked" : ""}">
+    <div class="top"><div class="icon ${j.off ? "off" : ""}">${icon(j)}</div>
+      <div><div class="title">${esc(j.rank)}</div><div class="vessel">${esc(sub)} · ${hhmm(j.time)}</div></div>
+      <div class="score ${scls}"><b>${sc}</b><small>подходит</small></div></div>
+    ${why ? `<div class="why">${why}</div>` : ""}
+    ${tags ? `<div class="tags">${tags}</div>` : ""}
+    ${facts ? `<div class="facts">${facts}</div>` : ""}
+    ${j.uk && j.uk.length > 3 ? `<div class="ukq">🇬🇧 ${esc(j.uk)}</div>` : ""}
+    <div class="from">${esc([j.company, j.source].filter(Boolean).join(" · "))}</div>
+    <div class="actions"><button class="btn main" data-open="${esc(j.url)}">Открыть</button>
+      ${j.mail ? `<button class="btn" data-open="${esc(j.mail)}">📧 Написать</button>` : ""}
+      <button class="btn icon-only ${applied.has(j.url) ? "on" : ""}" data-applied="${esc(j.url)}" title="Откликнулся">✅</button>
+      ${DATA.bot && j.key ? `<button class="btn icon-only" data-check="${j.key}" title="Проверить компанию">🔍</button>` : ""}
+      <button class="btn icon-only" data-save="${esc(j.url)}" title="Отложить">${saved.has(j.url) ? "⭐" : "☆"}</button></div>
+  </div>`;
+}
+
+function drawJobs() {
+  const q = document.getElementById("q").value.trim().toLowerCase();
+  const f = FILTERS.find(x => x[0] === active)[2];
+  let list = JOBS.filter(f).filter(j => !q || JSON.stringify(j).toLowerCase().includes(q));
+  const how = document.getElementById("sort").value;
+  const rank = j => (j.blocked || j.flag) ? -1 : j.score;
+  if (how === "pay") list = [...list].sort((a, b) => (b.usd || 0) - (a.usd || 0));
+  else if (how === "fit") list = [...list].sort((a, b) => rank(b) - rank(a) || (b.new - a.new));
+  else list = [...list].sort((a, b) => (b.new - a.new) || b.time.localeCompare(a.time));
+  document.getElementById("chips").innerHTML = FILTERS.map(([k, name, fn]) => {
+    const n = JOBS.filter(fn).length;
+    return (n || k === active || k === "all") ? `<button class="chip ${k === active ? "on" : ""}" data-f="${k}">${name}<b>${n}</b></button>` : "";
+  }).join("");
+  const more = list.length > 150 ? `<div class="empty">Показаны первые 150 из ${list.length} — уточните поиск или фильтр</div>` : "";
+  document.getElementById("list").innerHTML = list.slice(0, 150).map(card).join("") + more
+    || '<div class="empty">Ничего не найдено</div>';
+}
+
+function drawStats() {
+  const s = DATA.stats;
+  if (!s) { document.getElementById("list").innerHTML = '<div class="empty">Статистики пока нет — она копится в течение недели</div>'; return; }
+  const d = iso => iso.slice(8, 10) + "." + iso.slice(5, 7);
+  let h = `<div class="panel"><h2>📊 Неделя ${d(s.start)}–${d(s.end)}</h2>
+    Вакансий: <b>${s.total}</b>${s.prev_total ? ` (неделей раньше ${s.prev_total})` : ""}<br>с указанной зарплатой: ${s.with_salary}</div>`;
+  for (const g of s.groups) {
+    h += `<div class="panel"><h2>${g.title}</h2>` + g.rows.map(r => `<div class="srow"><div><b>${r.rank}</b>
+      <small>${r.n} вак.${r.n > 1 ? ` · ${money(r.min)}–${money(r.max)}` : ""}</small></div>
+      <div class="m">${money(r.median)}<small style="text-align:right">в месяц${r.change ? ` · <span class="${r.change > 0 ? "up" : "down"}">${r.change > 0 ? "↑" : "↓"}${Math.abs(r.change)}%</span>` : ""}</small></div></div>`).join("") + "</div>";
+  }
+  h += '<p class="hint">Медиана — «средняя» зарплата: половина вакансий платит больше, половина меньше. Дневные ставки ×30, € и £ пересчитаны в $ примерно.</p>';
+  document.getElementById("list").innerHTML = h;
+}
+
+function drawSettings() {
+  const s = DATA.settings || {};
+  const ex = (s.exclude || []).map(w => `<code>${esc(w)}</code>`).join(" ") || "нет";
+  document.getElementById("list").innerHTML = `<div class="panel"><h2>⚙️ Сейчас включено</h2>
+    <div class="srow"><div>🚫 Слова-исключения</div><div>${ex}</div></div>
+    <div class="srow"><div>💰 Мин. зарплата</div><div>${s.min_salary ? money(s.min_salary) + "/мес" : "нет"}</div></div>
+    <div class="srow"><div>📅 Посадка</div><div>${s.joining_days ? "до " + s.joining_days + " дн." : "любая"}</div></div>
+    <div class="srow"><div>🙈 Скрыто сегодня</div><div>${DATA.hidden || 0}</div></div></div>
+    <div class="panel form"><h2>✉️ Для писем</h2>
+    <label>О себе — 1–2 предложения на английском (вставится в каждое письмо)</label>
+    <textarea id="l_me" rows="3" placeholder="например: I have 4 years of experience as a deck officer and a valid … certificate.">${esc(localStorage.getItem("l_me") || "")}</textarea>
+    <label>Подпись: имя, телефон, WhatsApp</label>
+    <textarea id="l_sig" rows="2" placeholder="Имя Фамилия&#10;+ телефон / WhatsApp">${esc(localStorage.getItem("l_sig") || "")}</textarea>
+    <button class="btn main save" id="l_save">Сохранить</button>
+    <p class="hint">Хранится только на этом телефоне. Письмо собирается под вакансию: для JDPO — про DP-карьеру, где берут без оффшорного опыта — про переход из торгового флота.</p></div>
+    <div class="panel"><h2>📝 Анкета</h2>Отправь боту <code>/profile</code> — под полем ввода появится кнопка «📝 Анкета» с формой.
+    По анкете бот ставит каждой вакансии оценку «подходит мне» и сразу присылает лучшие 🔔.</div>
+    <div class="panel"><h2>Фильтры</h2>Напишите боту в чат одну из команд:
+    <div class="srow"><code>/exclude cruise, yacht</code><small>скрывать слова</small></div>
+    <div class="srow"><code>/include cruise</code><small>вернуть слово</small></div>
+    <div class="srow"><code>/salary 9000</code><small>от $9000/мес</small></div>
+    <div class="srow"><code>/joining 30</code><small>посадка ≤ 30 дн.</small></div>
+    <div class="srow"><code>/salary 0</code><small>выключить фильтр</small></div>
+    <p class="hint">Бот применит настройку в течение ~5 минут. Вакансии без зарплаты или без даты посадки не скрываются.</p></div>`;
+}
+
+function followUp(a) {
+  if (!a.mail) return "";
+  const u = new URL(a.mail);
+  u.searchParams.set("su", "Follow-up: application for " + (a.rank || "Officer") + (a.vessel ? " – " + a.vessel : ""));
+  u.searchParams.set("body", "Good day!\n\nOn " + a.d.split("-").reverse().join(".") + " I applied for the " + (a.rank || "Officer") +
+    " position" + (a.vessel ? " on " + a.vessel : "") + ". I would like to confirm that I am still very interested and available.\n\n" +
+    "Please let me know if you need any additional documents.\n\nBest regards,");
+  return u.toString();
+}
+
+function drawApplied() {
+  const items = Object.entries(APPLIED).sort((a, b) => b[1].d.localeCompare(a[1].d));
+  if (!items.length) { document.getElementById("list").innerHTML = '<div class="empty">Здесь будут вакансии, на которые ты откликнулся.<br>Нажми ✅ на карточке вакансии.</div>'; return; }
+  const today = new Date();
+  document.getElementById("list").innerHTML = items.map(([url, a]) => {
+    const days = Math.floor((today - new Date(a.d)) / 864e5);
+    const fu = followUp(a);
+    return `<div class="card"><div class="title">${esc(a.rank || "Вакансия")}</div>
+      <div class="vessel">${esc([a.vessel, a.company].filter(Boolean).join(" · "))}</div>
+      <div class="from">Откликнулся ${a.d.split("-").reverse().join(".")} · ${days} дн. назад</div>
+      ${days >= 5 ? '<div class="remind">⏰ Пора напомнить о себе — напиши повторно</div>' : ""}
+      <div class="actions"><button class="btn" data-open="${esc(url)}">Вакансия</button>
+        ${fu ? `<button class="btn main" data-open="${esc(fu)}">📧 Написать повторно</button>` : ""}
+        <button class="btn icon-only" data-applied="${esc(url)}" title="Убрать">🗑</button></div></div>`;
+  }).join("") + '<p class="hint">Отклики хранятся на этом телефоне. Через 5 дней после отклика появится напоминание и готовое повторное письмо.</p>';
+}
+
+const RANKS = ["Chief Officer", "2nd Officer", "3rd Officer", "SDPO", "DPO", "JDPO", "DP Trainee", "AB"];
+const DPS = [["", "Нет"], ["induction", "Induction"], ["simulator", "Simulator"], ["limited", "Limited"], ["unlimited", "Unlimited"]];
+const VESSELS = ["PSV / OSV", "AHTS", "MPSV / DSV / Subsea", "SOV / CSOV / ветер", "Jack-up / Rig", "Буксиры", "Земснаряды",
+  "Танкеры", "Газовозы", "Балкеры", "Контейнеровозы", "Генгруз / MPP", "Ro-Ro / PCTC", "Круиз / пассажирские"];
+const DOCS = [["UK", "🇬🇧 UK permit"], ["EU", "🇪🇺 EU паспорт"], ["Schengen", "Шенген"], ["US", "🇺🇸 US C1/D"]];
+let PROF = null;
+
+function drawProfile() {
+  if (!PROF) {
+    try { PROF = JSON.parse(decodeURIComponent(escape(atob(location.hash.split("profile=")[1].replace(/-/g, "+").replace(/_/g, "/"))))); }
+    catch (e) { PROF = {ranks: [], dp_cert: "", like: [], avoid: [], docs: [], watch: [], avoid_words: []}; }
+  }
+  const P = PROF;
+  const multi = (key, opts) => opts.map(o => { const [v, n] = Array.isArray(o) ? o : [o, o];
+    return `<button class="opt ${P[key].includes(v) ? "on" : ""}" data-m="${key}" data-v="${esc(v)}">${esc(n)}</button>`; }).join("");
+  const vs = VESSELS.map(v => `<button class="opt ${P.like.includes(v) ? "on" : P.avoid.includes(v) ? "no" : ""}" data-ves="${esc(v)}">${P.avoid.includes(v) ? "✕ " : ""}${esc(v)}</button>`).join("");
+  document.getElementById("list").innerHTML = `<div class="panel form"><h2>📝 Анкета</h2>
+    <p class="hint">По ней бот ставит каждой вакансии оценку «подходит мне» и сразу присылает лучшие 🔔. Хранится зашифрованной.</p>
+    <label>Какие должности ищешь</label><div class="opts">${multi("ranks", RANKS)}</div>
+    <label>Главное (приоритет — такие вакансии всегда выше)</label><div class="opts">${RANKS.map(r => { const v = Array.isArray(r) ? r[0] : r;
+      return `<button class="opt ${P.focus === v ? "on" : ""}" data-focus="${esc(v)}">${esc(v)}</button>`; }).join("")}</div>
+    <label>DP-сертификат</label><div class="opts">${DPS.map(([v, n]) => `<button class="opt ${P.dp_cert === v ? "on" : ""}" data-dp="${v}">${n}</button>`).join("")}</div>
+    <label>Суда (1 касание — хочу, 2 — не хочу ✕)</label><div class="opts">${vs}</div>
+    <label>Минимальная зарплата, $ в месяц</label><input type="number" id="f_min" value="${P.min_salary || ""}" placeholder="например 7000">
+    <label>Гражданство</label><input type="text" id="f_cit" value="${esc(P.citizenship || "")}" placeholder="например Georgia">
+    <label>Документы</label><div class="opts">${multi("docs", DOCS)}</div>
+    <label>Опыт в нынешней должности, лет</label><input type="number" id="f_years" value="${P.years || ""}">
+    <label>Возраст</label><input type="number" id="f_age" value="${P.age || ""}">
+    <label>Следить за компаниями (через запятую)</label><input type="text" id="f_watch" value="${esc((P.watch || []).join(", "))}" placeholder="Bourbon, Tidewater">
+    <label>Не нравится: компании, регионы (через запятую)</label><input type="text" id="f_avoid" value="${esc((P.avoid_words || []).join(", "))}">
+    <button class="btn main save" id="f_save">Сохранить анкету</button>
+    ${tg && tg.sendData && tg.initData !== undefined ? "" : '<p class="hint">Сохранить можно, только если форма открыта кнопкой «📝 Анкета» в чате бота (команда /profile).</p>'}
+  </div>`;
+}
+
+function readForm() {
+  const v = id => document.getElementById(id).value;
+  const list = id => v(id).split(",").map(x => x.trim()).filter(Boolean);
+  return Object.assign({}, PROF, {min_salary: +v("f_min") || 0, citizenship: v("f_cit").trim(), years: +v("f_years") || 0,
+    age: +v("f_age") || 0, watch: list("f_watch"), avoid_words: list("f_avoid")});
+}
+
+function draw() {
+  document.querySelectorAll(".tab").forEach(b => b.classList.toggle("on", b.dataset.tab === tab));
+  document.getElementById("jobsbar").style.display = tab === "jobs" ? "" : "none";
+  document.querySelector(".tabs").style.display = tab === "profile" ? "none" : "";
+  const view = {stats: drawStats, settings: drawSettings, applied: drawApplied, profile: drawProfile}[tab] || drawJobs;
+  view();
+}
+
+document.addEventListener("click", e => {
+  const t = e.target.closest("[data-tab]"); if (t) { tab = t.dataset.tab; history.replaceState(null, "", "#" + tab); draw(); window.scrollTo(0, 0); }
+  const c = e.target.closest("[data-f]"); if (c) { active = c.dataset.f; draw(); }
+  const o = e.target.closest("[data-open]"); if (o) open(o.dataset.open);
+  const s = e.target.closest("[data-save]");
+  if (s) { const u = s.dataset.save; saved.has(u) ? saved.delete(u) : saved.add(u); keep(); draw(); }
+  const a = e.target.closest("[data-applied]");
+  if (a) { const u = a.dataset.applied;
+    if (u in APPLIED) delete APPLIED[u];
+    else { const j = JOBS.find(x => x.url === u) || {}; APPLIED[u] = {d: new Date().toISOString().slice(0, 10), rank: j.rank, vessel: j.vessel, company: j.company || j.source, mail: j.mail};
+      if (DATA.bot && j.key) {
+        const go = () => open("https://t.me/" + DATA.bot + "?start=ap_" + j.key);
+        if (tg && tg.showConfirm) tg.showConfirm("Отметить отклик и в боте? Он напомнит через 6 дней, если не ответят.", ok => ok && go());
+        else if (confirm("Отметить отклик и в боте? Он напомнит через 6 дней, если не ответят.")) go();
+      } }
+    keep(); draw(); }
+  const ck = e.target.closest("[data-check]");
+  if (ck && DATA.bot) open("https://t.me/" + DATA.bot + "?start=ck_" + ck.dataset.check);
+  if (e.target.id === "l_save") { localStorage.setItem("l_me", document.getElementById("l_me").value.trim());
+    localStorage.setItem("l_sig", document.getElementById("l_sig").value.trim());
+    e.target.textContent = "Сохранено ✓"; }
+});
+document.addEventListener("click", e => {
+  if (tab !== "profile") return;
+  const f = { ...readForm() }; Object.assign(PROF, f);
+  const m = e.target.closest("[data-m]");
+  if (m) { const k = m.dataset.m, v = m.dataset.v; PROF[k] = PROF[k].includes(v) ? PROF[k].filter(x => x !== v) : [...PROF[k], v]; drawProfile(); }
+  const fo = e.target.closest("[data-focus]");
+  if (fo) { PROF.focus = PROF.focus === fo.dataset.focus ? "" : fo.dataset.focus; drawProfile(); }
+  const d = e.target.closest("[data-dp]"); if (d) { PROF.dp_cert = d.dataset.dp; drawProfile(); }
+  const ve = e.target.closest("[data-ves]");
+  if (ve) { const v = ve.dataset.ves;
+    if (PROF.like.includes(v)) { PROF.like = PROF.like.filter(x => x !== v); PROF.avoid.push(v); }
+    else if (PROF.avoid.includes(v)) PROF.avoid = PROF.avoid.filter(x => x !== v);
+    else PROF.like.push(v);
+    drawProfile(); }
+  if (e.target.id === "f_save") {
+    if (tg && tg.sendData) tg.sendData(JSON.stringify(PROF));
+    else alert("Откройте форму кнопкой «📝 Анкета» в чате бота (команда /profile)");
+  }
+});
+document.getElementById("q").oninput = draw;
+document.getElementById("sort").onchange = draw;
+
+fetch("jobs.json?t=" + Date.now()).then(r => r.json()).then(d => {
+  DATA = d; JOBS = d.jobs;
+  document.getElementById("h1").textContent = `⚓ Вакансии · ${d.date.slice(8, 10)}.${d.date.slice(5, 7)}`;
+  document.getElementById("sub").textContent = `🆕 ${JOBS.filter(j => j.new).length} новых · всего ${JOBS.length} · обновлено в ${d.updated.slice(11, 16)}`;
+  draw();
+}).catch(() => { document.getElementById("sub").textContent = "Не удалось загрузить список — попробуйте ещё раз"; });
+draw();
+</script>
+</body>
+</html>
