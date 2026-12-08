@@ -955,7 +955,7 @@
   }
  },
  "upto": {
-  "maritimeforum": 262926,
+  "maritimeforum": 262944,
   "seajobfinder": 42990,
   "onboard_su": 20956,
   "marinejobs": 44756,
@@ -1006,14 +1006,14 @@
   "cvcrewcom": 12920,
   "vesselsea": 3199,
   "cvsenderseaman": 18404,
-  "oceancrewjobs": 33167,
+  "oceancrewjobs": 33168,
   "crs_vacancies": 3618,
   "pervoemorskoe": 4562,
   "ecrewing": 3297,
   "seaseaworks": 3934,
   "seaviewmaritime": 599,
   "hotoffshorejobs": 1213,
-  "alla_mariner_vacancies": 1275,
+  "alla_mariner_vacancies": 1276,
   "rabota_v_more_russia": 17982
  },
  "checked": {
@@ -1180,13 +1180,15 @@
    "2026-12-08": 0
   },
   "alla_mariner_vacancies": {
-   "2026-12-08": 1
+   "2026-12-08": 1,
+   "2026-12-09": 1
   },
   "crew_radar": {
    "2026-12-08": 0
   },
   "oceancrewjobs": {
-   "2026-12-08": 0
+   "2026-12-08": 0,
+   "2026-12-09": 1
   },
   "hotoffshorejobs": {
    "2026-12-08": 2
@@ -1195,7 +1197,8 @@
    "2026-12-08": 0
   },
   "maritimeforum": {
-   "2026-12-08": 0
+   "2026-12-08": 0,
+   "2026-12-09": 0
   },
   "seamenjob": {
    "2026-12-08": 0
@@ -1220,5 +1223,5 @@
   "devichnikhr": "2026-12-08",
   "crewofficer": "2026-12-08"
  },
- "dir_day": "2026-12-08"
+ "dir_day": "2026-12-09"
 }
