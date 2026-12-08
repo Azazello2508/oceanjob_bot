@@ -11496,7 +11496,7 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": false,
 "time": "2026-12-08T17:45:39.712020+00:00",
 "entry_seen": true,
@@ -12070,33 +12070,139 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": false,
 "time": "2026-12-08T17:31:01+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false
+},
+{
+"full": "ETPM are currently looking for 2nd Officer to join one of our client's PSV in Aberdeen If you are available and would like to be considered for this position, please send your most recent CV to marine@etpm.co.uk Vessel: PSV Location: UK Position: 2nd Officer Dates: Week commencing 14th December for 5 weeks trip Required certificates: Full or Advanced DP, Passport, Seamans Book, CoC, GMDSS, ECDIS, ",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-08",
+"uk": "…few recent appraisals, Marlins or CES if non-UK national",
+"title": "ETPM are currently looking for 2nd Officer to join one of our client's PSV in Aberdeen",
+"url": "https://t.me/hotoffshorejobs/1212",
+"source": "Telegram: @hotoffshorejobs",
+"found": [
+"2nd officer",
+"2nd off"
+],
+"fp": "fp-8b0175f60aa6ae85",
+"offshore": true,
+"info": {
+"rank": "2nd Officer",
+"vessel": "PSV",
+"email": "marine@etpm.co.uk",
+"company": "etpm.co.uk"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-08T17:57:10+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false
+},
+{
+"full": "2nd Officer/DPO – AHTS in the Mediterranian We are looking for an experienced 2nd Officer/DPO for an AHTS operating in the Mediterranian/Black Sea (no HRA) Joining: 21.12 6/6 rotation Area: North Sea Requirements: *AHTS experience *EU citizen *DP Unlimited *All reuired documents in place Available and interested? Apply through our website or send your CV to: https://lnkd.in/eBXZFR8j info@offshorec",
+"req": [
+{
+"kind": "dp",
+"need": "unlimited",
+"text": "*AHTS experience *EU citizen *DP Unlimited *All reuired documents in pla"
+}
+],
+"flags": [],
+"first_seen": "2026-12-08",
+"uk": "",
+"title": "2nd Officer/DPO – AHTS in the Mediterranian",
+"url": "https://t.me/hotoffshorejobs/1213",
+"source": "Telegram: @hotoffshorejobs",
+"found": [
+"2nd officer",
+"dpo",
+"2nd off"
+],
+"fp": "fp-d8558ddf02740516",
+"offshore": true,
+"info": {
+"rank": "2nd Officer / DPO",
+"vessel": "AHTS",
+"joining": "21.12",
+"contract": "Area: North Sea",
+"email": "info@offshorecrew.no",
+"company": "offshorecrew.no"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-08T18:00:31+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": true
+},
+{
+"full": "⚓ 2nd Officer Position Open 🚢 Vessel: Construction Vessel 📅 Joining: 16th December 📄 Contract: 6 weeks 📋 Requirements: • DP Unlimited certificate • Large vessel background in construction or pipelay work • Valid BOSIET with CA-EBS 📩 Contacts: • alfie.smart@selectoffshore.com 👉 More maritime vacancies 🤖 Telegram Bot with Vacancies #SecondOfficer #2ndOfficer #SecondMate",
+"req": [
+{
+"kind": "dp",
+"need": "unlimited",
+"text": "ct: 6 weeks 📋 Requirements: • DP Unlimited certificate • Large vessel ba"
+}
+],
+"flags": [],
+"first_seen": "2026-12-08",
+"uk": "",
+"title": "2nd Officer Position Open",
+"url": "https://t.me/alla_mariner_vacancies/1275",
+"source": "Telegram: @alla_mariner_vacancies",
+"found": [
+"2nd officer",
+"2nd off"
+],
+"fp": "fp-52b69eb338a29d2f",
+"offshore": true,
+"info": {
+"rank": "2nd Officer",
+"joining": "16th December",
+"contract": "6 weeks",
+"email": "alfie.smart@selectoffshore.com",
+"company": "selectoffshore.com"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-08T18:01:12+00:00",
 "entry_seen": true,
 "junior_dp": false,
 "dp_officer": false
 }
 ],
 "msg_ids": [
-11474,
-11475,
-11476,
-11477,
-11478,
-11479,
-11480,
-11481,
-11482,
-11483,
-11484,
-11485,
-11486,
-11487
+11489,
+11490,
+11491,
+11492,
+11493,
+11494,
+11495,
+11496,
+11497,
+11498,
+11499,
+11500,
+11501,
+11502
 ],
-"last_list": "2026-12-08T17:29:30.041731+00:00",
-"cleared_upto": 11473,
-"last_msg_id": 11487,
+"last_list": "2026-12-08T18:08:34.259307+00:00",
+"cleared_upto": 11488,
+"last_msg_id": 11502,
 "last_full": "2026-12-08T17:45:38.090645+00:00",
 "alert_ids": [
 11447
