@@ -7968,7 +7968,7 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": false,
 "time": "2026-12-08T13:33:02.344486+00:00",
 "entry_seen": true,
@@ -7993,7 +7993,7 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": false,
 "time": "2026-12-08T13:34:30.273533+00:00",
 "entry_seen": true,
@@ -8032,7 +8032,7 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": false,
 "time": "2026-12-08T13:26:19+00:00",
 "entry_seen": true,
@@ -8060,29 +8060,308 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": false,
 "time": "2026-12-08T13:21:55+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false
+},
+{
+"full": "Vacancy Chief Officer on General Cargo EN RU UA Registration | Forgot your password? Vacancies Seafarers’ CVs Articles for Seafarers Employers Employers on Maps Training Centers For Seafarers For Employers Support Service seafarers employers CV Vacancies Position All positions Master Chief Officer 1st Officer 2nd Officer 3rd Officer Junior Officer Chief Engineer Single Engineer 1st Engineer 2nd En",
+"req": [
+{
+"kind": "visa",
+"need": "Schengen",
+"text": "Experienced USA visa Yes --- Schengen Yes --- Fleet Any Merchant fl"
+},
+{
+"kind": "exp",
+"need": 25,
+"text": "m Ukraine, Russia and Belarus 25 years of experience, P&I Club certificates, yello"
+}
+],
+"flags": [],
+"first_seen": "2026-12-08",
+"uk": "",
+"title": "Chief Officer",
+"url": "https://ukrcrewing.com.ua/en/vacancy/373209",
+"source": "ukrcrewing.com.ua",
+"found": [],
+"fp": null,
+"offshore": false,
+"info": {
+"rank": "Chief Officer"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-08T13:51:37.784983+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false
+},
+{
+"full": "Vacancy 2nd Officer on General Cargo EN RU UA Registration | Forgot your password? Vacancies Seafarers’ CVs Articles for Seafarers Employers Employers on Maps Training Centers For Seafarers For Employers Support Service seafarers employers CV Vacancies Position All positions Master Chief Officer 1st Officer 2nd Officer 3rd Officer Junior Officer Chief Engineer Single Engineer 1st Engineer 2nd Engi",
+"req": [
+{
+"kind": "visa",
+"need": "Schengen",
+"text": "Experienced USA visa Yes --- Schengen Yes --- Fleet Any Merchant fl"
+},
+{
+"kind": "exp",
+"need": 25,
+"text": "m Ukraine, Russia and Belarus 25 years of experience, P&I Club certificates, yello"
+}
+],
+"flags": [],
+"first_seen": "2026-12-08",
+"uk": "",
+"title": "2nd Officer",
+"url": "https://ukrcrewing.com.ua/en/vacancy/373210",
+"source": "ukrcrewing.com.ua",
+"found": [],
+"fp": null,
+"offshore": false,
+"info": {
+"rank": "2nd Officer"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-08T13:51:38.190933+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false
+},
+{
+"full": "Vacancy 2nd Officer on General Cargo EN RU UA Registration | Forgot your password? Vacancies Seafarers’ CVs Articles for Seafarers Employers Employers on Maps Training Centers For Seafarers For Employers Support Service seafarers employers CV Vacancies Position All positions Master Chief Officer 1st Officer 2nd Officer 3rd Officer Junior Officer Chief Engineer Single Engineer 1st Engineer 2nd Engi",
+"req": [
+{
+"kind": "visa",
+"need": "Schengen",
+"text": "Experienced USA visa Yes --- Schengen Yes --- Fleet Any Merchant fl"
+},
+{
+"kind": "exp",
+"need": 25,
+"text": "m Ukraine, Russia and Belarus 25 years of experience, P&I Club certificates, yello"
+}
+],
+"flags": [],
+"first_seen": "2026-12-08",
+"uk": "",
+"title": "2nd Officer",
+"url": "https://ukrcrewing.com.ua/en/vacancy/373213",
+"source": "ukrcrewing.com.ua",
+"found": [],
+"fp": null,
+"offshore": false,
+"info": {
+"rank": "2nd Officer"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-08T13:51:38.558062+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false
+},
+{
+"full": "*Dynamic Positioning Officer (DPO)* WRS - Worldwide Recruitment Solutions are looking for a DPO to join a 6th Generation DP3 drillship in the East Mediterranean. Commence: 16th December 2026, for 4 weeks Rotation: Single trip **DP Unlimited ticket CV to denis.L@worldwide-rs.com",
+"req": [
+{
+"kind": "dp",
+"need": "unlimited",
+"text": "weeks Rotation: Single trip **DP Unlimited ticket CV to denis.L@worldwid"
+}
+],
+"flags": [],
+"first_seen": "2026-12-08",
+"uk": "",
+"title": "Dynamic Positioning Officer (DPO)",
+"url": "https://t.me/seajobfinder/42965",
+"source": "Telegram: @seajobfinder",
+"found": [
+"dpo"
+],
+"fp": "fp-6c3e1d8fd96219be",
+"offshore": true,
+"info": {
+"rank": "DPO",
+"contract": "Single trip",
+"email": "denis.L@worldwide-rs.com",
+"company": "worldwide-rs.com"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-08T13:47:59+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false
+},
+{
+"full": "2nd Officer ﻿﻿SOV ﻿﻿Join Tomorrow ﻿﻿4 weeks ﻿﻿North Sea Requirements: DP Unlimited SOV experience preferred If interested please email CV to alfie.smart@selectoffshore.com",
+"req": [
+{
+"kind": "dp",
+"need": "unlimited",
+"text": "eks ﻿﻿North Sea Requirements: DP Unlimited SOV experience preferred If i"
+}
+],
+"flags": [],
+"first_seen": "2026-12-08",
+"uk": "",
+"title": "2nd Officer",
+"url": "https://t.me/seajobfinder/42967",
+"source": "Telegram: @seajobfinder",
+"found": [
+"2nd officer",
+"2nd off"
+],
+"fp": "fp-2d1739e5fbfd8e10",
+"offshore": true,
+"info": {
+"rank": "2nd Officer",
+"email": "alfie.smart@selectoffshore.com",
+"company": "selectoffshore.com"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-08T13:51:50+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false
+},
+{
+"full": "https://jobatsea.online/job/627191/crew-for-split-hopper-barge-opportunities-in-the-uk-at-atlas-nextwave/ Crew for Split Hopper Barge Opportunities in the UK at Atlas NextWave",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-08",
+"uk": "",
+"title": "https://jobatsea.online/job/627191/crew-for-split-hopper-barge-opportunities-in-the-uk-at-atlas-nextwave/",
+"url": "https://t.me/offshorevacancies/47777",
+"source": "Telegram: @offshorevacancies",
+"found": [],
+"fp": "fp-69a1bb5876d8f5f4",
+"offshore": true,
+"info": {
+"vessel": "Barge",
+"company": "https://jobatsea.online/job/627191/…"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-08T13:38:20+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false
+},
+{
+"full": "https://jobatsea.online/job/627221/dpo-to-join-a-6th-generation-dp3-drillship-in-the-east-mediterranean-at-wrs/ DPO to join a 6th Generation DP3 drillship in the East Mediterranean at WRS",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-08",
+"uk": "",
+"title": "https://jobatsea.online/job/627221/dpo-to-join-a-6th-generation-dp3-drillship-in-the-east-mediterranean-at-wrs/",
+"url": "https://t.me/offshorevacancies/47778",
+"source": "Telegram: @offshorevacancies",
+"found": [
+"dpo"
+],
+"fp": "fp-17fc372079b05a3c",
+"offshore": true,
+"info": {
+"rank": "DPO"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-08T13:47:27+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false
+},
+{
+"full": "C/O for PSV https://cloudjob.agency/vacancy/2726?utm_source=LinkedIn&utm_id=7868-2023&utm_content=vacancy",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-08",
+"uk": "",
+"title": "C/O for PSV",
+"url": "https://t.me/OnlyOffshore/39515",
+"source": "Telegram: @OnlyOffshore",
+"found": [
+"c/o"
+],
+"fp": null,
+"offshore": true,
+"info": {
+"rank": "Chief Officer",
+"vessel": "PSV"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-08T13:45:47+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false
+},
+{
+"full": "Looking for Greaser for a upcoming project We are looking for an experienced Greaser to join a Rock Installation Vessel. ﻿﻿Rank: Greaser ﻿﻿Start Dates: 21st of December ﻿﻿Duration: 6 weeks +/- (Regular Rotation) ﻿﻿Requirements: ﻿﻿Valid UK Work Permit & FWP ﻿﻿I|I/4 Certificate ﻿﻿GWO WAH & GWO SS Interested candidates who meet the requirements are encouraged to apply. ~ Send your updated CV and cert",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-08",
+"uk": "…(Regular Rotation) ﻿﻿Requirements: ﻿﻿Valid UK Work Permit & FWP ﻿﻿I|I/4 Certificate ﻿﻿GWO WAH & GWO SS…",
+"title": "Looking for Greaser for a upcoming project",
+"url": "https://t.me/OnlyOffshore/39521",
+"source": "Telegram: @OnlyOffshore",
+"found": [],
+"fp": "fp-d539689425f57ce0",
+"offshore": true,
+"info": {
+"contract": "6 weeks +/- (Regular Rota",
+"email": "joel.dihan@selectoffshore.com",
+"company": "selectoffshore.com"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-08T13:53:37+00:00",
 "entry_seen": true,
 "junior_dp": false,
 "dp_officer": false
 }
 ],
 "msg_ids": [
-11371,
-11372,
-11373,
-11374,
-11375,
-11376,
-11377,
-11378,
-11379,
-11380,
-11381
+11386,
+11387,
+11388,
+11389,
+11390,
+11391,
+11392,
+11393,
+11394,
+11395,
+11396
 ],
-"last_list": "2026-12-08T13:16:48.926193+00:00",
-"cleared_upto": 11370,
-"last_msg_id": 11381,
+"last_list": "2026-12-08T13:54:31.881703+00:00",
+"cleared_upto": 11385,
+"last_msg_id": 11396,
 "last_full": "2026-12-08T13:33:00.251099+00:00"
 }
