@@ -20,7 +20,12 @@ def main():
     except Exception:
         cache = {"ok": "2000-01-01T00:00:00+00:00", "jobs": [], "cards": []}
     bot.LINKEDIN_DEEP_PER_RUN = 8
-    jobs, answered, total = bot.fetch_linkedin(list(bot.LINKEDIN_QUERIES))
+    # LinkedIn обычно отвечает на первые несколько запросов, а дальше — «слишком часто».
+    # Поэтому каждый запуск начинаем с другого места списка: за несколько часов ответ получат все.
+    q = list(bot.LINKEDIN_QUERIES)
+    start = cache.get("start", 0) % len(q)
+    jobs, answered, total = bot.fetch_linkedin(q[start:] + q[:start])
+    cache["start"] = start + max(answered, 3)
     now = datetime.now(timezone.utc)
     cut = (now - timedelta(days=KEEP_DAYS)).isoformat()
     print(f"LinkedIn ответил на {answered} из {total} запросов, подходящих вакансий: {len(jobs)}")
