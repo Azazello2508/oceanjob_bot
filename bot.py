@@ -567,15 +567,17 @@ def get_site(name):
 # Открытая страница поиска вакансий LinkedIn (без входа в аккаунт), вакансии за последнюю неделю, весь мир.
 # LinkedIn может не отвечать серверам GitHub — тогда источник просто пропускается.
 LINKEDIN_URL = "https://www.linkedin.com/jobs-guest/jobs/api/seeMoreJobPostings/search"
-# LinkedIn отвечает «слишком часто» (429), если задать много вопросов подряд (зонд 08.12.2026: 23 из 30).
-# Поэтому за одну проверку (каждые 15 минут) — только LINKEDIN_PER_RUN запросов с паузой, по кругу.
+# LinkedIn отвечает «слишком часто» (429), если задать много вопросов подряд, и быстро запоминает сервер,
+# который спрашивает часами (зонд 08.12.2026). Поэтому LinkedIn опрашивает отдельная задача linkedin.yml
+# раз в час на новом сервере (linkedin.py → linkedin_cache.json), а бот берёт вакансии из этого файла.
 LINKEDIN_QUERIES = ['"Junior DPO"', '"DP Trainee"', '"2nd Officer" offshore', '"Chief Officer" offshore vessel',
                     '"Dynamic Positioning Officer"', '"Trainee DPO"', '"Third Officer" offshore', '"Chief Mate" offshore',
                     '"DP Operator"', '"2nd Officer" DPO', '"Second Mate" DP', '"Junior Officer" offshore',
                     '"Chief Officer" DPO', 'deck officer DP vessel offshore', '"DP Officer"', '"Second Officer" vessel',
                     '"Officer of the Watch" offshore', '"Deck Officer" offshore']
-LINKEDIN_PER_RUN = 3
-LINKEDIN_PAUSE = 8     # секунд между запросами
+LINKEDIN_PER_RUN = 3   # если вызвать fetch_linkedin() без списка запросов
+LINKEDIN_PAUSE = 12    # секунд между запросами
+LINKEDIN_CACHE = Path("linkedin_cache.json")   # пишет linkedin.py (задача linkedin.yml)
 # DP Basic / Induction / Trainee часто написаны не в названии, а внутри вакансии. Поэтому у палубных
 # вакансий с неподходящим названием бот открывает описание и ищет там эти слова (понемногу за проверку).
 LINKEDIN_JOB_URL = "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/"
@@ -590,7 +592,7 @@ def linkedin_deep(job_id, state):
     if job_id in state["checked"] or state["left"] <= 0:
         return ""
     state["left"] -= 1
-    time.sleep(2)
+    time.sleep(LINKEDIN_PAUSE / 2)
     r = http_get(LINKEDIN_JOB_URL + job_id, timeout=30)
     if r.status_code != 200:
         state["left"] = 0    # LinkedIn не отдаёт описания — в эту проверку больше не пробуем
@@ -620,7 +622,7 @@ def linkedin_kind(job_id, state):
     if state["left"] <= 0:
         return None
     state["left"] -= 1
-    time.sleep(2)
+    time.sleep(LINKEDIN_PAUSE / 2)
     r = http_get(LINKEDIN_JOB_URL + job_id, timeout=30)
     if r.status_code != 200:
         state["left"] = 0
@@ -642,7 +644,21 @@ LINKEDIN_SURE = ["chief mate", "first mate", "1st mate", "second mate", "2nd mat
 
 
 def get_linkedin():
-    """Вакансии LinkedIn: [{'id', 'title', 'url', 'company', 'place'}]."""
+    """Вакансии LinkedIn из linkedin_cache.json (его пишет linkedin.py раз в час на отдельном сервере)."""
+    LINKEDIN_CARDS.clear()
+    try:
+        cache = json.loads(LINKEDIN_CACHE.read_text())
+    except Exception:
+        raise RuntimeError("нет linkedin_cache.json — задача linkedin.yml ещё не отработала")
+    age = datetime.now(timezone.utc) - datetime.fromisoformat(cache["ok"])
+    if age > timedelta(hours=12):
+        raise RuntimeError(f"LinkedIn не отвечал {age.total_seconds() // 3600:.0f} ч")
+    LINKEDIN_CARDS.extend(cache.get("cards", []))
+    return cache.get("jobs", [])
+
+
+def fetch_linkedin(queries=None):
+    """Спрашивает LinkedIn. Вакансии: [{'id', 'title', 'url', 'company', 'place'}], ответило запросов, всего."""
     jobs, ids, errors = [], set(), []
     LINKEDIN_CARDS.clear()
     try:
@@ -653,8 +669,10 @@ def get_linkedin():
         saved = {"checked": saved}
     state = {"checked": saved.get("checked", []), "kind": saved.get("kind", {}), "left": LINKEDIN_DEEP_PER_RUN}
     nxt = saved.get("next", 0) % len(LINKEDIN_QUERIES)
-    queries = [LINKEDIN_QUERIES[(nxt + i) % len(LINKEDIN_QUERIES)] for i in range(LINKEDIN_PER_RUN)]
-    asked = 0
+    rotate = queries is None
+    if rotate:
+        queries = [LINKEDIN_QUERIES[(nxt + i) % len(LINKEDIN_QUERIES)] for i in range(LINKEDIN_PER_RUN)]
+    asked, answered = 0, 0
     for n, q in enumerate(queries):
         if n:
             time.sleep(LINKEDIN_PAUSE)   # не частим
@@ -663,12 +681,16 @@ def get_linkedin():
                                  "f_TPR": "r604800", "sortBy": "DD", "start": 0})   # за неделю, новые сверху
         if r.status_code != 200:
             errors.append(str(r.status_code))
-            if r.status_code == 429:
+            if r.status_code == 429 and rotate:
                 print(f"LinkedIn: «слишком часто» на запросе {q} — продолжу в следующую проверку")
                 break
             asked += 1
+            print(f"LinkedIn: {q} → {r.status_code}")
+            if r.status_code == 429:
+                time.sleep(LINKEDIN_PAUSE * 3)   # переждать
             continue
         asked += 1
+        answered += 1
         for card in BeautifulSoup(r.text, "html.parser").find_all("li"):
             a = card.find("a", href=re.compile(r"/jobs/view/"))
             m = re.search(r"/jobs/view/(?:[^/?]*-)?(\d+)", a["href"]) if a else None
@@ -724,14 +746,12 @@ def get_linkedin():
                          "company": company, "place": place})
     try:
         LINKEDIN_CHECKED_FILE.write_text(json.dumps({
-            "next": (nxt + asked) % len(LINKEDIN_QUERIES),
+            "next": (nxt + asked) % len(LINKEDIN_QUERIES) if rotate else nxt,
             "checked": state["checked"][-3000:],
             "kind": dict(list(state["kind"].items())[-3000:])}))
     except Exception as e:
         print(f"LinkedIn: не сохранил список проверенных описаний: {e}")
-    if errors and not asked:
-        raise RuntimeError("LinkedIn не отвечает, коды: " + ", ".join(errors))
-    return jobs
+    return jobs, answered, len(queries)
 
 
 def fingerprint(text):
