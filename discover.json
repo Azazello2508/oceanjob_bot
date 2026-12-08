@@ -2,28 +2,43 @@
  "mentions": {
   "ekaterina_alpha_crew": {
    "name": "Ekaterina_Alpha_Crew",
-   "n": 12,
-   "last": "2026-12-08"
+   "n": 13,
+   "last": "2026-12-08",
+   "how": [
+    "справочник"
+   ]
   },
   "olga_alpha_crew": {
    "name": "Olga_Alpha_Crew",
-   "n": 7,
-   "last": "2026-12-08"
+   "n": 8,
+   "last": "2026-12-08",
+   "how": [
+    "справочник"
+   ]
   },
   "marina_alpha_crew": {
    "name": "Marina_Alpha_Crew",
-   "n": 7,
-   "last": "2026-12-08"
+   "n": 8,
+   "last": "2026-12-08",
+   "how": [
+    "справочник"
+   ]
   },
   "artemraymarine": {
    "name": "ArtemRayMarine",
-   "n": 17,
-   "last": "2026-12-08"
+   "n": 18,
+   "last": "2026-12-08",
+   "how": [
+    "справочник"
+   ]
   },
   "crewingservice": {
    "name": "Crewingservice",
-   "n": 2,
-   "last": "2026-12-08"
+   "n": 3,
+   "last": "2026-12-08",
+   "how": [
+    "справочник"
+   ]
   },
   "tests_for_seamen": {
    "name": "tests_for_seamen",
@@ -32,18 +47,27 @@
   },
   "igorraymarine": {
    "name": "igorraymarine",
-   "n": 8,
-   "last": "2026-12-08"
+   "n": 9,
+   "last": "2026-12-08",
+   "how": [
+    "справочник"
+   ]
   },
   "maksraymarine": {
    "name": "MaksRaymarine",
-   "n": 8,
-   "last": "2026-12-08"
+   "n": 9,
+   "last": "2026-12-08",
+   "how": [
+    "справочник"
+   ]
   },
   "andreyvstart": {
    "name": "AndreyVStart",
-   "n": 3,
-   "last": "2026-12-08"
+   "n": 4,
+   "last": "2026-12-08",
+   "how": [
+    "справочник"
+   ]
   },
   "xedos199": {
    "name": "Xedos199",
@@ -57,53 +81,83 @@
   },
   "anastasiia_alpha_crew": {
    "name": "Anastasiia_Alpha_Crew",
-   "n": 5,
-   "last": "2026-12-08"
+   "n": 6,
+   "last": "2026-12-08",
+   "how": [
+    "справочник"
+   ]
   },
   "anastasiia_semenchuk_alpha_crew": {
    "name": "Anastasiia_Semenchuk_Alpha_Crew",
-   "n": 3,
-   "last": "2026-12-08"
+   "n": 4,
+   "last": "2026-12-08",
+   "how": [
+    "справочник"
+   ]
   },
   "danaosukraine": {
    "name": "DanaosUkraine",
-   "n": 2,
-   "last": "2026-12-08"
+   "n": 3,
+   "last": "2026-12-08",
+   "how": [
+    "справочник"
+   ]
   },
   "help_for_seafarers": {
    "name": "Help_for_seafarers",
-   "n": 5,
-   "last": "2026-12-08"
+   "n": 6,
+   "last": "2026-12-08",
+   "how": [
+    "справочник"
+   ]
   },
   "marinemanapply": {
    "name": "marinemanapply",
-   "n": 4,
-   "last": "2026-12-08"
+   "n": 5,
+   "last": "2026-12-08",
+   "how": [
+    "справочник"
+   ]
   },
   "rudomyotova": {
    "name": "rudomyotova",
-   "n": 3,
-   "last": "2026-12-08"
+   "n": 4,
+   "last": "2026-12-08",
+   "how": [
+    "справочник"
+   ]
   },
   "kotobanmarineman": {
    "name": "kotobanMarineMAN",
-   "n": 3,
-   "last": "2026-12-08"
+   "n": 4,
+   "last": "2026-12-08",
+   "how": [
+    "справочник"
+   ]
   },
   "galina_marineman": {
    "name": "galina_marineman",
-   "n": 3,
-   "last": "2026-12-08"
+   "n": 4,
+   "last": "2026-12-08",
+   "how": [
+    "справочник"
+   ]
   },
   "balanadar": {
    "name": "Balanadar",
-   "n": 3,
-   "last": "2026-12-08"
+   "n": 4,
+   "last": "2026-12-08",
+   "how": [
+    "справочник"
+   ]
   },
   "rinamarinemanindone": {
    "name": "RinaMarinemanIndone",
-   "n": 3,
-   "last": "2026-12-08"
+   "n": 4,
+   "last": "2026-12-08",
+   "how": [
+    "справочник"
+   ]
   },
   "katerynaolivecrew": {
    "name": "katerynaolivecrew",
@@ -112,68 +166,107 @@
   },
   "svetlana_olivecrew": {
    "name": "Svetlana_OliveCrew",
-   "n": 4,
-   "last": "2026-12-08"
+   "n": 5,
+   "last": "2026-12-08",
+   "how": [
+    "справочник"
+   ]
   },
   "elyzaveta_olivecrew": {
    "name": "Elyzaveta_OliveCrew",
-   "n": 5,
-   "last": "2026-12-08"
+   "n": 6,
+   "last": "2026-12-08",
+   "how": [
+    "справочник"
+   ]
   },
   "sofia_olivecrew": {
    "name": "Sofia_OliveCrew",
-   "n": 5,
-   "last": "2026-12-08"
+   "n": 6,
+   "last": "2026-12-08",
+   "how": [
+    "справочник"
+   ]
   },
   "katherina_olivecrew": {
    "name": "Katherina_OliveCrew",
-   "n": 2,
-   "last": "2026-12-08"
+   "n": 3,
+   "last": "2026-12-08",
+   "how": [
+    "справочник"
+   ]
   },
   "inga_olivecrew": {
    "name": "Inga_OliveCrew",
-   "n": 1,
-   "last": "2026-12-08"
+   "n": 2,
+   "last": "2026-12-08",
+   "how": [
+    "справочник"
+   ]
   },
   "offscareer": {
    "name": "offscareer",
-   "n": 2,
-   "last": "2026-12-08"
+   "n": 3,
+   "last": "2026-12-08",
+   "how": [
+    "справочник"
+   ]
   },
   "inna_alpha_crew": {
    "name": "Inna_Alpha_Crew",
-   "n": 6,
-   "last": "2026-12-08"
+   "n": 7,
+   "last": "2026-12-08",
+   "how": [
+    "справочник"
+   ]
   },
   "rostermarine": {
    "name": "rostermarine",
-   "n": 3,
-   "last": "2026-12-08"
+   "n": 4,
+   "last": "2026-12-08",
+   "how": [
+    "справочник"
+   ]
   },
   "galaxy_marine": {
    "name": "galaxy_marine",
-   "n": 2,
-   "last": "2026-12-08"
+   "n": 3,
+   "last": "2026-12-08",
+   "how": [
+    "справочник"
+   ]
   },
   "malynovsky_andriy": {
    "name": "Malynovsky_Andriy",
-   "n": 5,
-   "last": "2026-12-08"
+   "n": 6,
+   "last": "2026-12-08",
+   "how": [
+    "справочник"
+   ]
   },
   "teamlscofficial": {
    "name": "teamLSCofficial",
-   "n": 1,
-   "last": "2026-12-08"
+   "n": 2,
+   "last": "2026-12-08",
+   "how": [
+    "справочник"
+   ]
   },
   "univisltd": {
    "name": "univisltd",
-   "n": 23,
-   "last": "2026-12-08"
+   "n": 24,
+   "last": "2026-12-08",
+   "how": [
+    "справочник"
+   ]
   },
   "crewofficer": {
    "name": "Crewofficer",
-   "n": 1,
-   "last": "2026-12-08"
+   "n": 2,
+   "last": "2026-12-08",
+   "how": [
+    "справочник"
+   ]
   },
   "nextid": {
    "name": "Nextid",
@@ -192,13 +285,19 @@
   },
   "fragment_monitor": {
    "name": "Fragment_Monitor",
-   "n": 1,
-   "last": "2026-12-08"
+   "n": 2,
+   "last": "2026-12-08",
+   "how": [
+    "справочник"
+   ]
   },
   "ukrcrewing_feedback": {
    "name": "ukrcrewing_feedback",
-   "n": 1,
-   "last": "2026-12-08"
+   "n": 2,
+   "last": "2026-12-08",
+   "how": [
+    "справочник"
+   ]
   },
   "rabota_v_more_russia": {
    "name": "rabota_v_more_russia",
@@ -207,8 +306,11 @@
   },
   "devichnikhr": {
    "name": "DevichnikHR",
-   "n": 1,
-   "last": "2026-12-08"
+   "n": 2,
+   "last": "2026-12-08",
+   "how": [
+    "справочник"
+   ]
   },
   "rb_ru": {
    "name": "rb_ru",
@@ -217,13 +319,19 @@
   },
   "retailrus": {
    "name": "retailrus",
-   "n": 1,
-   "last": "2026-12-08"
+   "n": 2,
+   "last": "2026-12-08",
+   "how": [
+    "справочник"
+   ]
   },
   "crewing_manager1": {
    "name": "Crewing_manager1",
-   "n": 14,
-   "last": "2026-12-08"
+   "n": 15,
+   "last": "2026-12-08",
+   "how": [
+    "справочник"
+   ]
   },
   "ufc_ukraine_live": {
    "name": "UFC_UKRAINE_LIVE",
@@ -232,13 +340,19 @@
   },
   "diana_visa1330": {
    "name": "diana_visa1330",
-   "n": 2,
-   "last": "2026-12-08"
+   "n": 3,
+   "last": "2026-12-08",
+   "how": [
+    "справочник"
+   ]
   },
   "goodluckstation": {
    "name": "GoodLuckStation",
-   "n": 1,
-   "last": "2026-12-08"
+   "n": 2,
+   "last": "2026-12-08",
+   "how": [
+    "справочник"
+   ]
   },
   "vkeducation_about": {
    "name": "vkeducation_about",
@@ -257,40 +371,594 @@
   },
   "ekaterina_asm_2023": {
    "name": "Ekaterina_ASM_2023",
-   "n": 3,
-   "last": "2026-12-08"
+   "n": 4,
+   "last": "2026-12-08",
+   "how": [
+    "справочник"
+   ]
   },
   "anastaisha_m74": {
    "name": "Anastaisha_M74",
-   "n": 3,
-   "last": "2026-12-08"
+   "n": 4,
+   "last": "2026-12-08",
+   "how": [
+    "справочник"
+   ]
   },
   "olg_445": {
    "name": "olg_445",
-   "n": 3,
-   "last": "2026-12-08"
+   "n": 4,
+   "last": "2026-12-08",
+   "how": [
+    "справочник"
+   ]
   },
   "eka21k": {
    "name": "Eka21K",
-   "n": 3,
-   "last": "2026-12-08"
+   "n": 4,
+   "last": "2026-12-08",
+   "how": [
+    "справочник"
+   ]
   },
   "anastasiia1011": {
    "name": "Anastasiia1011",
-   "n": 3,
-   "last": "2026-12-08"
+   "n": 4,
+   "last": "2026-12-08",
+   "how": [
+    "справочник"
+   ]
   },
   "zurita827": {
    "name": "Zurita827",
-   "n": 3,
-   "last": "2026-12-08"
+   "n": 4,
+   "last": "2026-12-08",
+   "how": [
+    "справочник"
+   ]
+  },
+  "alfafuture": {
+   "name": "alfafuture",
+   "n": 1,
+   "last": "2026-12-08",
+   "how": [
+    "справочник"
+   ]
+  },
+  "ameli_ro": {
+   "name": "ameli_ro",
+   "n": 1,
+   "last": "2026-12-08",
+   "how": [
+    "справочник"
+   ]
+  },
+  "anastasiia_danica_crewing": {
+   "name": "Anastasiia_Danica_Crewing",
+   "n": 1,
+   "last": "2026-12-08",
+   "how": [
+    "справочник"
+   ]
+  },
+  "avan_office": {
+   "name": "Avan_Office",
+   "n": 1,
+   "last": "2026-12-08",
+   "how": [
+    "справочник"
+   ]
+  },
+  "blocke7": {
+   "name": "Blocke7",
+   "n": 1,
+   "last": "2026-12-08",
+   "how": [
+    "справочник"
+   ]
+  },
+  "coastalshippinguk": {
+   "name": "coastalshippinguk",
+   "n": 1,
+   "last": "2026-12-08",
+   "how": [
+    "справочник"
+   ]
+  },
+  "cvpro_mailing": {
+   "name": "cvpro_mailing",
+   "n": 1,
+   "last": "2026-12-08",
+   "how": [
+    "справочник"
+   ]
+  },
+  "dovidnyk_shturmana": {
+   "name": "dovidnyk_shturmana",
+   "n": 1,
+   "last": "2026-12-08",
+   "how": [
+    "справочник"
+   ]
+  },
+  "eleonora_098": {
+   "name": "Eleonora_098",
+   "n": 1,
+   "last": "2026-12-08",
+   "how": [
+    "справочник"
+   ]
+  },
+  "galaxy_maritime": {
+   "name": "galaxy_maritime",
+   "n": 1,
+   "last": "2026-12-08",
+   "how": [
+    "справочник"
+   ]
+  },
+  "gm_seamancv": {
+   "name": "gm_seamancv",
+   "n": 1,
+   "last": "2026-12-08",
+   "how": [
+    "справочник"
+   ]
+  },
+  "gromov_rus": {
+   "name": "Gromov_rus",
+   "n": 1,
+   "last": "2026-12-08",
+   "how": [
+    "справочник"
+   ]
+  },
+  "hr444you": {
+   "name": "Hr444you",
+   "n": 1,
+   "last": "2026-12-08",
+   "how": [
+    "справочник"
+   ]
+  },
+  "hrbzik": {
+   "name": "hrbzik",
+   "n": 1,
+   "last": "2026-12-08",
+   "how": [
+    "справочник"
+   ]
+  },
+  "iberendeev": {
+   "name": "iberendeev",
+   "n": 1,
+   "last": "2026-12-08",
+   "how": [
+    "справочник"
+   ]
+  },
+  "iin_kz": {
+   "name": "iin_kz",
+   "n": 1,
+   "last": "2026-12-08",
+   "how": [
+    "справочник"
+   ]
+  },
+  "kgcardchat": {
+   "name": "kgcardchat",
+   "n": 1,
+   "last": "2026-12-08",
+   "how": [
+    "справочник"
+   ]
+  },
+  "inga_falk": {
+   "name": "inga_falk",
+   "n": 1,
+   "last": "2026-12-08",
+   "how": [
+    "справочник"
+   ]
+  },
+  "irina_stepas": {
+   "name": "irina_stepas",
+   "n": 1,
+   "last": "2026-12-08",
+   "how": [
+    "справочник"
+   ]
+  },
+  "isaenko_psy": {
+   "name": "isaenko_psy",
+   "n": 1,
+   "last": "2026-12-08",
+   "how": [
+    "справочник"
+   ]
+  },
+  "k1r111k11": {
+   "name": "k1r111k11",
+   "n": 1,
+   "last": "2026-12-08",
+   "how": [
+    "справочник"
+   ]
+  },
+  "letsplayallin_a": {
+   "name": "letsplayallin_a",
+   "n": 1,
+   "last": "2026-12-08",
+   "how": [
+    "справочник"
+   ]
+  },
+  "m8most": {
+   "name": "m8most",
+   "n": 1,
+   "last": "2026-12-08",
+   "how": [
+    "справочник"
+   ]
+  },
+  "sea_service_agent": {
+   "name": "sea_service_agent",
+   "n": 1,
+   "last": "2026-12-08",
+   "how": [
+    "справочник"
+   ]
+  },
+  "manager_bermuda": {
+   "name": "Manager_Bermuda",
+   "n": 1,
+   "last": "2026-12-08",
+   "how": [
+    "справочник"
+   ]
+  },
+  "sea_helper": {
+   "name": "Sea_Helper",
+   "n": 1,
+   "last": "2026-12-08",
+   "how": [
+    "справочник"
+   ]
+  },
+  "starlinkforseamen": {
+   "name": "starlinkForSeamen",
+   "n": 1,
+   "last": "2026-12-08",
+   "how": [
+    "справочник"
+   ]
+  },
+  "manywaves": {
+   "name": "manywaves",
+   "n": 1,
+   "last": "2026-12-08",
+   "how": [
+    "справочник"
+   ]
+  },
+  "myslin_12": {
+   "name": "myslin_12",
+   "n": 1,
+   "last": "2026-12-08",
+   "how": [
+    "справочник"
+   ]
+  },
+  "olgadvortsova": {
+   "name": "olgadvortsova",
+   "n": 1,
+   "last": "2026-12-08",
+   "how": [
+    "справочник"
+   ]
+  },
+  "ostroumova_vi": {
+   "name": "ostroumova_vi",
+   "n": 1,
+   "last": "2026-12-08",
+   "how": [
+    "справочник"
+   ]
+  },
+  "podhvatov": {
+   "name": "podhvatov",
+   "n": 1,
+   "last": "2026-12-08",
+   "how": [
+    "справочник"
+   ]
+  },
+  "poncianofoto": {
+   "name": "poncianofoto",
+   "n": 1,
+   "last": "2026-12-08",
+   "how": [
+    "справочник"
+   ]
+  },
+  "superyachtcrewuk": {
+   "name": "superyachtcrewuk",
+   "n": 1,
+   "last": "2026-12-08",
+   "how": [
+    "справочник"
+   ]
+  },
+  "theyachtguy": {
+   "name": "theyachtguy",
+   "n": 1,
+   "last": "2026-12-08",
+   "how": [
+    "справочник"
+   ]
+  },
+  "recruiter_drinkit": {
+   "name": "recruiter_drinkit",
+   "n": 1,
+   "last": "2026-12-08",
+   "how": [
+    "справочник"
+   ]
+  },
+  "salvage_and_wreck": {
+   "name": "salvage_and_wreck",
+   "n": 1,
+   "last": "2026-12-08",
+   "how": [
+    "справочник"
+   ]
+  },
+  "sea_agent": {
+   "name": "sea_agent",
+   "n": 1,
+   "last": "2026-12-08",
+   "how": [
+    "справочник"
+   ]
+  },
+  "seaformat": {
+   "name": "SeaFormat",
+   "n": 1,
+   "last": "2026-12-08",
+   "how": [
+    "справочник"
+   ]
+  },
+  "seavest": {
+   "name": "SeaVest",
+   "n": 1,
+   "last": "2026-12-08",
+   "how": [
+    "справочник"
+   ]
+  },
+  "shavragova": {
+   "name": "shavragova",
+   "n": 1,
+   "last": "2026-12-08",
+   "how": [
+    "справочник"
+   ]
+  },
+  "starpomovich": {
+   "name": "starpomovich",
+   "n": 1,
+   "last": "2026-12-08",
+   "how": [
+    "справочник"
+   ]
+  },
+  "tanker_vacancies": {
+   "name": "Tanker_Vacancies",
+   "n": 1,
+   "last": "2026-12-08",
+   "how": [
+    "справочник"
+   ]
+  },
+  "tankerjobatsea": {
+   "name": "tankerjobatsea",
+   "n": 1,
+   "last": "2026-12-08",
+   "how": [
+    "справочник"
+   ]
+  },
+  "trueseahelper": {
+   "name": "TrueSeaHelper",
+   "n": 1,
+   "last": "2026-12-08",
+   "how": [
+    "справочник"
+   ]
+  },
+  "yakubyehor": {
+   "name": "yakubyehor",
+   "n": 1,
+   "last": "2026-12-08",
+   "how": [
+    "справочник"
+   ]
+  },
+  "ai_elym": {
+   "name": "ai_elym",
+   "n": 1,
+   "last": "2026-12-08",
+   "how": [
+    "справочник"
+   ]
+  },
+  "seaworkfree": {
+   "name": "SeaWorkFree",
+   "n": 1,
+   "last": "2026-12-08",
+   "how": [
+    "справочник"
+   ]
+  },
+  "irina_alpha": {
+   "name": "irina_alpha",
+   "n": 1,
+   "last": "2026-12-08",
+   "how": [
+    "справочник"
+   ]
+  },
+  "drydockcrew": {
+   "name": "DryDockCrew",
+   "n": 1,
+   "last": "2026-12-08",
+   "how": [
+    "справочник"
+   ]
+  },
+  "asapcrewing": {
+   "name": "asapcrewing",
+   "n": 1,
+   "last": "2026-12-08",
+   "how": [
+    "справочник"
+   ]
+  },
+  "sitelia_world": {
+   "name": "sitelia_world",
+   "n": 1,
+   "last": "2026-12-08",
+   "how": [
+    "справочник"
+   ]
+  },
+  "maritimevacansiess": {
+   "name": "MaritimeVacansiess",
+   "n": 1,
+   "last": "2026-12-08",
+   "how": [
+    "справочник"
+   ]
+  },
+  "katyshock": {
+   "name": "Katyshock",
+   "n": 1,
+   "last": "2026-12-08",
+   "how": [
+    "справочник"
+   ]
+  },
+  "valeri_kali": {
+   "name": "valeri_kali",
+   "n": 1,
+   "last": "2026-12-08",
+   "how": [
+    "справочник"
+   ]
+  },
+  "anna_olivecrew": {
+   "name": "Anna_OliveCrew",
+   "n": 1,
+   "last": "2026-12-08",
+   "how": [
+    "справочник"
+   ]
+  },
+  "daria_olivecrew": {
+   "name": "Daria_OliveCrew",
+   "n": 1,
+   "last": "2026-12-08",
+   "how": [
+    "справочник"
+   ]
+  },
+  "julia_olivecrew": {
+   "name": "Julia_OliveCrew",
+   "n": 1,
+   "last": "2026-12-08",
+   "how": [
+    "справочник"
+   ]
+  },
+  "prusmarine": {
+   "name": "prusmarine",
+   "n": 1,
+   "last": "2026-12-08",
+   "how": [
+    "справочник"
+   ]
+  },
+  "anastasiakraymarine": {
+   "name": "AnastasiaKRayMarine",
+   "n": 1,
+   "last": "2026-12-08",
+   "how": [
+    "справочник"
+   ]
+  },
+  "daniilpraymarine": {
+   "name": "DaniilPRayMarine",
+   "n": 1,
+   "last": "2026-12-08",
+   "how": [
+    "справочник"
+   ]
+  },
+  "anastasiachraymarine": {
+   "name": "anastasiaChRayMarine",
+   "n": 1,
+   "last": "2026-12-08",
+   "how": [
+    "справочник"
+   ]
+  },
+  "tbc_crew": {
+   "name": "TBC_Crew",
+   "n": 1,
+   "last": "2026-12-08",
+   "how": [
+    "справочник"
+   ]
+  },
+  "vships": {
+   "name": "vships",
+   "n": 1,
+   "last": "2026-12-08",
+   "how": [
+    "справочник"
+   ]
+  },
+  "polly_crewing": {
+   "name": "Polly_Crewing",
+   "n": 1,
+   "last": "2026-12-08",
+   "how": [
+    "справочник"
+   ]
+  },
+  "frenchrivierayachtcrew": {
+   "name": "FrenchRivieraYachtCrew",
+   "n": 1,
+   "last": "2026-12-08",
+   "how": [
+    "справочник"
+   ]
+  },
+  "ycrewing": {
+   "name": "ycrewing",
+   "n": 1,
+   "last": "2026-12-08",
+   "how": [
+    "справочник"
+   ]
   }
  },
  "upto": {
   "maritimeforum": 262848,
-  "seajobfinder": 42989,
-  "onboard_su": 20955,
-  "marinejobs": 44747,
+  "seajobfinder": 42990,
+  "onboard_su": 20956,
+  "marinejobs": 44750,
   "crewingua": 45365,
   "jobfor_seamen": 12928,
   "seamenjob": 107056,
@@ -308,11 +976,11 @@
   "supermariner_ua": 4016,
   "sm_job_center": 2570,
   "offshorecv": 1644,
-  "offshorevacancies": 47787,
+  "offshorevacancies": 47788,
   "help_seafarers": 4950,
   "offshorefleetjob": 11128,
   "alphacrew": 3615,
-  "onlyoffshore": 39541,
+  "onlyoffshore": 39542,
   "roster_marine": 1758,
   "galaxymaritimeua": 1250,
   "oilrigs": 778,
@@ -326,7 +994,7 @@
   "ismira_agency": 440,
   "cruiseshipjobs": 17,
   "marinejobz": 194158,
-  "rekamore_su": 167241,
+  "rekamore_su": 167242,
   "shipjobsindia": 1,
   "ukrcrewing_official": 2412,
   "tsmexp": 888,
@@ -345,7 +1013,7 @@
   "seaseaworks": 3934,
   "seaviewmaritime": 599,
   "hotoffshorejobs": 1211,
-  "alla_mariner_vacancies": 1273,
+  "alla_mariner_vacancies": 1274,
   "rabota_v_more_russia": 17981
  },
  "checked": {
@@ -460,8 +1128,55 @@
   },
   "anastasiia1011": {
    "date": "2026-12-08"
+  },
+  "ukrcrewing_feedback": {
+   "jobs": 0,
+   "jdpo": 0,
+   "off": 0,
+   "posts": 0,
+   "date": "2026-12-08"
+  },
+  "teamlscofficial": {
+   "jobs": 0,
+   "jdpo": 0,
+   "off": 0,
+   "posts": 2,
+   "date": "2026-12-08"
   }
  },
  "suggested": {},
- "skip": {}
+ "skip": {},
+ "yield": {
+  "seajobfinder": {
+   "2026-12-08": 1
+  },
+  "onboard_su": {
+   "2026-12-08": 0
+  },
+  "marinejobs": {
+   "2026-12-08": 2
+  },
+  "offshorevacancies": {
+   "2026-12-08": 0
+  },
+  "onlyoffshore": {
+   "2026-12-08": 1
+  },
+  "rekamore_su": {
+   "2026-12-08": 0
+  },
+  "alla_mariner_vacancies": {
+   "2026-12-08": 0
+  }
+ },
+ "removed": {},
+ "notchan": {
+  "anastaisha_m74": "2026-12-08",
+  "katherina_olivecrew": "2026-12-08",
+  "galaxy_marine": "2026-12-08",
+  "diana_visa1330": "2026-12-08",
+  "danaosukraine": "2026-12-08",
+  "crewingservice": "2026-12-08"
+ },
+ "dir_day": "2026-12-08"
 }
