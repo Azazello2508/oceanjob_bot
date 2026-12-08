@@ -1,6 +1,35 @@
 {
 "pos": 1,
 "sites": {
+"jobatsea.online": {
+"added": "2026-12-08",
+"base": [
+"ag-f8ba11146ddf",
+"ag-1d77e56c069e",
+"ag-6d1134a2b78e"
+],
+"fails": 0,
+"last_hit": "2026-12-08",
+"name": "Subsea Vessel. at OffshoreCrew AS",
+"page": "https://jobatsea.online/"
+},
+"raymarinecrewing.com": {
+"added": "2026-12-08",
+"base": [
+"ag-e66ab1fc1678",
+"ag-5319356c5e58",
+"ag-ad3b334e480c",
+"ag-f9c15129d3c7",
+"ag-5ff177d43163",
+"ag-9d078c2c0b4d",
+"ag-6a61de8436c4",
+"ag-074d8616559b"
+],
+"fails": 0,
+"last_hit": "2026-12-08",
+"name": "Company Ray Marine Crewing",
+"page": "https://raymarinecrewing.com/vacancies/"
+},
 "selectoffshore.com": {
 "added": "2026-12-08",
 "base": [
@@ -17,11 +46,15 @@
 "alphacrew.com": "2026-12-08",
 "angloeastern.com": "2026-12-08",
 "bs-shipmanagement.com": "2026-12-08",
+"bsc-odessa.com.ua": "2026-12-08",
 "csm-ua.com": "2026-12-08",
+"desecrew.com": "2026-12-08",
+"jobatsea.online": "2026-12-08",
 "navis.eu": "2026-12-08",
 "offshore-operations.com": "2026-12-08",
 "olivecrew.com": "2026-12-08",
 "orca-crew.ro": "2026-12-08",
+"raymarinecrewing.com": "2026-12-08",
 "ryan-shipmanagement.com": "2026-12-08",
 "selectoffshore.com": "2026-12-08",
 "tospeople.com": "2026-12-08",

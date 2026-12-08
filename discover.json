@@ -985,7 +985,7 @@
   "galaxymaritimeua": 1250,
   "oilrigs": 778,
   "vshipsoffshore": 1070,
-  "onlyyacht": 2386,
+  "onlyyacht": 2387,
   "truemalina_offshore": 887,
   "crew_radar": 3977,
   "sea_format": 12375,
@@ -1006,7 +1006,7 @@
   "cvcrewcom": 12920,
   "vesselsea": 3199,
   "cvsenderseaman": 18404,
-  "oceancrewjobs": 33168,
+  "oceancrewjobs": 33169,
   "crs_vacancies": 3618,
   "pervoemorskoe": 4562,
   "ecrewing": 3297,
@@ -1188,7 +1188,7 @@
   },
   "oceancrewjobs": {
    "2026-12-08": 0,
-   "2026-12-09": 1
+   "2026-12-09": 2
   },
   "hotoffshorejobs": {
    "2026-12-08": 2
@@ -1208,6 +1208,9 @@
   },
   "marinecareerorg": {
    "2026-12-08": 1
+  },
+  "onlyyacht": {
+   "2026-12-09": 0
   }
  },
  "removed": {},
