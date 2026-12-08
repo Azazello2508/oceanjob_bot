@@ -1,5 +1,7 @@
 name: probe
-on: push
+on:
+  push:
+    branches: [probe]
 jobs:
   probe:
     runs-on: ubuntu-latest
@@ -9,5 +11,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install -q requests beautifulsoup4 playwright && python -m playwright install --with-deps chromium > /dev/null
+      - run: pip install -q -r requirements.txt
       - run: python probe.py
+        env:
+          TELEGRAM_TOKEN: x
+          TELEGRAM_CHAT_ID: "1"
