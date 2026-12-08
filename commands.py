@@ -18,7 +18,7 @@ import match
 import tracker
 
 STATE_FILE = Path("commands.json")
-MENU_VERSION = 5
+MENU_VERSION = 6
 MENU = [
     ("profile", "Моя анкета — по ней бот оценивает вакансии"),
     ("applied", "Мои отклики и напоминания"),
@@ -47,7 +47,7 @@ HELP = """🤖 <b>Команды</b>
 /companies — что сейчас открыто на сайтах DOF, Olympic, Havila, Allseas, Subsea7, Boskalis
 /trainee — оффшорные компании, которые берут новичков (приходит и само, 1-го числа)
 /watch <i>компания</i> — сразу сообщать о вакансиях этой компании (<code>/unwatch</code> — перестать)
-/channels — каналы, которые бот нашёл сам; <code>/addchannel имя</code> — подключить, <code>/skipchannel имя</code> — не предлагать
+/channels — каналы: какие приносят вакансии, какие молчат, что бот нашёл сам; <code>/addchannel имя</code> — подключить, <code>/removechannel имя</code> — убрать, <code>/skipchannel имя</code> — не предлагать
 /settings — текущие настройки
 /exclude <i>слово</i> — скрывать вакансии с этим словом (можно несколько через запятую: <code>/exclude cruise, yacht, tanker</code>)
 /include <i>слово</i> — убрать слово из исключений (<code>/include all</code> — убрать все)
@@ -141,6 +141,12 @@ def handle(cmd, arg, settings):
             p["watch"] = [w for w in p["watch"] if w not in words]
         match.save_profile(p)
         return "👀 Слежу за: " + (", ".join(p["watch"]) or "ни за кем"), True
+    if cmd == "/removechannel":
+        name = discover.clean_name(arg)
+        if not name:
+            return "Напишите имя канала, например: <code>/removechannel offshore_jobs</code>", False
+        discover.remove_channel(name)
+        return f"🗑 Канал @{html.escape(name)} больше не читаю. Вернуть: /addchannel {html.escape(name)}", False
     if cmd in ("/addchannel", "/skipchannel"):
         name = discover.clean_name(arg)
         if not name:
@@ -153,17 +159,26 @@ def handle(cmd, arg, settings):
     if cmd == "/channels":
         s = discover.load_state()
         extra = discover.extra_channels()
-        lines = ["📡 <b>Каналы</b>",
-                 "Подключены тобой: " + (", ".join("@" + html.escape(c) for c in extra) or "—")]
+        rows, dead = discover.channel_report(bot.CHANNELS)
+        lines = [f"📡 <b>Каналы</b>: читаю {len(bot.CHANNELS)}" + (f", из них подключены тобой или ботом: {len(extra)}" if extra else "")]
+        top = [f"@{html.escape(c)} {n}" for n, c in rows if n][:12]
+        if top:
+            lines.append("🏆 Больше всего вакансий за 30 дней: " + ", ".join(top))
+        if dead:
+            lines.append("💤 Месяц без подходящих вакансий: " + ", ".join("@" + html.escape(c) for c in dead[:15])
+                         + "\nУбрать: <code>/removechannel имя</code>")
         wait = [k for k in s["suggested"] if k not in {c.lower() for c in extra}]
         if wait:
-            lines.append("Ждут ответа: " + ", ".join("@" + html.escape(s["mentions"].get(k, {}).get("name", k)) for k in wait))
-        top = sorted(((v["n"], v["name"]) for k, v in s["mentions"].items()
-                      if k not in s["suggested"] and k not in s["skip"]), reverse=True)[:5]
-        if top:
-            lines.append("Часто упоминают (ещё проверяю): " + ", ".join(f"@{html.escape(n)} ({c})" for c, n in top))
-        lines.append("\nБот сам проверяет каналы, на которые ссылаются в постах, и предлагает полезные. "
-                     "Подключить любой: <code>/addchannel имя</code>")
+            lines.append("🔎 Ждут твоего ответа: " + ", ".join("@" + html.escape(s["mentions"].get(k, {}).get("name", k)) for k in wait[-10:]))
+        cand = sorted(((v["n"], v["name"]) for k, v in s["mentions"].items()
+                       if k not in s["suggested"] and k not in s["skip"] and k not in s["notchan"] and k not in s["checked"]),
+                      reverse=True)[:6]
+        if cand:
+            lines.append("⏳ Скоро проверю: " + ", ".join(f"@{html.escape(n)}" for c, n in cand))
+        lines.append(f"🙅 Оказались не каналами (личные аккаунты): {len(s['notchan'])}")
+        lines.append("\nБот сам ищет каналы: по упоминаниям и пересылкам в постах и по адресам из справочника крюингов. "
+                     "Сильные (10+ вакансий в неделю, из них JDPO/DP или оффшор) подключает сам, средние — предлагает.\n"
+                     "Подключить любой: <code>/addchannel имя</code> · убрать: <code>/removechannel имя</code>")
         return "\n".join(lines), False
     if cmd == "/settings":
         return features.describe(settings), False

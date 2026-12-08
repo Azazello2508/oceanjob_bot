@@ -106,8 +106,17 @@ ALLSEAS = {"vacancyList": {"vacancy": [{"id": "1009", "title": "Third Mate", "fi
                                        {"id": "1584", "title": "Project Engineer", "fieldOfExpertise": {"id": "Onshore_Design"}}]}}
 S7 = '<a href="/job/Paris-Legal-Trainee/1348178155/" class="jobTitle-link">Legal Trainee</a>'
 BOS = {"vacancies": [{"id": 1, "title": "Chief Officer DP2", "slug": "chief-officer-dp2"}, {"id": 2, "title": "HR Stage", "slug": "hr"}]}
+VG = {"data": [{"id": "1", "title": "Chief Officer for Product Tanker – end January (Hiring office: India)",
+                "url": "https://vgroup.pinpointhq.com/en/postings/abc"},
+               {"id": "2", "title": "Accounts Officer", "url": "https://vgroup.pinpointhq.com/en/postings/def"}]}
+BSM = b"""<rss><channel><item><title>2nd Officer DP - PSV</title><link>https://bsm.teamtailor.com/jobs/1-2nd-officer</link></item>
+<item><title>Fleet Personnel Officer</title><link>https://bsm.teamtailor.com/jobs/2-fpo</link></item></channel></rss>"""
+WC = {"offers": [{"id": 5, "title": "Deckhand (CTV)", "careers_url": "https://windcat.recruitee.com/o/deckhand"}]}
 def _fake_get(url, **kw):
-    return _J(ALLSEAS if "allseas" in url else BOS if "boskalis" in url else None,
+    if "teamtailor" in url:
+        r = _J(); r.content = BSM; return r
+    return _J(ALLSEAS if "allseas" in url else BOS if "boskalis" in url else VG if "pinpoint" in url
+              else WC if "recruitee" in url else None,
               REACH if "reachmee" in url else S7 if "subsea7" in url else "")
 bot.http_get, real_post = _fake_get, bot.SESSION.post
 bot.SESSION.post = lambda url, **kw: _J(WORKABLE)
@@ -120,6 +129,8 @@ titles = [j["title"] for j in cj]
 print("Сайты компаний:", titles)
 assert any("Junior Officer/DPO — DOF" == t for t in titles) and not any("ETO" in t or "Legal" in t or "HR" in t for t in titles), titles
 assert any("Cadetship" in t for t in titles) and any("Third Mate" in t for t in titles) and any("Chief Officer DP2" in t for t in titles)
+assert any(t.startswith("Chief Officer for Product Tanker") for t in titles) and "2nd Officer DP - PSV — BSM" in titles
+assert not any("Accounts" in t or "Fleet Personnel" in t or "Deckhand" in t for t in titles), titles
 assert bot.is_junior_dp("Junior Officer/DPO — DOF") and match.entry_signal("Marine Cadetship and Traineeships")
 
 # --- LinkedIn: отдельная задача пишет linkedin_cache.json, бот читает ---
@@ -182,6 +193,28 @@ assert list(st["mentions"]) == ["offjobsnew"] and st["mentions"]["offjobsnew"]["
 discover.scan(st, {"chan1": [(6, "@offjobsnew")]}, {"chan1"}, "2026-12-07")
 assert st["mentions"]["offjobsnew"]["n"] == 2, "пост посчитан дважды"
 assert commands.handle("/addchannel", "", s)[0].startswith("Напишите")
+# пересылки весят 2, выход каналов считается, не-каналы больше не проверяются, сильный канал подключается сам
+_tmp = Path(tempfile.mkdtemp())
+discover.STATE_FILE, discover.EXTRA_FILE = _tmp / "d.json", _tmp / "e.json"
+st = discover.load_state()
+discover.scan(st, {"chan1": [(10, "2nd Officer DPO PSV"), (11, "реклама")]}, {"chan1"}, "2026-12-08",
+              {"chan1": [(10, "FwdOffshoreJobs")]}, bot.wanted)
+assert st["mentions"]["fwdoffshorejobs"]["n"] == 2 and st["yield"]["chan1"]["2026-12-08"] == 1, st
+discover.save_state(st)
+class _B:
+    LOCAL_TZ, CHANNELS, ALL_POSTS, FORWARDS, wanted = bot.LOCAL_TZ, ["chan1"], {}, {}, staticmethod(bot.wanted)
+    sent = []
+    @staticmethod
+    def send(text, **kw):
+        _B.sent.append(text); return 1
+real_check = discover.check
+discover.check = lambda b, n: {"jobs": 14, "jdpo": 3, "off": 6, "posts": 40}
+day_d = {}
+discover.run(_B, day_d)
+discover.check = real_check
+assert "FwdOffshoreJobs" in discover.extra_channels() and "Подключил" in _B.sent[0], _B.sent
+discover.remove_channel("FwdOffshoreJobs")
+assert "fwdoffshorejobs" in discover.removed_channels() and not discover.extra_channels()
 
 # --- DP-стаж, отклики, проверка компании (на временных файлах — настоящие не трогаем) ---
 import tempfile  # noqa: E402

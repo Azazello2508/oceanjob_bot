@@ -8,6 +8,7 @@ import json
 import os
 from datetime import datetime, timedelta, timezone
 import re
+import xml.etree.ElementTree as ET
 from pathlib import Path
 
 import requests
@@ -97,6 +98,7 @@ CHANNELS = [
 ]
 # Каналы, подключённые из чата командой /addchannel (их находит discover.py)
 CHANNELS += [c for c in discover.extra_channels() if c.lower() not in {x.lower() for x in CHANNELS}]
+CHANNELS = [c for c in CHANNELS if c.lower() not in discover.removed_channels()]   # убранные через /removechannel
 
 # Страницы crewell: старшие офицеры (Chief Officer) и вахтенные (2nd Officer)
 CREWELL_URLS = [
@@ -280,6 +282,28 @@ def get_companies():
             add("Boskalis", f"boskalis-{x['id']}", x["title"], "https://careers.boskalis.com/vacancies/" + x["slug"])
     except Exception as e:
         errors.append(f"Boskalis: {e}")
+    try:   # V.Group (V.Ships): ~300 вакансий, много Chief/2nd Officer (зонд 08.12.2026)
+        d = http_get("https://vgroup.pinpointhq.com/postings.json", timeout=60).json()
+        for x in d.get("data", []):
+            add("V.Group", f"vgroup-{x['id']}", x["title"].strip(), x.get("url") or
+                "https://vgroup.pinpointhq.com" + x.get("path", ""))
+    except Exception as e:
+        errors.append(f"V.Group: {e}")
+    try:   # BSM (Bernhard Schulte): Teamtailor RSS, большей частью береговые — фильтр оставит морские
+        root = ET.fromstring(http_get("https://bsm.teamtailor.com/jobs.rss", timeout=30).content)
+        for it in root.iter("item"):
+            link = it.findtext("link") or ""
+            m = re.search(r"/jobs/(\d+)", link)
+            if m:
+                add("BSM", "bsm-" + m.group(1), (it.findtext("title") or "").strip(), link)
+    except Exception as e:
+        errors.append(f"BSM: {e}")
+    try:   # Windcat: суда обслуживания ветропарков (CTV)
+        d = http_get("https://windcat.recruitee.com/api/offers/", timeout=30).json()
+        for x in d.get("offers", []):
+            add("Windcat", f"windcat-{x['id']}", x["title"], x.get("careers_url") or "https://windcat.recruitee.com/")
+    except Exception as e:
+        errors.append(f"Windcat: {e}")
     for e in errors:
         print(f"Сайты компаний — {e}")
     if errors and not jobs and len(errors) >= 5:
@@ -768,6 +792,8 @@ def fingerprint(text):
 LAST_POST = {}
 # Все посты, прочитанные в каналах за эту проверку (для справочника крюингов)
 ALL_POSTS = {}
+# Пересланные посты: канал → [(номер поста, из какого канала переслан)] — для поиска новых каналов
+FORWARDS = {}
 # До какого номера поста листать канал назад (если сегодня канал уже читали)
 STOP_AT = {}
 
@@ -814,6 +840,10 @@ def get_channel(name, max_pages=6):
         ids.add(post)
         text = box.get_text("\n", strip=True)
         ALL_POSTS.setdefault(name, []).append((num(post), text))
+        fwd = msg.select_one("a.tgme_widget_message_forwarded_from_name[href]")
+        m = re.search(r"t\.me/([A-Za-z]\w{3,31})", fwd["href"]) if fwd else None
+        if m:
+            FORWARDS.setdefault(name, []).append((num(post), m.group(1)))
         if wanted(text):
             t = msg.select_one("a.tgme_widget_message_date time[datetime]") or msg.select_one("time[datetime]")
             jobs.append({
