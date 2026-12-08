@@ -3,13 +3,14 @@ import re, time
 from bs4 import BeautifulSoup
 import bot
 
-QUERIES = bot.LINKEDIN_QUERIES + ['"DP Trainee"', '"Trainee DPO"', '"DP Operator"', 'DPO vessel', '"Junior Officer" offshore',
+QUERIES = bot.LINKEDIN_QUERIES
+_unused = ['"DP Trainee"', '"Trainee DPO"', '"DP Operator"', 'DPO vessel', '"Junior Officer" offshore',
     '"Deck Officer" offshore', '"2nd Officer" DPO', '"Chief Officer" DPO', '"Officer of the Watch" offshore', 'PSV officer',
     'AHTS officer', 'CSOV officer', '"DP Officer"', '"Junior DP"', '"Third Officer" offshore', '"Deck Cadet" offshore']
 seen_all = set()
 for q in QUERIES:
-    for start in (0, 10, 20):
-        time.sleep(2)
+    for start in (0,):
+        time.sleep(12)
         r = bot.http_get(bot.LINKEDIN_URL, timeout=30, params={"keywords": q, "location": "Worldwide", "geoId": "92000000",
                                                               "f_TPR": "r604800", "sortBy": "DD", "start": start})
         cards = []

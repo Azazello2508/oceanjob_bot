@@ -567,16 +567,22 @@ def get_site(name):
 # Открытая страница поиска вакансий LinkedIn (без входа в аккаунт), вакансии за последнюю неделю, весь мир.
 # LinkedIn может не отвечать серверам GitHub — тогда источник просто пропускается.
 LINKEDIN_URL = "https://www.linkedin.com/jobs-guest/jobs/api/seeMoreJobPostings/search"
-LINKEDIN_QUERIES = ['"2nd Officer" offshore', '"Second Officer" vessel', '"Chief Mate" offshore',
-                    '"Chief Officer" offshore vessel', '"Second Mate" DP', 'deck officer DP vessel offshore',
-                    '"Junior DPO"', '"Dynamic Positioning Officer"']   # проверено 23.11.2026: эти дают морские вакансии
+# LinkedIn отвечает «слишком часто» (429), если задать много вопросов подряд (зонд 08.12.2026: 23 из 30).
+# Поэтому за одну проверку (каждые 15 минут) — только LINKEDIN_PER_RUN запросов с паузой, по кругу.
+LINKEDIN_QUERIES = ['"Junior DPO"', '"DP Trainee"', '"2nd Officer" offshore', '"Chief Officer" offshore vessel',
+                    '"Dynamic Positioning Officer"', '"Trainee DPO"', '"Third Officer" offshore', '"Chief Mate" offshore',
+                    '"DP Operator"', '"2nd Officer" DPO', '"Second Mate" DP', '"Junior Officer" offshore',
+                    '"Chief Officer" DPO', 'deck officer DP vessel offshore', '"DP Officer"', '"Second Officer" vessel',
+                    '"Officer of the Watch" offshore', '"Deck Officer" offshore']
+LINKEDIN_PER_RUN = 3
+LINKEDIN_PAUSE = 8     # секунд между запросами
 # DP Basic / Induction / Trainee часто написаны не в названии, а внутри вакансии. Поэтому у палубных
 # вакансий с неподходящим названием бот открывает описание и ищет там эти слова (понемногу за проверку).
 LINKEDIN_JOB_URL = "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/"
 LINKEDIN_DECK_RE = re.compile(r"officer|\bmate\b|\bdeck|\bdp\b|dynamic pos|trainee|cadet|navigat|offshore|vessel|"
                               r"seafarer|marine crew", re.I)
 LINKEDIN_CHECKED_FILE = Path("linkedin_checked.json")   # какие описания уже открывали (пишет сам бот)
-LINKEDIN_DEEP_PER_RUN = 8
+LINKEDIN_DEEP_PER_RUN = 4
 
 
 def linkedin_deep(job_id, state):
@@ -646,15 +652,23 @@ def get_linkedin():
     if isinstance(saved, list):          # старый формат файла — просто список
         saved = {"checked": saved}
     state = {"checked": saved.get("checked", []), "kind": saved.get("kind", {}), "left": LINKEDIN_DEEP_PER_RUN}
-    for n, q in enumerate(LINKEDIN_QUERIES):
+    nxt = saved.get("next", 0) % len(LINKEDIN_QUERIES)
+    queries = [LINKEDIN_QUERIES[(nxt + i) % len(LINKEDIN_QUERIES)] for i in range(LINKEDIN_PER_RUN)]
+    asked = 0
+    for n, q in enumerate(queries):
         if n:
-            time.sleep(2)   # не частим
+            time.sleep(LINKEDIN_PAUSE)   # не частим
         r = http_get(LINKEDIN_URL, timeout=30,
                          params={"keywords": q, "location": "Worldwide", "geoId": "92000000",
                                  "f_TPR": "r604800", "sortBy": "DD", "start": 0})   # за неделю, новые сверху
         if r.status_code != 200:
             errors.append(str(r.status_code))
+            if r.status_code == 429:
+                print(f"LinkedIn: «слишком часто» на запросе {q} — продолжу в следующую проверку")
+                break
+            asked += 1
             continue
+        asked += 1
         for card in BeautifulSoup(r.text, "html.parser").find_all("li"):
             a = card.find("a", href=re.compile(r"/jobs/view/"))
             m = re.search(r"/jobs/view/(?:[^/?]*-)?(\d+)", a["href"]) if a else None
@@ -710,11 +724,12 @@ def get_linkedin():
                          "company": company, "place": place})
     try:
         LINKEDIN_CHECKED_FILE.write_text(json.dumps({
+            "next": (nxt + asked) % len(LINKEDIN_QUERIES),
             "checked": state["checked"][-3000:],
             "kind": dict(list(state["kind"].items())[-3000:])}))
     except Exception as e:
         print(f"LinkedIn: не сохранил список проверенных описаний: {e}")
-    if len(errors) == len(LINKEDIN_QUERIES):
+    if errors and not asked:
         raise RuntimeError("LinkedIn не отвечает, коды: " + ", ".join(errors))
     return jobs
 
@@ -1544,15 +1559,14 @@ def main():
     sources += [(f"tg:{c}", f"Telegram: @{c}", lambda c=c: get_channel(c), f"tg-{c}/")
                 for c in CHANNELS]
 
-    # Проверка идёт каждые 15 минут, но LinkedIn и справочник крюингов — раз в ~45 минут («полная» проверка),
-    # чтобы LinkedIn не блокировал, а проверка оставалась быстрой
+    # Проверка идёт каждые 15 минут; справочник крюингов — раз в ~40 минут («полная» проверка).
+    # LinkedIn — каждую проверку, но всего по 3 запроса (по кругу), чтобы он не блокировал
     last_full = datetime.fromisoformat(day["last_full"]) if day.get("last_full") else None
     full_run = force_now or last_full is None or datetime.now(timezone.utc) - last_full >= timedelta(minutes=40)
     if full_run:
         day["last_full"] = datetime.now(timezone.utc).isoformat()
     else:
-        sources = [x for x in sources if x[0] != "linkedin"]
-        print("Быстрая проверка: без LinkedIn и справочника")
+        print("Быстрая проверка: без справочника крюингов (LinkedIn — по 3 запроса каждую проверку)")
     sent = 0
     report = []  # отчёт об источниках (новые, сломались, заработали) — придёт одним сообщением
     health = load_health()
