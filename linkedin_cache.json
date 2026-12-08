@@ -1,11 +1,73 @@
 {
- "ok": "2026-12-08T09:33:52.800933+00:00",
- "jobs": [],
- "cards": [],
+ "ok": "2026-12-08T10:37:13.028462+00:00",
+ "jobs": [
+  {
+   "id": "linkedin-4496929624",
+   "title": "2nd Officer DPO · iPS Powerful People (B Corp™) · Lovrenc na Pohorju, Slovenia",
+   "url": "https://www.linkedin.com/jobs/view/4496929624",
+   "company": "iPS Powerful People (B Corp™)",
+   "place": "Lovrenc na Pohorju, Slovenia",
+   "found_at": "2026-12-08T10:37:13.028462+00:00"
+  },
+  {
+   "id": "linkedin-4495471210",
+   "title": "Second Officer · SINCLUS · Uttar Pradesh, India",
+   "url": "https://www.linkedin.com/jobs/view/4495471210",
+   "company": "SINCLUS",
+   "place": "Uttar Pradesh, India",
+   "found_at": "2026-12-08T10:37:13.028462+00:00"
+  },
+  {
+   "id": "linkedin-4416166403",
+   "title": "Third Officer (Oficial de Quarto de Convés - DPO) - II/1 - SHUTTLE TANKER - MISC MARINE · MISC Group · Rio de Janeiro, Brazil",
+   "url": "https://www.linkedin.com/jobs/view/4416166403",
+   "company": "MISC Group",
+   "place": "Rio de Janeiro, Brazil",
+   "found_at": "2026-12-08T10:37:13.028462+00:00"
+  },
+  {
+   "id": "linkedin-4498888885",
+   "title": "Second Mate.Hull 1621 · Gulf Drilling International · Doha, Qatar",
+   "url": "https://www.linkedin.com/jobs/view/4498888885",
+   "company": "Gulf Drilling International",
+   "place": "Doha, Qatar",
+   "found_at": "2026-12-08T10:37:13.028462+00:00"
+  }
+ ],
+ "cards": [
+  {
+   "id": "4496929624",
+   "company": "iPS Powerful People (B Corp™)",
+   "title": "2nd Officer DPO",
+   "place": "Lovrenc na Pohorju, Slovenia",
+   "link": "https://nl.linkedin.com/company/ips-powerful-people"
+  },
+  {
+   "id": "4495471210",
+   "company": "SINCLUS",
+   "title": "Second Officer",
+   "place": "Uttar Pradesh, India",
+   "link": "https://in.linkedin.com/company/sinclus"
+  },
+  {
+   "id": "4416166403",
+   "company": "MISC Group",
+   "title": "Third Officer (Oficial de Quarto de Convés - DPO) - II/1 - SHUTTLE TANKER - MISC MARINE",
+   "place": "Rio de Janeiro, Brazil",
+   "link": "https://my.linkedin.com/company/misc"
+  },
+  {
+   "id": "4498888885",
+   "company": "Gulf Drilling International",
+   "title": "Second Mate.Hull 1621",
+   "place": "Doha, Qatar",
+   "link": "https://qa.linkedin.com/company/gulf-drilling-international"
+  }
+ ],
  "last": {
-  "time": "2026-12-08T09:33:52.800933+00:00",
-  "answered": 1,
+  "time": "2026-12-08T10:37:13.028462+00:00",
+  "answered": 4,
   "total": 18
  },
- "start": 3
+ "start": 7
 }
