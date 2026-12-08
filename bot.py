@@ -18,6 +18,7 @@ from urllib3.util.retry import Retry
 
 import crewings
 import discover
+import sitefinder
 import features
 import match
 
@@ -1617,6 +1618,7 @@ def main():
                ("companies", "Сайты компаний", get_companies, "co-")]
     sources += [(n, n, lambda n=n: get_site(n), f"{n}-") for n in SITES]
     sources += [("linkedin", "LinkedIn", get_linkedin, "linkedin-")]
+    sources += [("agencies", "Сайты агентств", lambda: sitefinder.get_agencies(sys.modules[__name__]), "ag-")]
     sources += [(f"tg:{c}", f"Telegram: @{c}", lambda c=c: get_channel(c), f"tg-{c}/")
                 for c in CHANNELS]
 
@@ -1761,6 +1763,10 @@ def main():
             discover.run(sys.modules[__name__], day)   # новые каналы, на которые ссылаются в постах
         except Exception as e:
             print(f"Поиск новых каналов: {e}")
+        try:
+            sitefinder.run(sys.modules[__name__], crew, day)   # страницы вакансий на сайтах агентств
+        except Exception as e:
+            print(f"Поиск сайтов агентств: {e}")
     if (now.weekday() == 0 and now.hour >= 9 and crew["last_file"] != this_week
             and crew["companies"]) or crew.pop("send_now", False):
         try:

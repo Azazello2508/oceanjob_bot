@@ -275,3 +275,58 @@ _pw = dict(match.DEFAULT_PROFILE, watch=commands.WATCH_COMPANIES)
 assert match.evaluate({"title": "Second Mate H/F", "company": "Bourbon"}, _pw, {})["watch"]
 assert match.evaluate({"title": "Chief Officer — DOF"}, _pw, {})["watch"]
 print("Отслеживаемые компании ✅")
+
+# --- «только для своих» (Internal Applicants) ---
+_ev = match.evaluate({"title": "Skandi Asserter - 2nd Officer (Internal Applicants only) — DOF"}, match.DEFAULT_PROFILE, {})
+assert _ev["blocked"] and any("своих" in r for r in _ev["reasons"]), _ev
+assert not match.evaluate({"title": "Internal Auditor"}, match.DEFAULT_PROFILE, {})["blocked"]
+print("Internal ✅")
+
+# --- сайты агентств: поиск страницы вакансий и чтение ---
+import sitefinder, tempfile, os
+_old_sf = sitefinder.STATE_FILE
+sitefinder.STATE_FILE = Path(tempfile.mkdtemp()) / "sites_auto.json"
+HOME = '<a href="/about">About</a><a href="/careers/vacancies/">Vacancies</a><a href="https://facebook.com/x">fb</a>'
+VAC = ('<a href="/careers/vacancies/chief-officer-dp2-psv-123">Chief Officer DP2 PSV</a>'
+       '<a href="/careers/vacancies/junior-dpo-77">Junior DPO for CSOV</a>'
+       '<a href="/careers/vacancies/cook-5">Cook</a><a href="https://other.com/job/2nd-officer">2nd Officer</a>')
+VAC2 = VAC + '<a href="/careers/vacancies/2nd-officer-dp-99">2nd Officer DP PSV</a>'
+class _H:
+    def __init__(self, t, u): self.text, self.url, self.status_code = t, u, 200
+_pages = {"https://agency-x.com/": HOME, "https://agency-x.com/careers/vacancies/": VAC}
+bot.http_get = lambda url, **kw: _H(_pages.get(url, ""), url)
+_crew = {"companies": {"agency-x.com": {"website": "www.agency-x.com", "name": "Agency X", "off": 40, "total": 90},
+                       "tiny.com": {"website": "tiny.com", "name": "Tiny", "off": 0, "total": 2},
+                       "ipspowerfulpeople.com": {"website": "ipspowerfulpeople.com", "off": 100, "total": 150}}}
+_sent = []
+_real_send = bot.send
+bot.send = lambda text, **kw: _sent.append(text) or 1
+_day = {}
+_found = sitefinder.run(bot, _crew, _day)
+assert [f[0] for f in _found] == ["Agency X"], _found       # tiny — мало вакансий, ips — уже в SITES
+assert len(_found[0][2]) == 2 and "Agency X" in _sent[0], _found
+assert sitefinder.get_agencies(bot) == []                    # то, что висело при находке, не присылаем
+_pages["https://agency-x.com/careers/vacancies/"] = VAC2
+_ag = sitefinder.get_agencies(bot)
+assert [j["title"] for j in _ag] == ["2nd Officer DP PSV — Agency X"], _ag
+assert sitefinder.candidates(bot, _crew, sitefinder.load(), date.today()) == []   # повторно не ищет
+bot.send, bot.http_get = _real_send, real_get
+sitefinder.STATE_FILE = _old_sf
+print("Сайты агентств ✅")
+
+# --- открытые заявки и собеседование ---
+import tracker
+_tc = tracker._crewings
+tracker._crewings = lambda: {
+    "alpha.com": {"website": "alpha.com", "name": "Alpha Offshore", "emails": ["cv@alpha.com"], "off": 120},
+    "free@gmail.com": {"name": "Free", "emails": ["free@gmail.com"], "off": 500},
+    "merchant.com": {"website": "merchant.com", "name": "Merchant", "emails": ["cv@merchant.com"], "off": 1}}
+_st = {}
+_ot = tracker.open_text(_st, date(2026, 12, 9))
+assert "Alpha Offshore" in _ot and "Free" not in _ot and "Merchant" not in _ot and "k=o" in _ot.replace("&amp;", "&"), _ot
+assert "alpha.com" in _st["open_sent"] and "Alpha" not in tracker.open_text(_st, date(2026, 12, 16))
+tracker._crewings = _tc
+_iv = tracker.interview_text("DOF")
+assert len(_iv) == 2 and all(len(x) < 4000 for x in _iv) and "ASOG" in _iv[0], [len(x) for x in _iv]
+assert "Open application" in Path("docs/mail.html").read_text()
+print("Открытые заявки и собеседование ✅")

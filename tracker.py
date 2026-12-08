@@ -5,6 +5,8 @@
   бот напоминает в чате и даёт готовое повторное письмо.
 - Проверка компании: /check имя_или_почта, кнопка «🔍» под оповещением или в приложении (start=ck_…).
 - Раз в месяц (1-го числа) — напоминание проверить программы для новичков (trainee / cadet).
+- По средам — «📮 Открытые заявки»: 5 компаний для письма без вакансии (/open).
+- /interview [компания] — вопросы к собеседованию на JDPO и сведения о компании.
 
 Вызывается из commands.py (каждые 4 минуты внутри вахты).
 """
@@ -310,6 +312,169 @@ def companies_text():
     return "\n".join(lines)
 
 
+# ---------- Открытые заявки: компании, которым стоит написать без вакансии ----------
+OPEN_PER_WEEK = 5
+OPEN_REPEAT_DAYS = 70      # одну компанию предлагать не чаще раза в 10 недель
+
+
+def _domain(c, k):
+    return (c.get("website") or (k.split("@")[-1] if "@" in k else k)).lower().removeprefix("www.")
+
+
+def open_candidates(state, n=OPEN_PER_WEEK, today=None):
+    """Компании из справочника, которые чаще всех ищут оффшорных офицеров / брали новичков / искали JDPO."""
+    import features
+    today = today or date.today()
+    crew, notes, entry = _crewings(), _notes(), match.entry_companies()
+    jd = {}
+    for week in features.load_stats().get("jdpo", {}).values():
+        for x in week.values():
+            co = (x.get("co") or "").lower()
+            if co:
+                jd[co] = jd.get(co, 0) + 1
+    sent = state.get("open_sent", {})
+    applied = {(a.get("email") or "").split("@")[-1].lower() for a in load_apps().values()} - {""}
+    applied |= {(a.get("company") or "").lower() for a in load_apps().values()} - {""}
+    rows = []
+    for k, c in crew.items():
+        emails = [e for e in c.get("emails", []) if e.split("@")[-1].lower() not in match.FREE_MAIL]
+        if not emails:
+            continue
+        dom, name = _domain(c, k), (c.get("name") or "").strip()
+        keys = {dom, name.lower(), k.lower()} - {""}
+        note = next((notes[x] for x in keys if x in notes), {})
+        if note.get("flags"):
+            continue        # были подозрительные вакансии
+        if keys & applied or any(x in sent and (today - date.fromisoformat(sent[x])).days < OPEN_REPEAT_DAYS
+                                 for x in keys):
+            continue
+        ent = any(x in entry for x in keys) or note.get("entry", 0) > 0
+        jdpo = sum(v for co, v in jd.items() if co in keys or (len(co) >= 4 and name and co in name.lower()))
+        off = c.get("off", 0)
+        if off < 3 and not ent and not jdpo:
+            continue
+        score = min(off, 300) + 150 * bool(ent) + 100 * min(jdpo, 3) + (20 if c.get("offshore_hint") else 0)
+        rows.append((score, dom, name or dom, emails[0], off, ent, jdpo, c.get("website", "")))
+    rows.sort(key=lambda r: -r[0])
+    return rows[:n]
+
+
+def open_rank():
+    p = match.load_profile()
+    f = p.get("focus") or ""
+    return "Junior DPO / DP Trainee" if f in ("JDPO", "DP Trainee", "") else f
+
+
+def open_text(state, today=None):
+    """Сообщение «📮 Открытые заявки» и пометка, что эти компании уже предлагались."""
+    today = today or date.today()
+    rows = open_candidates(state, today=today)
+    if not rows:
+        return "📮 Новых компаний для открытой заявки пока нет — справочник ещё пополняется."
+    rank = open_rank()
+    lines = ["📮 <b>Открытые заявки на неделю</b>",
+             "Компании, которые чаще всего ищут оффшорных офицеров. Вакансии сейчас может не быть — "
+             "письмо «возьмите меня, когда будет место» часто срабатывает, особенно на JDPO / DP Trainee.", ""]
+    for i, (_, dom, name, email, off, ent, jdpo, site) in enumerate(rows, 1):
+        why = [f"оффшорных вакансий: {off}"] if off else []
+        if ent:
+            why.append("🚪 брали без оффшорного опыта")
+        if jdpo:
+            why.append(f"🎯 искали JDPO ({jdpo})")
+        url = bot.MAIL_PAGE + "?" + urlencode({"to": email, "r": rank, "co": name[:40], "k": "o"})
+        lines.append(f"{i}. <b>{html.escape(name[:45])}</b> — " + ", ".join(why))
+        lines.append(f"   📧 <a href=\"{html.escape(url)}\">Письмо на {html.escape(email)}</a>"
+                     + (f" · 🌐 {html.escape(site)}" if site else ""))
+        state.setdefault("open_sent", {})[dom] = today.isoformat()
+    lines += ["", "<i>Резюме приложи в Gmail перед отправкой. Ещё 5 компаний — /open</i>"]
+    return "\n".join(lines)
+
+
+# ---------- Подготовка к собеседованию ----------
+INTERVIEW_TECH = [
+    ("What is Dynamic Positioning and what are the main parts of a DP system?",
+     "Удержание судна на месте/курсе подруливающими. Части: питание (power), движители (thrusters), "
+     "управление (DP control: компьютеры, консоль), датчики (гиро, ветер, MRU), позиционные системы (DGPS, HPR, Fanbeam/CyScan, Taut wire)."),
+    ("Difference between DP1, DP2 and DP3?",
+     "DP1 — без резервирования. DP2 — один отказ активного элемента не приводит к потере позиции. "
+     "DP3 — плюс отказ от пожара/затопления в одном отсеке (разделённые отсеки)."),
+    ("What is a Worst Case Failure (WCF / WCFDI)?",
+     "Самый тяжёлый единичный отказ, после которого должна остаться способность держать позицию. "
+     "Определяется в FMEA; от него зависят лимиты по погоде."),
+    ("What is FMEA and what is it used for?",
+     "Анализ отказов DP-системы: что будет при отказе каждого элемента. По нему — проверки, ASOG/CAMO, лимиты."),
+    ("What is ASOG (or WSOG) / CAMO / TAM?",
+     "ASOG — заранее оговорённые пределы для работы и что делать при выходе за них (зелёный / синий / жёлтый / красный). "
+     "CAMO — критическая конфигурация (всё резервировано), TAM — допустимый режим с меньшим резервом."),
+    ("Explain the alert levels: green, blue/advisory, yellow, red.",
+     "Зелёный — норма. Синий — внимание, оценить. Жёлтый — прекратить работу, готовиться отойти. Красный — аварийно отойти/остановить."),
+    ("Which position reference systems do you know? Pros and cons?",
+     "DGPS (простая, но тени/помехи от платформы), HPR/HiPAP (акустика, шум воды), Fanbeam/CyScan/RadaScan "
+     "(лазер/радар, нужны отражатели), Taut wire (глубина, течение). Нужны минимум 2–3 независимые."),
+    ("What checks do you do before entering the 500 m zone?",
+     "DP-чеклист (field arrival), тест движителей и ручного управления, проверка ПРС, связь с платформой, "
+     "погода и прогноз, режим CAMO, разрешение на вход, план отхода (escape route)."),
+    ("What would you do on a drive-off / drift-off?",
+     "Распознать (позиция уходит), сразу ручной режим/joystick, остановить работу, уйти от установки, "
+     "оповестить капитана и установку (red alert), записать в журнал."),
+    ("What is the DP capability plot?",
+     "Диаграмма: при каком ветре/течении с каких направлений судно удержит позицию — в норме и после WCF."),
+    ("How does the DP system calculate position when references are lost?",
+     "Модель судна (Kalman filter) — «dead reckoning» по модели; ограниченное время, точность падает."),
+    ("What is your role as Junior DPO on watch?",
+     "Вести журнал и чеклисты, следить за ПРС, погодой и тревогами, вести связь, сразу докладывать SDPO; "
+     "вахта у пульта — под контролем DPO."),
+]
+INTERVIEW_GENERAL = [
+    ("Tell us about yourself and your sea experience.",
+     "2 минуты: суда, тоннаж, должности, сколько контрактов; почему оффшор — по делу, без лишнего."),
+    ("Why do you want to move to offshore / DP?",
+     "Интерес к DP, точная работа рядом с установками, рост; готов начать с JDPO и закрыть стаж."),
+    ("Where is your DP certificate / sea time status?",
+     "Честно: этап NI-схемы, сколько дней набрано (смотри /dp), что осталось."),
+    ("Any accidents, incidents or near misses you dealt with?",
+     "Короткий пример: ситуация → что сделал → чем закончилось (без выдумок)."),
+    ("When are you available, and what salary do you expect?",
+     "Дата готовности; зарплата — «по ставке компании для JDPO», если не знаешь рынок (рынок — в /stats)."),
+]
+INTERVIEW_ASK = [
+    "What vessel and DP class? What work does she do (supply, subsea, walk-to-work)?",
+    "Will the company sign my DP sea time in the logbook and support the DP Advanced / simulator course?",
+    "Rotation (e.g. 4/4, 5/5) and who pays travel?",
+    "Is this a permanent position or a single contract?",
+    "How many DPOs on board and is there a training plan for Junior DPOs?",
+]
+
+
+def interview_text(query):
+    query = (query or "").strip()
+    lines = ["🎤 <b>Подготовка к собеседованию" + (f": {html.escape(query[:40])}" if query else "") + "</b>",
+             "Отвечать по-английски, коротко. Подсказки — по-русски.", "", "<b>Технические (DP)</b>"]
+    for q, a in INTERVIEW_TECH:
+        lines.append(f"• <b>{html.escape(q)}</b>\n  <i>{html.escape(a)}</i>")
+    lines += ["", "<b>Общие</b>"]
+    for q, a in INTERVIEW_GENERAL:
+        lines.append(f"• <b>{html.escape(q)}</b>\n  <i>{html.escape(a)}</i>")
+    lines += ["", "<b>Что спросить у них</b>"] + [f"• {html.escape(q)}" for q in INTERVIEW_ASK]
+    parts = ["\n".join(lines)]
+    if len(query) >= 3:
+        co = [company_report(query)]
+        try:
+            day = json.loads(Path("day.json").read_text())
+            q = query.lower()
+            jobs = [j for j in day.get("jobs", []) if q in (j.get("company", "") + " " + j.get("title", "")).lower()]
+        except Exception:
+            jobs = []
+        if jobs:
+            co += ["", "<b>Их вакансии сегодня</b>"] + [
+                f"• <a href=\"{html.escape(j['url'])}\">{html.escape(j['title'][:70])}</a>" for j in jobs[:8]]
+        co += ["", "Перед звонком открой их сайт: флот (какие суда, DP-класс), где работают, новости за месяц."]
+        parts.append("\n".join(co))
+    else:
+        parts.append("Чтобы добавить сведения о компании: <code>/interview DOF</code>")
+    return parts
+
+
 # ---------- Ежедневные дела (из commands.py) ----------
 def daily(state):
     """Раз в день после 10:00: напоминания об откликах; 1-го числа — программы для новичков."""
@@ -323,6 +488,13 @@ def daily(state):
             bot.send(text, html_mode=True, markup=markup, loud=True)
         except Exception as e:
             print(f"Напоминание об отклике не ушло: {e}")
+    week = f"{now.isocalendar()[0]}-{now.isocalendar()[1]}"
+    if now.weekday() == 2 and state.get("open_week") != week:     # среда — открытые заявки
+        state["open_week"] = week
+        try:
+            bot.send(open_text(state, now.date()), html_mode=True)
+        except Exception as e:
+            print(f"Открытые заявки не ушли: {e}")
     if now.day == 1 and state.get("trainee") != now.strftime("%Y-%m"):
         state["trainee"] = now.strftime("%Y-%m")
         try:

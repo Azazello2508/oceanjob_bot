@@ -543,6 +543,12 @@ def remember_entry(jobs, today):
     _ENTRY_COS = cos
 
 
+INTERNAL_RE = re.compile(r"internal (?:applicants?|candidates?|recruitment|applications?)(?: only)?|"
+                         r"(?:only|open) (?:for|to) (?:internal|current|existing) (?:employees|staff|crew|personnel|applicants)|"
+                         r"for (?:current|existing) (?:employees|crew) only|interne? (?:søkere|kandidater)|"
+                         r"kun (?:for )?interne|только (?:для )?(?:своих|действующих) (?:сотрудников|моряков)", re.I)
+
+
 def evaluate(job, p, mkt, today=None):
     """Оценка «подходит мне» 0–100 и причины. job — вакансия из day.json."""
     info = features.tidy_info(job.get("info") or {})
@@ -674,6 +680,13 @@ def evaluate(job, p, mkt, today=None):
         if days >= 30:
             score -= 10
             warn(f"висит с {job['first_seen'][8:10]}.{job['first_seen'][5:7]} ({days} дн.) — «вечная» вакансия")
+
+    # «Только для своих сотрудников» (Internal Applicants) — со стороны не возьмут
+    m = INTERNAL_RE.search(text)
+    if m:
+        score -= 50
+        blocked = True
+        bad("только для своих сотрудников (" + m.group(0).strip()[:40] + ")")
 
     # Компании
     watch = has_word(" " + text + " ", p["watch"]) if p["watch"] else ""

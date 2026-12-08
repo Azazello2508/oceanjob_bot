@@ -18,7 +18,8 @@ import match
 import tracker
 
 STATE_FILE = Path("commands.json")
-MENU_VERSION = 6
+MENU_VERSION = 7
+STATE = {}          # состояние commands.json (нужно /open)
 # Компании с сайтов (bot.TRACKED_COMPANIES) — как их искать в тексте вакансии; при изменении списка +1 к версии
 WATCH_VERSION = 1
 WATCH_COMPANIES = ["dof", "olympic", "havila", "allseas", "subsea7", "boskalis", "windcat",
@@ -30,6 +31,8 @@ MENU = [
     ("check", "Проверить компанию: /check Alpha Crew"),
     ("companies", "Что открыто на сайтах DOF, Olympic, Havila и др."),
     ("trainee", "Программы для новичков в оффшоре"),
+    ("open", "5 компаний для письма без вакансии"),
+    ("interview", "Подготовка к собеседованию: /interview DOF"),
     ("watch", "Следить за компанией: /watch Bourbon"),
     ("channels", "Новые каналы, которые нашёл бот"),
     ("settings", "Текущие настройки и фильтры"),
@@ -50,6 +53,8 @@ HELP = """🤖 <b>Команды</b>
 /check <i>компания или почта</i> — проверить агентство: давно ли публикует вакансии, почта, сайт, было ли подозрительное
 /companies — что сейчас открыто на сайтах DOF, Olympic, Havila, Allseas, Subsea7, Boskalis
 /trainee — оффшорные компании, которые берут новичков (приходит и само, 1-го числа)
+/open — 5 компаний, которым стоит написать без вакансии, с готовым письмом (приходит и само, по средам)
+/interview <i>компания</i> — вопросы к собеседованию на JDPO с подсказками и что известно о компании
 /watch <i>компания</i> — сразу сообщать о вакансиях этой компании (<code>/unwatch</code> — перестать)
 /channels — каналы: какие приносят вакансии, какие молчат, что бот нашёл сам; <code>/addchannel имя</code> — подключить, <code>/removechannel имя</code> — убрать, <code>/skipchannel имя</code> — не предлагать
 /settings — текущие настройки
@@ -98,6 +103,10 @@ def handle(cmd, arg, settings):
         return tracker.companies_text(), False
     if cmd == "/trainee":
         return tracker.trainee_text(), False
+    if cmd == "/open":
+        return tracker.open_text(STATE), False
+    if cmd == "/interview":
+        return tracker.interview_text(arg), False
     if cmd == "/dp":
         p = match.load_profile()
         a = arg.strip().lower()
@@ -284,6 +293,9 @@ def main():
     except Exception as e:
         print(f"Почтовый ящик анкеты: {e}")
     state = load_state()
+    STATE.clear()
+    STATE.update(state)
+    state = STATE
     if state.get("menu") != MENU_VERSION:        # меню команд (кнопка «/» в Telegram)
         r = bot.tg("setMyCommands", tries=2,
                    data={"commands": json.dumps([{"command": c, "description": d} for c, d in MENU])})
@@ -365,7 +377,8 @@ def main():
             if cmd in ("/profile", "/anketa", "/анкета"):   # кнопка формы анкеты под полем ввода
                 bot.send(answer, html_mode=True, markup=profile_keyboard())
             else:
-                bot.send(answer, html_mode=True)
+                for part in (answer if isinstance(answer, list) else [answer]):
+                    bot.send(part, html_mode=True)
         except Exception as e:
             print(f"Команды: не отправил ответ: {e}")
     if changed_any or settings != features.load_settings():
