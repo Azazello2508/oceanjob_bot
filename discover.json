@@ -987,7 +987,7 @@
   "vshipsoffshore": 1070,
   "onlyyacht": 2386,
   "truemalina_offshore": 887,
-  "crew_radar": 3976,
+  "crew_radar": 3977,
   "sea_format": 12375,
   "univis_crewing": 5078,
   "sidantey": 399,
@@ -1006,15 +1006,15 @@
   "cvcrewcom": 12920,
   "vesselsea": 3199,
   "cvsenderseaman": 18404,
-  "oceancrewjobs": 33165,
+  "oceancrewjobs": 33167,
   "crs_vacancies": 3618,
   "pervoemorskoe": 4562,
   "ecrewing": 3297,
   "seaseaworks": 3934,
   "seaviewmaritime": 599,
-  "hotoffshorejobs": 1211,
-  "alla_mariner_vacancies": 1274,
-  "rabota_v_more_russia": 17981
+  "hotoffshorejobs": 1213,
+  "alla_mariner_vacancies": 1275,
+  "rabota_v_more_russia": 17982
  },
  "checked": {
   "univisltd": {
@@ -1142,6 +1142,20 @@
    "off": 0,
    "posts": 2,
    "date": "2026-12-08"
+  },
+  "retailrus": {
+   "jobs": 0,
+   "jdpo": 0,
+   "off": 0,
+   "posts": 46,
+   "date": "2026-12-08"
+  },
+  "fragment_monitor": {
+   "jobs": 0,
+   "jdpo": 0,
+   "off": 0,
+   "posts": 60,
+   "date": "2026-12-08"
   }
  },
  "suggested": {},
@@ -1166,6 +1180,18 @@
    "2026-12-08": 0
   },
   "alla_mariner_vacancies": {
+   "2026-12-08": 1
+  },
+  "crew_radar": {
+   "2026-12-08": 0
+  },
+  "oceancrewjobs": {
+   "2026-12-08": 0
+  },
+  "hotoffshorejobs": {
+   "2026-12-08": 2
+  },
+  "rabota_v_more_russia": {
    "2026-12-08": 0
   }
  },
@@ -1176,7 +1202,11 @@
   "galaxy_marine": "2026-12-08",
   "diana_visa1330": "2026-12-08",
   "danaosukraine": "2026-12-08",
-  "crewingservice": "2026-12-08"
+  "crewingservice": "2026-12-08",
+  "inga_olivecrew": "2026-12-08",
+  "goodluckstation": "2026-12-08",
+  "devichnikhr": "2026-12-08",
+  "crewofficer": "2026-12-08"
  },
  "dir_day": "2026-12-08"
 }
