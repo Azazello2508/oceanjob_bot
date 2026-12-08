@@ -293,6 +293,23 @@ def trainee_text():
     return "\n".join(lines)
 
 
+# ---------- Что сейчас открыто на сайтах оффшорных компаний ----------
+def companies_text():
+    """Список текущих вакансий с сайтов компаний (bot.get_companies), JDPO / DP — сверху."""
+    jobs = bot.get_companies()
+    if not jobs:
+        return "🏢 На сайтах оффшорных компаний сейчас нет вакансий по твоим должностям."
+    jd = lambda j: bool(bot.is_junior_dp(j["title"]) or re.search(r"dpo|cadet|trainee", j["title"], re.I))
+    jobs.sort(key=lambda j: (not jd(j), j["company"]))
+    lines = [f"🏢 <b>Сейчас открыто на сайтах оффшорных компаний</b> — {len(jobs)}"]
+    for j in jobs:
+        title = j["title"].rsplit(" — ", 1)[0]
+        lines.append(f"{'🎯' if jd(j) else '•'} <a href=\"{html.escape(j['url'])}\">{html.escape(title[:70])}</a> — {html.escape(j['company'])}")
+    lines.append("\n<i>DOF, Olympic, Havila, Allseas, Subsea7, Boskalis. Новые вакансии с этих сайтов бот присылает сам; "
+                 "список целиком — /companies</i>")
+    return "\n".join(lines)
+
+
 # ---------- Ежедневные дела (из commands.py) ----------
 def daily(state):
     """Раз в день после 10:00: напоминания об откликах; 1-го числа — программы для новичков."""

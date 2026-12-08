@@ -18,12 +18,13 @@ import match
 import tracker
 
 STATE_FILE = Path("commands.json")
-MENU_VERSION = 4
+MENU_VERSION = 5
 MENU = [
     ("profile", "Моя анкета — по ней бот оценивает вакансии"),
     ("applied", "Мои отклики и напоминания"),
     ("dp", "DP-стаж: сколько набрано и что дальше"),
     ("check", "Проверить компанию: /check Alpha Crew"),
+    ("companies", "Что открыто на сайтах DOF, Olympic, Havila и др."),
     ("trainee", "Программы для новичков в оффшоре"),
     ("watch", "Следить за компанией: /watch Bourbon"),
     ("channels", "Новые каналы, которые нашёл бот"),
@@ -43,6 +44,7 @@ HELP = """🤖 <b>Команды</b>
 /applied — мои отклики (отметить: «✅ Откликнулся» под 🔔 или ✅ в приложении); через 6 и 14 дней без ответа напомню и дам повторное письмо
 /dp — DP-стаж по схеме NI: сколько набрано и что дальше (<code>/dp +28</code> — добавить дни, <code>/dp sim</code> — прошёл тренажёр)
 /check <i>компания или почта</i> — проверить агентство: давно ли публикует вакансии, почта, сайт, было ли подозрительное
+/companies — что сейчас открыто на сайтах DOF, Olympic, Havila, Allseas, Subsea7, Boskalis
 /trainee — оффшорные компании, которые берут новичков (приходит и само, 1-го числа)
 /watch <i>компания</i> — сразу сообщать о вакансиях этой компании (<code>/unwatch</code> — перестать)
 /channels — каналы, которые бот нашёл сам; <code>/addchannel имя</code> — подключить, <code>/skipchannel имя</code> — не предлагать
@@ -88,6 +90,8 @@ def handle(cmd, arg, settings):
         return tracker.applied_list(), False
     if cmd == "/check":
         return tracker.company_report(arg), False
+    if cmd == "/companies":
+        return tracker.companies_text(), False
     if cmd == "/trainee":
         return tracker.trainee_text(), False
     if cmd == "/dp":
@@ -270,6 +274,12 @@ def main():
         r = bot.tg("getMe", tries=2)
         if r.ok:
             state["username"] = r.json()["result"].get("username", "")
+    if Path("send_companies.txt").exists():      # одноразово: прислать список с сайтов компаний
+        Path("send_companies.txt").unlink()
+        try:
+            bot.send(tracker.companies_text(), html_mode=True)
+        except Exception as e:
+            print(f"Список сайтов компаний: {e}")
     try:
         tracker.daily(state)                      # напоминания об откликах, 1-го числа — программы для новичков
     except Exception as e:

@@ -111,6 +111,9 @@ def _fake_get(url, **kw):
 bot.http_get, real_post = _fake_get, bot.SESSION.post
 bot.SESSION.post = lambda url, **kw: _J(WORKABLE)
 cj = bot.get_companies()
+bot.SESSION.post = lambda url, **kw: _J(WORKABLE)
+ct = __import__("tracker").companies_text()
+assert ct.index("Junior Officer/DPO") < ct.index("Chief Officer DP2"), ct
 bot.http_get, bot.SESSION.post = real_get, real_post
 titles = [j["title"] for j in cj]
 print("Сайты компаний:", titles)
