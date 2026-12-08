@@ -27,12 +27,23 @@
 </div>
 <script>
   var p = new URLSearchParams(location.search);
-  var to = p.get("to") || "", r = p.get("r") || "Officer", v = p.get("v") || "";
-  // Тема и текст письма (шаблон — тот же, что в letter.txt)
+  var to = p.get("to") || "", r = p.get("r") || "Officer", v = p.get("v") || "", co = p.get("co") || "";
+  var k = p.get("k") || "", me = p.get("me") || "", sig = p.get("sig") || "";
+  // Письмо под вакансию: j — JDPO/DP Trainee, e — берут без оффшорного опыта, d — DP-судно.
+  // «О себе» и подпись (me, sig) приложение добавляет из памяти телефона — в открытых файлах их нет.
   var su = p.get("su") || ("Application for " + r + (v ? " – " + v : ""));
-  var body = p.get("body") || ("Good day!\n\nI would like to apply for the " + r + " position on " +
-    (v || "your vessel") + ".\n\nPlease find my CV attached. I am ready to provide any additional documents " +
-    "and to discuss the details at your convenience.\n\nBest regards,");
+  var parts = ["Good day,", "I would like to apply for the " + r + " position" + (v ? " on your " + v : "") +
+    (co && !/telegram|linkedin/i.test(co) ? " with " + co : "") + "."];
+  if (k.indexOf("j") >= 0) parts.push("I am keen to build my career in Dynamic Positioning, and this position is exactly the step " +
+    "I am looking for. I am ready to complete the DP training and sea time required by your company.");
+  if (k.indexOf("e") >= 0) parts.push("I noticed that previous offshore experience is not mandatory for this role. I come from " +
+    "the merchant fleet with solid watchkeeping and navigational experience, and I am strongly motivated to make the transition to offshore.");
+  if (k.indexOf("d") >= 0 && k.indexOf("j") < 0) parts.push("I am particularly interested in this position as it would allow me " +
+    "to gain DP experience on board.");
+  if (me) parts.push(me);
+  parts.push("Please find my CV attached. I am ready to provide any additional documents and to discuss the details at your convenience.");
+  parts.push("Best regards," + (sig ? "\n" + sig : ""));
+  var body = p.get("body") ? p.get("body") + (sig && p.get("body").indexOf(sig) < 0 ? "\n" + sig : "") : parts.join("\n\n");
   document.getElementById("to").textContent = to;
   document.getElementById("su").textContent = su;
   document.getElementById("body").textContent = body;

@@ -15,11 +15,16 @@ import bot
 import discover
 import features
 import match
+import tracker
 
 STATE_FILE = Path("commands.json")
-MENU_VERSION = 3
+MENU_VERSION = 4
 MENU = [
     ("profile", "Моя анкета — по ней бот оценивает вакансии"),
+    ("applied", "Мои отклики и напоминания"),
+    ("dp", "DP-стаж: сколько набрано и что дальше"),
+    ("check", "Проверить компанию: /check Alpha Crew"),
+    ("trainee", "Программы для новичков в оффшоре"),
     ("watch", "Следить за компанией: /watch Bourbon"),
     ("channels", "Новые каналы, которые нашёл бот"),
     ("settings", "Текущие настройки и фильтры"),
@@ -35,6 +40,10 @@ MENU = [
 
 HELP = """🤖 <b>Команды</b>
 /profile — твоя анкета: по ней бот ставит каждой вакансии оценку «подходит мне» 0–100 и присылает лучшие сразу 🔔
+/applied — мои отклики (отметить: «✅ Откликнулся» под 🔔 или ✅ в приложении); через 6 и 14 дней без ответа напомню и дам повторное письмо
+/dp — DP-стаж по схеме NI: сколько набрано и что дальше (<code>/dp +28</code> — добавить дни, <code>/dp sim</code> — прошёл тренажёр)
+/check <i>компания или почта</i> — проверить агентство: давно ли публикует вакансии, почта, сайт, было ли подозрительное
+/trainee — оффшорные компании, которые берут новичков (приходит и само, 1-го числа)
 /watch <i>компания</i> — сразу сообщать о вакансиях этой компании (<code>/unwatch</code> — перестать)
 /channels — каналы, которые бот нашёл сам; <code>/addchannel имя</code> — подключить, <code>/skipchannel имя</code> — не предлагать
 /settings — текущие настройки
@@ -70,8 +79,38 @@ def parse_number(arg):
 
 def handle(cmd, arg, settings):
     """Выполняет команду. Возвращает (ответ, изменились_ли_настройки)."""
+    if cmd == "/start" and arg.strip()[:3] in ("ap_", "ck_"):    # ссылки из приложения: ✅ и 🔍
+        a = arg.strip()
+        return (tracker.add_application(a[3:]) if a.startswith("ap_") else tracker.report_for_key(a[3:])), False
     if cmd in ("/start", "/help"):
         return HELP, False
+    if cmd == "/applied":
+        return tracker.applied_list(), False
+    if cmd == "/check":
+        return tracker.company_report(arg), False
+    if cmd == "/trainee":
+        return tracker.trainee_text(), False
+    if cmd == "/dp":
+        p = match.load_profile()
+        a = arg.strip().lower()
+        sim = p["dp_cert"] in ("simulator", "limited", "unlimited")
+        field = "dp_days2" if sim else "dp_days"
+        if a in ("sim", "simulator", "тренажер", "тренажёр"):
+            if not sim:
+                p["dp_cert"] = "simulator"
+            msg = "✅ Отметил: тренажёр пройден. Дальше дни идут в шаг 4.\n\n"
+        elif re.fullmatch(r"[+-]?\d{1,4}", a):
+            n = int(a)
+            p[field] = max(0, p[field] + n if a[0] in "+-" else n)
+            if not p["dp_cert"]:
+                p["dp_cert"] = "induction"
+            msg = f"✅ DP-стаж обновлён.\n\n"
+        elif a:
+            return "Не понял. Примеры: <code>/dp +28</code>, <code>/dp 45</code>, <code>/dp sim</code>", False
+        else:
+            return match.dp_progress(p), False
+        match.save_profile(p)
+        return msg + match.dp_progress(p), False
     if cmd in ("/profile", "/anketa", "/анкета"):
         if not arg.strip():
             p = match.load_profile()
@@ -174,6 +213,19 @@ def handle(cmd, arg, settings):
     return "Не знаю такой команды. Список команд: /help", False
 
 
+def callback(data):
+    """Нажатие inline-кнопки: ap:<ключ> — откликнулся, ck:<ключ> — проверить компанию, st:<ключ>:r|n|x — статус."""
+    kind, _, rest = data.partition(":")
+    if kind == "ap":
+        return tracker.add_application(rest)
+    if kind == "ck":
+        return tracker.report_for_key(rest)
+    if kind == "st":
+        k, _, st = rest.partition(":")
+        return tracker.set_status(k, st)
+    return ""
+
+
 def profile_keyboard():
     """Кнопка «📝 Анкета» под полем ввода: открывает форму, форма возвращает ответы боту (sendData).
     Текущая анкета передаётся в адресе после «#» — эта часть адреса на сервер не уходит."""
@@ -214,8 +266,16 @@ def main():
                    data={"commands": json.dumps([{"command": c, "description": d} for c, d in MENU])})
         if r.ok:
             state["menu"] = MENU_VERSION
+    if not state.get("username"):                 # имя бота — для ссылок ✅ и 🔍 из приложения
+        r = bot.tg("getMe", tries=2)
+        if r.ok:
+            state["username"] = r.json()["result"].get("username", "")
+    try:
+        tracker.daily(state)                      # напоминания об откликах, 1-го числа — программы для новичков
+    except Exception as e:
+        print(f"Ежедневные напоминания: {e}")
     r = bot.tg("getUpdates", tries=2, data={"offset": state.get("offset", 0), "timeout": 0,
-                                           "allowed_updates": json.dumps(["message"])})
+                                           "allowed_updates": json.dumps(["message", "callback_query"])})
     if not r.ok:
         print(f"Команды: Telegram не отдал сообщения: {r.text[:200]}")
         return
@@ -223,6 +283,18 @@ def main():
     changed_any = False
     for u in r.json().get("result", []):
         state["offset"] = u["update_id"] + 1
+        cb = u.get("callback_query")
+        if cb:                                    # кнопки под сообщениями: ✅ откликнулся, 🔍 проверить, статус отклика
+            if str(((cb.get("message") or {}).get("chat") or {}).get("id")) != str(bot.CHAT_ID):
+                continue
+            bot.tg("answerCallbackQuery", tries=1, data={"callback_query_id": cb["id"]})
+            try:
+                answer = callback(cb.get("data") or "")
+            except Exception as e:
+                answer = f"Не получилось: {html.escape(str(e))}"
+            if answer:
+                bot.send(answer, html_mode=True)
+            continue
         msg = u.get("message") or {}
         if str(msg.get("chat", {}).get("id")) != str(bot.CHAT_ID):
             continue                              # чужие чаты не слушаем

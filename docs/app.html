@@ -84,7 +84,7 @@
   .why div { padding: 1px 0; }
   .blocked { opacity: .6; }
   .form label { display: block; font-weight: 600; margin: 14px 0 6px; }
-  .form input[type=text], .form input[type=number] { width: 100%; border: 1px solid var(--line); background: var(--bg);
+  .form input[type=text], .form input[type=number], .form textarea { width: 100%; border: 1px solid var(--line); background: var(--bg);
     color: var(--text); border-radius: 10px; padding: 10px; font-size: 16px; }
   .opts { display: flex; flex-wrap: wrap; gap: 6px; }
   .opt { border: 1px solid var(--line); background: var(--bg); color: var(--text); border-radius: 999px; padding: 7px 12px; font-size: 14px; }
@@ -141,7 +141,16 @@ const icon = j => (VESSEL_ICON.find(([k]) => (j.vessel || "").includes(k)) || [0
 const hhmm = iso => new Date(iso).toLocaleTimeString("ru-RU", {hour: "2-digit", minute: "2-digit", timeZone: "Asia/Tbilisi"});
 const money = v => "$" + Math.round(v).toLocaleString("ru-RU");
 
+function withMe(url) {
+  if (!/\/mail\.html\?/.test(url)) return url;
+  const u = new URL(url), me = localStorage.getItem("l_me"), sig = localStorage.getItem("l_sig");
+  if (me) u.searchParams.set("me", me);
+  if (sig) u.searchParams.set("sig", sig);
+  return u.toString();
+}
+
 function open(url) {
+  url = withMe(url);
   if (tg && /^https:\/\/t\.me\//.test(url)) tg.openTelegramLink(url);
   else if (tg) tg.openLink(url); else window.open(url, "_blank");
 }
@@ -170,6 +179,7 @@ function card(j) {
     <div class="actions"><button class="btn main" data-open="${esc(j.url)}">Открыть</button>
       ${j.mail ? `<button class="btn" data-open="${esc(j.mail)}">📧 Написать</button>` : ""}
       <button class="btn icon-only ${applied.has(j.url) ? "on" : ""}" data-applied="${esc(j.url)}" title="Откликнулся">✅</button>
+      ${DATA.bot && j.key ? `<button class="btn icon-only" data-check="${j.key}" title="Проверить компанию">🔍</button>` : ""}
       <button class="btn icon-only" data-save="${esc(j.url)}" title="Отложить">${saved.has(j.url) ? "⭐" : "☆"}</button></div>
   </div>`;
 }
@@ -215,6 +225,13 @@ function drawSettings() {
     <div class="srow"><div>💰 Мин. зарплата</div><div>${s.min_salary ? money(s.min_salary) + "/мес" : "нет"}</div></div>
     <div class="srow"><div>📅 Посадка</div><div>${s.joining_days ? "до " + s.joining_days + " дн." : "любая"}</div></div>
     <div class="srow"><div>🙈 Скрыто сегодня</div><div>${DATA.hidden || 0}</div></div></div>
+    <div class="panel form"><h2>✉️ Для писем</h2>
+    <label>О себе — 1–2 предложения на английском (вставится в каждое письмо)</label>
+    <textarea id="l_me" rows="3" placeholder="например: I have 4 years of experience as a deck officer and a valid … certificate.">${esc(localStorage.getItem("l_me") || "")}</textarea>
+    <label>Подпись: имя, телефон, WhatsApp</label>
+    <textarea id="l_sig" rows="2" placeholder="Имя Фамилия&#10;+ телефон / WhatsApp">${esc(localStorage.getItem("l_sig") || "")}</textarea>
+    <button class="btn main save" id="l_save">Сохранить</button>
+    <p class="hint">Хранится только на этом телефоне. Письмо собирается под вакансию: для JDPO — про DP-карьеру, где берут без оффшорного опыта — про переход из торгового флота.</p></div>
     <div class="panel"><h2>📝 Анкета</h2>Отправь боту <code>/profile</code> — под полем ввода появится кнопка «📝 Анкета» с формой.
     По анкете бот ставит каждой вакансии оценку «подходит мне» и сразу присылает лучшие 🔔.</div>
     <div class="panel"><h2>Фильтры</h2>Напишите боту в чат одну из команд:
@@ -312,8 +329,18 @@ document.addEventListener("click", e => {
   const a = e.target.closest("[data-applied]");
   if (a) { const u = a.dataset.applied;
     if (u in APPLIED) delete APPLIED[u];
-    else { const j = JOBS.find(x => x.url === u) || {}; APPLIED[u] = {d: new Date().toISOString().slice(0, 10), rank: j.rank, vessel: j.vessel, company: j.company || j.source, mail: j.mail}; }
+    else { const j = JOBS.find(x => x.url === u) || {}; APPLIED[u] = {d: new Date().toISOString().slice(0, 10), rank: j.rank, vessel: j.vessel, company: j.company || j.source, mail: j.mail};
+      if (DATA.bot && j.key) {
+        const go = () => open("https://t.me/" + DATA.bot + "?start=ap_" + j.key);
+        if (tg && tg.showConfirm) tg.showConfirm("Отметить отклик и в боте? Он напомнит через 6 дней, если не ответят.", ok => ok && go());
+        else if (confirm("Отметить отклик и в боте? Он напомнит через 6 дней, если не ответят.")) go();
+      } }
     keep(); draw(); }
+  const ck = e.target.closest("[data-check]");
+  if (ck && DATA.bot) open("https://t.me/" + DATA.bot + "?start=ck_" + ck.dataset.check);
+  if (e.target.id === "l_save") { localStorage.setItem("l_me", document.getElementById("l_me").value.trim());
+    localStorage.setItem("l_sig", document.getElementById("l_sig").value.trim());
+    e.target.textContent = "Сохранено ✓"; }
 });
 document.addEventListener("click", e => {
   if (tab !== "profile") return;

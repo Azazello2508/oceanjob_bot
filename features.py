@@ -227,8 +227,17 @@ def collect(stats, jobs, now):
         ranks = [r.strip() for r in (info.get("rank") or "").split("/") if r.strip()]
         rank = stat_rank(ranks[0]) if len(ranks) == 1 else ""   # пост на несколько должностей — чья зарплата, непонятно
         week[j["url"]] = [rank, 1 if j.get("offshore") else 0, salary_usd_month(info.get("salary")) if rank else None]
+        if j.get("junior_dp"):                    # рынок JDPO / DP Trainee — отдельно, подробнее
+            from match import entry_signal
+            jd = stats.setdefault("jdpo", {}).setdefault(week_of(now), {})
+            jd[j["url"]] = {"co": (j.get("company") or info.get("company") or "")[:40],
+                            "usd": salary_usd_month(info.get("salary")), "v": (info.get("vessel") or "").split(",")[0][:30],
+                            "off": 1 if j.get("offshore") else 0, "req": sorted({r["kind"] for r in j.get("req") or []}),
+                            "entry": 1 if entry_signal(j.get("full") or j.get("title") or "") else 0}
     for w in sorted(stats["weeks"])[:-9]:          # храним последние 9 недель
         del stats["weeks"][w]
+    for w in sorted(stats.get("jdpo", {}))[:-9]:
+        del stats["jdpo"][w]
 
 
 def _fmt(v):
@@ -284,4 +293,49 @@ def report(stats, week):
             lines.append(line)
         lines.append("")
     lines.append("<i>Зарплата — верхняя граница, дневные ставки ×30, € и £ пересчитаны в $ примерно.</i>")
+    jd = jdpo_report(stats, week)
+    if jd:
+        lines += ["", jd]
+    return "\n".join(lines)
+
+
+REQ_NAMES = {"nation": "гражданство", "visa": "визы", "dp": "уровень DP", "exp": "опыт в должности", "age": "возраст"}
+
+
+def jdpo_report(stats, week):
+    """Рынок JDPO / DP Trainee за неделю: сколько, кто нанимал, зарплаты, что просят."""
+    data = list(stats.get("jdpo", {}).get(week, {}).values())
+    if not data:
+        return "🎓 <b>JDPO / DP Trainee</b>: на этой неделе вакансий не было."
+    y, w = week.split("-")
+    prev_start = date.fromisocalendar(int(y), int(w), 1) - timedelta(days=7)
+    prev = len(stats.get("jdpo", {}).get(prev_start.strftime("%G-%V"), {}))
+    cos = {}
+    for d in data:
+        if d["co"]:
+            cos[d["co"]] = cos.get(d["co"], 0) + 1
+    pay = sorted(d["usd"] for d in data if d["usd"])
+    reqs = {}
+    for d in data:
+        for r in d["req"]:
+            reqs[r] = reqs.get(r, 0) + 1
+    vs = {}
+    for d in data:
+        if d["v"]:
+            vs[d["v"]] = vs.get(d["v"], 0) + 1
+    lines = [f"🎓 <b>Рынок JDPO / DP Trainee</b>: {len(data)} ваканс." + (f" (неделей раньше {prev})" if prev else "")
+             + f", оффшор {sum(d['off'] for d in data)}"]
+    if cos:
+        lines.append("Нанимали: " + ", ".join(f"{c} ({n})" if n > 1 else c
+                                               for c, n in sorted(cos.items(), key=lambda x: -x[1])[:8]))
+    if vs:
+        lines.append("Суда: " + ", ".join(f"{v} {n}" for v, n in sorted(vs.items(), key=lambda x: -x[1])[:5]))
+    if pay:
+        lines.append(f"Зарплата: медиана <b>{_fmt(statistics.median(pay))}</b>" + (f" ({_fmt(pay[0])}–{_fmt(pay[-1])})" if len(pay) > 1 else "")
+                     + f", указана в {len(pay)} из {len(data)}")
+    if reqs:
+        lines.append("Чаще всего просят: " + ", ".join(f"{REQ_NAMES.get(r, r)} ({n})" for r, n in sorted(reqs.items(), key=lambda x: -x[1])))
+    n_entry = sum(d["entry"] for d in data)
+    if n_entry:
+        lines.append(f"🚪 Без оффшорного опыта: {n_entry}")
     return "\n".join(lines)

@@ -36,6 +36,8 @@ DEFAULT_PROFILE = {
     "age": 0,
     "watch": [],            # компании, за которыми следить
     "avoid_words": [],      # регионы/компании, которые не нравятся
+    "dp_days": 0,           # DP-стаж после Induction до тренажёра (дни)
+    "dp_days2": 0,          # DP-стаж после тренажёра (дни)
     "filled": False,
 }
 
@@ -134,7 +136,7 @@ def clean_profile(raw):
     p["dp_cert"] = raw.get("dp_cert") if raw.get("dp_cert") in DP_LEVELS else ""
     p["like"] = [v for v in lst(raw.get("like")) if v in VESSEL_GROUPS]
     p["avoid"] = [v for v in lst(raw.get("avoid")) if v in VESSEL_GROUPS and v not in p["like"]]
-    for k in ("min_salary", "years", "age"):
+    for k in ("min_salary", "years", "age", "dp_days", "dp_days2"):
         try:
             p[k] = max(0, int(float(str(raw.get(k) or 0).replace(" ", ""))))
         except ValueError:
@@ -236,6 +238,76 @@ def describe(p):
         f"👀 Слежу за компаниями: {lst(p['watch'])}",
         f"🚫 Не нравится: {lst(p['avoid_words'])}",
     ])
+
+
+# ---------- Путь к DP-сертификату (схема Nautical Institute) ----------
+DP_PHASE_B = 60     # DP-дней после Induction до тренажёра
+DP_PHASE_D = 60     # DP-дней после тренажёра (не меньше 30 — строго после курса)
+
+
+def dp_progress(p):
+    """Сколько DP-стажа набрано и что дальше (HTML для чата)."""
+    cert = p.get("dp_cert") or ""
+    b, d = p.get("dp_days", 0), p.get("dp_days2", 0)
+    sim = cert in ("simulator", "limited", "unlimited")
+    done = lambda ok: "✅" if ok else "⬜"
+    if cert in ("limited", "unlimited"):
+        return ("🎓 <b>DP-сертификат</b>: " + DP_NAMES[cert] + " ✅\nДальше — подтверждать его раз в 5 лет "
+                "(нужен DP-стаж). Если сертификат Limited — для Unlimited нужен стаж на DP2/DP3.")
+    extra = min(30, max(0, b - DP_PHASE_B))          # лишние дни шага 2 засчитываются в шаг 4 (до 30)
+    d_total = min(DP_PHASE_D, d + extra)
+    lines = ["🎓 <b>Путь к DP-сертификату</b> (схема Nautical Institute)",
+             f"{done(cert != '')} 1. DP Induction (базовый курс)"]
+    if cert == "":
+        lines.append("⬜ 1 → начни с курса DP Induction: DP-стаж до него не засчитывается")
+    left_b = max(0, DP_PHASE_B - b)
+    lines.append(f"{'✅' if not left_b else '⏳' if cert else '⬜'} 2. DP-стаж: <b>{b}</b> из {DP_PHASE_B} дн."
+                 + (f" — ещё {left_b}" if left_b and cert else ""))
+    lines.append(f"{done(sim)} 3. DP Simulator (тренажёр)" + (" — можно записываться ✅" if not left_b and not sim else ""))
+    left_d = max(0, DP_PHASE_D - d_total)
+    need_after = max(0, 30 - d)
+    lines.append(f"{'✅' if sim and not left_d and not need_after else '⏳' if sim else '⬜'} 4. DP-стаж после тренажёра: "
+                 f"<b>{d_total}</b> из {DP_PHASE_D} дн." + (f" (в т.ч. {extra} лишних из шага 2)" if extra else "")
+                 + (f" — ещё {max(left_d, need_after)}" if sim and (left_d or need_after) else ""))
+    lines.append("⬜ 5. Сертификат: <b>Unlimited</b> — если шаг 4 на DP2/DP3, <b>Limited</b> — на DP1. "
+                 "Нужна оценка капитана (statement of suitability).")
+    lines += ["",
+              "DP-день = не меньше 2 часов на DP-вахте. До тренажёра до 25% дней могут быть «пассивными». "
+              "Не меньше 30 дней шага 4 — строго после тренажёра. На всё — 5 лет с Induction.",
+              "Где набрать стаж: вакансии JDPO / DP Trainee на DP2/DP3 (фильтр «🎓 JDPO / DP»).",
+              "",
+              "Добавить дни после контракта: <code>/dp +28</code> · указать точно: <code>/dp 45</code> · "
+              "прошёл тренажёр: <code>/dp sim</code>",
+              "<i>Правила NI иногда меняются — сверяй с личным кабинетом NI (Alexis).</i>"]
+    return "\n".join(lines)
+
+
+# ---------- Память о компаниях (для проверки агентства) ----------
+NOTES_FILE = Path("company_notes.json")   # пишет сам бот: сколько вакансий, что подозрительного
+
+
+def remember_companies(jobs, today):
+    """Запоминает по компаниям: сколько вакансий, когда впервые, какие 🚩. bot.py передаёт только новые вакансии."""
+    try:
+        notes = json.loads(NOTES_FILE.read_text())
+    except Exception:
+        notes = {}
+    changed = False
+    for j in jobs:
+        text = j.get("full") or j.get("title") or ""
+        key = company_key(j, text)
+        if not key:
+            continue
+        rec = notes.setdefault(key, {"n": 0, "first": today, "last": today, "flags": {}, "entry": 0})
+        rec["n"] += 1
+        rec["last"] = today
+        for f in j.get("flags") or []:
+            rec["flags"][f] = rec["flags"].get(f, 0) + 1
+        if entry_signal(text):
+            rec["entry"] += 1
+        changed = True
+    if changed:
+        NOTES_FILE.write_text(json.dumps(notes, ensure_ascii=False, separators=(",", ":")))
 
 
 # ---------- Слова ----------
@@ -398,7 +470,7 @@ ENTRY_RE = re.compile(
     r"|(?:trainee|cadet|graduate|apprentice)\w*\s+(?:programme|program|scheme)"
     r"|(?:company[- ]?sponsored|sponsored|fully funded|free) (?:dp|dynamic positioning) (?:training|course|induction|certificat\w*)"
     r"|(?:dp|dynamic positioning) (?:training|course|induction|certificat\w*|sea ?time) (?:will be |is |are )?(?:sponsored|provided|paid|offered|funded|arranged)"
-    r"|entry[- ]level|first offshore (?:contract|job|position)"
+    r"|entry[- ]level|first offshore (?:contract|job|position)|traineeships?\b"
     r"|без (?:опыта (?:работы )?(?:в|на) оффшор\w*|оффшорного опыта)"
     r"|опыт (?:работы )?(?:в|на) оффшор\w* не (?:обязател\w*|требует\w*|нужен)"
     r"|(?:переход\w*|перейти) (?:из|с) (?:торгов\w*|балкер\w*|танкер\w*)"

@@ -214,6 +214,80 @@ def get_ukrcrewing():
     return jobs
 
 
+# ---------- Сайты оффшорных компаний (проверены зондом 08.12.2026) ----------
+# Вакансии отдаются готовым списком (JSON или простая страница), браузер не нужен.
+# Берём должности из KEYWORDS, а также программы для новичков (cadet / trainee / junior officer).
+COMPANY_EXTRA_RE = re.compile(r"cadet|junior officer|deck officer|third mate|3rd mate|3rd officer|styrmann|oow\b|"
+                              r"(?:marine|nautical|deck|dp)\w* (?:trainee|traineeship)", re.I)
+REACHMEE = {   # компания → страница списка вакансий ReachMee
+    "Olympic": "https://web103.reachmee.com/ext/I018/1563/main?site=6&validator=0707eb08f6ffa471b5eaaf299dd1170f&lang=UK",
+    "Havila Shipping": "https://web103.reachmee.com/ext/I005/1007/main?site=7&validator=a63f5a4b750fe5a3f5c29be35ceb0fe0&lang=UK",
+}
+
+
+def company_wanted(title):
+    return wanted(title) or bool(COMPANY_EXTRA_RE.search(title)) and not NON_DECK_RE.search(title)
+
+
+def get_companies():
+    """DOF (Workable), Olympic и Havila (ReachMee), Allseas, Subsea7, Boskalis — прямо с сайтов компаний."""
+    jobs, errors = [], []
+
+    def add(company, jid, title, url):
+        if company_wanted(title):
+            jobs.append({"id": f"co-{jid}", "title": f"{title} — {company}", "url": url, "company": company})
+
+    try:   # DOF: Workable, по 10 вакансий на страницу
+        body, token, n = {"query": "", "location": [], "department": [], "worktype": [], "remote": []}, None, 0
+        while n < 15:
+            r = SESSION.post("https://apply.workable.com/api/v3/accounts/dof/jobs", timeout=30, headers=HEADERS,
+                             json=dict(body, token=token) if token else body)
+            r.raise_for_status()
+            d = r.json()
+            for x in d.get("results", []):
+                add("DOF", "dof-" + x["shortcode"], x["title"], f"https://apply.workable.com/dof/j/{x['shortcode']}/")
+            token, n = d.get("nextPage"), n + 1
+            if not token:
+                break
+    except Exception as e:
+        errors.append(f"DOF: {e}")
+    for company, url in REACHMEE.items():
+        try:
+            soup = BeautifulSoup(http_get(url, timeout=30).text, "html.parser")
+            for a in soup.select("a[href*='job_id']"):
+                m = re.search(r"job_id=(\d+)", a["href"])
+                add(company, f"{company.split()[0].lower()}-{m.group(1)}", a.get_text(" ", strip=True), a["href"])
+        except Exception as e:
+            errors.append(f"{company}: {e}")
+    try:
+        d = http_get("https://www.allseas.com/en/career/api-data-list", timeout=30).json()
+        for x in d["vacancyList"]["vacancy"]:
+            if (x.get("fieldOfExpertise") or {}).get("id") == "Offshore":
+                add("Allseas", "allseas-" + x["id"], x["title"], f"https://www.allseas.com/en/careers/offshore?id=4#{x['id']}")
+    except Exception as e:
+        errors.append(f"Allseas: {e}")
+    try:
+        for page in ("", "25/"):
+            t = http_get("https://careers.subsea7.com/go/All-Offshore-Jobs/9310855/" + page, timeout=30).text
+            for href, jid, title in re.findall(r'href="(/job/[^"]+/(\d+)/)"[^>]*>([^<]+)<', t):
+                add("Subsea7", "subsea7-" + jid, html.unescape(re.sub(r"\s+", " ", title).strip()),
+                    "https://careers.subsea7.com" + href)
+    except Exception as e:
+        errors.append(f"Subsea7: {e}")
+    try:   # Boskalis отдаёт 9 самых свежих — при проверке каждые 15 минут этого хватает
+        d = http_get("https://careers.boskalis.com/api/vacancy/?sort=created&sortDir=DESC", timeout=30).json()
+        for x in d.get("vacancies", []):
+            add("Boskalis", f"boskalis-{x['id']}", x["title"], "https://careers.boskalis.com/vacancies/" + x["slug"])
+    except Exception as e:
+        errors.append(f"Boskalis: {e}")
+    for e in errors:
+        print(f"Сайты компаний — {e}")
+    if errors and not jobs and len(errors) >= 5:
+        raise RuntimeError("; ".join(errors)[:300])
+    seen_ids = set()
+    return [j for j in jobs if not (j["id"] in seen_ids or seen_ids.add(j["id"]))]
+
+
 # Простые сайты: страницы со списком вакансий и шаблон ссылки на одну вакансию
 SITES = {
     "martide.com": {
@@ -799,6 +873,11 @@ ALERT_SCORE = 85      # оценка «подходит мне», с котор�
 ALERTS_PER_RUN = 5
 
 
+def job_key(url):
+    """Короткий ключ вакансии для кнопок и ссылок (тот же, что tracker.key)."""
+    return hashlib.sha1(url.encode()).hexdigest()[:10]
+
+
 def send_alerts(day):
     """Новые вакансии с высокой оценкой (или от компаний из списка «следить») — сразу отдельным сообщением."""
     prof, mkt = match.load_profile(), match.market(features.load_stats())
@@ -816,8 +895,11 @@ def send_alerts(day):
     for score, j, ev in sorted(cands, key=lambda x: -x[0])[:ALERTS_PER_RUN]:
         why = "\n".join(ev["reasons"][:4])
         text = f"🔔 <b>Подходит тебе: {score}/100</b>\n{card_line(j)}\n\n<i>{html.escape(why)}</i>"
+        k = job_key(j["url"])
+        buttons = {"inline_keyboard": [[{"text": "✅ Откликнулся", "callback_data": f"ap:{k}"},
+                                        {"text": "🔍 Проверить компанию", "callback_data": f"ck:{k}"}]]}
         try:
-            mid = send(text, html_mode=True, loud=True)
+            mid = send(text, html_mode=True, loud=True, markup=buttons)
             day.setdefault("alert_ids", []).append(mid)
             j["alerted"] = True
         except Exception as e:
@@ -898,7 +980,7 @@ OFFSHORE_WORDS = ["offshore", "оффшор", "офшор", "psv", "ahts", "aht 
                   "21/21", "35/35", "/day", "per day", "day rate"]
 
 
-JUNIOR_DP_WORDS = ["jdpo", "junior dpo", "jr dpo", "jr. dpo", "trainee dpo", "dpo trainee", "dp trainee",
+JUNIOR_DP_WORDS = ["junior officer/dpo", "junior officer / dpo", "jdpo", "junior dpo", "jr dpo", "jr. dpo", "trainee dpo", "dpo trainee", "dp trainee",
                    "trainee dp", "dp basic", "basic dp", "dp induction", "induction dp", "dp sea time",
                    "dp seatime", "dp sea-time", "sea time dp", "dp familiarization", "dp limited",
                    "jdpo", "dp trainee"]
@@ -1087,10 +1169,22 @@ VESSEL_FULL = {"LPG": "LPG Carrier", "LNG": "LNG Carrier", "VLCC": "VLCC Tanker"
                "Crew boat": "Crew Boat", "Tanker": "Tanker", "Dredger": "Dredger", "Barge": "Barge"}
 
 
+_PROFILE = None
+
+
+def profile():
+    """Анкета владельца (читается один раз за запуск)."""
+    global _PROFILE
+    if _PROFILE is None:
+        _PROFILE = match.load_profile()
+    return _PROFILE
+
+
 def apply_rank(i):
-    """Одна должность для письма: если в вакансии их несколько — по важности для вас."""
+    """Одна должность для письма: если в вакансии их несколько — сначала главная из анкеты, потом по важности."""
     ranks = [r.strip() for r in (i.get("rank") or "").split("/") if r.strip()]
-    for want in ["Chief Officer", "SDPO", "2nd Officer", "3rd Officer", "JDPO", "DPO", "DP Trainee", "DP Basic", "AB"]:
+    focus = profile().get("focus") or ""
+    for want in ([focus] if focus else []) + ["Chief Officer", "SDPO", "2nd Officer", "3rd Officer", "JDPO", "DPO", "DP Trainee", "DP Basic", "AB"]:
         for r in ranks:
             if r.startswith(want):
                 return r
@@ -1114,6 +1208,22 @@ def letter_text(j, i):
 MAIL_PAGE = "https://azazello2508.github.io/oceanjob_bot/mail.html"
 
 
+def mail_url(j, i):
+    """Ссылка на docs/mail.html с данными для письма под эту вакансию (личных данных в ссылке нет)."""
+    from urllib.parse import urlencode
+    if not i.get("email"):
+        return ""
+    ev = j.get("ev") or {}
+    kind = ("j" if j.get("junior_dp") else "") + ("e" if ev.get("entry") else "") + ("d" if j.get("dp_officer") else "")
+    q = {"to": i["email"], "r": apply_rank(i), "v": apply_vessel(i)}
+    co = (j.get("company") or i.get("company") or "").strip()
+    if co:
+        q["co"] = co[:40]
+    if kind:
+        q["k"] = kind
+    return MAIL_PAGE + "?" + urlencode(q)
+
+
 def gmail_link(j, i):
     """Ссылка «📧 написать в Gmail»: открывает приложение Gmail на телефоне с готовым письмом.
     Telegram не пропускает прямые ссылки на почтовые приложения, поэтому идём через
@@ -1121,7 +1231,7 @@ def gmail_link(j, i):
     from urllib.parse import urlencode
     if not i.get("email"):
         return ""
-    href = MAIL_PAGE + "?" + urlencode({"to": i["email"], "r": apply_rank(i), "v": apply_vessel(i)})
+    href = mail_url(j, i)
     return f' · <a href="{html.escape(href)}">📧 Gmail</a>'
 
 
@@ -1311,8 +1421,7 @@ def export_app(day, settings, n_hidden):
     jobs = []
     for j in day["jobs"]:
         i = features.tidy_info(j.get("info") or summarize(j["title"]))
-        mail = (MAIL_PAGE + "?" + urlencode({"to": i["email"], "r": apply_rank(i), "v": apply_vessel(i)})
-                if i.get("email") else "")
+        mail = mail_url(j, i)
         jobs.append({"rank": i.get("rank") or "Вакансия", "vessel": i.get("vessel", ""),
                      "salary": i.get("salary", ""), "usd": features.salary_usd_month(i.get("salary")),
                      "joining": i.get("joining", ""), "contract": i.get("contract", ""),
@@ -1323,11 +1432,15 @@ def export_app(day, settings, n_hidden):
                      "off": bool(j["offshore"]), "dp": bool(j["junior_dp"] or j["dp_officer"]),
                      "jdpo": bool(j["junior_dp"]), "score": j["ev"]["score"], "why": j["ev"]["reasons"],
                      "blocked": j["ev"]["blocked"], "flag": j["ev"]["flag"], "watch": j["ev"]["watch"],
-                     "entry": j["ev"].get("entry", False),
+                     "entry": j["ev"].get("entry", False), "key": job_key(j["url"]),
                      "first_seen": j.get("first_seen", "")})
     stats = features.load_stats()
     now = datetime.now(LOCAL_TZ)
-    data = {"date": day["date"], "updated": now.isoformat(timespec="minutes"), "hidden": n_hidden,
+    try:
+        bot_name = json.loads(Path("commands.json").read_text()).get("username", "")
+    except Exception:
+        bot_name = ""
+    data = {"date": day["date"], "updated": now.isoformat(timespec="minutes"), "hidden": n_hidden, "bot": bot_name,
             "settings": {k: settings.get(k) for k in ("exclude", "min_salary", "joining_days")},
             "stats": features.summary(stats, features.week_of(now))
             or features.summary(stats, features.week_of(now - timedelta(days=7))),
@@ -1424,7 +1537,8 @@ def main():
 
     # (ключ, подпись, функция, начало id вакансий этого источника)
     sources = [("crewell", "crewell.net", get_crewell, "crewell-"),
-               ("ukrcrewing", "ukrcrewing.com.ua", get_ukrcrewing, "ukrcrewing-")]
+               ("ukrcrewing", "ukrcrewing.com.ua", get_ukrcrewing, "ukrcrewing-"),
+               ("companies", "Сайты компаний", get_companies, "co-")]
     sources += [(n, n, lambda n=n: get_site(n), f"{n}-") for n in SITES]
     sources += [("linkedin", "LinkedIn", get_linkedin, "linkedin-")]
     sources += [(f"tg:{c}", f"Telegram: @{c}", lambda c=c: get_channel(c), f"tg-{c}/")
@@ -1540,7 +1654,9 @@ def main():
 
     # Компании, которые пишут «можно без оффшорного опыта», запоминаем — их вакансии потом выше
     try:
-        match.remember_entry([j for j in day["jobs"] if j.get("new") and not j.get("entry_seen")], today)
+        fresh = [j for j in day["jobs"] if j.get("new") and not j.get("entry_seen")]
+        match.remember_entry(fresh, today)
+        match.remember_companies(fresh, today)
         for j in day["jobs"]:
             if j.get("new"):
                 j["entry_seen"] = True

@@ -87,6 +87,37 @@ for name, sample in SAMPLES.items():
     assert all("We are looking" not in t for t in titles), "описание не обрезано"
 bot.http_get = real_get
 
+# --- сайты компаний (образцы ответов, как их видел зонд 08.12.2026) ---
+class _J:
+    def __init__(self, data=None, text=""):
+        self._d, self.text = data, text
+    def json(self):
+        return self._d
+    def raise_for_status(self):
+        pass
+WORKABLE = {"results": [{"shortcode": "DE0FBB5559", "title": "Junior Officer/DPO"},
+                        {"shortcode": "D421100D20", "title": "Chief Officer"},
+                        {"shortcode": "1F6B8282EA", "title": "Skandi Mongstad ETO 05.01.27"},
+                        {"shortcode": "B8A91C3309", "title": "Expressions of Interest - Marine Cadetship and Traineeships"}]}
+REACH = '<a href="https://web103.reachmee.com/ext/I005/1007/job?site=7&job_id=431">2nd Officer/DPO, Havila Phoenix</a>' \
+        '<a href="https://web103.reachmee.com/ext/I005/1007/job?site=7&job_id=9">Chief Engineer (Maskinsjef)</a>'
+ALLSEAS = {"vacancyList": {"vacancy": [{"id": "1009", "title": "Third Mate", "fieldOfExpertise": {"id": "Offshore"}},
+                                       {"id": "1584", "title": "Project Engineer", "fieldOfExpertise": {"id": "Onshore_Design"}}]}}
+S7 = '<a href="/job/Paris-Legal-Trainee/1348178155/" class="jobTitle-link">Legal Trainee</a>'
+BOS = {"vacancies": [{"id": 1, "title": "Chief Officer DP2", "slug": "chief-officer-dp2"}, {"id": 2, "title": "HR Stage", "slug": "hr"}]}
+def _fake_get(url, **kw):
+    return _J(ALLSEAS if "allseas" in url else BOS if "boskalis" in url else None,
+              REACH if "reachmee" in url else S7 if "subsea7" in url else "")
+bot.http_get, real_post = _fake_get, bot.SESSION.post
+bot.SESSION.post = lambda url, **kw: _J(WORKABLE)
+cj = bot.get_companies()
+bot.http_get, bot.SESSION.post = real_get, real_post
+titles = [j["title"] for j in cj]
+print("Сайты компаний:", titles)
+assert any("Junior Officer/DPO — DOF" == t for t in titles) and not any("ETO" in t or "Legal" in t or "HR" in t for t in titles), titles
+assert any("Cadetship" in t for t in titles) and any("Third Mate" in t for t in titles) and any("Chief Officer DP2" in t for t in titles)
+assert bot.is_junior_dp("Junior Officer/DPO — DOF") and match.entry_signal("Marine Cadetship and Traineeships")
+
 # --- подбор: анкета, требования, мошенники, оценка ---
 P = match.clean_profile(match.parse_template(match.TEMPLATE))
 assert P["ranks"] == ["Chief Officer", "2nd Officer", "JDPO"] and P["dp_cert"] == "induction" and "UK" in P["docs"], P
@@ -140,6 +171,49 @@ assert list(st["mentions"]) == ["offjobsnew"] and st["mentions"]["offjobsnew"]["
 discover.scan(st, {"chan1": [(6, "@offjobsnew")]}, {"chan1"}, "2026-12-07")
 assert st["mentions"]["offjobsnew"]["n"] == 2, "пост посчитан дважды"
 assert commands.handle("/addchannel", "", s)[0].startswith("Напишите")
+
+# --- DP-стаж, отклики, проверка компании (на временных файлах — настоящие не трогаем) ---
+import tempfile  # noqa: E402
+import tracker   # noqa: E402
+TMP = Path(tempfile.mkdtemp())
+match.PROFILE_FILE, tracker.APPS_FILE, match.NOTES_FILE = TMP / "p.enc", TMP / "a.enc", TMP / "n.json"
+assert "/dp +28" in commands.handle("/dp", "", s)[0]
+commands.handle("/dp", "45", s); commands.handle("/dp", "+20", s)
+pr = match.load_profile()
+assert pr["dp_days"] == 65 and pr["dp_cert"] == "induction", pr
+commands.handle("/dp", "sim", s); commands.handle("/dp", "+10", s)
+pr = match.load_profile()
+assert pr["dp_cert"] == "simulator" and pr["dp_days2"] == 10
+assert "<b>15</b> из 60" in match.dp_progress(pr), match.dp_progress(pr)   # 10 + 5 лишних из шага 2
+day_jobs = [{"title": "JDPO PSV hr@seacor.com", "url": "https://e.x/jd", "source": "Telegram: x", "company": "Seacor",
+             "info": {"rank": "JDPO", "vessel": "PSV", "email": "hr@seacor.com"}, "flags": ["просят деньги"],
+             "full": "No offshore experience required", "new": True}]
+tracker.find_job = lambda k: day_jobs[0] if k == tracker.key("https://e.x/jd") else None
+k = tracker.key("https://e.x/jd")
+assert "Записал" in commands.handle("/start", "ap_" + k, s)[0]
+assert "Seacor" in tracker.applied_list()
+a = tracker.load_apps()
+a[k]["date"] = "2026-11-01"; tracker.save_apps(a)
+rem = tracker.reminders()
+assert len(rem) == 1 and "📧 Повторное письмо" in json.dumps(rem[0][1], ensure_ascii=False), rem
+assert not tracker.reminders(), "второе напоминание — только через 14 дней"
+assert "отказ" in commands.callback(f"st:{k}:n")
+match.remember_companies(day_jobs, "2026-12-07")
+tracker._site_ok = lambda d: True
+rep = tracker.company_report(job=day_jobs[0])
+assert "просят деньги" in rep and "осторожен" in rep, rep
+assert "Программы" in commands.handle("/trainee", "", s)[0]
+
+# --- рынок JDPO за неделю ---
+st2 = {"weeks": {}, "last_sent": ""}
+features.collect(st2, [dict(day_jobs[0], junior_dp=True, info={"rank": "JDPO", "vessel": "PSV", "salary": "$6000"})],
+                 datetime(2026, 12, 7))
+assert "Seacor" in features.jdpo_report(st2, "2026-50") and "$6 000" in features.jdpo_report(st2, "2026-50")
+
+# --- письмо под вакансию ---
+jm = dict(day_jobs[0], junior_dp=True, ev={"entry": True})
+url = bot.mail_url(jm, jm["info"])
+assert "k=je" in url and "co=Seacor" in url and "r=JDPO" in url, url
 
 # --- статистика ---
 stats = {"weeks": {}, "last_sent": ""}

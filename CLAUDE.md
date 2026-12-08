@@ -16,10 +16,11 @@ Telegram-бот, который собирает морские вакансии
 - `features.py` — фильтры владельца (слова-исключения, мин. зарплата, срок посадки) и недельная статистика зарплат.
 - `match.py` — подбор под владельца: анкета (зашифрована в `profile.enc` ключом из TELEGRAM_TOKEN — репозиторий открытый!), `requirements()` (гражданство, визы US/Schengen, уровень DP, опыт, возраст из полного текста), `red_flags()` (деньги за трудоустройство, gmail у «крупной компании»), `market()` (медианы из stats.json), `evaluate()` → оценка 0–100 и причины ✅⚠️❌🚩👀. Базовая оценка 40; высокая — только при зарплате выше рынка / начальном DP / компании из списка.
 - `discover.py` — поиск новых Telegram-каналов: считает упоминания @каналов и t.me/… в постах, при полной проверке открывает до 3 кандидатов, считает вакансии за неделю и один раз предлагает в чате (/addchannel, /skipchannel, /channels).
+- `tracker.py` — отклики (/applied, кнопка «✅ Откликнулся» под 🔔, ✅ в приложении → t.me/бот?start=ap_…), напоминания через 6 и 14 дней с повторным письмом, проверка компании (/check, 🔍, start=ck_…), 1-го числа — программы для новичков (/trainee, `CAREER_PAGES`).
 - `commands.py` — команды в чате (/settings, /exclude, /include, /salary, /joining, /stats, /refresh, /crewings, /help); запускается вахтой каждые 4 минуты, читает `getUpdates` только из чата `TELEGRAM_CHAT_ID`.
 - `tests/test_offline.py` — офлайн-тест (без сети и Telegram); `.github/workflows/tests.yml` гоняет его при каждом изменении `.py`. Перед пушем в main: `python tests/test_offline.py`.
 - `.github/workflows/check.yml` — запуск «вахтами».
-- **Данные пишет сам бот — руками не править** (будут конфликты при rebase): `seen.json`, `day.json`, `crewings.json`, `linkedin_checked.json`, `health.json`, `stats.json`, `commands.json`, `history.json` (дата первого появления вакансии — «вечные» вакансии), `docs/jobs.json`, `profile.enc` (анкета, зашифрована), `settings.json` (меняется командами из чата), `entry_companies.json` (компании, бравшие новичков в оффшор), `discover.json` (найденные каналы), `channels_extra.json` (каналы, подключённые через /addchannel).
+- **Данные пишет сам бот — руками не править** (будут конфликты при rebase): `seen.json`, `day.json`, `crewings.json`, `linkedin_checked.json`, `health.json`, `stats.json`, `commands.json`, `history.json` (дата первого появления вакансии — «вечные» вакансии), `docs/jobs.json`, `profile.enc` (анкета, зашифрована), `settings.json` (меняется командами из чата), `entry_companies.json` (компании, бравшие новичков в оффшор), `discover.json` (найденные каналы), `channels_extra.json` (каналы, подключённые через /addchannel), `company_notes.json` (по компаниям: сколько вакансий, 🚩), `applications.enc` (отклики, зашифрованы).
 
 ## Файлы-команды
 - Положить в main `force.txt` → бот обновит список в течение ~5 минут.
@@ -69,3 +70,10 @@ GitHub часто пропускает запуски по расписанию,
 ## Приоритет JDPO и вход в оффшор (сделано 08.12.2026)
 - В анкете поле «12. Главное» (`focus`). У владельца — JDPO: JDPO / DP Trainee +45 (🎯), остальные должности из анкеты +22, DP-судно +8. Вакансии главной должности всегда приходят 🔔 со звуком.
 - «Вход в оффшор» (`match.ENTRY_RE`): «no offshore experience required», cross-over из торгового флота, trainee/cadet programme, DP-курс за счёт компании, «без опыта в оффшоре» → +15 и 🚪. Компании, которые так пишут, бот запоминает (`entry_companies.json`) — их вакансии +8. В приложении фильтр «🚪 Вход в оффшор».
+
+## Добавлено 08.12.2026 (вечер)
+- Источник «Сайты компаний» (`get_companies()` в bot.py): DOF (Workable API), Olympic и Havila (ReachMee), Allseas (JSON), Subsea7 (2 страницы оффшорных вакансий), Boskalis (9 свежих). Bourbon и Tidewater — страницы вакансий 404, Maersk Supply/Edda Wind/Atlas — битые сертификаты, Harvey Gulf — защита от ботов.
+- Письмо под вакансию: `bot.mail_url()` передаёт в docs/mail.html должность, судно, компанию и признаки (k: j — JDPO, e — без оффшорного опыта, d — DP-судно). «О себе» и подпись хранятся только в телефоне (приложение → ⚙️ Ещё → «✉️ Для писем») и добавляются к ссылке при открытии.
+- /dp — DP-стаж по схеме NI (60 дней до тренажёра, 60 после, из них ≥30 строго после; лишние до 30 из шага 2 засчитываются), поля анкеты `dp_days`, `dp_days2`.
+- Еженедельная статистика: блок «Рынок JDPO / DP Trainee» (`features.jdpo_report`, данные в stats.json → `jdpo`).
+- Личные данные (анкета, отклики) — только зашифрованно. В docs/ (открытые файлы) личного не класть.
