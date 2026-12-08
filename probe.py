@@ -1,60 +1,53 @@
-"""Зонд 2: списки вакансий оффшорных компаний (JSON и HTML)."""
+"""Зонд 3: поля JSON и чтение без браузера."""
 import json, re, requests
-from playwright.sync_api import sync_playwright
-UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124 Safari/537.36",
-      "Accept": "application/json, text/html"}
+from bs4 import BeautifulSoup
+UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124 Safari/537.36"}
+def get(url, **kw):
+    print("=" * 20, url)
+    r = requests.get(url, headers=UA, timeout=30, **kw); print("status", r.status_code, len(r.text)); return r
 
-def show(name, url, method="get", **kw):
-    print("=" * 20, name, url)
-    try:
-        r = requests.request(method, url, headers=UA, timeout=30, **kw)
-        print("status", r.status_code, r.headers.get("content-type"), len(r.text))
-        print(r.text[:1500].replace("\n", " "))
-        return r
-    except Exception as e:
-        print("ERR", e)
+r = get("https://careers.boskalis.com/api/vacancy/?sort=created&sortDir=DESC")
+d = r.json(); v = d["vacancies"]; print("keys top", list(d)[:20], "n", len(v)); print("vac keys", list(v[0]))
+print(json.dumps({k: v[0][k] for k in v[0] if k not in ("description",)}, ensure_ascii=False)[:2500])
+for x in v:
+    t = x["title"]
+    if re.search(r"officer|mate|master|dpo|deck|captain|stuurman|kapitein|navigat", t, re.I):
+        print("  BOS", t, "|", x.get("url") or x.get("slug"), "|", x.get("city"), x.get("country"))
 
-show("workable widget", "https://apply.workable.com/api/v1/widget/accounts/dof")
-show("workable v3", "https://apply.workable.com/api/v3/accounts/dof/jobs", "post", json={"query": "", "location": [], "department": [], "worktype": [], "remote": []})
-r = show("boskalis", "https://careers.boskalis.com/api/vacancy/?sort=created&sortDir=DESC")
-show("boskalis p2", "https://careers.boskalis.com/api/vacancy/?sort=created&sortDir=DESC&page=2")
-show("allseas", "https://www.allseas.com/en/career/api-data-list")
-r = show("subsea7 offshore", "https://careers.subsea7.com/go/All-Offshore-Jobs/9310855/")
-if r is not None:
-    for m in re.findall(r'href="(/job/[^"]+)"[^>]*>([^<]+)<', r.text)[:40]:
-        print("  JOB", m)
-r = show("subsea7 search", "https://careers.subsea7.com/search/?q=officer")
-if r is not None:
-    for m in re.findall(r'href="(/job/[^"]+)"[^>]*>([^<]+)<', r.text)[:40]:
-        print("  JOB", m)
-r = show("ostensjo", "https://ostensjo.no/vacant-positions/")
-if r is not None:
-    for m in re.findall(r'<a[^>]+href="([^"]+)"[^>]*>([^<]{4,80})</a>', r.text):
-        print("  A", m)
-show("ostensjo trainees", "https://ostensjo.no/join-us/trainees/")
-r = show("seacor", "https://seacormarine.com/careers/")
-if r is not None:
-    for m in re.findall(r'href="([^"]+)"', r.text):
-        if re.search(r"job|career|apply|recruit|workday|icims|adp|ultipro|paylocity", m, re.I): print("  L", m)
-r = show("eidesvik", "https://eidesvik.no/career/")
-if r is not None:
-    for m in re.findall(r'href="([^"]+)"', r.text):
-        if re.search(r"job|career|stilling|apply|reachmee|webcruiter|jobylon|recman", m, re.I): print("  L", m)
+r = requests.post("https://apply.workable.com/api/v3/accounts/dof/jobs", headers=UA, timeout=30,
+                  json={"query": "", "location": [], "department": [], "worktype": [], "remote": []})
+d = r.json(); print("WORKABLE keys", list(d), "n", len(d["results"]), "total", d.get("total"))
+print(json.dumps(d["results"][0], ensure_ascii=False)[:800])
+tok, n = d.get("nextPage"), len(d["results"])
+for x in d["results"]: print("  DOF", x["title"], "|", x["shortcode"], "|", x.get("department"), x["published"][:10])
+while tok and n < 200:
+    d = requests.post("https://apply.workable.com/api/v3/accounts/dof/jobs", headers=UA, timeout=30,
+                      json={"query": "", "location": [], "department": [], "worktype": [], "remote": [], "token": tok}).json()
+    n += len(d["results"]); tok = d.get("nextPage")
+    for x in d["results"]: print("  DOF", x["title"], "|", x["shortcode"], "|", x.get("department"), x["published"][:10])
+print("DOF total read", n)
 
-with sync_playwright() as p:
-    b = p.chromium.launch()
-    for url in ["https://www.olympic.no/career-crew/", "https://www.havilashipping.no/career/vacancies"]:
-        pg = b.new_page()
-        print("=" * 20, "browser", url)
-        try:
-            pg.goto(url, timeout=40000, wait_until="domcontentloaded"); pg.wait_for_timeout(8000)
-            for f in pg.frames:
-                if "reachmee" in f.url:
-                    print("frame", f.url[:200])
-                    for t, h in f.eval_on_selector_all("a", "els => els.map(e => [e.innerText.trim().replace(/\\s+/g,' ').slice(0,90), e.href])")[:60]:
-                        if t: print("  F", t, "->", h[:160])
-            txt = pg.inner_text("body")
-            print("BODY", re.sub(r"\s+", " ", txt)[:2500])
-        except Exception as e:
-            print("ERR", e)
-    b.close()
+r = get("https://www.allseas.com/en/career/api-data-list")
+d = r.json(); v = d["vacancyList"]["vacancy"]; print("n", len(v)); print(json.dumps(v[0], ensure_ascii=False))
+for x in v:
+    if re.search(r"officer|mate|master|dpo|deck|captain|navigat|bosun", x["title"], re.I): print("  ALL", x)
+r = get("https://www.allseas.com/en/careers")
+print([h for h in re.findall(r'href="([^"]+)"', r.text) if "vacanc" in h or "job" in h][:15])
+
+for u in ["https://careers.subsea7.com/go/All-Offshore-Jobs/9310855/", "https://careers.subsea7.com/go/All-Offshore-Jobs/9310855/25/"]:
+    r = get(u)
+    jobs = sorted(set((h, re.sub(r"\s+", " ", t).strip()) for h, t in re.findall(r'href="(/job/[^"]+)"[^>]*>([^<]+)<', r.text)))
+    print("jobs", len(jobs)); [print("  S7", t, "|", h) for h, t in jobs[:40]]
+    print("total?", re.findall(r"Results\s*<b>[^<]*</b>[^<]*<b>[^<]*</b>[^<]*<b>([^<]*)</b>", r.text)[:2], re.findall(r'paginationLabel[^>]*>([^<]+)', r.text)[:2])
+
+r = get("https://web103.reachmee.com/ext/I005/1007/main?site=7&validator=a63f5a4b750fe5a3f5c29be35ceb0fe0&lang=UK")
+s = BeautifulSoup(r.text, "html.parser")
+for a in s.select("a"):
+    t = a.get_text(" ", strip=True)
+    if t and "job?" in (a.get("href") or ""): print("  HAV", t, "|", a["href"][:200])
+r = get("https://www.olympic.no/career-crew/")
+s = BeautifulSoup(r.text, "html.parser")
+for a in s.select("a[href*=rmjob]")[:40]:
+    print("  OLY", repr(a.get_text(" ", strip=True)[:100]), "|", a["href"], "| parent:", a.parent.get_text(" ", strip=True)[:120])
+print("olympic text sample:", re.sub(r"\s+", " ", s.get_text(" "))[:1200])
+print("olympic reachmee:", re.findall(r"reachmee[^\"' ]+", r.text)[:5])
