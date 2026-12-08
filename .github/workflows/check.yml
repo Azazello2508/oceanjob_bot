@@ -34,6 +34,7 @@ jobs:
         env:
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          GH_TOKEN: ${{ github.token }}
         run: |
           git config user.name "oceanjob-bot"
           git config user.email "oceanjob-bot@users.noreply.github.com"
@@ -53,13 +54,18 @@ jobs:
             curl -s -o /dev/null --max-time 30 "https://api.telegram.org/bot${TELEGRAM_TOKEN}/sendMessage" \
               --data-urlencode "chat_id=${TELEGRAM_CHAT_ID}" --data-urlencode "text=$1" || true
           }
-          start=$(date +%s); last=0; fails=0
+          start=$(date +%s); last=0; fails=0; li_last=0
           while [ $(( $(date +%s) - start )) -lt 19500 ]; do      # ~5 ч 25 мин
             git pull -q --rebase origin main || { git rebase --abort 2>/dev/null; git fetch -q origin; git reset -q --hard origin/main; }
             # команды из чата (/settings, /exclude, /salary…) — каждые 4 минуты
             python commands.py || echo "Команды: ошибка"
             save_state "Команды из чата"
             now=$(date +%s)
+            # LinkedIn — раз в час отдельной задачей на новом сервере (этот сервер LinkedIn быстро блокирует)
+            if [ $(( now - li_last )) -ge 3600 ]; then
+              gh workflow run linkedin.yml --ref main --repo "$GITHUB_REPOSITORY" || echo "LinkedIn: не запустил задачу"
+              li_last=$now
+            fi
             # проверка раз в 15 минут (лучшие вакансии — сразу оповещением) или сразу при force.txt;
             # список в чате бот всё равно обновляет не чаще раза в 45 минут
             if [ $(( now - last )) -ge 840 ] || [ -f force.txt ]; then

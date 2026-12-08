@@ -2,6 +2,7 @@
 Запуск: python tests/test_offline.py  (из корня репозитория). Падает с ошибкой, если что-то сломано."""
 
 import json
+import tempfile
 import os
 import sys
 from datetime import date, datetime, timezone
@@ -120,6 +121,13 @@ print("Сайты компаний:", titles)
 assert any("Junior Officer/DPO — DOF" == t for t in titles) and not any("ETO" in t or "Legal" in t or "HR" in t for t in titles), titles
 assert any("Cadetship" in t for t in titles) and any("Third Mate" in t for t in titles) and any("Chief Officer DP2" in t for t in titles)
 assert bot.is_junior_dp("Junior Officer/DPO — DOF") and match.entry_signal("Marine Cadetship and Traineeships")
+
+# --- LinkedIn: отдельная задача пишет linkedin_cache.json, бот читает ---
+import linkedin  # noqa: E402
+bot.LINKEDIN_CACHE = Path(tempfile.mkdtemp()) / "li.json"
+bot.fetch_linkedin = lambda q: ([{"id": "linkedin-1", "title": "2nd Officer DPO · iPS", "url": "u"}], 7, 18)
+linkedin.main()
+assert [j["id"] for j in bot.get_linkedin()] == ["linkedin-1"]
 
 # --- подбор: анкета, требования, мошенники, оценка ---
 P = match.clean_profile(match.parse_template(match.TEMPLATE))
