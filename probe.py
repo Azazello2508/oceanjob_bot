@@ -1,69 +1,69 @@
-"""Зонд 5: каталоги Telegram-каналов и системы вакансий оффшорных компаний."""
-import re, requests
-from playwright.sync_api import sync_playwright
-UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124 Safari/537.36"
-ATS = re.compile(r"workable|reachmee|teamtailor|smartrecruiters|greenhouse|lever\.co|recruitee|personio|jobylon|webcruiter|"
-                 r"successfactors|jobs2web|myworkdayjobs|workday|icims|taleo|bamboohr|jobvite|breezy|hrmos|recman|"
-                 r"varbi|jobbnorge|easycruit|emply|hr-manager|talentlink|oracle|adp|ultipro|paylocity|paycom|zoho|"
-                 r"jobteaser|pinpoint|ashby|homerun|join\.com|softgarden|rexx|umantis|dvinci|onlyfy|crewnet|crewing|seagull|"
-                 r"martide|crewlinker|seajob", re.I)
-CATALOGS = [
-    "https://tgstat.com/search?q=offshore%20jobs", "https://tgstat.ru/search?q=%D0%B2%D0%B0%D0%BA%D0%B0%D0%BD%D1%81%D0%B8%D0%B8%20%D0%BC%D0%BE%D1%80%D1%8F%D0%BA%D0%BE%D0%B2",
-    "https://tgstat.com/channels/search?q=offshore", "https://telemetr.io/en/channels?search=offshore%20vacancies",
-    "https://telemetr.io/en/channels?search=seaman%20jobs", "https://tlgrm.eu/channels?q=offshore",
-    "https://telegramchannels.me/search?q=offshore%20jobs", "https://www.tgfinder.com/search?q=offshore%20jobs",
-    "https://combot.org/telegram/top/channels?q=seafarer",
-]
-COMPANIES = {
-    "Bourbon": "https://www.bourbonoffshore.com/en", "Tidewater": "https://www.tdw.com", "Solstad": "https://www.solstad.com",
-    "Siem": "https://www.siem.com", "Edison Chouest": "https://www.chouest.com", "Harvey Gulf": "https://www.harveygulf.com",
-    "Hornbeck": "https://www.hornbeckoffshore.com", "GMS": "https://www.gmsuae.com", "Zamil Offshore": "https://www.zamiloffshore.com",
-    "Halul Offshore": "https://www.halul.com", "Topaz": "https://www.topazenergy.com", "P&O Maritime Logistics": "https://www.pomaritime.com",
-    "BSM": "https://www.bs-shipmanagement.com", "Fugro": "https://www.fugro.com/careers", "Van Oord": "https://www.vanoord.com/en/careers/",
-    "Jan De Nul": "https://www.jandenul.com/careers", "DEME": "https://www.deme-group.com/careers", "Seaway7": "https://www.seaway7.com",
-    "MMA Offshore": "https://www.mmaoffshore.com", "Vroon": "https://www.vroon.nl", "Eidesvik": "https://eidesvik.no/career/",
-    "Simon Mokster": "https://www.mokster.no", "Rem Offshore": "https://www.remoffshore.no", "Atlantic Offshore": "https://www.aoff.no",
-    "North Star": "https://www.northstarshipping.co.uk", "Esvagt": "https://www.esvagt.com", "Windcat": "https://www.windcatworkboats.com",
-    "Bibby Marine": "https://www.bibbymarine.com", "Seacor": "https://seacormarine.com/careers/", "Island Offshore": "https://www.islandoffshore.com",
-    "Rederiet Stenersen": "https://www.stenersen.com", "OSM Thome": "https://www.osmthome.com/careers", "V.Group": "https://www.vgrouplimited.com/careers",
-    "Anglo-Eastern": "https://www.angloeasterngroup.com/careers", "Wilhelmsen": "https://www.wilhelmsen.com/careers/", "Synergy": "https://www.synergyship.com/careers",
-}
+"""Зонд 6: прямое чтение вакансий новых компаний."""
+import json, re, requests
+from bs4 import BeautifulSoup
+UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124 Safari/537.36",
+      "Accept": "text/html,application/json,application/rss+xml,*/*"}
+DECK = re.compile(r"officer|mate\b|master|captain|dpo|\bdp\b|deck|cadet|trainee|navigat|styrmann|kaptein|bosun|able|seaman|crew", re.I)
 
-with sync_playwright() as p:
-    b = p.chromium.launch()
-    for url in CATALOGS:
-        pg = b.new_page(user_agent=UA)
-        print("=" * 10, "CAT", url)
+def html_links(name, url):
+    print("=" * 10, name, url)
+    try:
+        r = requests.get(url, headers=UA, timeout=30)
+        print("status", r.status_code, len(r.text), r.headers.get("content-type", "")[:40])
+        s = BeautifulSoup(r.text, "html.parser")
+        seen = set()
+        for a in s.select("a[href]"):
+            t = a.get_text(" ", strip=True)[:90]; h = requests.compat.urljoin(url, a["href"])
+            if t and DECK.search(t) and h not in seen and len(seen) < 25:
+                seen.add(h); print("   ", t, "->", h[:150])
+        if not seen:
+            print("   text:", re.sub(r"\s+", " ", s.get_text(" "))[:600])
+    except Exception as e:
+        print("ERR", e)
+
+def workday(name, host, tenant, site):
+    url = f"https://{host}/wday/cxs/{tenant}/{site}/jobs"
+    print("=" * 10, name, url)
+    for q in ("officer", "mate", "deck", "DPO"):
         try:
-            r = pg.goto(url, timeout=30000, wait_until="domcontentloaded"); pg.wait_for_timeout(5000)
-            print("status", r.status if r else None, "|", pg.title()[:60])
-            html = pg.content()
-            names = sorted(set(re.findall(r"(?:t\.me/|/channel/@|/@|tgstat\.\w+/channel/@?|telemetr\.io/\w+/channels/\d+-)([A-Za-z][\w]{4,31})", html)))
-            print("names", len(names), names[:60])
+            r = requests.post(url, headers=dict(UA, **{"Content-Type": "application/json"}), timeout=30,
+                              json={"appliedFacets": {}, "limit": 20, "offset": 0, "searchText": q})
+            d = r.json(); print("  q", q, r.status_code, "total", d.get("total"))
+            for x in d.get("jobPostings", [])[:12]:
+                print("    ", x.get("title"), "|", x.get("externalPath"), "|", x.get("postedOn"))
         except Exception as e:
-            print("ERR", str(e)[:150])
-        pg.close()
-    for name, url in COMPANIES.items():
-        pg = b.new_page(user_agent=UA)
-        hits = set()
-        pg.on("request", lambda r: hits.add(r.url.split("?")[0][:120]) if ATS.search(r.url) else None)
-        print("=" * 10, "CO", name, url)
-        try:
-            r = pg.goto(url, timeout=30000, wait_until="domcontentloaded"); pg.wait_for_timeout(3000)
-            links = pg.eval_on_selector_all("a", "els => els.map(e => [e.innerText.trim().replace(/\\s+/g,' ').slice(0,50), e.href])")
-            car = [h for t, h in links if re.search(r"career|job|vacanc|recruit|work with|join", t + " " + h, re.I)][:6]
-            print("status", r.status if r else None, "| career links:", car)
-            for h in car[:2]:
-                try:
-                    pg.goto(h, timeout=30000, wait_until="domcontentloaded"); pg.wait_for_timeout(4000)
-                    for t, hh in pg.eval_on_selector_all("a", "els => els.map(e => [e.innerText.trim().slice(0,50), e.href])"):
-                        if ATS.search(hh): hits.add(hh[:140])
-                    for f in pg.frames:
-                        if ATS.search(f.url): hits.add("frame " + f.url[:140])
-                except Exception as e:
-                    print("  sub ERR", str(e)[:100])
-            print("ATS:", sorted(hits)[:10])
-        except Exception as e:
-            print("ERR", str(e)[:150])
-        pg.close()
-    b.close()
+            print("ERR", q, e)
+
+def jsonapi(name, url):
+    print("=" * 10, name, url)
+    try:
+        r = requests.get(url, headers=UA, timeout=30); print("status", r.status_code, len(r.text))
+        print("  ", r.text[:700].replace("\n", " "))
+    except Exception as e:
+        print("ERR", e)
+
+html_links("Bourbon", "https://bourbon-career.talent-soft.com/offre-de-emploi/liste-offres.aspx")
+html_links("Tidewater", "https://offshoreapply.tdw.com/")
+html_links("Tidewater careers", "https://www.tdw.com/careers/offshore-careers/")
+html_links("Solstad", "https://www.solstad.com/opportunities/")
+html_links("Chouest", "https://www.chouest.com/jobs/index.html")
+html_links("Van Oord", "https://careers.vanoord.com/vacancies")
+html_links("Van Oord crew", "https://careers.vanoord.com/marine-crew")
+html_links("Jan De Nul", "https://jobs.jandenul.com/")
+html_links("Esvagt", "https://esvagt.com/career/list-of-jobs/")
+html_links("Esvagt trainee", "https://esvagt.com/career/trainee-positions/")
+html_links("Eidesvik", "https://eidesvik.no/career/job-vacancies/")
+html_links("Mokster", "https://www.mokster.no/career")
+html_links("Rem", "https://remoffshore.no/career/")
+html_links("North Star", "https://www.north-star.co.uk/careers")
+html_links("Bibby", "https://www.bibbymarine.com/marine-careers/")
+html_links("Vroon", "https://www.vroon.nl/our-jobs")
+html_links("OSM Thome", "https://jobs.osmthome.com/jobs")
+html_links("BSM careers at sea", "https://www.bs-shipmanagement.com/careers-at-sea/")
+jsonapi("BSM teamtailor rss", "https://bsm.teamtailor.com/jobs.rss")
+jsonapi("Windcat recruitee", "https://windcat.recruitee.com/api/offers/")
+jsonapi("CMB.tech recruitee", "https://cmbtech.recruitee.com/api/offers/")
+jsonapi("V.Group pinpoint", "https://vgroup.pinpointhq.com/postings.json")
+workday("Fugro", "fugro.wd3.myworkdayjobs.com", "fugro", "Careers")
+workday("DEME", "demegroup.wd3.myworkdayjobs.com", "demegroup", "careers_external")
+workday("Wilhelmsen", "wilhelmsen.wd3.myworkdayjobs.com", "wilhelmsen", "Wilhelmsen")
