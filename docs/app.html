@@ -61,8 +61,9 @@
   .btn.main { background: var(--accent); color: #fff; }
   .btn.icon-only { flex: 0 0 46px; font-size: 17px; padding: 8px 0; }
   .tabs { display: flex; gap: 4px; background: var(--line); border-radius: 12px; padding: 3px; margin-top: 10px; }
-  .tab { flex: 1; border: 0; background: transparent; color: var(--text); border-radius: 9px; padding: 8px 4px;
-    font-size: 14.5px; font-weight: 600; }
+  .tab { flex: 1 1 0; min-width: 0; border: 0; background: transparent; color: var(--text); border-radius: 9px; padding: 5px 1px;
+    font-size: 17px; line-height: 1.1; font-weight: 600; white-space: nowrap; }
+  .tab small { display: block; font-size: 10.5px; letter-spacing: -0.2px; margin-top: 2px; overflow: hidden; text-overflow: ellipsis; }
   .tab.on { background: var(--card); box-shadow: 0 1px 2px rgba(0,0,0,.1); }
   .ukq { margin-top: 10px; font-size: 13.5px; color: var(--uk); background: var(--uk-soft); border-radius: 10px; padding: 7px 10px; }
   .done { opacity: .55; }
@@ -92,6 +93,13 @@
   .opt.no { background: var(--uk); border-color: var(--uk); color: #fff; }
   .save { width: 100%; margin-top: 18px; padding: 14px; font-size: 16px; }
   .remind { color: var(--new); font-weight: 600; font-size: 14px; margin-top: 8px; }
+  .qa { border-top: 1px solid var(--line); padding: 10px 0; }
+  .qa:first-of-type { border-top: 0; }
+  .qa .q { font-weight: 600; }
+  .qa .a { color: var(--muted); font-size: 14px; margin-top: 6px; line-height: 1.4; display: none; }
+  .qa.open .a { display: block; }
+  .qa .tap { color: var(--accent); font-size: 13px; margin-top: 4px; }
+  .qa.open .tap { display: none; }
   .empty { text-align: center; color: var(--muted); padding: 40px 0; }
 </style>
 </head>
@@ -99,7 +107,7 @@
 <header>
   <h1 id="h1">⚓ Вакансии</h1>
   <div class="sub" id="sub">загружаю…</div>
-  <div class="tabs"><button class="tab" data-tab="jobs">Вакансии</button><button class="tab" data-tab="stats">📊 Зарплаты</button><button class="tab" data-tab="applied">✅ Отклики</button><button class="tab" data-tab="settings">⚙️ Ещё</button></div>
+  <div class="tabs"><button class="tab" data-tab="jobs">⚓<small>Вакансии</small></button><button class="tab" data-tab="stats">📊<small>Зарплаты</small></button><button class="tab" data-tab="applied">✅<small>Отклики</small></button><button class="tab" data-tab="interview">🎤<small>Интервью</small></button><button class="tab" data-tab="settings">⚙️<small>Ещё</small></button></div>
   <div id="jobsbar">
   <div class="search">
     <input id="q" placeholder="Поиск: PSV, Bourbon, DP2…">
@@ -266,8 +274,38 @@ function drawApplied() {
       ${days >= 5 ? '<div class="remind">⏰ Пора напомнить о себе — напиши повторно</div>' : ""}
       <div class="actions"><button class="btn" data-open="${esc(url)}">Вакансия</button>
         ${fu ? `<button class="btn main" data-open="${esc(fu)}">📧 Написать повторно</button>` : ""}
+        <button class="btn icon-only" data-iv="${esc(a.company || "")}" title="Подготовиться к собеседованию">🎤</button>
         <button class="btn icon-only" data-applied="${esc(url)}" title="Убрать">🗑</button></div></div>`;
   }).join("") + '<p class="hint">Отклики хранятся на этом телефоне. Через 5 дней после отклика появится напоминание и готовое повторное письмо.</p>';
+}
+
+// ---------- 🎤 Интервью: вопросы (из jobs.json → interview) + что известно о компании ----------
+let IVCO = localStorage.getItem("iv_co") || "";
+function drawInterview() {
+  const IV = DATA.interview || {tech: [], general: [], ask: []};
+  const cos = [...new Set(JOBS.map(j => j.company).filter(Boolean))].sort();
+  const q = IVCO.trim().toLowerCase();
+  const its = q.length >= 2 ? JOBS.filter(j => ((j.company || "") + " " + j.text).toLowerCase().includes(q)) : [];
+  const qa = list => list.map(([qq, a]) => `<div class="qa" data-qa><div class="q">${esc(qq)}</div>
+    <div class="tap">👆 нажми — подсказка</div><div class="a">${esc(a)}</div></div>`).join("");
+  document.getElementById("list").innerHTML = `
+  <div class="panel form"><h2>🎤 Собеседование</h2>
+    <p class="hint" style="margin-top:0">Отвечать по-английски, коротко. Попробуй ответить сам, потом нажми на вопрос — откроется подсказка.</p>
+    <label>Компания</label>
+    <input type="text" id="iv_co" list="iv_list" value="${esc(IVCO)}" placeholder="например DOF, Bourbon">
+    <datalist id="iv_list">${cos.map(c => `<option value="${esc(c)}">`).join("")}</datalist>
+    ${q.length >= 2 ? `<div style="margin-top:10px">${its.length ? `<b>Их вакансии сегодня: ${its.length}</b>` + its.slice(0, 6).map(j =>
+        `<div class="srow"><span>${esc(j.rank)}${j.vessel ? " · " + esc(j.vessel) : ""}</span>
+        <button class="btn" style="flex:none" data-open="${esc(j.url)}">Открыть</button></div>`).join("")
+        : '<span class="hint">Сегодня вакансий этой компании в списке нет.</span>'}
+      ${its[0] && its[0].key && DATA.bot ? `<button class="btn main save" data-check="${esc(its[0].key)}">🔍 Проверить компанию (ответ придёт в чат)</button>` : ""}
+      <p class="hint">Перед звонком открой их сайт: какие суда и DP-класс, где работают, новости за месяц.</p></div>` : ""}
+  </div>
+  <div class="panel"><h2>⚙️ Технические вопросы (DP)</h2>${qa(IV.tech)}</div>
+  <div class="panel"><h2>💬 Общие вопросы</h2>${qa(IV.general)}</div>
+  <div class="panel"><h2>❓ Что спросить у них</h2>${IV.ask.map(a => `<div class="qa"><div>• ${esc(a)}</div></div>`).join("")}</div>`;
+  const inp = document.getElementById("iv_co");
+  inp.onchange = () => { IVCO = inp.value; localStorage.setItem("iv_co", IVCO); drawInterview(); };
 }
 
 const RANKS = ["Chief Officer", "2nd Officer", "3rd Officer", "SDPO", "DPO", "JDPO", "DP Trainee", "AB"];
@@ -316,13 +354,16 @@ function draw() {
   document.querySelectorAll(".tab").forEach(b => b.classList.toggle("on", b.dataset.tab === tab));
   document.getElementById("jobsbar").style.display = tab === "jobs" ? "" : "none";
   document.querySelector(".tabs").style.display = tab === "profile" ? "none" : "";
-  const view = {stats: drawStats, settings: drawSettings, applied: drawApplied, profile: drawProfile}[tab] || drawJobs;
+  const view = {stats: drawStats, settings: drawSettings, applied: drawApplied, profile: drawProfile, interview: drawInterview}[tab] || drawJobs;
   view();
 }
 
 document.addEventListener("click", e => {
   const t = e.target.closest("[data-tab]"); if (t) { tab = t.dataset.tab; history.replaceState(null, "", "#" + tab); draw(); window.scrollTo(0, 0); }
   const c = e.target.closest("[data-f]"); if (c) { active = c.dataset.f; draw(); }
+  const qa = e.target.closest("[data-qa]"); if (qa) qa.classList.toggle("open");
+  const iv = e.target.closest("[data-iv]");
+  if (iv) { IVCO = iv.dataset.iv; localStorage.setItem("iv_co", IVCO); tab = "interview"; history.replaceState(null, "", "#interview"); draw(); window.scrollTo(0, 0); }
   const o = e.target.closest("[data-open]"); if (o) open(o.dataset.open);
   const s = e.target.closest("[data-save]");
   if (s) { const u = s.dataset.save; saved.has(u) ? saved.delete(u) : saved.add(u); keep(); draw(); }

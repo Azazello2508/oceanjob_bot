@@ -330,3 +330,10 @@ _iv = tracker.interview_text("DOF")
 assert len(_iv) == 2 and all(len(x) < 4000 for x in _iv) and "ASOG" in _iv[0], [len(x) for x in _iv]
 assert "Open application" in Path("docs/mail.html").read_text()
 print("Открытые заявки и собеседование ✅")
+
+# --- вкладка «🎤 Интервью» в приложении: вопросы приходят через docs/jobs.json ---
+_app = Path("docs/app.html").read_text()
+assert 'data-tab="interview"' in _app and "function drawInterview" in _app
+import interview
+assert len(interview.INTERVIEW_TECH) >= 10 and all(len(x) == 2 for x in interview.INTERVIEW_TECH + interview.INTERVIEW_GENERAL)
+print("Интервью в приложении ✅")
