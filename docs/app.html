@@ -122,8 +122,9 @@ const keep = () => { localStorage.setItem("saved", JSON.stringify([...saved])); 
 const FILTERS = [
   ["all", "Все", () => true],
   ["top", "⭐ Лучшее для меня", j => j.score >= 70 && !j.blocked && !j.flag],
-  ["watch", "👀 Мои компании", j => j.watch],
   ["dp", "🎓 JDPO / DP", j => j.dp],
+  ["entry", "🚪 Вход в оффшор", j => j.entry],
+  ["watch", "👀 Мои компании", j => j.watch],
   ["uk", "🇬🇧 UK permit", j => j.uk],
   ["off", "🛢 Оффшор", j => j.off],
   ["co", "Chief Officer", j => j.rank.includes("Chief Officer")],
@@ -148,7 +149,7 @@ function open(url) {
 function card(j) {
   const tags = [j.new && '<span class="tag t-new">🆕 Новая</span>', j.repeat && '<span class="tag t-new">🔁 Повтор</span>',
     j.jdpo && '<span class="tag t-dp">🎓 JDPO / DP</span>', !j.jdpo && j.dp && '<span class="tag t-dp">🎯 DP-судно</span>',
-    j.uk && '<span class="tag t-uk">🇬🇧 UK permit</span>', j.off && '<span class="tag t-off">🛢 Оффшор</span>'].filter(Boolean).join("");
+    j.entry && '<span class="tag t-dp">🚪 Вход в оффшор</span>', j.uk && '<span class="tag t-uk">🇬🇧 UK permit</span>', j.off && '<span class="tag t-off">🛢 Оффшор</span>'].filter(Boolean).join("");
   const facts = [j.salary && `<div class="fact"><small>Зарплата</small><span class="money">${esc(j.salary)}</span></div>`,
     j.joining && `<div class="fact"><small>Посадка</small><span>${esc(j.joining)}</span></div>`,
     j.contract && `<div class="fact"><small>Контракт</small><span>${esc(j.contract)}</span></div>`,
@@ -271,6 +272,8 @@ function drawProfile() {
   document.getElementById("list").innerHTML = `<div class="panel form"><h2>📝 Анкета</h2>
     <p class="hint">По ней бот ставит каждой вакансии оценку «подходит мне» и сразу присылает лучшие 🔔. Хранится зашифрованной.</p>
     <label>Какие должности ищешь</label><div class="opts">${multi("ranks", RANKS)}</div>
+    <label>Главное (приоритет — такие вакансии всегда выше)</label><div class="opts">${RANKS.map(r => { const v = Array.isArray(r) ? r[0] : r;
+      return `<button class="opt ${P.focus === v ? "on" : ""}" data-focus="${esc(v)}">${esc(v)}</button>`; }).join("")}</div>
     <label>DP-сертификат</label><div class="opts">${DPS.map(([v, n]) => `<button class="opt ${P.dp_cert === v ? "on" : ""}" data-dp="${v}">${n}</button>`).join("")}</div>
     <label>Суда (1 касание — хочу, 2 — не хочу ✕)</label><div class="opts">${vs}</div>
     <label>Минимальная зарплата, $ в месяц</label><input type="number" id="f_min" value="${P.min_salary || ""}" placeholder="например 7000">
@@ -317,6 +320,8 @@ document.addEventListener("click", e => {
   const f = { ...readForm() }; Object.assign(PROF, f);
   const m = e.target.closest("[data-m]");
   if (m) { const k = m.dataset.m, v = m.dataset.v; PROF[k] = PROF[k].includes(v) ? PROF[k].filter(x => x !== v) : [...PROF[k], v]; drawProfile(); }
+  const fo = e.target.closest("[data-focus]");
+  if (fo) { PROF.focus = PROF.focus === fo.dataset.focus ? "" : fo.dataset.focus; drawProfile(); }
   const d = e.target.closest("[data-dp]"); if (d) { PROF.dp_cert = d.dataset.dp; drawProfile(); }
   const ve = e.target.closest("[data-ves]");
   if (ve) { const v = ve.dataset.ves;

@@ -12,14 +12,16 @@ from datetime import datetime
 from pathlib import Path
 
 import bot
+import discover
 import features
 import match
 
 STATE_FILE = Path("commands.json")
-MENU_VERSION = 2
+MENU_VERSION = 3
 MENU = [
     ("profile", "Моя анкета — по ней бот оценивает вакансии"),
     ("watch", "Следить за компанией: /watch Bourbon"),
+    ("channels", "Новые каналы, которые нашёл бот"),
     ("settings", "Текущие настройки и фильтры"),
     ("exclude", "Скрывать вакансии со словом: /exclude cruise, yacht"),
     ("include", "Убрать слово-исключение: /include cruise"),
@@ -34,6 +36,7 @@ MENU = [
 HELP = """🤖 <b>Команды</b>
 /profile — твоя анкета: по ней бот ставит каждой вакансии оценку «подходит мне» 0–100 и присылает лучшие сразу 🔔
 /watch <i>компания</i> — сразу сообщать о вакансиях этой компании (<code>/unwatch</code> — перестать)
+/channels — каналы, которые бот нашёл сам; <code>/addchannel имя</code> — подключить, <code>/skipchannel имя</code> — не предлагать
 /settings — текущие настройки
 /exclude <i>слово</i> — скрывать вакансии с этим словом (можно несколько через запятую: <code>/exclude cruise, yacht, tanker</code>)
 /include <i>слово</i> — убрать слово из исключений (<code>/include all</code> — убрать все)
@@ -95,6 +98,30 @@ def handle(cmd, arg, settings):
             p["watch"] = [w for w in p["watch"] if w not in words]
         match.save_profile(p)
         return "👀 Слежу за: " + (", ".join(p["watch"]) or "ни за кем"), True
+    if cmd in ("/addchannel", "/skipchannel"):
+        name = discover.clean_name(arg)
+        if not name:
+            return f"Напишите имя канала, например: <code>{cmd} offshore_jobs</code>", False
+        if cmd == "/addchannel":
+            discover.add_channel(name)
+            return f"✅ Канал @{html.escape(name)} подключён — читаю его со следующей проверки (≈15 минут).", False
+        discover.skip_channel(name)
+        return f"👌 Канал @{html.escape(name)} больше не предлагаю.", False
+    if cmd == "/channels":
+        s = discover.load_state()
+        extra = discover.extra_channels()
+        lines = ["📡 <b>Каналы</b>",
+                 "Подключены тобой: " + (", ".join("@" + html.escape(c) for c in extra) or "—")]
+        wait = [k for k in s["suggested"] if k not in {c.lower() for c in extra}]
+        if wait:
+            lines.append("Ждут ответа: " + ", ".join("@" + html.escape(s["mentions"].get(k, {}).get("name", k)) for k in wait))
+        top = sorted(((v["n"], v["name"]) for k, v in s["mentions"].items()
+                      if k not in s["suggested"] and k not in s["skip"]), reverse=True)[:5]
+        if top:
+            lines.append("Часто упоминают (ещё проверяю): " + ", ".join(f"@{html.escape(n)} ({c})" for c, n in top))
+        lines.append("\nБот сам проверяет каналы, на которые ссылаются в постах, и предлагает полезные. "
+                     "Подключить любой: <code>/addchannel имя</code>")
+        return "\n".join(lines), False
     if cmd == "/settings":
         return features.describe(settings), False
     if cmd == "/exclude":

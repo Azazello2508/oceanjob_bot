@@ -16,6 +16,7 @@ from requests.adapters import HTTPAdapter
 from urllib3.util.retry import Retry
 
 import crewings
+import discover
 import features
 import match
 
@@ -94,6 +95,8 @@ CHANNELS = [
     "pervoemorskoe", "ecrewing", "SeaSeaWorks",  # добавлены: проверены, публичные, с вакансиями
     "RBGroupVacancies", "Seamanwork", "SeaViewMaritime", "hotoffshorejobs", "alla_mariner_vacancies",  # RB Group (Батуми) и канал, на который ссылается maritimeforum
 ]
+# Каналы, подключённые из чата командой /addchannel (их находит discover.py)
+CHANNELS += [c for c in discover.extra_channels() if c.lower() not in {x.lower() for x in CHANNELS}]
 
 # Страницы crewell: старшие офицеры (Chief Officer) и вахтенные (2nd Officer)
 CREWELL_URLS = [
@@ -807,7 +810,8 @@ def send_alerts(day):
         if not j["new"] or j.get("alerted") or features.hidden_reason(j, settings, today):
             continue
         ev = j["ev"] = match.evaluate(j, prof, mkt, today)
-        if (ev["score"] >= ALERT_SCORE or ev["watch"]) and not ev["blocked"] and not ev["flag"]:
+        # со звуком: высокая оценка, компания из списка или главная должность из анкеты (JDPO)
+        if (ev["score"] >= ALERT_SCORE or ev["watch"] or ev.get("focus")) and not ev["blocked"] and not ev["flag"]:
             cands.append((ev["score"], j, ev))
     for score, j, ev in sorted(cands, key=lambda x: -x[0])[:ALERTS_PER_RUN]:
         why = "\n".join(ev["reasons"][:4])
@@ -1179,7 +1183,8 @@ def card_line(j, why=False):
     ev = j.get("ev") or {}
     i = features.tidy_info(j.get("info") or summarize(j["title"]))
     when = datetime.fromisoformat(j["time"]).astimezone(LOCAL_TZ).strftime("%H:%M")
-    mark = ("🆕 " if j["new"] else "") + ("🔁 " if j.get("repeat") else "") + ("🇬🇧 " if j.get("uk") else "")
+    mark = (("🆕 " if j["new"] else "") + ("🔁 " if j.get("repeat") else "") + ("🇬🇧 " if j.get("uk") else "")
+            + ("🚪 " if ev.get("entry") else ""))
     if ev.get("flag"):
         mark = "🚩 " + mark
     elif ev.get("blocked"):
@@ -1318,6 +1323,7 @@ def export_app(day, settings, n_hidden):
                      "off": bool(j["offshore"]), "dp": bool(j["junior_dp"] or j["dp_officer"]),
                      "jdpo": bool(j["junior_dp"]), "score": j["ev"]["score"], "why": j["ev"]["reasons"],
                      "blocked": j["ev"]["blocked"], "flag": j["ev"]["flag"], "watch": j["ev"]["watch"],
+                     "entry": j["ev"].get("entry", False),
                      "first_seen": j.get("first_seen", "")})
     stats = features.load_stats()
     now = datetime.now(LOCAL_TZ)
@@ -1532,6 +1538,14 @@ def main():
         seen.add(f"cov|{key}|{today}")
 
 
+    # Компании, которые пишут «можно без оффшорного опыта», запоминаем — их вакансии потом выше
+    try:
+        match.remember_entry([j for j in day["jobs"] if j.get("new") and not j.get("entry_seen")], today)
+        for j in day["jobs"]:
+            if j.get("new"):
+                j["entry_seen"] = True
+    except Exception as e:
+        print(f"Компании «вход в оффшор»: {e}")
     send_alerts(day)
 
     # Список обновляем раз в 45 минут, и только если появились новые вакансии
@@ -1551,6 +1565,10 @@ def main():
     this_week = now.strftime("%G-%V")
     if full_run:
         crewings.update(sys.modules[__name__], crew, ALL_POSTS, seconds=240)
+        try:
+            discover.run(sys.modules[__name__], day)   # новые каналы, на которые ссылаются в постах
+        except Exception as e:
+            print(f"Поиск новых каналов: {e}")
     if (now.weekday() == 0 and now.hour >= 9 and crew["last_file"] != this_week
             and crew["companies"]) or crew.pop("send_now", False):
         try:

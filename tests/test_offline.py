@@ -108,6 +108,39 @@ assert match.evaluate(scam, P, mkt, T)["flag"]
 assert commands.handle("/profile", "", s)[0].startswith("📝")
 assert json.loads(match.unseal(match.seal(json.dumps({"ranks": ["AB"]}), match.public_key())))["ranks"] == ["AB"]
 
+# --- JDPO — главный приоритет, выше Chief Officer ---
+assert P["focus"] == "JDPO", P
+jd = {"title": "JDPO PSV DP2", "info": {"rank": "JDPO", "vessel": "PSV"}, "offshore": True, "junior_dp": True,
+      "req": [], "flags": []}
+co = {"title": "Chief Officer PSV", "info": {"rank": "Chief Officer", "vessel": "PSV"}, "offshore": True,
+      "req": [], "flags": []}
+assert match.evaluate(jd, P, {}, T)["score"] > match.evaluate(co, P, {}, T)["score"] + 15
+assert match.evaluate(jd, P, {}, T)["focus"] and not match.evaluate(co, P, {}, T)["focus"]
+
+# --- вход в оффшор ---
+for t in ["No offshore experience required", "Cross-over from merchant welcome", "DP course sponsored by company",
+          "Graduate trainee programme", "рассматриваем без опыта в оффшоре", "обучение DP за счёт компании"]:
+    assert match.entry_signal(t), t
+for t in ["Min 2 years offshore experience required", "Chief Officer DP2 PSV, salary $9000"]:
+    assert not match.entry_signal(t), t
+e1 = dict(co, full="No offshore experience required", company="Seacor")
+assert match.evaluate(e1, P, {}, T)["entry"] and match.evaluate(e1, P, {}, T)["score"] > match.evaluate(co, P, {}, T)["score"]
+match.ENTRY_FILE = Path("/tmp/_entry_test.json"); match.ENTRY_FILE.unlink(missing_ok=True); match._ENTRY_COS = None
+match.remember_entry([e1], "2026-12-07")
+assert match.evaluate(dict(co, company="Seacor"), P, {}, T)["entry"]   # компанию запомнили
+match.ENTRY_FILE.unlink(); match._ENTRY_COS = {}
+
+# --- новые каналы ---
+import discover  # noqa: E402
+assert discover.clean_name("https://t.me/s/Offshore_Jobs_X") == "Offshore_Jobs_X" and discover.clean_name("@ab") == ""
+st = {"mentions": {}, "upto": {}, "checked": {}, "suggested": {}, "skip": {}}
+discover.scan(st, {"chan1": [(5, "Пишите @Crew_Manager_bot или смотрите t.me/OffJobsNew и @OffJobsNew"),
+                             (6, "Ещё вакансии: @offjobsnew, email ivan@offjobsnew.com")]}, {"chan1"}, "2026-12-07")
+assert list(st["mentions"]) == ["offjobsnew"] and st["mentions"]["offjobsnew"]["n"] == 2, st
+discover.scan(st, {"chan1": [(6, "@offjobsnew")]}, {"chan1"}, "2026-12-07")
+assert st["mentions"]["offjobsnew"]["n"] == 2, "пост посчитан дважды"
+assert commands.handle("/addchannel", "", s)[0].startswith("Напишите")
+
 # --- статистика ---
 stats = {"weeks": {}, "last_sent": ""}
 features.collect(stats, day["jobs"], datetime(2026, 12, 7))

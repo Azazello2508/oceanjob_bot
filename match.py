@@ -25,6 +25,7 @@ PROFILE_FILE = Path("profile.enc")
 # Пока анкета не заполнена — то, на что бот был настроен изначально
 DEFAULT_PROFILE = {
     "ranks": ["Chief Officer", "2nd Officer", "JDPO", "DP Trainee", "DPO"],
+    "focus": "",            # главная должность (приоритет), например JDPO
     "dp_cert": "",          # "", induction, simulator, limited, unlimited
     "like": ["PSV / OSV", "AHTS", "MPSV / DSV / Subsea", "SOV / CSOV / ветер"],
     "avoid": [],
@@ -127,6 +128,9 @@ def clean_profile(raw):
     p = dict(DEFAULT_PROFILE)
     lst = lambda v, n=30: [str(x).strip()[:60] for x in (v or [])[:n] if str(x).strip()]
     p["ranks"] = [r for r in lst(raw.get("ranks")) if r in RANK_OPTIONS] or DEFAULT_PROFILE["ranks"]
+    p["focus"] = raw.get("focus") if raw.get("focus") in RANK_OPTIONS else ""
+    if p["focus"] and p["focus"] not in p["ranks"]:
+        p["ranks"].insert(0, p["focus"])
     p["dp_cert"] = raw.get("dp_cert") if raw.get("dp_cert") in DP_LEVELS else ""
     p["like"] = [v for v in lst(raw.get("like")) if v in VESSEL_GROUPS]
     p["avoid"] = [v for v in lst(raw.get("avoid")) if v in VESSEL_GROUPS and v not in p["like"]]
@@ -154,7 +158,8 @@ TEMPLATE = """/profile
 8. Опыт в должности, лет: 2
 9. Возраст: 35
 10. Следить за компаниями: Bourbon, Tidewater
-11. Не нравится: Nigeria"""
+11. Не нравится: Nigeria
+12. Главное: JDPO"""
 
 RANK_WORDS = [("Chief Officer", ["chief", "c/o", "старпом", "старш", "1st"]), ("2nd Officer", ["2nd", "second", "2/o", "втор"]),
               ("3rd Officer", ["3rd", "third", "3/o", "трет"]), ("SDPO", ["sdpo", "senior dp"]), ("JDPO", ["jdpo", "junior"]),
@@ -208,6 +213,10 @@ def parse_template(text):
             raw["watch"] = items
         elif n == 11:
             raw["avoid_words"] = items
+        elif n == 12:
+            il = " " + val.lower() + " "
+            raw["focus"] = next((name for name, ws in RANK_WORDS
+                                 if any(re.search(rf"(?<![a-zа-я]){re.escape(w)}", il) for w in ws)), "")
     return raw
 
 
@@ -217,6 +226,7 @@ def describe(p):
     return "\n".join([
         "📝 <b>Анкета</b>" + ("" if p.get("filled") else " (ещё не заполнена — оцениваю по настройкам по умолчанию)"),
         f"🧭 Должности: {lst(p['ranks'])}",
+        f"🎯 Главное: {p.get('focus') or '—'}",
         f"🎓 DP-сертификат: {DP_NAMES.get(p['dp_cert'], '—')}",
         f"👍 Суда: {lst(p['like'])}",
         f"👎 Не хочу: {lst(p['avoid'])}",
@@ -379,6 +389,88 @@ def _nation_ok(need, p):
     return None
 
 
+# ---------- Вход в оффшор ----------
+ENTRY_RE = re.compile(
+    r"no (?:previous |prior )?offshore experience|without (?:any )?offshore experience"
+    r"|offshore experience (?:is )?(?:not (?:required|necessary|mandatory|essential|needed)|(?:is )?(?:an )?(?:advantage|plus|preferred but not))"
+    r"|cross[- ]?over|(?:transition|switch|move|moving)\w* (?:from|out of) (?:the )?(?:merchant|deep[- ]sea)"
+    r"|merchant (?:navy |fleet |marine )?(?:background|officers?|experience) (?:\w+ )?(?:welcome|considered|accepted|can apply|is fine|acceptable)"
+    r"|(?:trainee|cadet|graduate|apprentice)\w*\s+(?:programme|program|scheme)"
+    r"|(?:company[- ]?sponsored|sponsored|fully funded|free) (?:dp|dynamic positioning) (?:training|course|induction|certificat\w*)"
+    r"|(?:dp|dynamic positioning) (?:training|course|induction|certificat\w*|sea ?time) (?:will be |is |are )?(?:sponsored|provided|paid|offered|funded|arranged)"
+    r"|entry[- ]level|first offshore (?:contract|job|position)"
+    r"|без (?:опыта (?:работы )?(?:в|на) оффшор\w*|оффшорного опыта)"
+    r"|опыт (?:работы )?(?:в|на) оффшор\w* не (?:обязател\w*|требует\w*|нужен)"
+    r"|(?:переход\w*|перейти) (?:из|с) (?:торгов\w*|балкер\w*|танкер\w*)"
+    r"|(?:обучени\w*|курс\w*|сертификат\w*) dp[^.]{0,25}за сч[её]т (?:компании|судовладельца)"
+    r"|(?:рассматрива\w*|берём|берем|возьм\w*) (?:\w+ ){0,2}(?:без опыта|с торгов\w*)",
+    re.I)
+ENTRY_FILE = Path("entry_companies.json")   # пишет сам бот: какие компании брали новичков в оффшор
+_ENTRY_COS = None
+
+
+def entry_signal(text):
+    """Фраза из текста, по которой видно, что берут без оффшорного опыта (или ""). """
+    m = ENTRY_RE.search(text or "")
+    return re.sub(r"\s+", " ", m.group(0)).strip()[:60] if m else ""
+
+
+def company_key(job, text=""):
+    """Чем узнавать компанию: название или домен почты (не gmail и т.п.)."""
+    c = re.sub(r"\s+", " ", (job.get("company") or "")).strip().lower()
+    if len(c) >= 3:
+        return c[:40]
+    mails = re.findall(r"[\w.+-]+@([\w-]+(?:\.[\w-]+)+)", text or job.get("full") or job.get("title") or "")
+    dom = next((d.lower() for d in mails if d.lower() not in FREE_MAIL), "")
+    return dom
+
+
+def entry_companies():
+    global _ENTRY_COS
+    if _ENTRY_COS is None:
+        try:
+            _ENTRY_COS = json.loads(ENTRY_FILE.read_text())
+        except Exception:
+            _ENTRY_COS = {}
+    return _ENTRY_COS
+
+
+def entry_company(job, text):
+    """Компания вакансии, которая раньше брала новичков в оффшор (или "")."""
+    cos = entry_companies()
+    if not cos:
+        return ""
+    key = company_key(job, text)
+    if key and key in cos:
+        return key.title() if "." not in key else key
+    t = " " + text + " "
+    for k in cos:
+        if len(k) >= 5 and k in t:
+            return k.title() if "." not in k else k
+    return ""
+
+
+def remember_entry(jobs, today):
+    """Запоминает компании, которые написали «можно без оффшорного опыта». bot.py передаёт только новые вакансии."""
+    global _ENTRY_COS
+    cos = entry_companies()
+    changed = False
+    for j in jobs:
+        text = j.get("full") or j.get("title") or ""
+        if not entry_signal(text):
+            continue
+        key = company_key(j, text)
+        if not key:
+            continue
+        rec = cos.setdefault(key, {"n": 0, "first": today, "last": ""})
+        rec["n"] += 1
+        rec["last"] = today
+        changed = True
+    if changed:
+        ENTRY_FILE.write_text(json.dumps(cos, ensure_ascii=False, indent=1))
+    _ENTRY_COS = cos
+
+
 def evaluate(job, p, mkt, today=None):
     """Оценка «подходит мне» 0–100 и причины. job — вакансия из day.json."""
     info = features.tidy_info(job.get("info") or {})
@@ -388,23 +480,47 @@ def evaluate(job, p, mkt, today=None):
     warn = lambda s: reasons.append("⚠️ " + s)
     bad = lambda s: reasons.append("❌ " + s)
 
-    # Должность
+    # Должность. Главная (focus) — самый большой плюс; JDPO / DP Trainee узнаём и по тексту (junior_dp)
     ranks = [r.strip() for r in (info.get("rank") or "").split("/") if r.strip()]
     junior = job.get("junior_dp")
+    focus = p.get("focus") or ""
+    jd_focus = focus in ("JDPO", "DP Trainee")
+    is_focus = False
     wanted = [r for r in ranks if any(r.startswith(w) for w in p["ranks"])]
-    if wanted:                                  # должность — главный критерий
-        score += 30
-        good(wanted[0])
+    if junior and {"JDPO", "DP Trainee"} & set(p["ranks"]):
+        if jd_focus:
+            score += 45
+            is_focus = True
+            reasons.append("🎯 JDPO / DP Trainee — твой главный приоритет")
+        else:
+            score += 30
+            good("JDPO / DP Trainee")
+        if p["dp_cert"] in ("", "induction", "simulator"):
+            good("берут с начальным DP (Induction / Simulator)")
+    elif wanted:
+        if focus and wanted[0].startswith(focus):
+            score += 40
+            is_focus = True
+            reasons.append(f"🎯 {wanted[0]} — твой главный приоритет")
+        else:
+            score += 22 if focus else 30
+            good(wanted[0])
     elif ranks:
         score -= 30
         warn(f"должность {ranks[0]} — не из анкеты")
-    if junior and p["dp_cert"] in ("", "induction", "simulator") and (
-            {"JDPO", "DP Trainee"} & set(p["ranks"])):
+    if not junior and job.get("dp_officer"):
+        score += 8 if jd_focus else 5
+        good("DP-судно — DP-стаж" + (" (шаг к DPO)" if jd_focus else ""))
+
+    # Вход в оффшор: берут без оффшорного опыта / обучают DP / компания раньше брала новичков
+    entry = entry_signal(text)
+    entry_co = "" if entry else entry_company(job, text)
+    if entry:
         score += 15
-        good("берут с начальным DP (JDPO / Trainee / Induction)")
-    elif job.get("dp_officer"):
-        score += 5
-        good("DP-судно — DP sea time")
+        reasons.append(f"🚪 берут без оффшорного опыта: «{entry}»")
+    elif entry_co:
+        score += 8
+        reasons.append(f"🚪 {entry_co} раньше брали новичков в оффшор")
 
     # Суда
     groups = vessel_groups(text)
@@ -497,7 +613,8 @@ def evaluate(job, p, mkt, today=None):
         score -= 15
         warn(f"«{avoid}» — в списке «не нравится»")
 
-    order = {"👀": 0, "❌": 1, "🚩": 2, "✅": 3, "⚠️": 4}
+    order = {"👀": 0, "❌": 1, "🚩": 2, "🎯": 3, "🚪": 4, "✅": 5, "⚠️": 6}
     reasons.sort(key=lambda s: order.get(s.split(" ")[0], 5))
     return {"score": max(0, min(100, score)), "reasons": reasons, "blocked": blocked,
-            "flag": bool(job.get("flags")), "watch": bool(watch)}
+            "flag": bool(job.get("flags")), "watch": bool(watch), "entry": bool(entry or entry_co),
+            "focus": is_focus}
