@@ -1,44 +1,60 @@
-"""Зонд: открывает страницы вакансий настоящим браузером и печатает, что видно."""
-import re
+"""Зонд 2: списки вакансий оффшорных компаний (JSON и HTML)."""
+import json, re, requests
 from playwright.sync_api import sync_playwright
+UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124 Safari/537.36",
+      "Accept": "application/json, text/html"}
 
-URLS = [
-    "https://www.tdw.com/careers/", "https://www.solstad.com/career/", "https://www.dof.com/career",
-    "https://www.bourbonoffshore.com/en/careers", "https://careers.subsea7.com/", "https://www.esvagt.com/careers",
-    "https://www.olympic.no/career", "https://www.ostensjo.no/career", "https://boskalis.com/careers",
-    "https://allseas.com/careers/", "https://www.bibbymarine.com/careers", "https://seacormarine.com/careers/",
-    "https://www.harveygulf.com/careers", "https://www.hornbeckoffshore.com/careers/", "https://www.topazenergy.com/careers",
-    "https://www.deepocean.com/careers", "https://www.siemoffshore.com/career", "https://eidesvik.no/career",
-    "https://www.maersksupplyservice.com/careers/", "https://www.eddawind.com/career", "https://www.atlasprofessionals.com/en/vacancies",
-    "https://www.nesfircroft.com/jobs/", "https://www.havilashipping.no/career/vacancies", "https://www.reach-subsea.no/career",
-]
-WORD = re.compile(r"officer|dpo|\bdp\b|deck|mate|master|navigat|trainee|cadet|vacanc|position|job|career|styrmann|kaptein", re.I)
+def show(name, url, method="get", **kw):
+    print("=" * 20, name, url)
+    try:
+        r = requests.request(method, url, headers=UA, timeout=30, **kw)
+        print("status", r.status_code, r.headers.get("content-type"), len(r.text))
+        print(r.text[:1500].replace("\n", " "))
+        return r
+    except Exception as e:
+        print("ERR", e)
+
+show("workable widget", "https://apply.workable.com/api/v1/widget/accounts/dof")
+show("workable v3", "https://apply.workable.com/api/v3/accounts/dof/jobs", "post", json={"query": "", "location": [], "department": [], "worktype": [], "remote": []})
+r = show("boskalis", "https://careers.boskalis.com/api/vacancy/?sort=created&sortDir=DESC")
+show("boskalis p2", "https://careers.boskalis.com/api/vacancy/?sort=created&sortDir=DESC&page=2")
+show("allseas", "https://www.allseas.com/en/career/api-data-list")
+r = show("subsea7 offshore", "https://careers.subsea7.com/go/All-Offshore-Jobs/9310855/")
+if r is not None:
+    for m in re.findall(r'href="(/job/[^"]+)"[^>]*>([^<]+)<', r.text)[:40]:
+        print("  JOB", m)
+r = show("subsea7 search", "https://careers.subsea7.com/search/?q=officer")
+if r is not None:
+    for m in re.findall(r'href="(/job/[^"]+)"[^>]*>([^<]+)<', r.text)[:40]:
+        print("  JOB", m)
+r = show("ostensjo", "https://ostensjo.no/vacant-positions/")
+if r is not None:
+    for m in re.findall(r'<a[^>]+href="([^"]+)"[^>]*>([^<]{4,80})</a>', r.text):
+        print("  A", m)
+show("ostensjo trainees", "https://ostensjo.no/join-us/trainees/")
+r = show("seacor", "https://seacormarine.com/careers/")
+if r is not None:
+    for m in re.findall(r'href="([^"]+)"', r.text):
+        if re.search(r"job|career|apply|recruit|workday|icims|adp|ultipro|paylocity", m, re.I): print("  L", m)
+r = show("eidesvik", "https://eidesvik.no/career/")
+if r is not None:
+    for m in re.findall(r'href="([^"]+)"', r.text):
+        if re.search(r"job|career|stilling|apply|reachmee|webcruiter|jobylon|recman", m, re.I): print("  L", m)
 
 with sync_playwright() as p:
     b = p.chromium.launch()
-    for url in URLS:
-        pg = b.new_page(user_agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124 Safari/537.36")
-        api = []
-        pg.on("response", lambda r: api.append(r.url) if ("json" in (r.headers.get("content-type") or "")) else None)
-        print("=" * 30, url)
+    for url in ["https://www.olympic.no/career-crew/", "https://www.havilashipping.no/career/vacancies"]:
+        pg = b.new_page()
+        print("=" * 20, "browser", url)
         try:
-            r = pg.goto(url, timeout=40000, wait_until="domcontentloaded")
-            pg.wait_for_timeout(7000)
-            print("status", r.status if r else None, "| final", pg.url, "| title", pg.title()[:80])
-            links = pg.eval_on_selector_all("a", "els => els.map(e => [e.innerText.trim().replace(/\\s+/g,' ').slice(0,90), e.href])")
-            print("links:", len(links))
-            seen = set()
-            for t, h in links:
-                if (WORD.search(t) or WORD.search(h)) and h not in seen:
-                    seen.add(h)
-                    print("  ", t[:80], "->", h[:150])
-                if len(seen) > 40:
-                    break
-            frames = [f.url for f in pg.frames if f.url and f.url != pg.url and not f.url.startswith("about")]
-            if frames:
-                print("iframes:", frames[:6])
-            print("json:", [u[:160] for u in api if not re.search(r"google|analytics|cookie|consent|hotjar|facebook", u)][:10])
+            pg.goto(url, timeout=40000, wait_until="domcontentloaded"); pg.wait_for_timeout(8000)
+            for f in pg.frames:
+                if "reachmee" in f.url:
+                    print("frame", f.url[:200])
+                    for t, h in f.eval_on_selector_all("a", "els => els.map(e => [e.innerText.trim().replace(/\\s+/g,' ').slice(0,90), e.href])")[:60]:
+                        if t: print("  F", t, "->", h[:160])
+            txt = pg.inner_text("body")
+            print("BODY", re.sub(r"\s+", " ", txt)[:2500])
         except Exception as e:
-            print("ERR", str(e)[:200])
-        pg.close()
+            print("ERR", e)
     b.close()
