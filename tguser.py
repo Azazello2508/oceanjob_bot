@@ -31,8 +31,13 @@ USER_CHANNELS = [
 
 
 def _fernet():
-    import match
-    return match._fernet()
+    """Ключ шифрования из двух секретов сразу (токен бота + api_hash): чтобы открыть вход,
+    нужно знать оба — одного утёкшего токена мало."""
+    import base64
+    import hashlib
+    from cryptography.fernet import Fernet
+    secret = os.environ.get("TELEGRAM_TOKEN", "") + "|" + os.environ.get("TG_API_HASH", "")
+    return Fernet(base64.urlsafe_b64encode(hashlib.sha256(("oceanjob-tguser:" + secret).encode()).digest()))
 
 
 def _keys():
