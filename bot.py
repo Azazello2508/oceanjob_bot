@@ -456,6 +456,13 @@ SITES = {
         "base": "https://careers.northstarshipping.co.uk",
         "uk_note": "North Star Shipping (UK): проверь условия по праву работать в UK",
     },
+    "imarest.org": {               # IMarEST (UK, институт морских инженеров): доска вакансий, в т.ч. Global Marine
+        # (кабельные суда, Chief Officer, 2nd Officer/DPO, 8/8 недель) — зонд 09.12.2026, ~10 вакансий
+        "pages": ["https://www.imarest.org/marine-jobs.html"],
+        "pattern": r"/job/([\w-]+)\.html",
+        "base": "https://www.imarest.org",
+        "offshore": True,
+    },
     "tschudishipmanagement.com": {  # Tschudi: есть вакансии «UK Work Permit Required» (оффшорный ветер)
         "pages": ["https://www.tschudishipmanagement.com/vacancies-at-sea"],
         "pattern": r"/vacancies/([\w-]+)",
