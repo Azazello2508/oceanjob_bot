@@ -1,35 +1,27 @@
-import os, sys, time, re
+import os, sys, io, subprocess, tempfile
 os.environ.setdefault("TELEGRAM_TOKEN", "x"); os.environ.setdefault("TELEGRAM_CHAT_ID", "1")
 sys.path.insert(0, os.getcwd())
 import bot, ocr
-ocr.OCR_BUDGET = 400
-for c in bot.CHANNELS[:40]:
-    try:
-        bot.get_channel(c)
-    except Exception as e:
-        pass
+from bs4 import BeautifulSoup
+from PIL import Image, ImageOps
+def tess(img, psm):
+    with tempfile.NamedTemporaryFile(suffix=".png") as f:
+        img.save(f.name)
+        return ocr.clean(subprocess.run(["tesseract", f.name, "stdout", "-l", "eng+rus", "--psm", psm], capture_output=True).stdout.decode())
 n = 0
-for k, (d, t) in ocr._load().items():
-    w = bot.wanted(t)
-    if n < 45:
-        print(f"=== {k} wanted={w} len={len(t)}\n{t[:300]}\n")
-    n += 1
-print("всего", n, "подходящих", sum(bot.wanted(t) for _, t in ocr._load().values()))
-# Bing RSS
-from urllib.parse import quote
-for q in ["JDPO vacancy", "\"DP trainee\" vacancy", "junior DPO job offshore", "2nd officer DPO vacancy", "chief officer offshore vacancy"]:
-    for extra in ["", '&filters=ex1%3a"ez1"']:
-        u = f"https://www.bing.com/search?format=rss&q={quote(q)}{extra}"
-        try:
-            r = bot.http_get(u, timeout=30)
-            items = re.findall(r"<item>.*?<title>(.*?)</title>.*?<link>(.*?)</link>", r.text, re.S)
-            print("BING", q, extra[:10], r.status_code, len(r.text), len(items))
-            for t, l in items[:6]:
-                print("   ", t[:90], l[:110])
-        except Exception as e:
-            print("BING", q, "ошибка", e)
-for u in ["https://html.duckduckgo.com/html/?q=JDPO+vacancy&df=d", "https://www.google.com/search?q=JDPO+vacancy&tbs=qdr:d"]:
-    try:
-        r = bot.http_get(u, timeout=30); print("OTHER", u[:40], r.status_code, len(r.text), r.text.count("result__a"))
-    except Exception as e:
-        print("OTHER", u, e)
+for c in ["crewingua", "jobfor_seamen", "marinejobs", "seamenjob", "maritimeforum", "offshoreatsea", "job_for_seaman", "crewjoin", "seajobfinder", "vacanciess_at_sea"]:
+    page = BeautifulSoup(bot.http_get(f"https://t.me/s/{c}").text, "html.parser")
+    for m in page.select("div.tgme_widget_message[data-post]")[-8:]:
+        ph = bot.post_photos(m)
+        if not ph: continue
+        box = m.select_one("div.tgme_widget_message_text")
+        cap = box.get_text(" ", strip=True)[:80] if box else ""
+        data = bot.http_get(ph[0]).content
+        im = Image.open(io.BytesIO(data))
+        w, h = im.size
+        a = ocr.image_text(data)
+        g = ImageOps.autocontrast(ImageOps.grayscale(im)).resize((w * 2, h * 2), Image.LANCZOS)
+        b = tess(g, "3"); c11 = tess(g, "11")
+        print(f"=== {m['data-post']} {w}x{h} {len(data)}B caption={cap!r}\n-- plain wanted={bot.wanted(a)}: {a[:200]!r}\n-- x2 wanted={bot.wanted(b)}: {b[:300]!r}\n-- psm11 wanted={bot.wanted(c11)}: {c11[:200]!r}\n")
+        n += 1
+print("всего", n)
