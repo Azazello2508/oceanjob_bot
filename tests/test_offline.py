@@ -387,3 +387,17 @@ try:
 finally:
     bot.http_get = _orig_get
 print("martide и scm-crew ✅")
+
+# --- seafarerjobs: текст ссылки «More», название берём из карточки ---
+_pages["sj"] = ('<article class="job-card"><h3>Required Chief Officer for AHTS</h3><p>Joining Date:</p><p>14 Dec, 2026</p>'
+                '<div class="card-footer"><a href="https://www.seafarerjobs.com/hot-jobs/1260">More</a></div></article>'
+                '<article class="job-card"><h3>Required 4th Engr. for Bulk Carrier</h3>'
+                '<div class="card-footer"><a href="https://www.seafarerjobs.com/hot-jobs/1254">More</a></div></article>')
+bot.http_get = lambda url, **kw: _R(_pages["sj"])
+try:
+    _sj = bot.get_site("seafarerjobs.com")
+    assert [(j["id"], j["title"]) for j in _sj] == [("seafarerjobs.com-1260",
+                                                    "Required Chief Officer for AHTS · Joining 14 Dec, 2026")], _sj
+finally:
+    bot.http_get = _orig_get
+print("seafarerjobs ✅")

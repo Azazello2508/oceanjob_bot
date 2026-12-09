@@ -402,6 +402,7 @@ SITES = {
         "pages": ["https://www.seafarerjobs.com/hot-jobs"],
         "pattern": r"/hot-jobs/(\d+)",
         "base": "https://www.seafarerjobs.com",
+        "card_title": "article",  # текст ссылки — «More», название — первая строка карточки (зонд 09.12.2026)
     },
     "rigzone.com": {
         "pages": [f"https://www.rigzone.com/oil/jobs/search/?sk={q}"
@@ -589,6 +590,10 @@ def get_site(name):
             if m and site.get("slug_title"):   # True — название из номера в адресе, строка — свой шаблон
                 sm = re.search(site["slug_title"], a["href"]) if isinstance(site["slug_title"], str) else m
                 title = (sm or m).group(1).replace("-", " ").strip().title()
+            if m and site.get("card_title") and a.find_parent(site["card_title"]):
+                parts = a.find_parent(site["card_title"]).get_text("|", strip=True).split("|")
+                title = parts[0] + (f" · Joining {parts[parts.index('Joining Date:') + 1]}"
+                                    if "Joining Date:" in parts[:-1] else "")
             if site.get("clean"):
                 title = re.sub(site["clean"], "", title)
             if (not m or not title or title.lower() in JUNK_TITLES
