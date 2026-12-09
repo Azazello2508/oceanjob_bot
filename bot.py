@@ -1146,14 +1146,24 @@ JUNIOR_DP_WORDS = ["junior officer/dpo", "junior officer / dpo", "jdpo", "junior
                    "jdpo", "dp trainee"]
 
 
+# 3-й помощник с DPO на DP-судне — это и есть младший DPO («3rd Officer/DPO», «3rd Mate/DPO on MPSV DP3»)
+THIRD_DPO_RE = re.compile(r"(?:3rd|third)\s*(?:officer|mate|off\.?)\s*(?:[/&,(+-]|and|\s)\s*j?dpo\b|\b3/o\s*[/&,(+-]?\s*j?dpo\b", re.I)
+
+
 def is_junior_dp(text):
     t = text.lower()
-    return any(w in t for w in JUNIOR_DP_WORDS)
+    return any(w in t for w in JUNIOR_DP_WORDS) or bool(THIRD_DPO_RE.search(t))
 
 
 DP_OFFICER_RANK_RE = re.compile(r"\b(2nd|second|3rd|third|2/o|3/o|2o|3o|2off|3off|oow)\b|"
                                 r"второй помощник|2-й помощник|третий помощник|3-й помощник|вахтенный помощник", re.I)
 DP_WORD_RE = re.compile(r"\bs?dpo\b|\bdp\b|\bdp[ -]?[123]\b|dynamic position", re.I)
+
+
+def title_key(title):
+    """Подробное название вакансии без знаков и « — компания»; '' если название слишком общее для сравнения."""
+    k = re.sub(r"[^a-z0-9]+", " ", short(title).lower()).strip()
+    return k if len(k) >= 32 else ""
 
 
 def is_dp_officer(text):
@@ -1754,6 +1764,9 @@ def main():
         site_max = max([num(x) for x in seen if x.startswith(prefix)] or [0])
         day_urls = {j["url"] for j in day["jobs"]}
         day_fps = {j.get("fp") for j in day["jobs"] if j.get("fp")}
+        # Одна и та же вакансия на разных сайтах (ojcrew = portalmorski, агрегаторы) или дважды на одном —
+        # узнаём по одинаковому подробному названию (короткие вроде «Chief Officer» не сравниваем)
+        day_tkeys = {title_key(j["title"]) for j in day["jobs"] if not j["source"].startswith("Telegram")}
         for job in reversed(jobs):  # от старых к новым
             known = job["id"] in seen
             if is_channel:
@@ -1775,6 +1788,9 @@ def main():
             fp = job.get("fp")
             if job["url"] in day_urls or (fp and fp in day_fps):
                 continue  # уже в списке (или точная копия из другого канала)
+            tkey = "" if is_channel else title_key(job["title"])
+            if tkey and tkey in day_tkeys:
+                continue  # та же вакансия с другого сайта
             # Канал повторил вакансию, которую уже публиковал в прошлые дни — в списке она будет,
             # но с пометкой «🔁 повтор», чтобы было видно, что это не свежая вакансия
             repeat = bool(fp and fp in seen and not any(fp == x.get("fp") for x in day["jobs"])
@@ -1805,6 +1821,8 @@ def main():
                 "time": when.astimezone(timezone.utc).isoformat(),
             })
             day_urls.add(job["url"])
+            if tkey:
+                day_tkeys.add(tkey)
             if fp:
                 day_fps.add(fp)
             if not known:
