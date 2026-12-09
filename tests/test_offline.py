@@ -343,3 +343,10 @@ _d0 = {"date": "2026-12-09", "jobs": [], "uk_prev": 14}
 _h = bot.render(_d0)[0]
 assert "🇬🇧 UK <b>0</b>" in _h and "вчера было 14" in _h, _h
 print("Строка UK ✅")
+
+# --- акцент на оффшор: оффшорные агентства проверяются первыми ---
+_cr = {"companies": {"big-merchant.com": {"website": "big-merchant.com", "off": 0, "total": 900},
+                     "small-off.com": {"website": "small-off.com", "off": 6, "total": 8}}}
+_sf_state = {"sites": {}, "tried": {}, "pos": 0}
+assert [r[1] for r in sitefinder.candidates(bot, _cr, _sf_state, date.today())] == ["small-off.com", "big-merchant.com"]
+print("Оффшор первым ✅")

@@ -1714,7 +1714,7 @@ def main():
                 "title": short(job["title"]), "url": job["url"], "source": label,
                 "found": job.get("found") or [], "fp": fp,
                 "offshore": bool(is_offshore(job["title"] + " " + job["url"].replace("-", " "))
-                                 or SITES.get(key, {}).get("offshore")),
+                                 or SITES.get(key, {}).get("offshore") or job.get("offshore")),
                 "info": summarize(job["title"] + " " + job["url"].split("/")[-1].replace("-", " ")),
                 "company": job.get("company", ""), "place": job.get("place", ""),
                 "new": not known, "repeat": repeat,

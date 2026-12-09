@@ -1,6 +1,7 @@
 """Сайты агентств из справочника крюингов: бот сам находит у них страницу вакансий и читает её.
 
-- Кандидаты — все компании справочника с сайтом (~1000), сначала те, у кого больше оффшорных вакансий.
+- Кандидаты — все компании справочника с сайтом (~1000): сначала оффшорные агентства (offshore_co), потом остальные.
+  Вакансии оффшорных агентств сразу идут в блок «🛢 Оффшор».
 - За полную проверку (раз в ~40 минут) бот открывает главные страницы 6 кандидатов, ищет ссылку
   «vacancies / careers / jobs / вакансии» и смотрит, есть ли там ссылки с нужными должностями.
   Нашёл — запоминает страницу (sites_auto.json) и коротко сообщает в чат. Нет — повторит через 30 дней.
@@ -68,6 +69,20 @@ def known_domains(bot):
     return out
 
 
+def offshore_co(c):
+    """Оффшорное агентство: в справочнике есть пометка или заметная доля оффшорных вакансий."""
+    off, total = c.get("off", 0), c.get("total", 0)
+    return bool(c.get("offshore_hint") or off >= 5 or (off and off >= 0.3 * max(total, 1)))
+
+
+def _offshore_domains():
+    try:
+        crew = json.loads(Path("crewings.json").read_text()).get("companies", {})
+    except Exception:
+        return set()
+    return {norm_domain(c.get("website")) for c in crew.values() if c.get("website") and offshore_co(c)}
+
+
 def candidates(bot, crew, s, today):
     known = known_domains(bot)
     rows = []
@@ -78,9 +93,9 @@ def candidates(bot, crew, s, today):
         tried = s["tried"].get(d)
         if tried and (today - date.fromisoformat(tried)).days < RETRY_DAYS:
             continue
-        off, total = c.get("off", 0), c.get("total", 0)   # весь справочник: сначала активные и оффшорные
-        rows.append((off * 3 + total + (50 if c.get("offshore_hint") else 0), d, c.get("name") or d))
-    rows.sort(key=lambda r: -r[0])
+        # весь справочник, но сначала оффшорные агентства (по числу оффшорных вакансий), потом остальные
+        rows.append(((offshore_co(c), c.get("off", 0), c.get("total", 0)), d, c.get("name") or d))
+    rows.sort(key=lambda r: r[0], reverse=True)
     return rows
 
 
@@ -206,6 +221,7 @@ def get_agencies(bot):
     s["pos"] = start + len(batch)
     today = date.today().isoformat()
     jobs, fails = [], 0
+    off_doms = _offshore_domains()
     for d, v in batch:
         try:
             r = bot.http_get(v["page"], timeout=15)
@@ -224,7 +240,8 @@ def get_agencies(bot):
         for url, title in links:
             jid = job_id(url)
             if jid not in base:
-                jobs.append({"id": jid, "title": f"{title} — {v['name']}", "url": url, "company": v["name"]})
+                jobs.append({"id": jid, "title": f"{title} — {v['name']}", "url": url, "company": v["name"],
+                             "offshore": d in off_doms})   # оффшорное агентство → в блок «🛢 Оффшор»
     save(s)
     if fails and fails == len(batch) and len(batch) >= 3:
         raise RuntimeError("ни один сайт агентства не открылся")
