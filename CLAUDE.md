@@ -53,6 +53,7 @@ GitHub часто пропускает запуски по расписанию,
 
 ## Источники — заметки
 - Не читаются ботом (JS, 403, SSL и т.п.): Atlas Professionals, Solstad, DOF, Boskalis, Esvagt, DEME, Subsea7, Tidewater, Olympic, Østensjø, Bibby, Select Offshore, Allseas, Maersk Supply, Edda Wind, Jooble, Energy Jobline, NES Fircroft, maritime-zone, orca-crew, maritime-connector, allmarinejobs, oilandgasjobsearch, viking, seajob.net.
+- 09.12.2026: crewell.net — страницы списка вакансий отвечают серверам GitHub 403 (с 03.12), поэтому `get_crewell()` берёт свежие вакансии с главной (`crewell_home()`, JSON в атрибутах data-vacancies, ~30 последних). Справочник крюингов с crewell (каталог компаний) тоже 403. Починены: martide (название из адреса, `slug_title` может быть шаблоном), scm-crew (ссылки без «/»), seafarerjobs (название из карточки, `card_title`). Убраны: osmthome (только JS), marine-zone (Cloudflare), huntukvisasponsors (403), seaemploy (подборки не обновляются с июля), cmb.tech (это Windcat — он уже в «Сайтах компаний»).
 - Подключены 08.12.2026: Atlas NextWave (4 страницы offshore-marine), Spinnaker (spinnaker-global.com, в основном береговые — берём только морские должности).
 - Проверены зондом 08.12.2026 и не подходят: Vroon (битый SSL-сертификат), Halcyon (домен продаётся), Island Offshore (нет списка вакансий, только формы анкеты), Airswift (только инженеры). Havila Shipping — havilashipping.no/career/vacancies сейчас пустая, перепроверить позже.
 
