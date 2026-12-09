@@ -486,3 +486,7 @@ _r = discover.check_user(bot, "OffshoreCrewJobs")
 assert _r["jobs"] == 5 and _r["via"] == "user" and _r["off"] == 5, _r
 tguser.messages, tguser.available = _orig, lambda: False
 print("Поиск Telegram ✅")
+_s = {"mentions": {}, "skip": {}, "notchan": {}, "removed": {}, "suggested": {}, "checked": {"grp": {"jobs": 12, "jdpo": 2, "off": 0, "via": "user"}}}
+discover.add_channel("Grp", _s)
+assert _s["user_chans"] == ["Grp"]
+print("Подключение группы без веб-страницы ✅")
