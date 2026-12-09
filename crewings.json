@@ -165,26 +165,29 @@
 "7seasnov@mail.ru"
 ],
 "first": "2026-11-03",
-"last": "2026-11-06",
+"last": "2026-12-10",
 "links": {},
 "name": "",
 "off": 0,
 "offshore_hint": false,
 "phones": [
-"+79675550828"
+"+79675550828",
+"+79933194243"
 ],
-"so": 0,
+"so": 3,
 "sources": [
+"@MCA_7_SEAS",
 "@onboard_su"
 ],
 "telegram": [],
-"total": 34,
+"total": 54,
 "vessels": [
 "Bulk",
 "Container",
 "General cargo",
 "Reefer",
-"Tanker"
+"Tanker",
+"Tug"
 ],
 "website": ""
 },
@@ -5459,7 +5462,7 @@
 "cv@amergogroup.com"
 ],
 "first": "2026-11-03",
-"last": "2026-12-09",
+"last": "2026-12-10",
 "links": {
 "crewell": "https://crewell.net/en/companies/156212/",
 "ukrcrewing": "https://ukrcrewing.com.ua/en/agency/amergo"
@@ -5482,7 +5485,7 @@
 "ukrcrewing.com.ua"
 ],
 "telegram": [],
-"total": 65,
+"total": 67,
 "vessels": [
 "Bulk",
 "Chemical",
@@ -16005,7 +16008,7 @@
 "dmmashish@gmail.com"
 ],
 "first": "2026-11-03",
-"last": "2026-12-03",
+"last": "2026-12-10",
 "links": {},
 "name": "",
 "off": 0,
@@ -16018,7 +16021,7 @@
 "@marinejobs"
 ],
 "telegram": [],
-"total": 12,
+"total": 13,
 "vessels": [
 "Container",
 "General cargo",
@@ -68769,8 +68772,9 @@
 "ALPHACREW": 3615,
 "BSMCSCUKRAINE": 4601,
 "CREW_ARIA": 14333,
-"Crew_Radar": 3996,
+"Crew_Radar": 3997,
 "JobForMariners": 1224,
+"MCA_7_SEAS": 3533,
 "Merchant_Fleet": 686,
 "Official_SSA": 20257,
 "OffshoreFleetJob": 11132,
@@ -68783,7 +68787,7 @@
 "Sea_format": 12376,
 "TSMexp": 891,
 "Yacht_Vacancies": 290,
-"alla_mariner_vacancies": 1297,
+"alla_mariner_vacancies": 1299,
 "allcrewing": 3845,
 "andreeyVstart": 1469,
 "balticcareer": 6646,
@@ -68806,11 +68810,11 @@
 "lng_seafarer_jobs_channel": 220,
 "marine_vacancy": 5061,
 "marinecareerorg": 17789,
-"marinejobs": 44831,
+"marinejobs": 44832,
 "marinejobz": 194158,
 "marineman_ltd": 48604,
 "marinemaneuseafarers": 14508,
-"maritimeforum": 263175,
+"maritimeforum": 263191,
 "merchantNavyrealjob": 265,
 "morehod_ru": 31656,
 "oceancrewjobs": 33190,
@@ -68847,6 +68851,7 @@
 "CREW_ARIA": 13913,
 "Crew_Radar": 3098,
 "JobForMariners": 1174,
+"MCA_7_SEAS": 3514,
 "Merchant_Fleet": 566,
 "Official_SSA": 20249,
 "OffshoreFleetJob": 11036,

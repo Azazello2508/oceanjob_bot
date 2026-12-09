@@ -1,5 +1,5 @@
 {
-"pos": 17,
+"pos": 16,
 "sites": {
 "armatorcrew.com": {
 "added": "2026-12-09",
@@ -11,6 +11,16 @@
 "last_hit": "2026-12-09",
 "name": "ARMATOR",
 "page": "https://armatorcrew.com/vacancies"
+},
+"atlantic-marine.net": {
+"added": "2026-12-09",
+"base": [
+"ag-70992f43b669"
+],
+"fails": 0,
+"last_hit": "2026-12-09",
+"name": "Atlantic Marine",
+"page": "https://www.atlantic-marine.net/candidates/"
 },
 "balticss.com": {
 "added": "2026-12-09",
@@ -207,6 +217,17 @@
 "name": "Advance Global Recruitment Ltd",
 "page": "https://www.selectoffshore.com/job-search/"
 },
+"stma-group.com": {
+"added": "2026-12-09",
+"base": [
+"ag-d4d8bb30e057",
+"ag-a0b063e4b43c"
+],
+"fails": 0,
+"last_hit": "2026-12-09",
+"name": "LLC \"STMA Ltd\"",
+"page": "https://stma-group.com/ru/vacancy"
+},
 "tbc-shipmanagement.com": {
 "added": "2026-12-09",
 "base": [
@@ -364,6 +385,7 @@
 "aspi.ph": "2026-12-09",
 "assedo.net": "2026-12-09",
 "asteamshipmanagement.com": "2026-12-09",
+"atlantic-marine.net": "2026-12-09",
 "aug-bolten.de": "2026-12-09",
 "balteam.pl": "2026-12-09",
 "balticss.com": "2026-12-09",
@@ -378,12 +400,14 @@
 "caspianmarineagency.com": "2026-12-09",
 "chaharshippingco.in": "2026-12-09",
 "conshipping.ro": "2026-12-09",
+"crew-alteam.com": "2026-12-09",
 "crewingoscar.com": "2026-12-09",
 "crewmontenegro.com": "2026-12-09",
 "crewradar.net": "2026-12-09",
 "csm-ua.com": "2026-12-08",
 "csmlv.com": "2026-12-09",
 "cymare.com": "2026-12-09",
+"danica-crewing.com": "2026-12-09",
 "desecrew.com": "2026-12-08",
 "elvictor.com": "2026-12-09",
 "ersg-global.com": "2026-12-09",
@@ -447,6 +471,7 @@
 "pasat.hr": "2026-12-09",
 "pegasusmanagement.net": "2026-12-09",
 "pg-global.com": "2026-12-08",
+"polluks-star.com": "2026-12-09",
 "primeoceangroup.com": "2026-12-09",
 "rawabivallianz.com": "2026-12-09",
 "raymarinecrewing.com": "2026-12-08",
@@ -457,6 +482,7 @@
 "sa-world.com": "2026-12-09",
 "sagaagency.com": "2026-12-09",
 "sailinga.lt": "2026-12-08",
+"scf-group.ru": "2026-12-09",
 "scglobal.group": "2026-12-09",
 "sdcc-crewagency.com": "2026-12-09",
 "seacover.com.ua": "2026-12-09",
@@ -475,6 +501,7 @@
 "stanship.com.pl": "2026-12-09",
 "starseamgmt.com": "2026-12-09",
 "start-manning.com": "2026-12-08",
+"stma-group.com": "2026-12-09",
 "stmagroup.ru": "2026-12-09",
 "stodig.no": "2026-12-08",
 "swanmarineservices.com": "2026-12-09",
