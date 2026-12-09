@@ -34,7 +34,9 @@ KEYWORDS = [
     "2nd mate", "second mate", "2/off",                           # 2-й помощник
     "second officer", "2nd officer", "2/o", "sdpo", "dpo",
     # младшие DP-должности и DP-стажировки — особенно важны
-    "jdpo", "junior dpo", "jr dpo", "jr. dpo", "trainee dpo", "dpo trainee", "dp trainee",
+    "jdpo", "junior dpo", "jr dpo", "jr. dpo",
+    "junior dp operator", "junior dp officer", "junior dynamic positioning", "jnr dpo", "jr.dpo", "junior-dpo", "j/dpo", "j.dpo", "dpo junior", "dpo (junior)", "младший dpo", "младший dp", "младший дпо",   # все написания Junior DPO
+    "trainee dpo", "dpo trainee", "dp trainee",
     "trainee dp", "dp basic", "basic dp", "dp induction", "induction dp", "dp sea time", "dp seatime",
     "dp sea-time", "sea time dp", "dp familiarization", "dp limited", "dp operator",
     "2off", "2nd off", "2/off",
@@ -1134,7 +1136,8 @@ OFFSHORE_WORDS = ["offshore", "оффшор", "офшор", "psv", "ahts", "aht 
                   "21/21", "35/35", "/day", "per day", "day rate"]
 
 
-JUNIOR_DP_WORDS = ["junior officer/dpo", "junior officer / dpo", "jdpo", "junior dpo", "jr dpo", "jr. dpo", "trainee dpo", "dpo trainee", "dp trainee",
+JUNIOR_DP_WORDS = ["junior officer/dpo", "junior officer / dpo", "jdpo", "junior dpo", "jr dpo", "jr. dpo",
+                   "junior dp operator", "junior dp officer", "junior dynamic positioning", "jnr dpo", "jr.dpo", "junior-dpo", "j/dpo", "j.dpo", "dpo junior", "dpo (junior)", "младший dpo", "младший dp", "младший дпо", "trainee dpo", "dpo trainee", "dp trainee",
                    "trainee dp", "dp basic", "basic dp", "dp induction", "induction dp", "dp sea time",
                    "dp seatime", "dp sea-time", "sea time dp", "dp familiarization", "dp limited",
                    "jdpo", "dp trainee"]
@@ -1237,7 +1240,7 @@ RANKS = [("Chief Officer", ["chief officer", "c/o", "chief mate", "1st officer",
                              "first mate", "1st mate", "choff", "ch/off", "co/dpo", "co/sdpo",
                             "старпом", "старший помощник", "ст. помощник", "ст.помощник"]),
          ("2nd Officer", ["second officer", "2nd officer", "2/o", "2off", "2nd off", "2/off", "2o/dpo"]),
-         ("JDPO", ["jdpo", "junior dpo", "jr dpo", "jr. dpo"]),
+         ("JDPO", ["jdpo", "junior dpo", "jr dpo", "jr. dpo", "junior dp operator", "junior dp officer", "junior dynamic positioning", "jnr dpo", "jr.dpo", "junior-dpo", "j/dpo", "j.dpo", "dpo junior", "dpo (junior)", "младший dpo", "младший dp", "младший дпо"]),
          ("DP Trainee", ["trainee dpo", "dpo trainee", "dp trainee", "trainee dp", "dp sea time",
                          "dp seatime", "dp sea-time", "sea time dp"]),
          ("3rd Officer", ["third officer", "3rd officer", "third mate", "3rd mate", "3/o", "3off", "3rd off", "3/off"]),
