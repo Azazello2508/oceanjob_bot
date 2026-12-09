@@ -431,3 +431,13 @@ for _t in ["Junior DPO for PSV", "Jr DPO - CSOV", "Jnr DPO wanted", "Junior DP O
            "Junior-DPO", "J/DPO on OSV", "DPO (Junior) DP2", "Младший DPO на PSV"]:
     assert bot.wanted(_t) and bot.is_junior_dp(_t), _t
 print("Junior DPO ✅")
+
+# --- 3-й помощник с DPO = младший DPO (🎯), а простые 2nd Officer DPO / 3rd Officer — нет ---
+for _t in ["3rd Officer/DPO (2. Styrmann/DPO) — Olympic", "3rd Mate/DPO on MPSV DP3", "Third Officer JDPO for SOV",
+           "3/O DPO on PSV", "3rd Officer & DPO"]:
+    assert bot.is_junior_dp(_t), _t
+for _t in ["2nd Officer / DPO", "3rd Officer for Bunkering Tankers", "Chief Officer DP2", "SDPO"]:
+    assert not bot.is_junior_dp(_t), _t
+assert bot.title_key("1st Officer SDPO to join AHTS — 400 USD/day net") == bot.title_key("1st Officer SDPO to join AHTS - 400 USD/day NET")
+assert bot.title_key("Chief Officer") == ""
+print("3rd Officer/DPO и одинаковые вакансии ✅")
