@@ -1,6 +1,14 @@
 {
- "ok": "2026-12-09T13:51:07.857367+00:00",
+ "ok": "2026-12-09T14:50:26.842432+00:00",
  "jobs": [
+  {
+   "id": "linkedin-4499339518",
+   "title": "CHIEF MATE · Manning | Fratelli Cosulich · Italy",
+   "url": "https://www.linkedin.com/jobs/view/4499339518",
+   "company": "Manning | Fratelli Cosulich",
+   "place": "Italy",
+   "found_at": "2026-12-09T14:50:26.842432+00:00"
+  },
   {
    "id": "linkedin-4496929624",
    "title": "2nd Officer DPO · iPS Powerful People (B Corp™) · Lovrenc na Pohorju, Slovenia",
@@ -62,12 +70,19 @@
    "title": "Second Mate.Hull 1621",
    "place": "Doha, Qatar",
    "link": "https://qa.linkedin.com/company/gulf-drilling-international"
+  },
+  {
+   "id": "4499339518",
+   "company": "Manning | Fratelli Cosulich",
+   "title": "CHIEF MATE",
+   "place": "Italy",
+   "link": "https://it.linkedin.com/company/manning-fratelli-cosulich"
   }
  ],
  "last": {
-  "time": "2026-12-09T13:51:07.857367+00:00",
-  "answered": 10,
+  "time": "2026-12-09T14:50:26.842432+00:00",
+  "answered": 14,
   "total": 18
  },
- "start": 23
+ "start": 19
 }
