@@ -26,10 +26,11 @@
   },
   "artemraymarine": {
    "name": "ArtemRayMarine",
-   "n": 18,
-   "last": "2026-12-08",
+   "n": 21,
+   "last": "2026-12-09",
    "how": [
-    "справочник"
+    "справочник",
+    "упоминание"
    ]
   },
   "crewingservice": {
@@ -47,18 +48,20 @@
   },
   "igorraymarine": {
    "name": "igorraymarine",
-   "n": 9,
-   "last": "2026-12-08",
+   "n": 10,
+   "last": "2026-12-09",
    "how": [
-    "справочник"
+    "справочник",
+    "упоминание"
    ]
   },
   "maksraymarine": {
    "name": "MaksRaymarine",
-   "n": 9,
-   "last": "2026-12-08",
+   "n": 11,
+   "last": "2026-12-09",
    "how": [
-    "справочник"
+    "справочник",
+    "упоминание"
    ]
   },
   "andreyvstart": {
@@ -79,8 +82,11 @@
   },
   "ukrainianseafarers": {
    "name": "Ukrainianseafarers",
-   "n": 12,
-   "last": "2026-12-08"
+   "n": 17,
+   "last": "2026-12-09",
+   "how": [
+    "упоминание"
+   ]
   },
   "anastasiia_alpha_crew": {
    "name": "Anastasiia_Alpha_Crew",
@@ -108,10 +114,11 @@
   },
   "help_for_seafarers": {
    "name": "Help_for_seafarers",
-   "n": 6,
-   "last": "2026-12-08",
+   "n": 7,
+   "last": "2026-12-09",
    "how": [
-    "справочник"
+    "справочник",
+    "упоминание"
    ]
   },
   "marinemanapply": {
@@ -957,20 +964,28 @@
    "how": [
     "справочник"
    ]
+  },
+  "maritime_interview_assistant": {
+   "name": "maritime_interview_assistant",
+   "n": 1,
+   "last": "2026-12-09",
+   "how": [
+    "упоминание"
+   ]
   }
  },
  "upto": {
   "maritimeforum": 262944,
   "seajobfinder": 42990,
   "onboard_su": 20958,
-  "marinejobs": 44758,
-  "crewingua": 45366,
-  "jobfor_seamen": 12928,
-  "seamenjob": 107066,
-  "andreeyvstart": 1459,
-  "job_for_seaman": 17193,
+  "marinejobs": 44760,
+  "crewingua": 45372,
+  "jobfor_seamen": 12933,
+  "seamenjob": 107071,
+  "andreeyvstart": 1464,
+  "job_for_seaman": 17194,
   "marineman_ltd": 48595,
-  "balticcareer": 6601,
+  "balticcareer": 6602,
   "bsmcscukraine": 4587,
   "olive_crew": 3034,
   "allcrewing": 3843,
@@ -983,7 +998,7 @@
   "offshorecv": 1644,
   "offshorevacancies": 47788,
   "help_seafarers": 4950,
-  "offshorefleetjob": 11128,
+  "offshorefleetjob": 11132,
   "alphacrew": 3615,
   "onlyoffshore": 39542,
   "roster_marine": 1758,
@@ -999,27 +1014,27 @@
   "ismira_agency": 440,
   "cruiseshipjobs": 17,
   "marinejobz": 194158,
-  "rekamore_su": 167306,
+  "rekamore_su": 167313,
   "shipjobsindia": 1,
   "ukrcrewing_official": 2412,
   "tsmexp": 888,
   "marinecareerorg": 17788,
   "findseajobs": 32582,
-  "morehod_ru": 31634,
-  "offshoreatsea": 26705,
-  "gm_seaman_cv": 2827,
+  "morehod_ru": 31639,
+  "offshoreatsea": 26709,
+  "gm_seaman_cv": 2828,
   "cvcrewcom": 12920,
   "vesselsea": 3202,
   "cvsenderseaman": 18404,
   "oceancrewjobs": 33175,
-  "crs_vacancies": 3618,
+  "crs_vacancies": 3619,
   "pervoemorskoe": 4565,
   "ecrewing": 3298,
   "seaseaworks": 3934,
   "seaviewmaritime": 599,
   "hotoffshorejobs": 1213,
-  "alla_mariner_vacancies": 1278,
-  "rabota_v_more_russia": 17995
+  "alla_mariner_vacancies": 1279,
+  "rabota_v_more_russia": 17998
  },
  "checked": {
   "univisltd": {
@@ -1185,7 +1200,7 @@
   },
   "rekamore_su": {
    "2026-12-08": 0,
-   "2026-12-09": 12
+   "2026-12-09": 13
   },
   "alla_mariner_vacancies": {
    "2026-12-08": 1,
@@ -1203,7 +1218,7 @@
   },
   "rabota_v_more_russia": {
    "2026-12-08": 0,
-   "2026-12-09": 0
+   "2026-12-09": 1
   },
   "maritimeforum": {
    "2026-12-08": 0,
@@ -1236,13 +1251,13 @@
    "2026-12-09": 0
   },
   "morehod_ru": {
-   "2026-12-09": 0
+   "2026-12-09": 1
   },
   "offshoreatsea": {
    "2026-12-09": 2
   },
   "crewingua": {
-   "2026-12-09": 0
+   "2026-12-09": 3
   },
   "job_for_seaman": {
    "2026-12-09": 1
@@ -1251,6 +1266,24 @@
    "2026-12-09": 0
   },
   "ecrewing": {
+   "2026-12-09": 0
+  },
+  "jobfor_seamen": {
+   "2026-12-09": 1
+  },
+  "andreeyvstart": {
+   "2026-12-09": 1
+  },
+  "balticcareer": {
+   "2026-12-09": 0
+  },
+  "offshorefleetjob": {
+   "2026-12-09": 2
+  },
+  "gm_seaman_cv": {
+   "2026-12-09": 1
+  },
+  "crs_vacancies": {
    "2026-12-09": 0
   }
  },
