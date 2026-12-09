@@ -1673,8 +1673,7 @@
  },
  "suggested": {
   "ariesnav": "2026-12-09",
-  "ukrcrewingsgroup": "2026-12-09",
-  "vacanciess_at_sea": "2026-12-09"
+  "ukrcrewingsgroup": "2026-12-09"
  },
  "skip": {},
  "yield": {
@@ -1855,6 +1854,7 @@
  },
  "search_i": 6,
  "user_chans": [
-  "vak261"
+  "vak261",
+  "vacanciess_at_sea"
  ]
 }
