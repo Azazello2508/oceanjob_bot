@@ -70,13 +70,26 @@ def user_channels():
     return [c for c in s.get("user_chans", []) if NAME_RE.fullmatch(c) and c.lower() not in s["removed"]]
 
 
-def add_channel(name):
-    s = load_state()
+def _strong(r):
+    return r["jobs"] >= AUTO_JOBS and (r["jdpo"] >= 2 or r["off"] >= 5)
+
+
+def _add_user(s, name):
+    uc = s.setdefault("user_chans", [])
+    if name.lower() not in {c.lower() for c in uc}:
+        uc.append(name)
+
+
+def add_channel(name, state=None):
+    """state — состояние run(), которое сохранится потом (иначе run затрёт запись)."""
+    s = state if state is not None else load_state()
     if s.get("checked", {}).get(name.lower(), {}).get("via") == "user":   # нет веб-страницы — читать под аккаунтом
-        uc = s.setdefault("user_chans", [])
-        if name.lower() not in {c.lower() for c in uc}:
-            uc.append(name)
-        save_state(s)
+        _add_user(s, name)
+        for k in ("suggested", "skip", "removed"):
+            s.setdefault(k, {}).pop(name.lower(), None)
+        if state is None:
+            save_state(s)
+        return
     else:
         extra = extra_channels()
         if name.lower() not in {c.lower() for c in extra}:
@@ -255,6 +268,10 @@ def run(bot, day):
     scan(s, bot.ALL_POSTS, known, today, getattr(bot, "FORWARDS", {}), bot.wanted)
     from_directory(s, known, today)
     tg_search(s, known, today)
+    # сильные группы без веб-страницы, подключённые до 09.12.2026 13:40 (их запись затиралась) — восстановить
+    for low, r in s["checked"].items():
+        if r.get("via") == "user" and _strong(r) and low not in known and low not in s["skip"]:
+            _add_user(s, s["mentions"].get(low, {}).get("name", low))
     recheck = (datetime.now(bot.LOCAL_TZ) - timedelta(days=RECHECK_DAYS)).strftime("%Y-%m-%d")
     cands = sorted([(v["n"], k) for k, v in s["mentions"].items()
                     if v["n"] >= MIN_SCORE and k not in known and k not in s["suggested"] and k not in s["skip"]
@@ -280,14 +297,14 @@ def run(bot, day):
     good.sort(key=lambda x: (x[1]["jdpo"], x[1]["off"], x[1]["jobs"]), reverse=True)
     suggested = 0
     for name, r in good:
-        strong = r["jobs"] >= AUTO_JOBS and (r["jdpo"] >= 2 or r["off"] >= 5)
+        strong = _strong(r)
         how = ", ".join(s["mentions"][name.lower()].get("how", [])) or "упоминание"
         if r.get("via") == "user":
             how += " (без веб-страницы — читаю со второго аккаунта)"
         stat = (f"За неделю: {r['jobs']} вакансий по твоим должностям (JDPO / DP — {r['jdpo']}, оффшор — {r['off']}).\n"
                 f"Где нашёл: {how}.")
         if strong:
-            add_channel(name)
+            add_channel(name, s)
             text = f"✅ <b>Подключил новый канал</b> @{name}\n{stat}\n\nНе нужен: /removechannel {name}"
         elif suggested < SUGGEST_PER_RUN:
             text = f"🔎 <b>Нашёл новый канал</b> @{name}\n{stat}\n\nПодключить: /addchannel {name}\nНе надо: /skipchannel {name}"
