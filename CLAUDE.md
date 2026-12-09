@@ -53,6 +53,8 @@ GitHub часто пропускает запуски по расписанию,
 
 ## Источники — заметки
 - Не читаются ботом (JS, 403, SSL и т.п.): Atlas Professionals, Solstad, DOF, Boskalis, Esvagt, DEME, Subsea7, Tidewater, Olympic, Østensjø, Bibby, Select Offshore, Allseas, Maersk Supply, Edda Wind, Jooble, Energy Jobline, NES Fircroft, maritime-zone, orca-crew, maritime-connector, allmarinejobs, oilandgasjobsearch, viking, seajob.net.
+- Подключены 09.12.2026 (зонд на серверах GitHub): jobatsea.online (RSS /rss/all/, 100 свежих, много оффшорных агентств — Select Offshore, OffshoreCrew AS, Anglo-Eastern Offshore, OJ Crew, WRS; сами страницы сайта отдают 403), crewplanet.eu (RSS, ~150), разделы maritime-union.com (offshore, chief-officer, sdpo, ahts, psv), каналы @marine_vacancy (NEXMAR) и @teamLSCofficial. В SITES есть `"rss": True` — читать RSS-ленту вместо ссылок страницы. «Сайты агентств» пропускают домены, которые уже есть в SITES.
+- Проверены 09.12.2026 и не подходят: ~75 угаданных Telegram-имён (нет веб-страницы или мёртвые), euromarinejobs (525), maritimejobs.com (522), jobinship (мусор), сайты Cadeler/Acta/Sentinel/Seacor/MMA/Siem/Topaz/Hornbeck/Gardline/Seaway7 и др. (нет списка вакансий в HTML или не открываются), arbeidsplassen.nav.no (Норвегия, по-норвежски — есть Senior DPO, но нужен норвежский).
 - Подключены 08.12.2026: Atlas NextWave (4 страницы offshore-marine), Spinnaker (spinnaker-global.com, в основном береговые — берём только морские должности).
 - Проверены зондом 08.12.2026 и не подходят: Vroon (битый SSL-сертификат), Halcyon (домен продаётся), Island Offshore (нет списка вакансий, только формы анкеты), Airswift (только инженеры). Havila Shipping — havilashipping.no/career/vacancies сейчас пустая, перепроверить позже.
 

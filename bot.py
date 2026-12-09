@@ -97,6 +97,7 @@ CHANNELS = [
     # @cwyjh и @teamspirit — группы, у них нет открытой веб-страницы, читать нельзя
     "pervoemorskoe", "ecrewing", "SeaSeaWorks",  # добавлены: проверены, публичные, с вакансиями
     "SeaViewMaritime", "hotoffshorejobs", "alla_mariner_vacancies",  # каналы, на которые ссылается maritimeforum
+    "marine_vacancy", "teamLSCofficial",  # NEXMAR (оффшор, бывает UK PSV) и LSC — зонд 09.12.2026
     # Убраны 09.12.2026 — веб-страницы t.me/s/ нет, читать нельзя:
     # группы: crewtrud, MarineOdessa, Official_SSA, Seamanwork, sea111work, RBGroupVacancies;
     # каналы с выключенным веб-просмотром: CREW_ARIA, Merchant_Fleet, Offshore_Vacancies, Yacht_Vacancies (jobatsea),
@@ -363,9 +364,27 @@ SITES = {
     "maritime-union.com": {
         "pages": ["https://maritime-union.com/jobs",
                   "https://maritime-union.com/jobs?p=2",
-                  "https://maritime-union.com/jobs/dpo"],
+                  "https://maritime-union.com/jobs/dpo",
+                  # разделы (зонд 09.12.2026): оффшор, старпомы, SDPO, AHTS, PSV — по 20 свежих в каждом
+                  "https://maritime-union.com/jobs/offshore", "https://maritime-union.com/jobs/chief-officer",
+                  "https://maritime-union.com/jobs/sdpo", "https://maritime-union.com/jobs/ahts",
+                  "https://maritime-union.com/jobs/psv"],
         "pattern": r"/job/(\d+)",
         "base": "https://maritime-union.com",
+    },
+    "jobatsea.online": {          # агрегатор (зонд 09.12.2026): RSS — 100 свежих, много оффшора: Select Offshore,
+        # OffshoreCrew AS, Anglo-Eastern Offshore, OJ Crew, WRS, TOS; бывают «UK Work Permit». Страницы сайта — 403.
+        "pages": ["https://jobatsea.online/rss/all/"],
+        "rss": True,
+        "pattern": r"/job/(\d+)/",
+        "clean": r"^\[[\w -]+\]\s*",   # «[Full-time] », «[Urgent] »
+        "base": "https://jobatsea.online",
+    },
+    "crewplanet.eu": {            # CrewPlanet (зонд 09.12.2026): RSS ~150 вакансий, бывают 3rd Officer JDPO на OSV
+        "pages": ["https://crewplanet.eu/v2/en/vacancies/feed/rss"],
+        "rss": True,
+        "pattern": r"/vacId/(\d+)",
+        "base": "https://crewplanet.eu",
     },
     "seafarerjobs.com": {
         "pages": ["https://www.seafarerjobs.com/hot-jobs"],
@@ -574,13 +593,20 @@ SEQUENTIAL = {"crewell", "ukrcrewing", "seajobs.ru", "seacareer.com", "maritime-
               "bourbonoffshore.com", "kuokmaritime.com", "spinnaker-global.com"}
 
 
+CDATA_RE = re.compile(r"<!\[CDATA\[|\]\]>")
+
+
 def get_site(name):
     """Собирает вакансии с сайта из SITES: ищет ссылки по шаблону и фильтрует по словам."""
     site = SITES[name]
     jobs, ids = [], set()
     for page in site["pages"]:
         html = http_get(page, timeout=30).text
-        for a in BeautifulSoup(html, "html.parser").find_all("a", href=True):
+        if site.get("rss"):   # RSS-лента: <item><title>…</title><link>…</link> → обычные ссылки <a>
+            items = re.findall(r"<item\b.*?<title>(.*?)</title>.*?<link>(.*?)</link>", html, re.S)
+            html = "".join('<a href="%s">%s</a>' % (link.strip(), CDATA_RE.sub("", title)) for title, link in items)
+        anchors = BeautifulSoup(html, "html.parser").find_all("a", href=True)
+        for a in anchors:
             m = re.search(site["pattern"], a["href"])
             title = a.get_text(" ", strip=True)
             if m and site.get("slug_title"):
