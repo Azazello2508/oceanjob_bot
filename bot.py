@@ -22,6 +22,7 @@ import interview
 import sitefinder
 import features
 import match
+import ocr
 
 TOKEN = os.environ["TELEGRAM_TOKEN"]
 CHAT_ID = os.environ["TELEGRAM_CHAT_ID"]
@@ -929,10 +930,18 @@ def get_channel(name, max_pages=6):
     for msg in messages:
         post = msg["data-post"]  # вида "имя/12345"
         box = msg.select_one("div.tgme_widget_message_text")
-        if not box or post in ids:
+        photos = post_photos(msg)
+        if (not box and not photos) or post in ids:
             continue
         ids.add(post)
-        text = box.get_text("\n", strip=True)
+        text = box.get_text("\n", strip=True) if box else ""
+        if photos and not wanted(text):
+            t = msg.select_one("a.tgme_widget_message_date time[datetime]") or msg.select_one("time[datetime]")
+            if t and datetime.fromisoformat(t["datetime"]) >= today_start():
+                text = with_ocr(text, [(f"tg:{post}#{i}", lambda u=u: http_get(u, timeout=30).content, "image")
+                                       for i, u in enumerate(photos[:OCR_PER_POST])])
+        if not text:
+            continue
         ALL_POSTS.setdefault(name, []).append((num(post), text))
         fwd = msg.select_one("a.tgme_widget_message_forwarded_from_name[href]")
         m = re.search(r"t\.me/([A-Za-z]\w{3,31})", fwd["href"]) if fwd else None
@@ -952,6 +961,32 @@ def get_channel(name, max_pages=6):
     return jobs
 
 
+OCR_PER_POST = 2     # картинок с одного поста (альбом)
+OCR_MARK = "🖼 С картинки:"
+PHOTO_URL_RE = re.compile(r"background-image:\s*url\(['\"]?([^'\")]+)")
+
+
+def post_photos(msg):
+    """Ссылки на картинки поста на веб-странице канала (фото и альбомы)."""
+    out = []
+    for a in msg.select("a.tgme_widget_message_photo_wrap[style]"):
+        m = PHOTO_URL_RE.search(a["style"])
+        if m and m.group(1).startswith("https://"):
+            out.append(m.group(1))
+    return out
+
+
+def with_ocr(text, items):
+    """Добавляет к тексту поста распознанный текст вложений [(ключ, скачать, "image"/"pdf")]."""
+    try:
+        got = [ocr.text_for(key, fetch, kind) for key, fetch, kind in items]
+    except Exception as e:
+        print(f"OCR: {e}")
+        return text
+    got = "\n".join(g for g in got if g)
+    return (text + "\n" if text else "") + f"{OCR_MARK}\n{got}" if got else text
+
+
 def get_user_channel(name):
     """Группа или канал без веб-страницы — читает под аккаунтом владельца (tguser.py), за сегодня."""
     import tguser
@@ -961,6 +996,11 @@ def get_user_channel(name):
     jobs = []
     for mid, text, when, fwd in msgs:
         post = f"{name}/{mid}"
+        media = tguser.MEDIA.get((name, mid))
+        if media and not wanted(text):
+            text = with_ocr(text, [(f"tg:{post}", lambda m=media: tguser.download(m), media.kind)])
+        if not text:
+            continue
         ALL_POSTS.setdefault(name, []).append((mid, text))
         if fwd:
             FORWARDS.setdefault(name, []).append((mid, fwd))
@@ -2050,6 +2090,7 @@ def main():
     save_day(day)
     save_seen(seen)
     save_history()
+    ocr.save()
     if "tguser" in sys.modules:
         try:
             sys.modules["tguser"].close()

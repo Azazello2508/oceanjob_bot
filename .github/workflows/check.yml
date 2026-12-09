@@ -30,6 +30,9 @@ jobs:
 
       - run: pip install -r requirements.txt
 
+      - name: Распознавание текста с картинок и PDF (tesseract, pdftotext)
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq tesseract-ocr tesseract-ocr-rus poppler-utils > /dev/null || echo "OCR не установился — картинки читать не буду"
+
       - name: Вахта — проверка вакансий каждые 15 минут
         env:
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}

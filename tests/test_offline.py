@@ -511,3 +511,22 @@ _s = {"since": {"quiet": "2026-11-20", "good": "2026-11-20", "fresh": "2026-12-0
       "yield": {"quiet": {"2026-11-21": 2}, "good": {"2026-12-08": 1}, "fresh": {}}}
 assert discover.silent(_s, "2026-12-09") == ["quiet"], discover.silent(_s, "2026-12-09")
 print("Молчащие каналы ✅")
+
+# --- текст с картинок: пост-картинка без подписи становится вакансией ---
+from bs4 import BeautifulSoup as _BS  # noqa: E402
+import ocr  # noqa: E402
+_msg = _BS('<div class="tgme_widget_message" data-post="x/5"><a class="tgme_widget_message_photo_wrap" '
+           'style="width:800px;background-image:url(\'https://cdn4.telesco.pe/file/abc.jpg\')"></a></div>',
+           "html.parser").div
+assert bot.post_photos(_msg) == ["https://cdn4.telesco.pe/file/abc.jpg"], bot.post_photos(_msg)
+_orig = ocr.text_for
+ocr.text_for = lambda key, fetch, kind="image": "VACANCY\nChief Officer PSV DP2\nSalary 9000 USD"
+_t = bot.with_ocr("", [("tg:x/5#0", lambda: b"", "image")])
+ocr.text_for = _orig
+assert _t.startswith(bot.OCR_MARK) and bot.wanted(_t), _t
+assert ocr.clean("|| ~\nChief  Officer\n—\n") == "Chief Officer"
+_c = ocr._cache
+ocr._cache = {"k": ["2026-12-09", "готово"]}
+assert ocr.text_for("k", lambda: 1 / 0) == "готово"   # из кэша, без скачивания
+ocr._cache = _c
+print("Текст с картинок ✅")
