@@ -1595,8 +1595,6 @@
  },
  "suggested": {
   "ariesnav": "2026-12-09",
-  "crewjoin": "2026-12-09",
-  "vak261": "2026-12-09",
   "ukrcrewingsgroup": "2026-12-09"
  },
  "skip": {},
@@ -1773,5 +1771,8 @@
  "search_cnt": {
   "2026-12-09": 5
  },
- "search_i": 5
+ "search_i": 5,
+ "user_chans": [
+  "vak261"
+ ]
 }
