@@ -323,6 +323,12 @@ def get_companies():
 
 # Простые сайты: страницы со списком вакансий и шаблон ссылки на одну вакансию
 SITES = {
+    "martide.com": {
+        "pages": ["https://www.martide.com/en/jobs/chief-officer",
+                  "https://www.martide.com/en/jobs/second-officer"],
+        "pattern": r"/en/jobs/[\w-]+-(\d+)/?$",
+        "base": "https://www.martide.com",
+    },
     "seacareer.com": {
         "pages": ["https://www.seacareer.com/chief-officer-sdpo-jobs/",
                   "https://www.seacareer.com/deck-officer-jobs/",
@@ -331,6 +337,11 @@ SITES = {
                   "https://www.seacareer.com/master-mate-jobs/", "https://www.seacareer.com/master-sdpo-jobs/"],
         "pattern": r"/i(\d+)/[\w-]+/?$",
         "base": "https://www.seacareer.com",
+    },
+    "crewlinker.com": {
+        "pages": ["https://www.crewlinker.com/job-openings"],
+        "pattern": r"/job-posting/(\d+)",
+        "base": "https://www.crewlinker.com",
     },
     "seajobs.ru": {
         "pages": ["https://www.seajobs.ru/ru/vacancies?page=1",
@@ -352,12 +363,49 @@ SITES = {
         "pattern": r"/job/(\d+)",
         "base": "https://maritime-union.com",
     },
+    "seafarerjobs.com": {
+        "pages": ["https://www.seafarerjobs.com/hot-jobs"],
+        "pattern": r"/hot-jobs/(\d+)",
+        "base": "https://www.seafarerjobs.com",
+    },
+    "rigzone.com": {
+        "pages": [f"https://www.rigzone.com/oil/jobs/search/?sk={q}"
+                  for q in ["chief+officer", "chief+mate", "second+officer", "dpo"]],
+        "pattern": r"/oil/jobs/postings/(\d+)_",
+        "base": "https://www.rigzone.com",
+    },
     # --- площадки с UK Work Permit ---
+    "findajob.dwp.gov.uk": {      # государственный сайт вакансий Великобритании
+        "pages": [f"https://findajob.dwp.gov.uk/search?q={q}&w=United+Kingdom" for q in
+                  ["chief+officer+vessel", "chief+officer+offshore", "chief+mate+vessel", "first+officer+vessel",
+                   "second+officer+vessel", "third+officer+vessel", "dpo+vessel", "sdpo", "deck+officer+offshore",
+                   "able+seaman", "able+bodied+seaman+offshore"]],
+        "pattern": r"/details/(\d+)",
+        "base": "https://findajob.dwp.gov.uk",
+        "marine_only": True,      # там много не морских «Chief Officer» и «DPO» (Data Protection Officer)
+        "uk_note": "UK-площадка (Find a Job): нужно право работать в UK, проверь условия",
+    },
     "northstarshipping.co.uk": {  # North Star (Абердин): SOV, CSV, PSV
         "pages": ["https://careers.northstarshipping.co.uk/jobs"],
         "pattern": r"/jobs/(\d+)-",
         "base": "https://careers.northstarshipping.co.uk",
         "uk_note": "North Star Shipping (UK): проверь условия по праву работать в UK",
+    },
+    "osmthome.com": {             # OSM Thome: оффшорный флот, в т.ч. UK
+        "pages": ["https://jobs.osmthome.com/jobs"],
+        "pattern": r"/jobs/(\d+)/",
+        "base": "https://jobs.osmthome.com",
+    },
+    "tschudishipmanagement.com": {  # Tschudi: есть вакансии «UK Work Permit Required» (оффшорный ветер)
+        "pages": ["https://www.tschudishipmanagement.com/vacancies-at-sea"],
+        "pattern": r"/vacancies/([\w-]+)",
+        "base": "https://www.tschudishipmanagement.com",
+    },
+    "cmb.tech": {                 # Windcat (UK): CTV для оффшорного ветра
+        "pages": ["https://cmb.tech/divisions/windcat/careers"],
+        "pattern": r"/vacancies/([\w-]+)",
+        "base": "https://cmb.tech",
+        "uk_note": "Windcat (UK): проверь условия по праву работать в UK",
     },
     "clyderecruit.com": {         # Clyde Marine Recruitment (UK): AB, Chief Officer, «with UK work permit»
         "pages": ["https://www.clyderecruit.com/jobs/", "https://www.clyderecruit.com/jobs/page/2/",
@@ -385,6 +433,17 @@ SITES = {
                   "https://www.ainostri.ro/oferte/offshore"],
         "pattern": r"/oferte/(?:maritim|offshore)/([\w-]+-\d+)/?$",
         "base": "https://www.ainostri.ro",
+    },
+    "seaemploy.com": {            # еженедельные подборки офшорных вакансий (в них много «UK right to work»)
+        "pages": ["https://seaemploy.com/category/vacancies/"],
+        "pattern": r"/(offshore-[\w-]*week-[\w-]+)/?$",
+        "base": "https://seaemploy.com",
+        "digest": True,           # ссылка на подборку берётся целиком, UK-фразы ищем внутри
+    },
+    "scm-crew.com": {             # SCM: крюинг, «Горячие вакансии» (Chief Officer на PCTC и др.)
+        "pages": ["https://scm-crew.com/"],
+        "pattern": r"/vacancies/vessel-vacancies/[\w/-]+?/(\d+/\d+)\.html",
+        "base": "https://scm-crew.com",
     },
     "faststream.com": {           # Faststream Recruitment (UK, Глазго/Абердин)
         "pages": ["https://www.faststream.com/jobs", "https://www.faststream.com/disciplines/cruise-jobs/cruise-deck-jobs",
@@ -425,6 +484,20 @@ SITES = {
         "base": "https://ipspowerfulpeople.com",
         "offshore": True,
     },
+    "jandenul.com": {             # Jan De Nul: оффшорные установочные суда и земснаряды
+        "pages": [f"https://jobs.jandenul.com/jobs?page={n}" for n in range(1, 5)],
+        "pattern": r"^/jobs/([a-z0-9][a-z0-9-]{7,})$",
+        "base": "https://jobs.jandenul.com",
+        "offshore": True,
+        "company": "Jan De Nul",
+    },
+    "worldwide-rs.com": {         # WRS: агентство, раздел Maritime (оффшорные суда, баржи, ROV)
+        "pages": ["https://jobs.worldwide-rs.com/marine/"],
+        "pattern": r"/jobs/[\w-]+-(\d+)/?$",
+        "base": "https://jobs.worldwide-rs.com",
+        "skip_titles": ["view job"],
+        "offshore": True,
+    },
     # --- площадки, где встречаются JDPO / DP Trainee (добавлены 21.11.2026) ---
     "findseajobs.com": {          # агрегатор; есть 3rd/2nd Officer/JDPO на PSV, SOV, CLV
         "pages": ["https://findseajobs.com/seajobs/"] + [f"https://findseajobs.com/seajobs/{n}/"
@@ -432,6 +505,12 @@ SITES = {
         "pattern": r"/seajobs/(\d+)\.html",
         "base": "https://findseajobs.com",
         "clean": r"^[A-Z0-9] (?=[A-Z0-9])",   # перед названием стоит буква-значок компании
+    },
+    "marine-zone.com": {          # доска вакансий, много Second Officer / DPO на PSV
+        "pages": ["https://marine-zone.com/jobs/", "https://marine-zone.com/second-officer-second-mate-jobs/",
+                  "https://marine-zone.com/chief-officer-chief-mate-jobs/", "https://marine-zone.com/third-officer-jobs/"],
+        "pattern": r"marine-zone\.com/jobs/([\w-]+)/?$",
+        "base": "https://marine-zone.com",
     },
     "ojcrew.com": {               # OJ Crew (Литва): оффшор, W2W, AHTS; бывают 2nd Officer JDPO
         "pages": ["https://ojcrew.com/all-vacancies/"],
@@ -468,6 +547,12 @@ SITES = {
         "slug_title": True,       # текст ссылки — «View Job», название берём из адреса
         "clean": r"^\d+\s+|\s+\d+$",   # «96060 Chief Officer Dp2 Psv 96060» → «Chief Officer Dp2 Psv»
     },
+    "huntukvisasponsors.com": {   # вакансии от компаний с лицензией спонсора виз UK
+        "pages": ["https://huntukvisasponsors.com/uk-visa-occupation-eligibility/3512-ship-and-hovercraft-officers"],
+        "pattern": r"/job/([\w-]+)/?$",   # страница профессии «офицеры судов» — вакансии там уже морские
+        "base": "https://huntukvisasponsors.com",
+        "uk_note": "работодатель — лицензированный спонсор виз UK",
+    },
 }
 
 # Для площадок с marine_only: вакансия берётся, только если в ней есть морское слово
@@ -480,7 +565,8 @@ JUNK_TITLES = {"details & apply", "details", "apply", "view", "view & apply »",
                "read more", "more", "подробнее"}
 # На этих сайтах у вакансий номера идут по порядку: новая вакансия = номер больше прежних
 SEQUENTIAL = {"crewell", "ukrcrewing", "seajobs.ru", "seacareer.com", "maritime-union.com",
-              "northstarshipping.co.uk", "ainostri.ro", "findseajobs.com",
+              "crewlinker.com", "rigzone.com", "seafarerjobs.com", "findajob.dwp.gov.uk",
+              "northstarshipping.co.uk", "osmthome.com", "ainostri.ro", "findseajobs.com",
               "bourbonoffshore.com", "kuokmaritime.com", "spinnaker-global.com"}
 
 
