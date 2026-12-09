@@ -342,15 +342,28 @@ NATION_RE = re.compile(
     r"(?i:(?:\bonly\b|\bexclusively\b|\bstrictly\b)[^.\n]{0,40}?\b(?:nationals?|citizens?|passport holders?|nationality|crew|candidates)\b)"
     r"|(?i:\b(?:nationals?|citizens?|passport holders?|nationality|residents?)\s+only\b)"
     r"|\b(?i:only)\s+(?:for\s+)?[A-Z][a-z]+(?:\s*/\s*[A-Z][a-z]+)*\s+(?i:nationals?|citizens?|seafarers|crew)\b"
-    r"|(?i:только\s+(?:для\s+)?граждан\w*[^.\n]{0,30}|только\s+\w+\s+(?:моряк\w*|граждан\w*|паспорт\w*))")
+    r"|(?i:только\s+(?:для\s+)?граждан\w*[^.\n]{0,30}|только\s+\w+\s+(?:моряк\w*|граждан\w*|паспорт\w*))"
+    # «EU passport required», «must hold a valid UK passport», «EEA citizens», «паспорт ЕС обязателен»
+    r"|(?i:\b(?:must|need to|required to)\s+(?:be|hold|have)\s+(?:an?\s+)?(?:valid\s+)?(?:EU|EEA|UK|British|European)\s+(?:passport|citizen\w*|national\w*))"
+    r"|(?i:\b(?:EU|EEA|UK|British|European)\s*(?:/\s*(?:EU|EEA|UK)\s*)?(?:passport|citizen\w*|national\w*)\s*(?:holders?\s*)?(?:is\s+|are\s+)?(?:required|a must|mandatory|essential|needed|only)\b)"
+    r"|(?i:\b(?:EU|EEA|UK|British)\s+passport\s+holders?\b)"
+    r"|(?i:паспорт\w*\s+(?:ЕС|EU|евросоюз\w*)\s*(?:обязател\w*|нужен|требуется)?)")
 VISA_RE = {
     "US": re.compile(r"\bc1\s*/\s*d\b|\bus\s+visa|\bamerican\s+visa|\bвиз\w*\s+(?:сша|c1)", re.I),
     "Schengen": re.compile(r"schengen|шенген", re.I),
 }
 DP_REQ_RE = re.compile(r"(?:dp|dynamic positioning)[\w\s()/-]{0,25}?\b(unlimited|full|limited)\b"
                        r"|\b(unlimited|full|limited)\s+dp\b", re.I)
+# «DP Induction certificate is a must», «must hold DP Basic», «DP Simulator required» (но не «DP induction provided»)
+DP_LOW_RE = re.compile(r"\b(?:dp|dynamic positioning)\s+(induction|basic|simulator|advanced)\b[\w\s()/-]{0,25}?"
+                       r"\b(?:is\s+)?(?:required|a must|mandatory|essential|must)\b"
+                       r"|\b(?:must|need to|required to)\s+(?:hold|have)\s+(?:an?\s+|valid\s+)*(?:dp|dynamic positioning)\s+(induction|basic|simulator|advanced)\b"
+                       r"|\b(?:minimum|min\.?)\s+(?:dp|dynamic positioning)\s+(induction|basic|simulator|advanced)\b", re.I)
 EXP_RE = re.compile(r"(?:min(?:imum)?\.?\s*)?(\d{1,2})\+?\s*(?:years?|yrs?)\s*(?:of\s+)?(?:experience|exp\b|in\s+(?:the\s+)?rank|as\s)"
                     r"|опыт\w*[^.\n]{0,20}?(?:от|не менее|min)\s*(\d{1,2})\s*(?:лет|год)", re.I)
+# «Min. 24 months in rank», «12 months sea time as 2/O», «опыт от 18 месяцев»
+EXP_M_RE = re.compile(r"(\d{1,2})\+?\s*(?:months?|mths?)\s*(?:of\s+)?(?:\w+\s+)?(?:experience|exp\b|sea\s*time|seagoing|service|in\s+(?:the\s+)?rank|as\s)"
+                      r"|опыт\w*[^.\n]{0,20}?(?:от|не менее|min)\s*(\d{1,2})\s*мес", re.I)
 AGE_RE = re.compile(r"(?:age|возраст)\D{0,15}?(?:up to|under|below|max(?:imum)?|not older than|до|не старше)\s*(\d{2})"
                     r"|(?:age|возраст)\s*[:\-–]?\s*\d{2}\s*[-–]\s*(\d{2})", re.I)
 
@@ -376,9 +389,19 @@ def requirements(text):
     if m:
         lvl = (m.group(1) or m.group(2)).lower()
         out.append({"kind": "dp", "need": "unlimited" if lvl == "full" else lvl, "text": _snip(text, m)})
+    else:
+        m = DP_LOW_RE.search(text)
+        if m:
+            lvl = next(g for g in m.groups() if g).lower()
+            out.append({"kind": "dp", "need": "simulator" if lvl in ("simulator", "advanced") else "induction",
+                        "text": _snip(text, m)})
     m = EXP_RE.search(text)
     if m and 0 < int(m.group(1) or m.group(2)) < 30:
         out.append({"kind": "exp", "need": int(m.group(1) or m.group(2)), "text": _snip(text, m)})
+    else:
+        m = EXP_M_RE.search(text)
+        if m and 12 <= int(m.group(1) or m.group(2)) < 100:
+            out.append({"kind": "exp", "need": int(m.group(1) or m.group(2)) // 12, "text": _snip(text, m)})
     m = AGE_RE.search(text)
     if m and 30 <= int(m.group(1) or m.group(2)) <= 70:
         out.append({"kind": "age", "need": int(m.group(1) or m.group(2)), "text": _snip(text, m)})

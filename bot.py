@@ -1209,7 +1209,8 @@ def uk_permit(text):
     return ("…" if a else "") + snippet + ("…" if b < len(text) else "")
 
 
-DEEP_BUDGET = 30   # сколько страниц вакансий с сайтов открываем за один запуск
+FULL_KEEP = 1200   # сколько знаков полного текста вакансии хранить в day.json (для оценки и требований)
+DEEP_BUDGET = 60   # сколько страниц вакансий с сайтов открываем за один запуск
 PAGE_TEXT = {}     # тексты уже открытых страниц вакансий
 # Слова в ОПИСАНИИ вакансии, по которым оффшорная офицерская вакансия попадает в раздел JDPO / DP:
 # значит, берут с начальным DP-курсом. «JDPO» и «trainee» здесь не ищем — они встречаются
@@ -1229,6 +1230,51 @@ def deep_dp_note(job, key):
     return f" ({hit.replace('dp', 'DP').replace('induction', 'Induction').replace('basic', 'Basic')} — в описании)" if hit else ""
 
 
+# Куски страницы, где нет текста вакансии: меню, шапка, подвал, куки, формы входа
+JUNK_TAGS = ["script", "style", "noscript", "nav", "header", "footer", "aside", "form", "svg", "iframe", "button", "select"]
+JUNK_CLASS_RE = re.compile(r"\b(?:nav|navbar|menu|header|footer|cookie|consent|sidebar|breadcrumb|modal|login|signup|"
+                           r"share|social|related|similar|newsletter|banner)\b", re.I)
+BODY_CLASS_RE = re.compile(r"job[-_ ]?(?:description|details?|content|body|text|info)|vacancy[-_ ]?(?:description|details?|content|body|text)?|"
+                           r"posting[-_ ]?(?:description|content|body)|description|entry-content|post-content", re.I)
+BLOCKED_RE = re.compile(r"just a moment|enable javascript and cookies|access denied|attention required|"
+                        r"something went wrong|we can't find the internet|are you a robot|403 forbidden", re.I)
+
+
+# В тексте настоящей вакансии есть хоть что-то из этого; в меню сайта и «войдите, чтобы увидеть» — нет
+JOB_TEXT_RE = re.compile(r"officer|\bmate\b|master|captain|\bdpo\b|vessel|salary|joining|rank|"
+                         r"помощник|старпом|зарплат|посадк|судно|styrmann|stuurman", re.I)
+MARTIDE_JUNK_RE = re.compile(r"we can't find the internet\s*attempting to reconnect\s*something went wrong!?\s*"
+                             r"hang in there while we get back on track", re.I)
+
+
+def page_text(page):
+    """Текст самой вакансии со страницы сайта — без меню, шапки и подвала. '' — если это заглушка защиты от ботов."""
+    for strict in (True, False):   # сначала убираем меню/шапку по классам; если пусто — только теги
+        soup = BeautifulSoup(page, "html.parser")
+        for t in soup(JUNK_TAGS):
+            t.decompose()
+        if strict:
+            for t in soup.find_all(attrs={"class": JUNK_CLASS_RE}) + soup.find_all(attrs={"id": JUNK_CLASS_RE}):
+                if t.name not in ("body", "html", "main", "article") and not t.decomposed:
+                    t.decompose()
+        best = ""
+        for el in ([soup.find(attrs={"itemprop": "description"})] + soup.find_all(attrs={"class": BODY_CLASS_RE})
+                   + soup.find_all(attrs={"id": BODY_CLASS_RE}) + [soup.find("article"), soup.find("main")]):
+            if el is not None:
+                txt = el.get_text(" ", strip=True)
+                if len(txt) > len(best) and len(txt) >= 150:
+                    best = txt
+                    if el.name not in ("main", "article"):
+                        break          # нашёлся блок с описанием вакансии — он точнее, чем вся «main»
+        text = re.sub(r"\s+", " ", best or (soup.body or soup).get_text(" ", strip=True)).strip()
+        text = MARTIDE_JUNK_RE.sub("", text).strip()
+        if (len(text) < 600 and BLOCKED_RE.search(text)) or not JOB_TEXT_RE.search(text):
+            return ""   # заглушка, стена входа или страница без вакансии (только меню сайта)
+        if len(text) >= 60:
+            return text
+    return ""
+
+
 def deep_uk_check(url):
     """Открывает страницу вакансии на сайте и ищет в её полном тексте UK Work Permit.
     На сайтах в списке виден только заголовок, а условия — внутри вакансии."""
@@ -1239,8 +1285,10 @@ def deep_uk_check(url):
         return ""
     DEEP_BUDGET -= 1
     try:
-        page = http_get(url, timeout=15).text
-        text = BeautifulSoup(page, "html.parser").get_text(" ", strip=True)
+        r = http_get(url, timeout=15)
+        text = page_text(r.text) if r.status_code < 400 else ""
+        if not text:
+            return ""              # заглушка защиты от ботов / ошибка — не выдаём её за текст вакансии
         PAGE_TEXT[url] = text      # тот же текст потом смотрим на «DP Induction / DP Basic»
         return uk_permit(text)
     except Exception as e:
@@ -1797,17 +1845,18 @@ def main():
                           and is_channel and not known)
             # UK Work Permit: в постах каналов весь текст уже есть, на сайтах догружаем страницу
             uk = (uk_permit(job["title"])
-                  or (deep_uk_check(job["url"]) if not is_channel and not known and key != "linkedin" else "")
+                  or (deep_uk_check(job["url"]) if not is_channel and key != "linkedin"
+                      and (not known or job.get("company") in TRACKED_COMPANIES) else "")
                   or ("" if is_channel else SITES.get(key, {}).get("uk_note", ""))
                   or ("UK в названии вакансии" if not is_channel and UK_WORD_RE.search(job["title"]) else ""))
             if not is_channel:
                 job["title"] += deep_dp_note(job, key)
             # Полный текст (пост канала или открытая страница сайта): условия и признаки мошенников
-            full = job["title"] if is_channel else PAGE_TEXT.get(job["url"], job["title"])
+            full = job["title"] if is_channel else job["title"] + " — " + PAGE_TEXT.get(job["url"], "")
             hist_key = fp or job["url"]
             first_seen = HISTORY.setdefault(hist_key, today)
             day["jobs"].append({
-                "full": re.sub(r"\s+", " ", full)[:400],
+                "full": re.sub(r"\s+", " ", full)[:FULL_KEEP],
                 "req": match.requirements(full), "flags": match.red_flags(full),
                 "first_seen": first_seen,
                 "uk": uk,
