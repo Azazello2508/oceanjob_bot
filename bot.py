@@ -685,11 +685,14 @@ LINKEDIN_URL = "https://www.linkedin.com/jobs-guest/jobs/api/seeMoreJobPostings/
 # LinkedIn отвечает «слишком часто» (429), если задать много вопросов подряд, и быстро запоминает сервер,
 # который спрашивает часами (зонд 08.12.2026). Поэтому LinkedIn опрашивает отдельная задача linkedin.yml
 # раз в час на новом сервере (linkedin.py → linkedin_cache.json), а бот берёт вакансии из этого файла.
-LINKEDIN_QUERIES = ['"Junior DPO"', '"DP Trainee"', '"2nd Officer" offshore', '"Chief Officer" offshore vessel',
-                    '"Dynamic Positioning Officer"', '"Trainee DPO"', '"Third Officer" offshore', '"Chief Mate" offshore',
-                    '"DP Operator"', '"2nd Officer" DPO', '"Second Mate" DP', '"Junior Officer" offshore',
-                    '"Chief Officer" DPO', 'deck officer DP vessel offshore', '"DP Officer"', '"Second Officer" vessel',
-                    '"Officer of the Watch" offshore', '"Deck Officer" offshore']
+# Зонд 09.12.2026: гостевой поиск LinkedIn не понимает кавычки — «Junior DPO» давал вакансии по защите данных,
+# «DP Operator» и «Dynamic Positioning Officer/Operator» — заводских операторов и кадровиков. Заменены на запросы
+# с типом судна / DP2, которые реально дают палубных офицеров (2nd Officer DPO, Third Officer DPO, DPO - OOW).
+LINKEDIN_QUERIES = ['Junior DPO vessel', '"DP Trainee"', '"2nd Officer" offshore', '"Chief Officer" offshore vessel',
+                    '2nd Officer DP2', 'Third Officer DP2', '"Third Officer" offshore', '"Chief Mate" offshore',
+                    'Deck Officer DP2', '"2nd Officer" DPO', '"Second Mate" DP', '"Junior Officer" offshore',
+                    '"Chief Officer" DPO', 'deck officer DP vessel offshore', '2nd Officer SOV', '"Second Officer" vessel',
+                    'Deck Officer offshore wind', '"Deck Officer" offshore']
 LINKEDIN_PER_RUN = 3   # если вызвать fetch_linkedin() без списка запросов
 LINKEDIN_PAUSE = 12    # секунд между запросами
 LINKEDIN_CACHE = Path("linkedin_cache.json")   # пишет linkedin.py (задача linkedin.yml)
