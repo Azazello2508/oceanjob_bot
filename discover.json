@@ -1251,10 +1251,66 @@
    "how": [
     "поиск Telegram"
    ]
+  },
+  "tanker_jobs": {
+   "name": "tanker_jobs",
+   "n": 2,
+   "last": "2026-12-09",
+   "how": [
+    "поиск Telegram"
+   ]
+  },
+  "offshorejobatsea": {
+   "name": "offshorejobatsea",
+   "n": 2,
+   "last": "2026-12-09",
+   "how": [
+    "поиск Telegram"
+   ]
+  },
+  "joinoilandgas": {
+   "name": "joinoilandgas",
+   "n": 2,
+   "last": "2026-12-09",
+   "how": [
+    "поиск Telegram"
+   ]
+  },
+  "ajkiuk": {
+   "name": "ajkiuk",
+   "n": 2,
+   "last": "2026-12-09",
+   "how": [
+    "поиск Telegram"
+   ]
+  },
+  "ersgglobal": {
+   "name": "ERSGGLOBAL",
+   "n": 2,
+   "last": "2026-12-09",
+   "how": [
+    "поиск Telegram"
+   ]
+  },
+  "offshore_jobs": {
+   "name": "offshore_jobs",
+   "n": 2,
+   "last": "2026-12-09",
+   "how": [
+    "поиск Telegram"
+   ]
+  },
+  "offshore_jobs_alert": {
+   "name": "Offshore_Jobs_Alert",
+   "n": 2,
+   "last": "2026-12-09",
+   "how": [
+    "поиск Telegram"
+   ]
   }
  },
  "upto": {
-  "maritimeforum": 263145,
+  "maritimeforum": 263175,
   "seajobfinder": 43002,
   "onboard_su": 20959,
   "marinejobs": 44831,
@@ -1284,7 +1340,7 @@
   "galaxymaritimeua": 1250,
   "oilrigs": 778,
   "vshipsoffshore": 1070,
-  "onlyyacht": 2387,
+  "onlyyacht": 2390,
   "truemalina_offshore": 890,
   "crew_radar": 3996,
   "sea_format": 12376,
@@ -1318,7 +1374,8 @@
   "teamlscofficial": 226,
   "danicacrewing": 1784,
   "official_ssa": 20254,
-  "crewjoin": 3891
+  "crewjoin": 3891,
+  "vak261": 4070
  },
  "checked": {
   "univisltd": {
@@ -1669,6 +1726,56 @@
    "off": 0,
    "posts": 2,
    "date": "2026-12-09"
+  },
+  "tanker_jobs": {
+   "jobs": 2,
+   "jdpo": 0,
+   "off": 0,
+   "posts": 4,
+   "date": "2026-12-09"
+  },
+  "offshorejobatsea": {
+   "jobs": 31,
+   "jdpo": 16,
+   "off": 30,
+   "posts": 60,
+   "date": "2026-12-09"
+  },
+  "offshore_jobs_alert": {
+   "jobs": 0,
+   "jdpo": 0,
+   "off": 0,
+   "posts": 0,
+   "date": "2026-12-09"
+  },
+  "offshore_jobs": {
+   "jobs": 0,
+   "jdpo": 0,
+   "off": 0,
+   "posts": 0,
+   "date": "2026-12-09"
+  },
+  "joinoilandgas": {
+   "jobs": 0,
+   "jdpo": 0,
+   "off": 0,
+   "posts": 0,
+   "via": "user",
+   "date": "2026-12-09"
+  },
+  "ersgglobal": {
+   "jobs": 0,
+   "jdpo": 0,
+   "off": 0,
+   "posts": 0,
+   "date": "2026-12-09"
+  },
+  "ajkiuk": {
+   "jobs": 0,
+   "jdpo": 0,
+   "off": 0,
+   "posts": 0,
+   "date": "2026-12-09"
   }
  },
  "suggested": {
@@ -1722,7 +1829,7 @@
   },
   "maritimeforum": {
    "2026-12-08": 0,
-   "2026-12-09": 24
+   "2026-12-09": 25
   },
   "seamenjob": {
    "2026-12-08": 0,
@@ -1827,6 +1934,9 @@
   },
   "crewjoin": {
    "2026-12-09": 1
+  },
+  "vak261": {
+   "2026-12-09": 1
   }
  },
  "removed": {},
@@ -1850,9 +1960,9 @@
  },
  "dir_day": "2026-12-09",
  "search_cnt": {
-  "2026-12-09": 6
+  "2026-12-09": 7
  },
- "search_i": 6,
+ "search_i": 7,
  "user_chans": [
   "vak261",
   "vacanciess_at_sea"
