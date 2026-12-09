@@ -1004,11 +1004,11 @@
   "offshoreatsea": 26699,
   "gm_seaman_cv": 2827,
   "cvcrewcom": 12920,
-  "vesselsea": 3199,
+  "vesselsea": 3201,
   "cvsenderseaman": 18404,
   "oceancrewjobs": 33169,
   "crs_vacancies": 3618,
-  "pervoemorskoe": 4562,
+  "pervoemorskoe": 4564,
   "ecrewing": 3297,
   "seaseaworks": 3934,
   "seaviewmaritime": 599,
@@ -1210,6 +1210,12 @@
    "2026-12-08": 1
   },
   "onlyyacht": {
+   "2026-12-09": 0
+  },
+  "vesselsea": {
+   "2026-12-09": 1
+  },
+  "pervoemorskoe": {
    "2026-12-09": 0
   }
  },

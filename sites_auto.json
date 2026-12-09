@@ -1,6 +1,17 @@
 {
 "pos": 9,
 "sites": {
+"crewradar.net": {
+"added": "2026-12-09",
+"base": [
+"ag-b153943fadeb",
+"ag-9a6c47dbbcc1"
+],
+"fails": 0,
+"last_hit": "2026-12-09",
+"name": "Marie Shipping Ltd",
+"page": "https://crewradar.net/"
+},
 "gretimybe.lt": {
 "added": "2026-12-09",
 "base": [
@@ -126,13 +137,16 @@
 "bs-shipmanagement.com": "2026-12-08",
 "bsc-odessa.com.ua": "2026-12-08",
 "bsc-spb.com": "2026-12-08",
+"crewradar.net": "2026-12-09",
 "csm-ua.com": "2026-12-08",
 "desecrew.com": "2026-12-08",
 "eurocrew-ua.com": "2026-12-08",
 "goldorion.eu": "2026-12-08",
 "gretimybe.lt": "2026-12-09",
+"hncrewing.com": "2026-12-09",
 "interorient.com": "2026-12-09",
 "iqrewing.com": "2026-12-09",
+"jesseena.com": "2026-12-09",
 "jobatsea.online": "2026-12-08",
 "lowland.com": "2026-12-09",
 "maritime.pl": "2026-12-08",
@@ -153,6 +167,7 @@
 "selectoffshore.com": "2026-12-08",
 "start-manning.com": "2026-12-08",
 "stodig.no": "2026-12-08",
+"tdw.com": "2026-12-09",
 "thalpis-crs.com": "2026-12-08",
 "tospeople.com": "2026-12-08",
 "tsmexp.com": "2026-12-08",
