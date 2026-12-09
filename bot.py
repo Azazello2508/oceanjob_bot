@@ -22,6 +22,7 @@ import interview
 import sitefinder
 import features
 import match
+import ocr
 
 TOKEN = os.environ["TELEGRAM_TOKEN"]
 CHAT_ID = os.environ["TELEGRAM_CHAT_ID"]
@@ -929,10 +930,18 @@ def get_channel(name, max_pages=6):
     for msg in messages:
         post = msg["data-post"]  # вида "имя/12345"
         box = msg.select_one("div.tgme_widget_message_text")
-        if not box or post in ids:
+        photos = post_photos(msg)
+        if (not box and not photos) or post in ids:
             continue
         ids.add(post)
-        text = box.get_text("\n", strip=True)
+        text = box.get_text("\n", strip=True) if box else ""
+        if photos and not wanted(text):
+            t = msg.select_one("a.tgme_widget_message_date time[datetime]") or msg.select_one("time[datetime]")
+            if t and datetime.fromisoformat(t["datetime"]) >= today_start():
+                text = with_ocr(text, [(f"tg:{post}#{i}", lambda u=u: http_get(u, timeout=30).content, "image")
+                                       for i, u in enumerate(photos[:OCR_PER_POST])])
+        if not text:
+            continue
         ALL_POSTS.setdefault(name, []).append((num(post), text))
         fwd = msg.select_one("a.tgme_widget_message_forwarded_from_name[href]")
         m = re.search(r"t\.me/([A-Za-z]\w{3,31})", fwd["href"]) if fwd else None
@@ -952,6 +961,32 @@ def get_channel(name, max_pages=6):
     return jobs
 
 
+OCR_PER_POST = 2     # картинок с одного поста (альбом)
+OCR_MARK = "🖼 С картинки:"
+PHOTO_URL_RE = re.compile(r"background-image:\s*url\(['\"]?([^'\")]+)")
+
+
+def post_photos(msg):
+    """Ссылки на картинки поста на веб-странице канала (фото и альбомы)."""
+    out = []
+    for a in msg.select("a.tgme_widget_message_photo_wrap[style]"):
+        m = PHOTO_URL_RE.search(a["style"])
+        if m and m.group(1).startswith("https://"):
+            out.append(m.group(1))
+    return out
+
+
+def with_ocr(text, items):
+    """Добавляет к тексту поста распознанный текст вложений [(ключ, скачать, "image"/"pdf")]."""
+    try:
+        got = [ocr.text_for(key, fetch, kind) for key, fetch, kind in items]
+    except Exception as e:
+        print(f"OCR: {e}")
+        return text
+    got = "\n".join(g for g in got if g)
+    return (text + "\n" if text else "") + f"{OCR_MARK}\n{got}" if got else text
+
+
 def get_user_channel(name):
     """Группа или канал без веб-страницы — читает под аккаунтом владельца (tguser.py), за сегодня."""
     import tguser
@@ -961,6 +996,11 @@ def get_user_channel(name):
     jobs = []
     for mid, text, when, fwd in msgs:
         post = f"{name}/{mid}"
+        media = tguser.MEDIA.get((name, mid))
+        if media and not wanted(text):
+            text = with_ocr(text, [(f"tg:{post}", lambda m=media: tguser.download(m), media.kind)])
+        if not text:
+            continue
         ALL_POSTS.setdefault(name, []).append((mid, text))
         if fwd:
             FORWARDS.setdefault(name, []).append((mid, fwd))
@@ -1182,6 +1222,47 @@ def is_junior_dp(text):
 DP_OFFICER_RANK_RE = re.compile(r"\b(2nd|second|3rd|third|2/o|3/o|2o|3o|2off|3off|oow)\b|"
                                 r"второй помощник|2-й помощник|третий помощник|3-й помощник|вахтенный помощник", re.I)
 DP_WORD_RE = re.compile(r"\bs?dpo\b|\bdp\b|\bdp[ -]?[123]\b|dynamic position", re.I)
+
+
+DUP_WORD_RE = re.compile(r"[a-zа-яё0-9]{3,}")
+DUP_SIM = 0.6            # доля общих слов (от всех слов двух постов), при которой это одна вакансия
+DUP_RANKS = {"master", "captain", "chief", "second", "third", "2nd", "3rd", "1st", "first", "officer", "mate",
+             "engineer", "eto", "dpo", "sdpo", "jdpo", "bosun", "cook", "капитан", "старпом", "помощник", "механик"}
+
+
+def word_set(text):
+    """Слова поста без ссылок и @имён — для сравнения похожих постов из разных групп."""
+    return set(DUP_WORD_RE.findall(re.sub(r"https?://\S+|@\w+|t\.me/\S+", " ", (text or "").lower())))
+
+
+_WORDS = {}              # url → слова поста (чтобы не считать заново)
+
+
+def near_dup(words, jobs, source=""):
+    """Пост из другой группы, почти совпадающий по словам с уже найденным (другая подпись, хэштеги, контакты),
+    или None. Числа (зарплата, даты, год постройки) и должности должны совпадать — иначе это шаблон канала
+    с разными вакансиями."""
+    if len(words) < 20:
+        return None
+    nums = {w for w in words if any(c.isdigit() for c in w)}
+    ranks = {w for w in words if w in DUP_RANKS}
+    for j in jobs:
+        if j["source"] == source or not j["source"].startswith("Telegram"):
+            continue
+        w = _WORDS.get(j["url"])
+        if w is None:
+            w = _WORDS[j["url"]] = word_set(j.get("full") or j["title"])
+        if len(w) < 20 or {x for x in w if any(c.isdigit() for c in x)} != nums or {x for x in w if x in DUP_RANKS} != ranks:
+            continue
+        if len(words & w) / len(words | w) >= DUP_SIM:
+            return j
+    return None
+
+
+def add_also(job, label):
+    """Пометка «также в: …» у вакансии, которую нашли ещё в одном источнике."""
+    if label != job["source"] and label not in job.setdefault("also", []):
+        job["also"].append(label)
 
 
 def title_key(title):
@@ -1537,6 +1618,7 @@ def card_line(j, why=False):
     ev = j.get("ev") or {}
     i = features.tidy_info(j.get("info") or summarize(j["title"]))
     when = datetime.fromisoformat(j["time"]).astimezone(LOCAL_TZ).strftime("%H:%M")
+    also = j.get("also") or []
     mark = (("🆕 " if j["new"] else "") + ("🔁 " if j.get("repeat") else "") + ("🇬🇧 " if j.get("uk") else "")
             + ("🚪 " if ev.get("entry") else ""))
     if ev.get("flag"):
@@ -1556,6 +1638,9 @@ def card_line(j, why=False):
     company = j.get("company") or i.get("company") or j["source"].replace("Telegram: ", "")
     line = (f"{mark}{when} " + " · ".join(bits) + f"\n   {e(company[:30])} · <a href=\"{e(j['url'])}\">открыть</a>"
             + gmail_link(j, i))
+    if also:
+        line += "\n   <i>также в: " + e(", ".join(a.replace("Telegram: ", "") for a in also[:4])) \
+            + (f" и ещё {len(also) - 4}" if len(also) > 4 else "") + "</i>"
     if why and ev.get("reasons"):
         line += "\n   <i>" + e(" · ".join(ev["reasons"][:3])) + "</i>"
     return line
@@ -1675,6 +1760,7 @@ def export_app(day, settings, n_hidden):
                      "source": j["source"].replace("Telegram: ", ""), "place": j.get("place", ""),
                      "url": j["url"], "mail": mail, "uk": j.get("uk", ""), "text": j["title"][:300],
                      "time": j["time"], "new": bool(j["new"]), "repeat": bool(j.get("repeat")),
+                     "also": [a.replace("Telegram: ", "") for a in j.get("also", [])][:8],
                      "off": bool(j["offshore"]), "dp": bool(j["junior_dp"] or j["dp_officer"]),
                      "jdpo": bool(j["junior_dp"]), "score": j["ev"]["score"], "why": j["ev"]["reasons"],
                      "blocked": j["ev"]["blocked"], "flag": j["ev"]["flag"], "watch": j["ev"]["watch"],
@@ -1797,7 +1883,8 @@ def main():
         import tguser
         if tguser.available():      # группы и закрытые каналы — под аккаунтом владельца
             sources += [(f"tg:{c}", f"Telegram: @{c}", lambda c=c: get_user_channel(c), f"tg-{c}/")
-                        for c in tguser.USER_CHANNELS + discover.user_channels() if c not in CHANNELS]
+                        for c in tguser.USER_CHANNELS + discover.user_channels()
+                        if c not in CHANNELS and c.lower() not in discover.removed_channels()]
     except Exception as e:
         print(f"Telegram под аккаунтом недоступен: {e}")
 
@@ -1865,11 +1952,17 @@ def main():
                     continue  # старая вакансия, которую сайт снова показал — не сегодняшняя
                 when = datetime.now(timezone.utc)
             fp = job.get("fp")
-            if job["url"] in day_urls or (fp and fp in day_fps):
-                continue  # уже в списке (или точная копия из другого канала)
             tkey = "" if is_channel else title_key(job["title"])
-            if tkey and tkey in day_tkeys:
-                continue  # та же вакансия с другого сайта
+            words = word_set(job["title"]) if is_channel else set()
+            twin = (next((x for x in day["jobs"] if x["url"] == job["url"]), None) if job["url"] in day_urls else None) \
+                or (next((x for x in day["jobs"] if x.get("fp") == fp), None) if fp and fp in day_fps else None) \
+                or (next((x for x in day["jobs"] if tkey and title_key(x["title"]) == tkey
+                          and not x["source"].startswith("Telegram")), None) if tkey and tkey in day_tkeys else None) \
+                or (near_dup(words, day["jobs"], label) if is_channel else None)
+            if twin is not None or job["url"] in day_urls or (fp and fp in day_fps) or (tkey and tkey in day_tkeys):
+                if twin is not None:
+                    add_also(twin, label)    # та же вакансия ещё в одной группе / на другом сайте
+                continue
             # Канал повторил вакансию, которую уже публиковал в прошлые дни — в списке она будет,
             # но с пометкой «🔁 повтор», чтобы было видно, что это не свежая вакансия
             repeat = bool(fp and fp in seen and not any(fp == x.get("fp") for x in day["jobs"])
@@ -1997,6 +2090,7 @@ def main():
     save_day(day)
     save_seen(seen)
     save_history()
+    ocr.save()
     if "tguser" in sys.modules:
         try:
             sys.modules["tguser"].close()

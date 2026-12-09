@@ -16,6 +16,7 @@ import json
 import os
 from datetime import datetime, timezone
 from pathlib import Path
+from types import SimpleNamespace
 
 SESSION_FILE = Path("tg_session.enc")   # ключ входа (StringSession), зашифрован
 LOGIN_FILE = Path("tg_login.enc")       # незаконченный вход: номер, phone_code_hash, временная сессия
@@ -212,6 +213,30 @@ def search(query, limit=20):
     return out
 
 
+MEDIA = {}     # (группа, номер) → вложение (картинка или PDF) — для распознавания текста (ocr.py)
+
+
+def media_kind(m):
+    """"image" — фото или картинка-файл, "pdf" — PDF, "" — ничего подходящего."""
+    if getattr(m, "photo", None):
+        return "image"
+    doc = getattr(m, "document", None)
+    mime = getattr(doc, "mime_type", "") or ""
+    if mime == "application/pdf":
+        return "pdf"
+    if mime in ("image/jpeg", "image/png", "image/webp"):
+        return "image"
+    return ""
+
+
+def download(media):
+    """Скачать вложение в память (байты); большие файлы не качаем."""
+    doc = getattr(media.msg, "document", None)
+    if doc is not None and (getattr(doc, "size", 0) or 0) > 8_000_000:
+        return b""
+    return client().download_media(media.msg, file=bytes)
+
+
 def messages(name, since, stop_at=0, limit=150, join_first=True):
     """Посты/сообщения за сегодня: [(номер, текст, время, @источник пересылки или "")], новые сверху."""
     if join_first:
@@ -221,7 +246,10 @@ def messages(name, since, stop_at=0, limit=150, join_first=True):
         if m.date < since or (stop_at and m.id <= stop_at):
             break
         text = m.message or ""
-        if not text.strip():
+        kind = media_kind(m)
+        if kind:
+            MEDIA[(name, m.id)] = SimpleNamespace(msg=m, kind=kind)
+        if not text.strip() and not kind:
             continue
         fwd = ""
         f = m.fwd_from
