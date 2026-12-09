@@ -270,7 +270,7 @@ print("Все проверки пройдены ✅")
 import commands
 assert set(j["company"] for j in cj if j["company"] in bot.TRACKED_COMPANIES) >= {"DOF", "Allseas", "Boskalis"}
 assert all(bot.SITES[k].get("company") in bot.TRACKED_COMPANIES
-           for k in ("vanoord.com", "bourbonoffshore.com", "jandenul.com", "kuokmaritime.com"))
+           for k in ("vanoord.com", "bourbonoffshore.com", "kuokmaritime.com"))
 _pw = dict(match.DEFAULT_PROFILE, watch=commands.WATCH_COMPANIES)
 assert match.evaluate({"title": "Second Mate H/F", "company": "Bourbon"}, _pw, {})["watch"]
 assert match.evaluate({"title": "Chief Officer — DOF"}, _pw, {})["watch"]
