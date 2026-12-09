@@ -3646,7 +3646,7 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": false,
 "time": "2026-12-09T07:55:00.910294+00:00",
 "entry_seen": true,
@@ -3678,7 +3678,7 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": false,
 "time": "2026-12-09T07:55:29.696520+00:00",
 "entry_seen": true,
@@ -3709,7 +3709,7 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": false,
 "time": "2026-12-09T07:48:45+00:00",
 "entry_seen": true,
@@ -3740,7 +3740,7 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": false,
 "time": "2026-12-09T07:48:49+00:00",
 "entry_seen": true,
@@ -3780,28 +3780,372 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": false,
 "time": "2026-12-09T07:51:42+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": true
+},
+{
+"full": "Vacancy Chief Officer on Chemical Tanker EN RU UA Registration | Forgot your password? Vacancies Seafarers’ CVs Articles for Seafarers Employers Employers on Maps Training Centers For Seafarers For Employers Support Service seafarers employers CV Vacancies Position All positions Master Chief Officer 1st Officer 2nd Officer 3rd Officer Junior Officer Chief Engineer Single Engineer 1st Engineer 2nd ",
+"req": [
+{
+"kind": "visa",
+"need": "Schengen",
+"text": "Experienced USA visa Yes --- Schengen Yes --- Fleet Any Merchant fl"
+},
+{
+"kind": "exp",
+"need": 25,
+"text": "m Ukraine, Russia and Belarus 25 years of experience, P&I Club certificates, yello"
+}
+],
+"flags": [],
+"first_seen": "2026-12-09",
+"uk": "",
+"title": "Chief Officer",
+"url": "https://ukrcrewing.com.ua/en/vacancy/373273",
+"source": "ukrcrewing.com.ua",
+"found": [],
+"fp": null,
+"offshore": false,
+"info": {
+"rank": "Chief Officer"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-09T08:12:43.558729+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false
+},
+{
+"full": "Vacancy 2nd Officer on Chemical Tanker EN RU UA Registration | Forgot your password? Vacancies Seafarers’ CVs Articles for Seafarers Employers Employers on Maps Training Centers For Seafarers For Employers Support Service seafarers employers CV Vacancies Position All positions Master Chief Officer 1st Officer 2nd Officer 3rd Officer Junior Officer Chief Engineer Single Engineer 1st Engineer 2nd En",
+"req": [
+{
+"kind": "visa",
+"need": "Schengen",
+"text": "Experienced USA visa Yes --- Schengen Yes --- Fleet Any Merchant fl"
+},
+{
+"kind": "exp",
+"need": 25,
+"text": "m Ukraine, Russia and Belarus 25 years of experience, P&I Club certificates, yello"
+}
+],
+"flags": [],
+"first_seen": "2026-12-09",
+"uk": "",
+"title": "2nd Officer",
+"url": "https://ukrcrewing.com.ua/en/vacancy/373274",
+"source": "ukrcrewing.com.ua",
+"found": [],
+"fp": null,
+"offshore": false,
+"info": {
+"rank": "2nd Officer"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-09T08:12:43.965919+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false
+},
+{
+"full": "Chief Officer for General Cargo / MPP – BalticCareer – Balticcareer Skip to content Home Job Listings About Us Contact Us Register Login Home Job Listings Chief Officer for General Cargo / MPP Chief Officer for General Cargo / MPP BalticCareer · Posted 11 seconds ago Salary 8000 EUR / month Duration 6 weeks +/-14 days Joining abt. 18.12.2026 Vessel General Cargo / MPP Rank Chief Officer (Chief Mat",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-09",
+"uk": "",
+"title": "Chief Officer for General Cargo / MPP",
+"url": "https://balticcareer.eu/jobs/chief-officer-for-general-cargo-mpp-29/",
+"source": "balticcareer.eu",
+"found": [],
+"fp": null,
+"offshore": false,
+"info": {
+"rank": "Chief Officer",
+"vessel": "General cargo, MPP"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-09T08:14:43.527197+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false
+},
+{
+"full": "Just a moment... Enable JavaScript and cookies to continue",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-09",
+"uk": "",
+"title": "2O/DPO – SUBSEA CONSTRUCTION VESSEL — Subsea Vessel. at OffshoreCrew AS",
+"url": "https://jobatsea.online/job/627296/2odpo-%e2%80%93-subsea-construction-vessel-at-oj-crew/",
+"source": "Сайты агентств",
+"found": [],
+"fp": null,
+"offshore": true,
+"info": {
+"rank": "2nd Officer / DPO"
+},
+"company": "Subsea Vessel. at OffshoreCrew AS",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-09T08:15:00.404985+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": true
+},
+{
+"full": "Just a moment... Enable JavaScript and cookies to continue",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-09",
+"uk": "",
+"title": "2nd Officer DPO - CSOV DP3 - 15th December — Subsea Vessel. at OffshoreCrew AS",
+"url": "https://jobatsea.online/job/627299/2nd-officer-dpo-csov-dp3-15th-december-at-select-offshore/",
+"source": "Сайты агентств",
+"found": [],
+"fp": null,
+"offshore": true,
+"info": {
+"rank": "2nd Officer / DPO"
+},
+"company": "Subsea Vessel. at OffshoreCrew AS",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-09T08:15:00.430168+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": true
+},
+{
+"full": "⚓ 2nd Officer 🚢 Subsea Construction Vessel 📅 Join Date: 16th December ⏳ Contract: 6 weeks 📍 Location: Malaysia 📋 Requirements 🔧 DP Unlimited 🏗 Large vessel experience (Construction / Pieplay) 🎓 BOSIET CA-EBS 📧 Send your CV to alfie.smart@selectoffshore.com #MarineJobs #Seafarer #Shipping ⚠️ Photo for illustrative purposes only",
+"req": [
+{
+"kind": "dp",
+"need": "unlimited",
+"text": "on: Malaysia 📋 Requirements 🔧 DP Unlimited 🏗 Large vessel experience (Co"
+}
+],
+"flags": [],
+"first_seen": "2026-12-09",
+"uk": "",
+"title": "2nd Officer",
+"url": "https://t.me/marinejobs/44764",
+"source": "Telegram: @marinejobs",
+"found": [
+"2nd officer",
+"2nd off"
+],
+"fp": "fp-71c2b8ca5768fcb2",
+"offshore": true,
+"info": {
+"rank": "2nd Officer",
+"joining": "16th December",
+"contract": "6 weeks",
+"email": "alfie.smart@selectoffshore.com",
+"company": "selectoffshore.com"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-09T08:10:53+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false
+},
+{
+"full": "🚨 NEW PCTC VESSEL | DUAL FUEL | SENIOR OFFICERS 🚨 COLUMBIA Shipmanagement Ukraine is recruiting crew for a NEW PCTC-type vessel! ⚓️ PCTC – DUAL FUEL VESSEL 🆕 NEW DELIVERY 📅 Joining: JANUARY 2027 – Top 4 to join We are looking for: ⚓️ MASTER ⚓️ CHIEF OFFICER ⚙️ CHIEF ENGINEER ⚙️ 2ND ENGINEER ⚙️ ETO 📌 Requirements: ✅ Relevant PCTC / Ro-Ro experience ✅ Valid certificates and documents ✅ Advanced IGF ",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-09",
+"uk": "",
+"title": "NEW PCTC VESSEL | DUAL FUEL | SENIOR OFFICERS",
+"url": "https://t.me/seamenjob/107077",
+"source": "Telegram: @seamenjob",
+"found": [
+"chief officer"
+],
+"fp": "fp-84195fde4a8363a3",
+"offshore": false,
+"info": {
+"rank": "Chief Officer",
+"vessel": "Ro-Ro, PCTC",
+"joining": "JANUARY 2027  – Top 4 to join",
+"email": "forcv@csm-ua.com",
+"company": "csm-ua.com"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": true,
+"time": "2026-12-09T08:07:55+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false
+},
+{
+"full": "⚓ CHIEF OFFICER – GENERAL CARGO / MPP 💰 Salary: 8000 EUR / month ⏳ Contract: 6 weeks +/-14 days 🚢 Vessel: General Cargo / MPP (SKOG, Flag: NIS) 🌍 Trading Area: 📅 Boarding: abt. 18.12.2026 ✅ Chief Officer experience ✅ Cadet PEC 👉 https://balticcareer.eu",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-09",
+"uk": "",
+"title": "CHIEF OFFICER – GENERAL CARGO / MPP",
+"url": "https://t.me/balticcareer/6604",
+"source": "Telegram: @balticcareer",
+"found": [
+"chief officer"
+],
+"fp": "fp-f6be82820f863773",
+"offshore": false,
+"info": {
+"rank": "Chief Officer",
+"vessel": "General cargo, MPP",
+"salary": "8000 EUR / month",
+"contract": "6 weeks +/-14 days"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-09T08:13:35+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false
+},
+{
+"full": "⚓ 2nd Officer / DPO 🚢 Vessel: Subsea Construction Vessel 🌍 Region: Singapore 📅 Date: 16 December 2026 ⏱️ Duration: 6 weeks ± 1 week 💰 Salary: Negotiable (EUR/day NET) 📄 Documents/Certificates: • STCW certificates • Medical Certificate • DP certification • BOSIET • CA-EBS • GWO Sea Survival ✅ Requirements: • Previous experience in rank on similar CSV fleet • Full DP capability • Good command of wor",
+"req": [
+{
+"kind": "dp",
+"need": "unlimited",
+"text": "n rank on similar CSV fleet • Full DP capability • Good command of"
+}
+],
+"flags": [],
+"first_seen": "2026-12-09",
+"uk": "",
+"title": "2nd Officer / DPO",
+"url": "https://t.me/offshoreatsea/26710",
+"source": "Telegram: @offshoreatsea",
+"found": [
+"2nd officer",
+"dpo",
+"2nd off"
+],
+"fp": "fp-04cb9bfccff5eeae",
+"offshore": true,
+"info": {
+"rank": "2nd Officer / DPO",
+"salary": "Negotiable (EUR/day NET)",
+"contract": "6 weeks ± 1 week",
+"email": "cv@ojcrew.com",
+"company": "ojcrew.com"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-09T08:10:31+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": true
+},
+{
+"full": "⚓ Chief Officer 🚢 Vessel: AHTS/SSRV, AHTS/Supply, LCT, TSM 🌍 Region: UAE 📅 Date: January 2027 📄 Documents/Certificates: • National COC (unlimited) ✅ Requirements: • 24 months experience in rank on offshore vessels • At least 12 months experience on similar type vessel • Previous experience in GCC region (UAE/KSA) is a strong advantage ℹ️ Non-DP fleet operating in Persian Gulf / UAE ADNOC area; mul",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-09",
+"uk": "",
+"title": "Chief Officer",
+"url": "https://t.me/offshoreatsea/26712",
+"source": "Telegram: @offshoreatsea",
+"found": [
+"chief officer"
+],
+"fp": "fp-6419f84fd665a5ab",
+"offshore": true,
+"info": {
+"rank": "Chief Officer",
+"vessel": "AHTS",
+"email": "yulia.metliuk@iqrewing.com",
+"company": "iqrewing.com"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-09T08:10:34+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false
+},
+{
+"full": "2O/DPO– SUBSEA CONSTRUCTION VESSEL 💸 Salary: Negotiable (EUR/day NET) 📅 Joining: 16 December 2026 – Singapore ⌛ Duration: 6 weeks ± 1 week Benefits: ✅ Taxes paid by the company Requirements: ✅ Valid STCW certificates as per rank ✅ Valid Medical Certificate ✅ Previous experience in rank on a similar fleet (CSV) ✅ Full DP ✅ BOSIET + CA-EBS ✅ GWO Sea Survival ✅ Good command of working English 📩 Kindl",
+"req": [
+{
+"kind": "dp",
+"need": "unlimited",
+"text": "nk on a similar fleet (CSV) ✅ Full DP ✅ BOSIET + CA-EBS ✅ GWO Sea S"
+}
+],
+"flags": [],
+"first_seen": "2026-12-09",
+"uk": "",
+"title": "2O/DPO– SUBSEA CONSTRUCTION VESSEL",
+"url": "https://t.me/hotoffshorejobs/1214",
+"source": "Telegram: @hotoffshorejobs",
+"found": [
+"dpo",
+"2o/dpo"
+],
+"fp": "fp-143433f594b4fd81",
+"offshore": true,
+"info": {
+"rank": "2nd Officer / DPO",
+"salary": "Negotiable (EUR/day NET)",
+"joining": "16 December 2026 – Singapore",
+"contract": "6 weeks ± 1 week",
+"email": "cv@ojcrew.com",
+"company": "ojcrew.com"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-09T08:09:32+00:00",
 "entry_seen": true,
 "junior_dp": false,
 "dp_officer": true
 }
 ],
 "msg_ids": [
-11613,
-11614,
-11615,
-11616,
-11617,
-11618,
-11619,
-11620
+11623,
+11624,
+11625,
+11626,
+11627,
+11628,
+11629,
+11631
 ],
-"last_list": "2026-12-09T07:37:19.151489+00:00",
-"cleared_upto": 11612,
+"last_list": "2026-12-09T08:15:42.125402+00:00",
+"cleared_upto": 11622,
 "last_full": "2026-12-09T07:53:26.078384+00:00",
-"last_msg_id": 11621,
+"last_msg_id": 11631,
 "alert_ids": [
 11563,
 11569,
