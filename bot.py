@@ -98,6 +98,7 @@ CHANNELS = [
     "pervoemorskoe", "ecrewing", "SeaSeaWorks",  # добавлены: проверены, публичные, с вакансиями
     "SeaViewMaritime", "hotoffshorejobs", "alla_mariner_vacancies",  # каналы, на которые ссылается maritimeforum
     "marine_vacancy", "teamLSCofficial",  # NEXMAR (оффшор, бывает UK PSV) и LSC — зонд 09.12.2026
+    "danicacrewing",  # Danica Crewing Specialists (6,6 тыс. подписчиков) — зонд 09.12.2026
     # Убраны 09.12.2026 — веб-страницы t.me/s/ нет, читать нельзя:
     # группы: crewtrud, MarineOdessa, Official_SSA, Seamanwork, sea111work, RBGroupVacancies;
     # каналы с выключенным веб-просмотром: CREW_ARIA, Merchant_Fleet, Offshore_Vacancies, Yacht_Vacancies (jobatsea),
@@ -403,7 +404,9 @@ SITES = {
                   # разделы (зонд 09.12.2026): оффшор, старпомы, SDPO, AHTS, PSV — по 20 свежих в каждом
                   "https://maritime-union.com/jobs/offshore", "https://maritime-union.com/jobs/chief-officer",
                   "https://maritime-union.com/jobs/sdpo", "https://maritime-union.com/jobs/ahts",
-                  "https://maritime-union.com/jobs/psv"],
+                  "https://maritime-union.com/jobs/psv",
+                  # 3-и и 2-е помощники — там Third Officer JDPO на OSV/SOV (вход в оффшор)
+                  "https://maritime-union.com/jobs/third-officers", "https://maritime-union.com/jobs/second-officers"],
         "pattern": r"/job/(\d+)",
         "base": "https://maritime-union.com",
     },
@@ -604,15 +607,40 @@ SEQUENTIAL = {"crewell", "ukrcrewing", "seajobs.ru", "seacareer.com", "maritime-
 CDATA_RE = re.compile(r"<!\[CDATA\[|\]\]>")
 
 
+def rss_item(item):
+    """Один <item> RSS → (ссылка, название) для <a>. Описание кладём в PAGE_TEXT — это полный текст вакансии
+    (зарплата, UK, «без оффшорного опыта»), страницу потом открывать не нужно (у jobatsea она отдаёт 403)."""
+    def tag(name):
+        m = re.search(rf"<{name}\b[^>]*>(.*?)</{name}>", item, re.S)
+        return CDATA_RE.sub("", m.group(1)).strip() if m else ""
+    link = html.unescape(tag("link"))
+    desc = tag("description")
+    if link and desc:
+        text = html.unescape(re.sub(r"<[^>]+>", " ", html.unescape(desc)))
+        PAGE_TEXT[link] = re.sub(r"\s+", " ", text).strip()
+    return html.escape(link, quote=True), tag("title")
+
+
+def entry_in_text(title, text):
+    """Вакансия палубного офицера, у которой «вход в оффшор» виден только в описании:
+    DP Trainee / JDPO / DP Induction или «без оффшорного опыта», cross-over, программа стажёров.
+    Возвращает найденные слова («no offshore experience») или ''."""
+    if not text or not DEEP_RANK_RE.search(title):
+        return ""
+    low = text.lower()
+    hit = next((w for w in JUNIOR_DP_WORDS if w in low), "")
+    m = match.ENTRY_RE.search(text)
+    return hit or (m.group(0).lower() if m else "")
+
+
 def get_site(name):
     """Собирает вакансии с сайта из SITES: ищет ссылки по шаблону и фильтрует по словам."""
     site = SITES[name]
     jobs, ids = [], set()
     for page in site["pages"]:
         html = http_get(page, timeout=30).text
-        if site.get("rss"):   # RSS-лента: <item><title>…</title><link>…</link> → обычные ссылки <a>
-            items = re.findall(r"<item\b.*?<title>(.*?)</title>.*?<link>(.*?)</link>", html, re.S)
-            html = "".join('<a href="%s">%s</a>' % (link.strip(), CDATA_RE.sub("", title)) for title, link in items)
+        if site.get("rss"):   # RSS-лента → обычные ссылки <a>; описание вакансии запоминаем как её полный текст
+            html = "".join('<a href="%s">%s</a>' % rss_item(it) for it in re.findall(r"<item\b.*?</item>", html, re.S))
         anchors = BeautifulSoup(html, "html.parser").find_all("a", href=True)
         for a in anchors:
             m = re.search(site["pattern"], a["href"])
@@ -632,13 +660,18 @@ def get_site(name):
             job_id = f"{name}-{m.group(1)}"
             # Ищем слова и в тексте ссылки, и в самом адресе (там часто есть должность)
             where = (title + " " + a["href"].replace("-", " ")).lower()
-            if job_id in ids or not (site.get("digest") or wanted(title + " " + a["href"].replace("-", " "),
-                                                                  uk_site=bool(site.get("uk_note")))):
+            url = a["href"] if a["href"].startswith("http") else site["base"] + a["href"]
+            if job_id in ids:
                 continue
+            if not (site.get("digest") or wanted(title + " " + a["href"].replace("-", " "),
+                                                 uk_site=bool(site.get("uk_note")))):
+                entry = entry_in_text(title, PAGE_TEXT.get(url, ""))   # 3rd Officer и т.п. — но вход в оффшор
+                if not entry:
+                    continue
+                title += f" (в описании: {entry})"
             if site.get("marine_only") and not any(w in where for w in MARINE_WORDS):
                 continue
             ids.add(job_id)
-            url = a["href"] if a["href"].startswith("http") else site["base"] + a["href"]
             jobs.append({"id": job_id, "title": title, "url": url, "company": site.get("company", "")})
     return jobs
 
@@ -1184,6 +1217,8 @@ def deep_uk_check(url):
     """Открывает страницу вакансии на сайте и ищет в её полном тексте UK Work Permit.
     На сайтах в списке виден только заголовок, а условия — внутри вакансии."""
     global DEEP_BUDGET
+    if url in PAGE_TEXT:          # текст уже есть (например, описание из RSS) — страницу не открываем
+        return uk_permit(PAGE_TEXT[url])
     if DEEP_BUDGET <= 0:
         return ""
     DEEP_BUDGET -= 1
