@@ -1,7 +1,7 @@
 """Сайты агентств из справочника крюингов: бот сам находит у них страницу вакансий и читает её.
 
-- Кандидаты — компании справочника с сайтом, сначала те, у кого больше оффшорных вакансий.
-- За полную проверку (раз в ~40 минут) бот открывает главные страницы 4 кандидатов, ищет ссылку
+- Кандидаты — все компании справочника с сайтом (~1000), сначала те, у кого больше оффшорных вакансий.
+- За полную проверку (раз в ~40 минут) бот открывает главные страницы 6 кандидатов, ищет ссылку
   «vacancies / careers / jobs / вакансии» и смотрит, есть ли там ссылки с нужными должностями.
   Нашёл — запоминает страницу (sites_auto.json) и коротко сообщает в чат. Нет — повторит через 30 дней.
 - Источник «Сайты агентств» (get_agencies) читает найденные страницы по кругу, до 15 за проверку.
@@ -20,7 +20,7 @@ from urllib.parse import urljoin, urlparse
 from bs4 import BeautifulSoup
 
 STATE_FILE = Path("sites_auto.json")
-EXPLORE_PER_RUN = 4
+EXPLORE_PER_RUN = 6    # ~1000 сайтов в справочнике → весь проходится примерно за 5 дней
 READ_PER_RUN = 15
 RETRY_DAYS = 30
 MAX_FAILS = 5
@@ -78,9 +78,7 @@ def candidates(bot, crew, s, today):
         tried = s["tried"].get(d)
         if tried and (today - date.fromisoformat(tried)).days < RETRY_DAYS:
             continue
-        off, total = c.get("off", 0), c.get("total", 0)
-        if off < 2 and total < 20 and not c.get("offshore_hint"):
-            continue
+        off, total = c.get("off", 0), c.get("total", 0)   # весь справочник: сначала активные и оффшорные
         rows.append((off * 3 + total + (50 if c.get("offshore_hint") else 0), d, c.get("name") or d))
     rows.sort(key=lambda r: -r[0])
     return rows
