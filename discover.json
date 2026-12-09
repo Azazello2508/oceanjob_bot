@@ -1307,6 +1307,54 @@
    "how": [
     "поиск Telegram"
    ]
+  },
+  "ocean_armada": {
+   "name": "ocean_armada",
+   "n": 1,
+   "last": "2026-12-09",
+   "how": [
+    "упоминание"
+   ]
+  },
+  "jobs_seafarers": {
+   "name": "jobs_seafarers",
+   "n": 2,
+   "last": "2026-12-09",
+   "how": [
+    "поиск Telegram"
+   ]
+  },
+  "marinemaneuseafarers": {
+   "name": "marinemaneuseafarers",
+   "n": 2,
+   "last": "2026-12-09",
+   "how": [
+    "поиск Telegram"
+   ]
+  },
+  "go_turtle": {
+   "name": "go_turtle",
+   "n": 2,
+   "last": "2026-12-09",
+   "how": [
+    "поиск Telegram"
+   ]
+  },
+  "seacrewfinder": {
+   "name": "seacrewfinder",
+   "n": 2,
+   "last": "2026-12-09",
+   "how": [
+    "поиск Telegram"
+   ]
+  },
+  "lng_seafarer_jobs_channel": {
+   "name": "lng_seafarer_jobs_channel",
+   "n": 2,
+   "last": "2026-12-09",
+   "how": [
+    "поиск Telegram"
+   ]
   }
  },
  "upto": {
@@ -1375,7 +1423,8 @@
   "danicacrewing": 1784,
   "official_ssa": 20254,
   "crewjoin": 3891,
-  "vak261": 4070
+  "vak261": 4070,
+  "offshorejobatsea": 12415
  },
  "checked": {
   "univisltd": {
@@ -1776,11 +1825,48 @@
    "off": 0,
    "posts": 0,
    "date": "2026-12-09"
+  },
+  "seacrewfinder": {
+   "jobs": 0,
+   "jdpo": 0,
+   "off": 0,
+   "posts": 0,
+   "date": "2026-12-09"
+  },
+  "marinemaneuseafarers": {
+   "jobs": 5,
+   "jdpo": 0,
+   "off": 0,
+   "posts": 50,
+   "date": "2026-12-09"
+  },
+  "lng_seafarer_jobs_channel": {
+   "jobs": 5,
+   "jdpo": 0,
+   "off": 0,
+   "posts": 16,
+   "date": "2026-12-09"
+  },
+  "jobs_seafarers": {
+   "jobs": 1,
+   "jdpo": 0,
+   "off": 0,
+   "posts": 4,
+   "date": "2026-12-09"
+  },
+  "go_turtle": {
+   "jobs": 0,
+   "jdpo": 0,
+   "off": 0,
+   "posts": 1,
+   "date": "2026-12-09"
   }
  },
  "suggested": {
   "ariesnav": "2026-12-09",
-  "ukrcrewingsgroup": "2026-12-09"
+  "ukrcrewingsgroup": "2026-12-09",
+  "marinemaneuseafarers": "2026-12-09",
+  "lng_seafarer_jobs_channel": "2026-12-09"
  },
  "skip": {},
  "yield": {
@@ -1937,6 +2023,9 @@
   },
   "vak261": {
    "2026-12-09": 1
+  },
+  "offshorejobatsea": {
+   "2026-12-09": 9
   }
  },
  "removed": {},
@@ -1960,9 +2049,9 @@
  },
  "dir_day": "2026-12-09",
  "search_cnt": {
-  "2026-12-09": 7
+  "2026-12-09": 8
  },
- "search_i": 7,
+ "search_i": 8,
  "user_chans": [
   "vak261",
   "vacanciess_at_sea"

@@ -23966,16 +23966,17 @@
 "ukrcrewing": "https://ukrcrewing.com.ua/en/agency/alpha_crew"
 },
 "name": "Subsea Vessel. at OffshoreCrew AS",
-"off": 110,
+"off": 112,
 "offshore_hint": false,
 "phones": [],
 "so": 8,
 "sources": [
+"@offshorejobatsea",
 "@offshorevacancies",
 "ukrcrewing.com.ua"
 ],
 "telegram": [],
-"total": 178,
+"total": 180,
 "uk": 2,
 "vessels": [
 "Dredger",
@@ -47938,12 +47939,12 @@
 "cv@ocean-armada.com"
 ],
 "first": "2026-11-03",
-"last": "2026-12-07",
+"last": "2026-12-09",
 "links": {
 "crewell": "https://crewell.net/en/companies/165572/"
 },
 "name": "Ocean Armada",
-"off": 46,
+"off": 47,
 "offshore_hint": false,
 "phones": [
 "+380735343111",
@@ -47961,11 +47962,12 @@
 "@jobfor_seamen",
 "@marinejobs",
 "@maritimeforum",
+"@offshorejobatsea",
 "@seajobfinder",
 "crewell.net"
 ],
 "telegram": [],
-"total": 48,
+"total": 49,
 "vessels": [
 "Offshore",
 "Tug"
@@ -48850,7 +48852,7 @@
 "ojcrew.com": {
 "address": "PANIEŃSKA 17/4",
 "city": "SZCZECIN",
-"co": 53,
+"co": 54,
 "country": "Poland",
 "emails": [
 "ag@ojcrew.com",
@@ -48868,10 +48870,10 @@
 "crewell": "https://crewell.net/en/companies/296784/"
 },
 "name": "OJ Crew Poland",
-"off": 286,
+"off": 287,
 "offshore_hint": false,
 "phones": [],
-"so": 41,
+"so": 42,
 "sources": [
 "@OffshoreFleetJob",
 "@OnlyOffshore",
@@ -48887,7 +48889,7 @@
 "@marinejobs"
 ],
 "telegram": [],
-"total": 420,
+"total": 421,
 "uk": 16,
 "vessels": [
 "Bulk",
@@ -53150,12 +53152,12 @@
 "crewing@sailinga.lt"
 ],
 "first": "2026-11-03",
-"last": "2026-12-07",
+"last": "2026-12-09",
 "links": {
 "crewell": "https://crewell.net/en/companies/265326/"
 },
 "name": "Ryan Ship Management Pvt. Ltd",
-"off": 187,
+"off": 188,
 "offshore_hint": true,
 "phones": [
 "+40750898682",
@@ -53178,10 +53180,10 @@
 "@marinejobs",
 "@maritimeforum",
 "@offshoreatsea",
-"@seajobfinder"
+"@offshorejobatsea"
 ],
 "telegram": [],
-"total": 196,
+"total": 197,
 "uk": 3,
 "vessels": [
 "Bulk",
@@ -56229,17 +56231,18 @@
 "last": "2026-12-09",
 "links": {},
 "name": "Selective Marine",
-"off": 4,
+"off": 6,
 "offshore_hint": false,
 "phones": [],
 "so": 0,
 "sources": [
 "@marinejobs",
 "@maritimeforum",
+"@offshorejobatsea",
 "@seamenjob"
 ],
 "telegram": [],
-"total": 4,
+"total": 6,
 "vessels": [
 "Offshore"
 ],
@@ -68752,6 +68755,7 @@
 "oceancrewjobs": 33184,
 "offshoreatsea": 26745,
 "offshorecv": 1644,
+"offshorejobatsea": 12415,
 "offshorevacancies": 47825,
 "oilrigs": 778,
 "olive_crew": 3038,
@@ -68825,6 +68829,7 @@
 "oceancrewjobs": 32629,
 "offshoreatsea": 24855,
 "offshorecv": 1549,
+"offshorejobatsea": 12396,
 "offshorevacancies": 47001,
 "oilrigs": 769,
 "olive_crew": 2865,
