@@ -1065,23 +1065,55 @@
    "how": [
     "поиск Telegram"
    ]
+  },
+  "anastasia_step98": {
+   "name": "Anastasia_Step98",
+   "n": 1,
+   "last": "2026-12-09",
+   "how": [
+    "упоминание"
+   ]
+  },
+  "offshoreoffer": {
+   "name": "offshoreoffer",
+   "n": 2,
+   "last": "2026-12-09",
+   "how": [
+    "поиск Telegram"
+   ]
+  },
+  "crewjobscomua": {
+   "name": "crewjobscomua",
+   "n": 2,
+   "last": "2026-12-09",
+   "how": [
+    "поиск Telegram"
+   ]
+  },
+  "maritime_universal": {
+   "name": "maritime_universal",
+   "n": 2,
+   "last": "2026-12-09",
+   "how": [
+    "поиск Telegram"
+   ]
   }
  },
  "upto": {
-  "maritimeforum": 263089,
+  "maritimeforum": 263091,
   "seajobfinder": 43002,
   "onboard_su": 20958,
-  "marinejobs": 44811,
-  "crewingua": 45383,
+  "marinejobs": 44817,
+  "crewingua": 45384,
   "jobfor_seamen": 12942,
-  "seamenjob": 107104,
+  "seamenjob": 107108,
   "andreeyvstart": 1467,
   "job_for_seaman": 17199,
   "marineman_ltd": 48595,
-  "balticcareer": 6641,
+  "balticcareer": 6643,
   "bsmcscukraine": 4600,
   "olive_crew": 3038,
-  "allcrewing": 3844,
+  "allcrewing": 3845,
   "jobformariners": 1224,
   "seamenvacancy": 1421,
   "merchantnavyrealjob": 265,
@@ -1089,7 +1121,7 @@
   "supermariner_ua": 4019,
   "sm_job_center": 2572,
   "offshorecv": 1644,
-  "offshorevacancies": 47808,
+  "offshorevacancies": 47812,
   "help_seafarers": 4950,
   "offshorefleetjob": 11132,
   "alphacrew": 3615,
@@ -1107,13 +1139,13 @@
   "ismira_agency": 440,
   "cruiseshipjobs": 17,
   "marinejobz": 194158,
-  "rekamore_su": 167335,
+  "rekamore_su": 167337,
   "shipjobsindia": 1,
   "ukrcrewing_official": 2419,
-  "tsmexp": 889,
+  "tsmexp": 891,
   "marinecareerorg": 17788,
   "findseajobs": 32582,
-  "morehod_ru": 31648,
+  "morehod_ru": 31651,
   "offshoreatsea": 26739,
   "gm_seaman_cv": 2833,
   "cvcrewcom": 12922,
@@ -1122,15 +1154,16 @@
   "oceancrewjobs": 33184,
   "crs_vacancies": 3619,
   "pervoemorskoe": 4567,
-  "ecrewing": 3299,
+  "ecrewing": 3301,
   "seaseaworks": 3934,
   "seaviewmaritime": 599,
   "hotoffshorejobs": 1220,
-  "alla_mariner_vacancies": 1293,
-  "rabota_v_more_russia": 18011,
+  "alla_mariner_vacancies": 1294,
+  "rabota_v_more_russia": 18012,
   "marine_vacancy": 5025,
   "teamlscofficial": 226,
-  "danicacrewing": 1784
+  "danicacrewing": 1784,
+  "official_ssa": 20249
  },
  "checked": {
   "univisltd": {
@@ -1324,6 +1357,29 @@
    "off": 0,
    "posts": 42,
    "date": "2026-12-09"
+  },
+  "offshoreoffer": {
+   "jobs": 3,
+   "jdpo": 3,
+   "off": 3,
+   "posts": 4,
+   "via": "user",
+   "date": "2026-12-09"
+  },
+  "maritime_universal": {
+   "jobs": 0,
+   "jdpo": 0,
+   "off": 0,
+   "posts": 0,
+   "date": "2026-12-09"
+  },
+  "crewjobscomua": {
+   "jobs": 0,
+   "jdpo": 0,
+   "off": 0,
+   "posts": 1,
+   "via": "user",
+   "date": "2026-12-09"
   }
  },
  "suggested": {
@@ -1341,22 +1397,22 @@
   },
   "marinejobs": {
    "2026-12-08": 3,
-   "2026-12-09": 11
+   "2026-12-09": 15
   },
   "offshorevacancies": {
    "2026-12-08": 0,
-   "2026-12-09": 10
+   "2026-12-09": 12
   },
   "onlyoffshore": {
    "2026-12-08": 1
   },
   "rekamore_su": {
    "2026-12-08": 0,
-   "2026-12-09": 15
+   "2026-12-09": 16
   },
   "alla_mariner_vacancies": {
    "2026-12-08": 1,
-   "2026-12-09": 6
+   "2026-12-09": 7
   },
   "crew_radar": {
    "2026-12-08": 0,
@@ -1376,11 +1432,11 @@
   },
   "maritimeforum": {
    "2026-12-08": 0,
-   "2026-12-09": 9
+   "2026-12-09": 10
   },
   "seamenjob": {
    "2026-12-08": 0,
-   "2026-12-09": 9
+   "2026-12-09": 10
   },
   "supermariner_ua": {
    "2026-12-08": 0,
@@ -1405,13 +1461,13 @@
    "2026-12-09": 0
   },
   "morehod_ru": {
-   "2026-12-09": 2
+   "2026-12-09": 3
   },
   "offshoreatsea": {
    "2026-12-09": 18
   },
   "crewingua": {
-   "2026-12-09": 6
+   "2026-12-09": 7
   },
   "job_for_seaman": {
    "2026-12-09": 2
@@ -1429,7 +1485,7 @@
    "2026-12-09": 1
   },
   "balticcareer": {
-   "2026-12-09": 13
+   "2026-12-09": 14
   },
   "offshorefleetjob": {
    "2026-12-09": 2
@@ -1468,7 +1524,10 @@
    "2026-12-09": 6
   },
   "tsmexp": {
-   "2026-12-09": 1
+   "2026-12-09": 2
+  },
+  "official_ssa": {
+   "2026-12-09": 0
   }
  },
  "removed": {},
@@ -1492,7 +1551,7 @@
  },
  "dir_day": "2026-12-09",
  "search_cnt": {
-  "2026-12-09": 1
+  "2026-12-09": 2
  },
- "search_i": 1
+ "search_i": 2
 }

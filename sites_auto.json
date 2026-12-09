@@ -12,6 +12,23 @@
 "name": "ARMATOR",
 "page": "https://armatorcrew.com/vacancies"
 },
+"caspianmarineagency.com": {
+"added": "2026-12-09",
+"base": [
+"ag-5a0733bdfe50",
+"ag-f173a8373dbd",
+"ag-cb744229fb65",
+"ag-b13249d04f6a",
+"ag-09a894f33230",
+"ag-073ca89908ef",
+"ag-31d28ecadb13",
+"ag-ef3016a09817"
+],
+"fails": 0,
+"last_hit": "2026-12-09",
+"name": "Caspian Marine Agency LLC",
+"page": "https://caspianmarineagency.com/"
+},
 "crewradar.net": {
 "added": "2026-12-09",
 "base": [
@@ -135,7 +152,7 @@
 "ag-f496da739932",
 "ag-7a7b14735607"
 ],
-"fails": 1,
+"fails": 0,
 "last_hit": "2026-12-09",
 "name": "Marine Crewing Agency",
 "page": "https://www.partner-dv.com/vakansii/"
@@ -199,6 +216,7 @@
 "bs-shipmanagement.com": "2026-12-08",
 "bsc-odessa.com.ua": "2026-12-08",
 "bsc-spb.com": "2026-12-08",
+"caspianmarineagency.com": "2026-12-09",
 "chaharshippingco.in": "2026-12-09",
 "conshipping.ro": "2026-12-09",
 "crewradar.net": "2026-12-09",
@@ -241,12 +259,14 @@
 "offshore-operations.com": "2026-12-08",
 "offshorecrew.no": "2026-12-09",
 "ogenusoffshore.com": "2026-12-09",
+"oilcitygroup.com": "2026-12-09",
 "olivecrew.com": "2026-12-08",
 "orca-crew.ro": "2026-12-08",
 "orcamsg.com": "2026-12-09",
 "orions-group.com": "2026-12-09",
 "osmthome.com": "2026-12-09",
 "partner-dv.com": "2026-12-08",
+"pasat.hr": "2026-12-09",
 "pegasusmanagement.net": "2026-12-09",
 "pg-global.com": "2026-12-08",
 "primeoceangroup.com": "2026-12-09",
@@ -258,8 +278,10 @@
 "sa-world.com": "2026-12-09",
 "sagaagency.com": "2026-12-09",
 "sailinga.lt": "2026-12-08",
+"seafactor.com": "2026-12-09",
 "seagengroup.com": "2026-12-09",
 "seawhale-co.com": "2026-12-09",
+"seaworks.net": "2026-12-09",
 "selectoffshore.com": "2026-12-08",
 "sheffieldenergies.com": "2026-12-09",
 "shipworkz.com": "2026-12-09",
@@ -280,6 +302,7 @@
 "uviscompany.com": "2026-12-09",
 "vk.com": "2026-12-09",
 "wayatsea.com": "2026-12-09",
+"wellteam-marine.com": "2026-12-09",
 "wilhelmsen.com": "2026-12-09",
 "winot-ou.com": "2026-12-09",
 "ycrewing.com": "2026-12-09",
