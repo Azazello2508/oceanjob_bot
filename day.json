@@ -902,6 +902,67 @@
 "entry_seen": true,
 "junior_dp": false,
 "dp_officer": false
+},
+{
+"full": "📆 Offshore. Job selection for 09/12/2026 ______________________________ Rank: Master Type of vessel: Accommodation Barge Salary: $480-$500/day Learn more 👈 cv@alphacrew.com ______________________________ Rank: 2nd Officer Type of vessel: Accommodation Barge Salary: $220/day Learn more 👈 cv@alphacrew.com ______________________________ Rank: 1st Engineer Type of vessel: AHTS Salary: $380/day Learn m",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-09",
+"uk": "",
+"title": "Offshore. Job selection for 09/12/2026",
+"url": "https://t.me/SM_job_center/2571",
+"source": "Telegram: @SM_job_center",
+"found": [
+"2nd officer",
+"2nd off"
+],
+"fp": "fp-a30092bedae73144",
+"offshore": true,
+"info": {
+"rank": "2nd Officer",
+"vessel": "AHTS, OSV",
+"salary": "$480-$500/day",
+"email": "cv@alphacrew.com",
+"company": "alphacrew.com"
+},
+"company": "",
+"place": "",
+"new": true,
+"repeat": false,
+"time": "2026-12-09T05:00:10+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false
+},
+{
+"full": "⚓️ Компания ГК \"ОТЭКО\" приглашает на работу: 🚢 На азимутальные буксиры В ШТАТ КОМПАНИИ: ✅ Капитан / Старший помощник капитана ⚠️ Условия: 💰 Конкурентная заработная плата ⚓ Компенсация за район плавания 📑 Официальное трудоустройство непосредственно в штат компании — НЕ на контрактной основе 🍲 Бесплатное питание 🤝 Сопровождение и поддержка на всех этапах оформления ⚠️ Требования: • Действующий дипло",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-08",
+"uk": "",
+"title": "Компания ГК \"ОТЭКО\" приглашает на  работу:",
+"url": "https://t.me/rekamore_su/167270",
+"source": "Telegram: @rekamore_su",
+"found": [
+"старший помощник"
+],
+"fp": "fp-74a7f3c58da84381",
+"offshore": false,
+"info": {
+"rank": "Chief Officer",
+"vessel": "Tug",
+"contract": "ной основе",
+"email": "e.davydenko@oteko.ru",
+"company": "oteko.ru"
+},
+"company": "",
+"place": "",
+"new": true,
+"repeat": true,
+"time": "2026-12-09T05:10:03+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false
 }
 ],
 "msg_ids": [
