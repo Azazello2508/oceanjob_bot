@@ -65,6 +65,7 @@ HELP = """🤖 <b>Команды</b>
 /stats — статистика зарплат за текущую неделю (<code>/stats off</code> / <code>/stats on</code> — присылать ли по понедельникам)
 /refresh — обновить список сейчас
 /crewings — прислать справочник крюингов
+/tglogin +номер — войти в Telegram, чтобы бот читал группы и закрытые каналы (/tgcode 1 2 3 4 5 — код, /tglogout — выйти)
 
 Ответ приходит в течение нескольких минут. Вакансии без зарплаты или без даты посадки фильтры не скрывают."""
 
@@ -95,6 +96,13 @@ def handle(cmd, arg, settings):
         return (tracker.add_application(a[3:]) if a.startswith("ap_") else tracker.report_for_key(a[3:])), False
     if cmd in ("/start", "/help"):
         return HELP, False
+    if cmd in ("/tglogin", "/tgcode", "/tglogout"):   # вход в Telegram под аккаунтом владельца (tguser.py)
+        import tguser
+        if cmd == "/tglogin":
+            return tguser.start_login(arg), False
+        if cmd == "/tgcode":
+            return tguser.finish_login(arg), False
+        return tguser.logout(), False
     if cmd == "/applied":
         return tracker.applied_list(), False
     if cmd == "/check":
@@ -366,6 +374,8 @@ def main():
         cmd, arg = (re.split(r"\s", text, maxsplit=1) + [""])[:2]
         cmd = cmd.split("@")[0].lower()
         print(f"Команда: {cmd}")
+        if cmd == "/tgcode":
+            bot.delete(msg["message_id"])          # код входа в чате не оставляем
         try:
             answer, changed = handle(cmd, arg, settings)
         except Exception as e:

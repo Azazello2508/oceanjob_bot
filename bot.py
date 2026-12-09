@@ -952,6 +952,30 @@ def get_channel(name, max_pages=6):
     return jobs
 
 
+def get_user_channel(name):
+    """Группа или канал без веб-страницы — читает под аккаунтом владельца (tguser.py), за сегодня."""
+    import tguser
+    msgs = tguser.messages(name, today_start(), STOP_AT.get(name, 0))
+    if msgs:
+        LAST_POST[f"tg:{name}"] = max(m[0] for m in msgs)
+    jobs = []
+    for mid, text, when, fwd in msgs:
+        post = f"{name}/{mid}"
+        ALL_POSTS.setdefault(name, []).append((mid, text))
+        if fwd:
+            FORWARDS.setdefault(name, []).append((mid, fwd))
+        if wanted(text):
+            jobs.append({
+                "id": "tg-" + post,
+                "title": text[:1500] + ("…" if len(text) > 1500 else ""),
+                "found": [k for k in KEYWORDS if k in text.lower()],
+                "url": "https://t.me/" + post,
+                "fp": fingerprint(text),
+                "date": when.isoformat(),
+            })
+    return jobs
+
+
 def send(text, html_mode=False, markup=None, strict=False, loud=False):
     """Отправляет сообщение. Если Telegram его не принял — пробует разбить или упростить,
     чтобы из-за одной ошибки не пропал весь список. strict=True — не упрощать, а сообщить об ошибке."""
@@ -1769,6 +1793,13 @@ def main():
     sources += [("agencies", "Сайты агентств", lambda: sitefinder.get_agencies(sys.modules[__name__]), "ag-")]
     sources += [(f"tg:{c}", f"Telegram: @{c}", lambda c=c: get_channel(c), f"tg-{c}/")
                 for c in CHANNELS]
+    try:
+        import tguser
+        if tguser.available():      # группы и закрытые каналы — под аккаунтом владельца
+            sources += [(f"tg:{c}", f"Telegram: @{c}", lambda c=c: get_user_channel(c), f"tg-{c}/")
+                        for c in tguser.USER_CHANNELS if c not in CHANNELS]
+    except Exception as e:
+        print(f"Telegram под аккаунтом недоступен: {e}")
 
     # Проверка идёт каждые 15 минут; справочник крюингов — раз в ~40 минут («полная» проверка).
     # LinkedIn — каждую проверку, но всего по 3 запроса (по кругу), чтобы он не блокировал
@@ -1966,6 +1997,11 @@ def main():
     save_day(day)
     save_seen(seen)
     save_history()
+    if "tguser" in sys.modules:
+        try:
+            sys.modules["tguser"].close()
+        except Exception:
+            pass
     HEALTH_FILE.write_text(json.dumps(health, ensure_ascii=False, indent=0, sort_keys=True))
     print(f"Новых вакансий: {sent}")
 

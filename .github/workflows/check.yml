@@ -34,6 +34,9 @@ jobs:
         env:
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          TG_API_ID: ${{ secrets.TG_API_ID }}
+          TG_API_HASH: ${{ secrets.TG_API_HASH }}
+          TG_PASSWORD: ${{ secrets.TG_PASSWORD }}
           GH_TOKEN: ${{ github.token }}
         run: |
           git config user.name "oceanjob-bot"

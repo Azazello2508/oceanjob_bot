@@ -455,3 +455,17 @@ assert _req.get("nation") and _req.get("dp") == "induction" and _req.get("exp") 
 assert match.requirements("DP induction will be provided by the company") == []
 assert {r["kind"] for r in match.requirements("Must hold a valid UK passport. 12 months sea time as 3/O")} == {"nation", "exp"}
 print("Полный текст вакансии и условия ✅")
+
+# --- группы и закрытые каналы под аккаунтом владельца (tguser): без ключей — выключено, посты → вакансии ---
+import tguser  # noqa: E402
+os.environ.pop("TG_API_ID", None)
+assert not tguser.available()
+_orig = tguser.messages
+tguser.messages = lambda name, since, stop_at=0: [
+    (77, "Required 2nd Officer / DPO for PSV, DP2, salary 7000 USD", datetime.now(timezone.utc), "Offshore_Vacancies"),
+    (76, "Cook for bulk carrier", datetime.now(timezone.utc), "")]
+_jobs = bot.get_user_channel("crewtrud")
+tguser.messages = _orig
+assert [j["id"] for j in _jobs] == ["tg-crewtrud/77"] and _jobs[0]["url"] == "https://t.me/crewtrud/77", _jobs
+assert ("crewtrud" in bot.FORWARDS) and not set(tguser.USER_CHANNELS) & set(bot.CHANNELS)
+print("Telegram под аккаунтом ✅")
