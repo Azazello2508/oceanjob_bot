@@ -5898,7 +5898,7 @@
 "ukrcrewing": "https://ukrcrewing.com.ua/en/agency/anglo_eastern"
 },
 "name": "Advanced Marine",
-"off": 208,
+"off": 211,
 "offshore_hint": false,
 "phones": [
 "+37168688362",
@@ -5921,8 +5921,8 @@
 "@hotoffshorejobs"
 ],
 "telegram": [],
-"total": 260,
-"uk": 70,
+"total": 263,
+"uk": 73,
 "vessels": [
 "Bulk",
 "Chemical",
@@ -6142,20 +6142,21 @@
 "bitan@antares-marine.com"
 ],
 "first": "2026-11-25",
-"last": "2026-11-26",
+"last": "2026-12-09",
 "links": {},
 "name": "Antares Marine",
-"off": 4,
+"off": 5,
 "offshore_hint": false,
 "phones": [],
 "so": 0,
 "sources": [
+"@crewjoin",
 "@marinejobs",
 "@maritimeforum",
 "@seamenjob"
 ],
 "telegram": [],
-"total": 4,
+"total": 5,
 "vessels": [
 "Offshore"
 ],
@@ -8704,7 +8705,7 @@
 "last": "2026-12-09",
 "links": {},
 "name": "Area Mauritania Offshore Marine",
-"off": 196,
+"off": 197,
 "offshore_hint": false,
 "phones": [
 "+380487774163",
@@ -8726,7 +8727,7 @@
 "@maritimeforum"
 ],
 "telegram": [],
-"total": 239,
+"total": 240,
 "uk": 17,
 "vessels": [
 "Dredger",
@@ -11193,7 +11194,7 @@
 "@onboard_su"
 ],
 "telegram": [],
-"total": 1031,
+"total": 1032,
 "vessels": [
 "Bulk",
 "Chemical",
@@ -11243,16 +11244,16 @@
 "@Offshore_Vacancies",
 "@OnlyOffshore",
 "@alla_mariner_vacancies",
+"@crewjoin",
 "@cvsenderseaman",
 "@galaxymaritimeua",
 "@gm_seaman_cv",
 "@jobfor_seamen",
 "@marine_vacancy",
-"@marinejobs",
-"@maritimeforum"
+"@marinejobs"
 ],
 "telegram": [],
-"total": 239,
+"total": 240,
 "uk": 9,
 "vessels": [
 "Chemical",
@@ -12923,7 +12924,7 @@
 "last": "2026-12-09",
 "links": {},
 "name": "Columbia Aurus Ship Management",
-"off": 83,
+"off": 84,
 "offshore_hint": false,
 "phones": [
 "+918076989049",
@@ -12936,6 +12937,7 @@
 "@OnlyOffshore",
 "@cvsenderseaman",
 "@galaxymaritimeua",
+"@marine_vacancy",
 "@marinejobs",
 "@maritimeforum",
 "@offshoreatsea",
@@ -12944,7 +12946,7 @@
 "@shipscreweu"
 ],
 "telegram": [],
-"total": 113,
+"total": 114,
 "vessels": [
 "Dredger",
 "General cargo",
@@ -14618,18 +14620,18 @@
 "@OffshoreFleetJob",
 "@SM_job_center",
 "@alla_mariner_vacancies",
+"@crewjoin",
 "@cvsenderseaman",
 "@findseajobs",
 "@help_seafarers",
 "@marine_vacancy",
 "@marinejobs",
-"@maritimeforum",
-"@offshoreatsea"
+"@maritimeforum"
 ],
 "telegram": [
 "@sitelia_world"
 ],
-"total": 436,
+"total": 438,
 "vessels": [
 "Bulk",
 "Chemical",
@@ -20256,6 +20258,32 @@
 ],
 "website": "goodwinds.ro"
 },
+"gooffshore.com.au": {
+"address": "",
+"city": "",
+"co": 0,
+"country": "",
+"emails": [
+"employment@gooffshore.com.au"
+],
+"first": "2026-12-09",
+"last": "2026-12-09",
+"links": {},
+"name": "GO OFFSHORE Pty Ltd",
+"off": 1,
+"offshore_hint": false,
+"phones": [],
+"so": 0,
+"sources": [
+"@marine_vacancy"
+],
+"telegram": [],
+"total": 1,
+"vessels": [
+"Offshore"
+],
+"website": ""
+},
 "gotaship.com": {
 "address": "Tööstuse 48",
 "city": "Tallinn",
@@ -22129,12 +22157,13 @@
 "@CREW_ARIA",
 "@Merchant_Fleet",
 "@Offshore_Vacancies",
+"@crewjoin",
 "@job_for_seaman",
 "@marine_vacancy",
 "@marinejobs"
 ],
 "telegram": [],
-"total": 31,
+"total": 36,
 "vessels": [
 "Bulk",
 "Chemical",
@@ -25285,16 +25314,17 @@
 "last": "2026-12-09",
 "links": {},
 "name": "",
-"off": 2,
+"off": 3,
 "offshore_hint": false,
 "phones": [],
 "so": 0,
 "sources": [
 "@cvsenderseaman",
+"@marine_vacancy",
 "@offshoreatsea"
 ],
 "telegram": [],
-"total": 2,
+"total": 3,
 "vessels": [
 "Dredger",
 "Offshore"
@@ -25846,7 +25876,7 @@
 "last": "2026-12-09",
 "links": {},
 "name": "Lerus Limited",
-"off": 46,
+"off": 47,
 "offshore_hint": false,
 "phones": [],
 "so": 5,
@@ -25855,6 +25885,7 @@
 "@alla_mariner_vacancies",
 "@cvsenderseaman",
 "@help_seafarers",
+"@marine_vacancy",
 "@marinejobs",
 "@maritimeforum",
 "@offshoreatsea",
@@ -25862,7 +25893,7 @@
 "@shipscreweu"
 ],
 "telegram": [],
-"total": 50,
+"total": 51,
 "vessels": [
 "Offshore"
 ],
@@ -48690,10 +48721,10 @@
 "last": "2026-12-09",
 "links": {},
 "name": "",
-"off": 52,
+"off": 53,
 "offshore_hint": false,
 "phones": [],
-"so": 6,
+"so": 7,
 "sources": [
 "@Offshore_Vacancies",
 "@OnlyOffshore",
@@ -48701,15 +48732,15 @@
 "@cvsenderseaman",
 "@gm_seaman_cv",
 "@hotoffshorejobs",
+"@marine_vacancy",
 "@marinejobs",
 "@maritimeforum",
 "@offshoreatsea",
 "@offshorecv",
-"@seajobfinder",
-"@seamenjob"
+"@seajobfinder"
 ],
 "telegram": [],
-"total": 52,
+"total": 53,
 "uk": 2,
 "vessels": [
 "General cargo",
@@ -48952,7 +48983,7 @@
 "@Sofia_OliveCrew",
 "@Svetlana_OliveCrew"
 ],
-"total": 608,
+"total": 609,
 "vessels": [
 "Bulk",
 "Chemical",
@@ -53511,12 +53542,12 @@
 "@galaxymaritimeua",
 "@gm_seaman_cv",
 "@help_seafarers",
+"@marine_vacancy",
 "@marinejobs",
-"@maritimeforum",
-"@offshoreatsea"
+"@maritimeforum"
 ],
 "telegram": [],
-"total": 69,
+"total": 70,
 "uk": 4,
 "vessels": [
 "Bulk",
@@ -56262,13 +56293,13 @@
 "crewell": "https://crewell.net/en/companies/64960/"
 },
 "name": "Advance Global Recruitment Ltd",
-"off": 982,
+"off": 983,
 "offshore_hint": false,
 "phones": [
 "+971505804690",
 "+971585312348"
 ],
-"so": 111,
+"so": 112,
 "sources": [
 "@CREW_ARIA",
 "@Offshore_Vacancies",
@@ -56286,8 +56317,8 @@
 "telegram": [
 "@cvpro_mailing"
 ],
-"total": 983,
-"uk": 126,
+"total": 984,
+"uk": 127,
 "vessels": [
 "Bulk",
 "Chemical",
@@ -58091,7 +58122,7 @@
 "+380937800894",
 "+380979435590"
 ],
-"so": 93,
+"so": 94,
 "sources": [
 "@CREW_ARIA",
 "@Merchant_Fleet",
@@ -58104,7 +58135,7 @@
 "@supermariner_ua"
 ],
 "telegram": [],
-"total": 494,
+"total": 497,
 "vessels": [
 "Bulk",
 "Chemical",
@@ -59464,11 +59495,12 @@
 "sources": [
 "@crewingua",
 "@cvsenderseaman",
+"@marine_vacancy",
 "@maritimeforum",
 "crewell.net"
 ],
 "telegram": [],
-"total": 5,
+"total": 6,
 "vessels": [
 "LPG/LNG",
 "Tanker"
@@ -59812,12 +59844,13 @@
 "@SM_job_center",
 "@cvsenderseaman",
 "@job_for_seaman",
+"@marine_vacancy",
 "@marinejobs",
 "@maritimeforum",
 "crewell.net"
 ],
 "telegram": [],
-"total": 77,
+"total": 78,
 "vessels": [
 "Bulk",
 "Chemical",
@@ -60578,7 +60611,7 @@
 "tospeople.com": {
 "address": "33 B, SHEVCHENKO AVE., OFF, 6, ODESSA, UA",
 "city": "ODESSA",
-"co": 151,
+"co": 152,
 "country": "Ukraine",
 "emails": [
 "a.gulabyan@tospeople.com",
@@ -60596,12 +60629,12 @@
 "crewell": "https://crewell.net/en/companies/194804/"
 },
 "name": "Transport & Offshore Services Ukraine",
-"off": 502,
+"off": 507,
 "offshore_hint": false,
 "phones": [
 "+380672802995"
 ],
-"so": 132,
+"so": 133,
 "sources": [
 "@OffshoreFleetJob",
 "@Offshore_Vacancies",
@@ -60617,7 +60650,7 @@
 "@marine_vacancy"
 ],
 "telegram": [],
-"total": 564,
+"total": 569,
 "uk": 23,
 "vessels": [
 "Bulk",
@@ -61249,11 +61282,11 @@
 "@TSMexp",
 "@cvsenderseaman",
 "@job_for_seaman",
-"@marinejobs",
-"@maritimeforum"
+"@marine_vacancy",
+"@marinejobs"
 ],
 "telegram": [],
-"total": 454,
+"total": 455,
 "vessels": [
 "Bulk",
 "Chemical",
@@ -65055,10 +65088,10 @@
 "crewell": "https://crewell.net/en/companies/54631/"
 },
 "name": "Worldwide Recruitment Solutions",
-"off": 308,
+"off": 309,
 "offshore_hint": false,
 "phones": [],
-"so": 29,
+"so": 30,
 "sources": [
 "@CREW_ARIA",
 "@Offshore_Vacancies",
@@ -65074,7 +65107,7 @@
 "@job_for_seaman"
 ],
 "telegram": [],
-"total": 469,
+"total": 470,
 "uk": 47,
 "vessels": [
 "Dredger",
@@ -67045,6 +67078,7 @@
 "gn group corporation": "gngroup.com.tr",
 "gnm shipping korea": "gnmshipping.com",
 "go marine ports management offline united arab emirates member since: jun 2018 no active vacancies we are managing of marine projects we coordinate and carry out activities in marine industry in middle east and around world our central office is located view profile": "name:go marine ports management offline united arab emirates member since: jun 2018 no active vacancies we are managing of marine projects we coordinate and carry out activities in marine industry in middle east and around world our central office is located view profile",
+"go offshore pty": "gooffshore.com.au",
 "gocanholdings offline turkey member since: nov 2022 no active vacancies goçan holding is an international engineering manufacturing and construction specialized in oil & gas petroleum & petrochemicals power generation and industrial facility view profile": "name:gocanholdings offline turkey member since: nov 2022 no active vacancies goçan holding is an international engineering manufacturing and construction specialized in oil & gas petroleum & petrochemicals power generation and industrial facility view profile",
 "godby shipping ab": "godbyshipping.fi",
 "golden career ship management": "goldencareerbd.com",
@@ -68685,11 +68719,12 @@
 "Sea_format": 12376,
 "TSMexp": 891,
 "Yacht_Vacancies": 290,
-"alla_mariner_vacancies": 1296,
+"alla_mariner_vacancies": 1297,
 "allcrewing": 3845,
 "andreeyVstart": 1468,
-"balticcareer": 6644,
+"balticcareer": 6646,
 "crewingua": 45389,
+"crewjoin": 3891,
 "crs_vacancies": 3619,
 "cruiseshipjobs": 17,
 "cvcrewcom": 12922,
@@ -68704,7 +68739,7 @@
 "ismira_agency": 440,
 "job_for_seaman": 17200,
 "jobfor_seamen": 12942,
-"marine_vacancy": 5025,
+"marine_vacancy": 5061,
 "marinecareerorg": 17788,
 "marinejobs": 44831,
 "marinejobz": 194158,
@@ -68715,13 +68750,13 @@
 "oceancrewjobs": 33184,
 "offshoreatsea": 26745,
 "offshorecv": 1644,
-"offshorevacancies": 47822,
+"offshorevacancies": 47825,
 "oilrigs": 778,
 "olive_crew": 3038,
 "onboard_su": 20959,
 "pervoemorskoe": 4567,
 "rabota_v_more_russia": 18016,
-"rekamore_su": 167343,
+"rekamore_su": 167344,
 "roster_marine": 1758,
 "seajobfinder": 43002,
 "seamenjob": 107113,
@@ -68761,6 +68796,7 @@
 "andreeyVstart": 1351,
 "balticcareer": 5224,
 "crewingua": 44681,
+"crewjoin": 3872,
 "crs_vacancies": 3528,
 "cruiseshipjobs": 1,
 "cvcrewcom": 12873,
