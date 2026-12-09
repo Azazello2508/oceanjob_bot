@@ -167,6 +167,9 @@
 "tg:TSMexp": {
 "ok": "2026-12-09"
 },
+"tg:UkrCrewingGroup": {
+"fail_since": "2026-12-09"
+},
 "tg:Yacht_Vacancies": {
 "ok": "2026-12-09"
 },
@@ -186,6 +189,9 @@
 "fail_since": "2026-12-09"
 },
 "tg:crewingua": {
+"ok": "2026-12-09"
+},
+"tg:crewjoin": {
 "ok": "2026-12-09"
 },
 "tg:crewtrud": {
@@ -336,6 +342,9 @@
 "ok": "2026-12-09"
 },
 "tg:univis_crewing": {
+"ok": "2026-12-09"
+},
+"tg:vak261": {
 "ok": "2026-12-09"
 },
 "tg:vesselsea": {
