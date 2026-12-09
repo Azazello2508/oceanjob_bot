@@ -42,3 +42,4 @@ for k, s in bot.SITES.items():
             print("ERR", k, e)
 print(bot.http_get("https://ukrcrewing.com.ua/en").status_code, "ukrcrewing")
 print(bot.http_get("https://crewell.net/en/companies/").status_code, "crewell companies")
+# run 4
