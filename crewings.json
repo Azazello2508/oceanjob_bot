@@ -9639,7 +9639,7 @@
 "crewing@balticshipping.pl"
 ],
 "first": "2026-11-03",
-"last": "2026-12-03",
+"last": "2026-12-09",
 "links": {},
 "name": "Baltic Shipping Services",
 "off": 0,
@@ -9647,10 +9647,11 @@
 "phones": [],
 "so": 13,
 "sources": [
+"@lng_seafarer_jobs_channel",
 "@maritimeforum"
 ],
 "telegram": [],
-"total": 177,
+"total": 178,
 "vessels": [
 "Bulk",
 "Chemical",
@@ -11187,14 +11188,14 @@
 "@OnlyOffshore",
 "@cvsenderseaman",
 "@job_for_seaman",
+"@lng_seafarer_jobs_channel",
 "@marine_vacancy",
 "@marinejobs",
 "@maritimeforum",
-"@offshoreatsea",
-"@onboard_su"
+"@offshoreatsea"
 ],
 "telegram": [],
-"total": 1034,
+"total": 1036,
 "vessels": [
 "Bulk",
 "Chemical",
@@ -14585,7 +14586,7 @@
 "csm-ua.com": {
 "address": "3 Sabanskiy Lane, Office 11n",
 "city": "Odessa",
-"co": 189,
+"co": 191,
 "country": "Ukraine",
 "emails": [
 "cv@csm-idn.com",
@@ -14624,14 +14625,14 @@
 "@cvsenderseaman",
 "@findseajobs",
 "@help_seafarers",
+"@lng_seafarer_jobs_channel",
 "@marine_vacancy",
-"@marinejobs",
-"@maritimeforum"
+"@marinejobs"
 ],
 "telegram": [
 "@sitelia_world"
 ],
-"total": 440,
+"total": 442,
 "vessels": [
 "Bulk",
 "Chemical",
@@ -14680,15 +14681,16 @@
 "emails": [
 "o.iureva@csmlv.com",
 "oiureva@csmlv.com",
-"recruitment@csmlv.com"
+"recruitment@csmlv.com",
+"v.murevics@csmlv.com"
 ],
 "first": "2026-11-03",
-"last": "2026-12-08",
+"last": "2026-12-09",
 "links": {
 "crewell": "https://crewell.net/en/companies/314244/"
 },
 "name": "CSM Baltija",
-"off": 24,
+"off": 25,
 "offshore_hint": false,
 "phones": [],
 "so": 9,
@@ -14698,6 +14700,7 @@
 "@OnlyOffshore",
 "@alla_mariner_vacancies",
 "@cvsenderseaman",
+"@lng_seafarer_jobs_channel",
 "@marinejobs",
 "@maritimeforum",
 "@offshoreatsea",
@@ -14706,7 +14709,7 @@
 "crewell.net"
 ],
 "telegram": [],
-"total": 33,
+"total": 34,
 "vessels": [
 "Bulk",
 "Chemical",
@@ -23988,7 +23991,7 @@
 "jobs.nmms.co.uk": {
 "address": "",
 "city": "",
-"co": 34,
+"co": 35,
 "country": "",
 "emails": [],
 "first": "2026-11-03",
@@ -24000,10 +24003,11 @@
 "phones": [],
 "so": 7,
 "sources": [
-"@Crew_Radar"
+"@Crew_Radar",
+"@lng_seafarer_jobs_channel"
 ],
 "telegram": [],
-"total": 155,
+"total": 157,
 "vessels": [
 "Chemical",
 "LPG/LNG",
@@ -37343,6 +37347,28 @@
 "vessels": [],
 "website": ""
 },
+"name:marine man": {
+"address": "",
+"city": "",
+"co": 0,
+"country": "",
+"emails": [],
+"first": "2026-12-09",
+"last": "2026-12-09",
+"links": {},
+"name": "Marine MAN Ltd",
+"off": 0,
+"offshore_hint": false,
+"phones": [],
+"so": 0,
+"sources": [
+"@marinemaneuseafarers"
+],
+"telegram": [],
+"total": 2,
+"vessels": [],
+"website": ""
+},
 "name:marine man estonia oü offline estonia member since: nov 2023 no active vacancies marine man estonia oü offer employment for seafarers of all ranks on board world class reputable ship managers / owners on wet dry and gas fleet free of charge employment view profile": {
 "address": "",
 "city": "",
@@ -41183,6 +41209,31 @@
 "telegram": [],
 "total": 0,
 "vessels": [],
+"website": ""
+},
+"name:techmarine crewing": {
+"address": "",
+"city": "",
+"co": 0,
+"country": "",
+"emails": [],
+"first": "2026-12-09",
+"last": "2026-12-09",
+"links": {},
+"name": "TECHMARINE Crewing",
+"off": 0,
+"offshore_hint": false,
+"phones": [],
+"so": 0,
+"sources": [
+"@lng_seafarer_jobs_channel"
+],
+"telegram": [],
+"total": 1,
+"vessels": [
+"LPG/LNG",
+"Tanker"
+],
 "website": ""
 },
 "name:tecshipping offline russian federation member since: feb 2017 no active vacancies view profile": {
@@ -58567,7 +58618,7 @@
 "@maritimeforum"
 ],
 "telegram": [],
-"total": 333,
+"total": 334,
 "vessels": [
 "Bulk",
 "Chemical",
@@ -63768,26 +63819,30 @@
 "resume@vrmaritime.net"
 ],
 "first": "2026-11-03",
-"last": "2026-12-01",
+"last": "2026-12-09",
 "links": {
 "crewell": "https://crewell.net/en/companies/51375/"
 },
 "name": "VR Maritime Services Pvt Ltd.",
 "off": 1,
 "offshore_hint": false,
-"phones": [],
+"phones": [
+"+918657496814"
+],
 "so": 0,
 "sources": [
 "@cvsenderseaman",
 "@findseajobs",
+"@lng_seafarer_jobs_channel",
 "@marinejobs",
 "@maritimeforum",
 "@seamenjob",
 "crewell.net"
 ],
 "telegram": [],
-"total": 11,
+"total": 12,
 "vessels": [
+"LPG/LNG",
 "Offshore",
 "Tanker"
 ],
@@ -67403,6 +67458,7 @@
 "marine hive": "marinehive.com",
 "marine lift safety": "marinelift.com.gh",
 "marine link": "marinelink.com.ua",
+"marine man": "name:marine man",
 "marine man estonia oü offline estonia member since: nov 2023 no active vacancies marine man estonia oü offer employment for seafarers of all ranks on board world class reputable ship managers / owners on wet dry and gas fleet free of charge employment view profile": "name:marine man estonia oü offline estonia member since: nov 2023 no active vacancies marine man estonia oü offer employment for seafarers of all ranks on board world class reputable ship managers / owners on wet dry and gas fleet free of charge employment view profile",
 "marine pro service": "marineproservice.com.ua",
 "marine pro service odessa": "marineproservice.com.ua",
@@ -68148,6 +68204,7 @@
 "tech marine": "techmarine.com.ua",
 "tech professionals": "tech-professionals.co.uk",
 "techmarine": "techmarine.com.ua",
+"techmarine crewing": "name:techmarine crewing",
 "techmarine crewing agency": "techmarine.com.ua",
 "tecshipping offline russian federation member since: feb 2017 no active vacancies view profile": "name:tecshipping offline russian federation member since: feb 2017 no active vacancies view profile",
 "tenet marine": "tenetmarine.com.ua",
@@ -68718,7 +68775,7 @@
 "Offshore_Vacancies": 1051,
 "OnlyOffshore": 39542,
 "OnlyYacht": 2390,
-"SM_job_center": 2573,
+"SM_job_center": 2574,
 "SeaSeaWorks": 3934,
 "SeaViewMaritime": 599,
 "Sea_format": 12376,
@@ -68726,7 +68783,7 @@
 "Yacht_Vacancies": 290,
 "alla_mariner_vacancies": 1297,
 "allcrewing": 3845,
-"andreeyVstart": 1468,
+"andreeyVstart": 1469,
 "balticcareer": 6646,
 "crewingua": 45389,
 "crewjoin": 3891,
@@ -68744,11 +68801,13 @@
 "ismira_agency": 440,
 "job_for_seaman": 17200,
 "jobfor_seamen": 12942,
+"lng_seafarer_jobs_channel": 220,
 "marine_vacancy": 5061,
-"marinecareerorg": 17788,
+"marinecareerorg": 17789,
 "marinejobs": 44831,
 "marinejobz": 194158,
 "marineman_ltd": 48604,
+"marinemaneuseafarers": 14508,
 "maritimeforum": 263175,
 "merchantNavyrealjob": 265,
 "morehod_ru": 31656,
@@ -68771,7 +68830,7 @@
 "shipjobsindia": 420,
 "shipscreweu": 16796,
 "sidantey": 399,
-"supermariner_ua": 4020,
+"supermariner_ua": 4021,
 "teamLSCofficial": 226,
 "truemalina_offshore": 890,
 "ukrcrewing_official": 2419,
@@ -68818,11 +68877,13 @@
 "ismira_agency": 420,
 "job_for_seaman": 16958,
 "jobfor_seamen": 12617,
+"lng_seafarer_jobs_channel": 201,
 "marine_vacancy": 4945,
 "marinecareerorg": 16796,
 "marinejobs": 42949,
 "marinejobz": 194137,
 "marineman_ltd": 1,
+"marinemaneuseafarers": 14489,
 "maritimeforum": 254273,
 "merchantNavyrealjob": 240,
 "morehod_ru": 30641,
