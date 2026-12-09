@@ -463,6 +463,13 @@ SITES = {
         "base": "https://www.imarest.org",
         "offshore": True,
     },
+    "wilhelmsen-wsm": {            # Wilhelmsen Ship Management: ~290 вакансий на careers-page.com (Manatal), 20 на страницу;
+        # в основном торговый флот (CO на газовозы, балкеры, контейнеровозы), бывают AHTS/PSV и DP-шаттлы — зонд 09.12.2026
+        "pages": [f"https://careers-page.com/wsmjobs?page={p}" for p in range(1, 16)],
+        "pattern": r"/wsmjobs/job/(\w+)",
+        "base": "https://careers-page.com",
+        "company": "Wilhelmsen Ship Management",
+    },
     "tschudishipmanagement.com": {  # Tschudi: есть вакансии «UK Work Permit Required» (оффшорный ветер)
         "pages": ["https://www.tschudishipmanagement.com/vacancies-at-sea"],
         "pattern": r"/vacancies/([\w-]+)",
