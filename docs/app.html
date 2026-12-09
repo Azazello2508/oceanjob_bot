@@ -184,6 +184,7 @@ function card(j) {
     ${facts ? `<div class="facts">${facts}</div>` : ""}
     ${j.uk && j.uk.length > 3 ? `<div class="ukq">🇬🇧 ${esc(j.uk)}</div>` : ""}
     <div class="from">${esc([j.company, j.source].filter(Boolean).join(" · "))}</div>
+    ${(j.also || []).length ? `<div class="from">также в: ${esc(j.also.join(", "))}</div>` : ""}
     <div class="actions"><button class="btn main" data-open="${esc(j.url)}">Открыть</button>
       ${j.mail ? `<button class="btn" data-open="${esc(j.mail)}">📧 Написать</button>` : ""}
       <button class="btn icon-only ${applied.has(j.url) ? "on" : ""}" data-applied="${esc(j.url)}" title="Откликнулся">✅</button>

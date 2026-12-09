@@ -490,3 +490,24 @@ _s = {"mentions": {}, "skip": {}, "notchan": {}, "removed": {}, "suggested": {},
 discover.add_channel("Grp", _s)
 assert _s["user_chans"] == ["Grp"]
 print("Подключение группы без веб-страницы ✅")
+
+# --- дубли: одна вакансия в нескольких группах — один раз, с пометкой «также в» ---
+_a = ("Urgent! Chief Officer for PSV DP2 vessel, North Sea. Salary 9500 USD per month, contract 4/4 weeks, "
+      "joining 20 December. Requirements: DP Unlimited, 3 years in rank on offshore vessels, valid STCW. "
+      "Send CV to crew@example.com")
+_b = _a.replace("Urgent! ", "#vacancy ").replace("crew@example.com", "jobs@example.com @SomeCrewing")
+_day = [{"url": "https://t.me/a/1", "source": "Telegram: @a", "title": _a, "full": _a}]
+_twin = bot.near_dup(bot.word_set(_b), _day, "Telegram: @b")
+assert bot.near_dup(bot.word_set(_b), _day, "Telegram: @a") is None, "в одном канале — не дубль"
+assert bot.near_dup(bot.word_set(_b.replace("9500", "8000")), _day, "Telegram: @b") is None, "другая зарплата — не дубль"
+assert _twin is _day[0], "похожий пост не узнан"
+assert bot.near_dup(bot.word_set("Cook for bulk carrier, salary 2000 USD, contract 6 months, joining asap in Rotterdam port"), _day) is None
+bot.add_also(_twin, "Telegram: @b"); bot.add_also(_twin, "Telegram: @b"); bot.add_also(_twin, "Telegram: @a")
+assert _twin["also"] == ["Telegram: @b"]
+print("Дубли «также в» ✅")
+
+# --- молчащие каналы: 14 дней без подходящих вакансий — отключить ---
+_s = {"since": {"quiet": "2026-11-20", "good": "2026-11-20", "fresh": "2026-12-05"}, "removed": {},
+      "yield": {"quiet": {"2026-11-21": 2}, "good": {"2026-12-08": 1}, "fresh": {}}}
+assert discover.silent(_s, "2026-12-09") == ["quiet"], discover.silent(_s, "2026-12-09")
+print("Молчащие каналы ✅")

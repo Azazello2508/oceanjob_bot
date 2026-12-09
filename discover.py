@@ -33,7 +33,9 @@ SEARCH_QUERIES = ["crewing", "offshore vacancies", "DPO vacancy", "seaman jobs",
                   "работа в море", "dp officer", "maritime jobs", "вакансии оффшор", "marine vacancy",
                   "крюинговая компания", "vessel jobs", "seaman vacancy", "вакансии для моряков"]
 SEARCH_PER_DAY = 12
-DEAD_DAYS = 30         # канал без подходящих вакансий столько дней — предложить убрать
+DEAD_DAYS = 30         # канал без подходящих вакансий столько дней — в /channels «молчащие»
+AUTO_OFF_DAYS = 14     # столько дней читаю канал и ни одной подходящей вакансии — отключаю сам
+AUTO_OFF_PER_DAY = 3   # не больше стольких за день (защита от ошибки: вдруг сломался разбор постов)
 
 
 def clean_name(text):
@@ -155,6 +157,7 @@ def scan(s, all_posts, known, today, forwards=None, wanted=None):
             y[today] = y.get(today, 0) + sum(1 for _, t in fresh if wanted(t))
         if posts:
             s["upto"][chan.lower()] = max(upto, max(n for n, _ in posts))
+            s.setdefault("since", {}).setdefault(chan.lower(), min(s["yield"].get(chan.lower()) or [today]))  # читаю с …
     old = (datetime.fromisoformat(today) - timedelta(days=60)).strftime("%Y-%m-%d")
     s["mentions"] = {k: v for k, v in s["mentions"].items() if v["last"] >= old}
     cut = (datetime.fromisoformat(today) - timedelta(days=45)).strftime("%Y-%m-%d")
@@ -268,6 +271,7 @@ def run(bot, day):
     scan(s, bot.ALL_POSTS, known, today, getattr(bot, "FORWARDS", {}), bot.wanted)
     from_directory(s, known, today)
     tg_search(s, known, today)
+    auto_off(bot, s, day, today)
     # сильные группы без веб-страницы, подключённые до 09.12.2026 13:40 (их запись затиралась) — восстановить
     for low, r in s["checked"].items():
         if r.get("via") == "user" and _strong(r) and low not in known and low not in s["skip"]:
@@ -319,6 +323,51 @@ def run(bot, day):
         except Exception as e:
             print(f"Не отправил сообщение о канале: {e}")
     save_state(s)
+
+
+def silent(s, today, days=AUTO_OFF_DAYS):
+    """Каналы, которые читаются не меньше days дней и не дали ни одной подходящей вакансии."""
+    cut = (datetime.fromisoformat(today) - timedelta(days=days)).strftime("%Y-%m-%d")
+    out = []
+    for low, since in s.get("since", {}).items():
+        if since > cut or low in s["removed"]:
+            continue
+        if not any(n for d, n in s["yield"].get(low, {}).items() if d >= cut):
+            out.append(low)
+    return out
+
+
+def auto_off(bot, s, day, today):
+    """Отключает каналы, молчащие AUTO_OFF_DAYS дней (раз в день, до AUTO_OFF_PER_DAY), и сообщает об этом.
+    Только те, что сегодня прочитались (значит, разбор работает, а вакансий там просто нет)."""
+    if s.get("off_day") == today:
+        return
+    read_today = {c.lower(): c for c in bot.ALL_POSTS}
+    if not read_today:
+        return
+    s["off_day"] = today
+    names = {c.lower(): c for c in list(bot.CHANNELS) + user_channels()}
+    try:
+        import tguser
+        names.update({c.lower(): c for c in tguser.USER_CHANNELS})
+    except Exception:
+        pass
+    gone = [names.get(low, read_today[low]) for low in silent(s, today) if low in read_today and low in names]
+    gone = gone[:AUTO_OFF_PER_DAY]
+    if not gone:
+        return
+    for name in gone:
+        s["removed"][name.lower()] = today
+    extra = [c for c in extra_channels() if c.lower() not in {g.lower() for g in gone}]
+    EXTRA_FILE.write_text(json.dumps(extra, indent=1))
+    text = (f"💤 <b>Отключил молчащие каналы</b>: " + ", ".join("@" + g for g in gone)
+            + f"\nЧитал их {AUTO_OFF_DAYS} дней — ни одной вакансии по твоим должностям."
+            + "\n\nВернуть: " + ", ".join(f"/addchannel {g}" for g in gone))
+    try:
+        mid = bot.send(text, html_mode=True)
+        day.setdefault("alert_ids", []).append(mid)
+    except Exception as e:
+        print(f"Не отправил сообщение об отключённых каналах: {e}")
 
 
 def channel_report(channels):
