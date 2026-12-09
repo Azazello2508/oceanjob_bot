@@ -1,8 +1,9 @@
 """Чтение Telegram-групп и каналов без веб-страницы — под аккаунтом владельца (Telethon).
 
 Зачем: у групп и у каналов с выключенным веб-просмотром нет страницы t.me/s/ИМЯ, а бота в чужие
-группы не пускают. Читать их может только обычный пользователь — поэтому бот входит в Telegram
-как владелец и только читает (ни в какие группы не вступает, ничего не пишет).
+группы не пускают. Читать их может только обычный пользователь — поэтому бот входит в отдельный
+Telegram-аккаунт владельца (второй номер), сам вступает в группы и каналы из USER_CHANNELS
+(не больше 3 за проверку, с паузой) и только читает — ничего не пишет.
 
 Ключи приложения — секреты GitHub TG_API_ID и TG_API_HASH (my.telegram.org → API development tools);
 облачный пароль, если он есть, — секрет TG_PASSWORD. Вход — командами в чате бота:
@@ -120,7 +121,7 @@ def finish_login(code):
     finally:
         c.disconnect()
     return (f"✅ Вошёл в Telegram как {me.first_name or ''}. Теперь читаю {len(USER_CHANNELS)} групп и закрытых каналов "
-            "(только читаю, никуда не вступаю и ничего не пишу).\nВыйти: <code>/tglogout</code>.")
+            "(вступаю в них сам, по 3 за проверку; ничего не пишу).\nВыйти: <code>/tglogout</code>.")
 
 
 def logout():
@@ -158,8 +159,39 @@ def close():
         _CLIENT = None
 
 
+JOIN_PER_RUN = 3
+_JOINED_NOW = []
+
+
+def join(name):
+    """Вступить в группу/канал (один раз; не больше JOIN_PER_RUN за запуск, с паузой — защита от флуда)."""
+    import time
+    from telethon.tl.functions.channels import JoinChannelRequest
+    st = _load(SESSION_FILE) or {}
+    joined = st.setdefault("joined", [])
+    if name in joined or len(_JOINED_NOW) >= JOIN_PER_RUN or st.get("flood_until", "") > datetime.now(timezone.utc).isoformat():
+        return
+    if _JOINED_NOW:
+        time.sleep(15)
+    try:
+        client()(JoinChannelRequest(name))
+    except Exception as e:
+        secs = getattr(e, "seconds", 0)
+        if secs:      # FloodWait: Telegram просит подождать — больше не вступаем до этого времени
+            from datetime import timedelta
+            st["flood_until"] = (datetime.now(timezone.utc) + timedelta(seconds=secs)).isoformat()
+            _save(SESSION_FILE, st)
+        print(f"Telegram: не вступил в @{name}: {e}")
+        return
+    _JOINED_NOW.append(name)
+    joined.append(name)
+    _save(SESSION_FILE, st)
+    print(f"Telegram: вступил в @{name}")
+
+
 def messages(name, since, stop_at=0, limit=150):
     """Посты/сообщения за сегодня: [(номер, текст, время, @источник пересылки или "")], новые сверху."""
+    join(name)
     out = []
     for m in client().iter_messages(name, limit=limit):
         if m.date < since or (stop_at and m.id <= stop_at):
