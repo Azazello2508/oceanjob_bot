@@ -173,11 +173,17 @@ def save_seen(seen):
 
 
 def get_crewell():
-    """Возвращает список вакансий: [{'id', 'title', 'url'}], новые сверху."""
-    links = []
+    """Возвращает список вакансий: [{'id', 'title', 'url'}], новые сверху.
+    С 03.12.2026 страницы списка вакансий отвечают серверам GitHub 403 (зонд 09.12.2026), а главная
+    открывается: в ней лежат свежие вакансии (блоки «новые», «радар», «срочные», «топ», ~30 штук).
+    Проверка идёт каждые 15 минут, поэтому главной хватает, чтобы не пропускать новые."""
+    links, blocked = [], 0
     for page in CREWELL_URLS:
-        html = http_get(page, timeout=30).text
-        links += BeautifulSoup(html, "html.parser").find_all("a", href=True)
+        r = http_get(page, timeout=30)
+        if r.status_code != 200:
+            blocked += 1
+            continue
+        links += BeautifulSoup(r.text, "html.parser").find_all("a", href=True)
     jobs, ids = [], set()
     for a in links:
         m = re.search(r"/vacancies/(\d+)/?$", a["href"])
@@ -193,6 +199,34 @@ def get_crewell():
             if url.startswith("/"):
                 url = "https://crewell.net" + url
             jobs.append({"id": job_id, "title": title, "url": url})
+    if blocked:
+        r = http_get("https://crewell.net/en/", timeout=30)
+        r.raise_for_status()
+        jobs += crewell_home(r.text, ids)
+        if not jobs and not re.search(r'data-vacancies="', r.text):
+            raise RuntimeError("страницы вакансий закрыты (403), а на главной нет списка вакансий")
+    return sorted(jobs, key=lambda j: -num(j["id"]))
+
+
+def crewell_home(page, ids=()):
+    """Вакансии из главной crewell.net: атрибуты data-vacancies с JSON
+    {"new": [{"t": должность, "v": судно, "s": зарплата, "j": посадка, "h": "/en/vacancies/469960/"}, ...], ...}."""
+    jobs, ids = [], set(ids)
+    for raw in re.findall(r'data-vacancies="([^"]+)"', page):
+        try:
+            blocks = json.loads(html.unescape(raw))
+        except ValueError:
+            continue
+        for items in blocks.values():
+            for x in items if isinstance(items, list) else []:
+                m = re.search(r"/vacancies/(\d+)", x.get("h") or "")
+                rank = (x.get("t") or "").strip()
+                if not m or not rank or "crewell-" + m.group(1) in ids or not wanted(rank):
+                    continue
+                ids.add("crewell-" + m.group(1))
+                title = " · ".join(p for p in (rank, x.get("v"), x.get("s"), x.get("j")) if p and p != "Negotiable")
+                jobs.append({"id": "crewell-" + m.group(1), "title": title,
+                             "url": f"https://crewell.net/en/vacancies/{m.group(1)}/"})
     return jobs
 
 

@@ -350,3 +350,20 @@ _cr = {"companies": {"big-merchant.com": {"website": "big-merchant.com", "off": 
 _sf_state = {"sites": {}, "tried": {}, "pos": 0}
 assert [r[1] for r in sitefinder.candidates(bot, _cr, _sf_state, date.today())] == ["small-off.com", "big-merchant.com"]
 print("Оффшор первым ✅")
+
+# --- crewell: страницы вакансий закрыты (403), берём свежие с главной (data-vacancies) ---
+import html as _html
+_cw = {"new": [{"t": "Chief Officer", "v": "General Cargo Vessel", "s": "$5 500 / month", "j": "Joining 13.01.2027",
+                "h": "/en/vacancies/469960/"},
+               {"t": "Chief Engineer", "v": "Oil tanker", "s": "Negotiable", "j": "Joining ASAP", "h": "/en/vacancies/469963/"}],
+       "radar": [{"t": "DPO", "v": "Construction vessel", "s": "Negotiable", "j": "Joining 16.12.2026",
+                  "h": "/en/vacancies/469935/"},
+                 {"t": "Chief Officer", "v": "General Cargo Vessel", "s": "$5 500 / month", "j": "Joining 13.01.2027",
+                  "h": "/en/vacancies/469960/"}],
+       "you": []}
+_page = '<div data-vacancies="' + _html.escape(json.dumps(_cw).replace("/", "\\/"), quote=True) + '"></div>'
+_cj = bot.crewell_home(_page)
+assert [j["id"] for j in _cj] == ["crewell-469960", "crewell-469935"], _cj
+assert _cj[0]["title"] == "Chief Officer · General Cargo Vessel · $5 500 / month · Joining 13.01.2027", _cj[0]
+assert _cj[0]["url"] == "https://crewell.net/en/vacancies/469960/"
+print("crewell с главной ✅")
