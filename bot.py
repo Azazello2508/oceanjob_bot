@@ -1437,6 +1437,8 @@ def render(day):
         blocks.append(("🎓 JDPO / DP-ДОЛЖНОСТИ", [("", jdp)]))
     if uk:
         blocks.append(("🇬🇧 UK WORK PERMIT", [("", uk)]))
+    uk_empty = ("\n<b>🇬🇧 UK WORK PERMIT — пока 0</b>\n<i>Сегодня UK-вакансий ещё не было, пришлю, как только появятся"
+                + (f" (вчера было {day['uk_prev']})" if day.get("uk_prev") else "") + ".</i>") if not uk else ""
     if lin:
         blocks.append(("🔗 LINKEDIN · ОФФШОР / DP", [("", lin)]))
     if off:
@@ -1448,11 +1450,11 @@ def render(day):
     head = (f"⚓ <b>Вакансии · {date_ru}</b>\n━━━━━━━━━━━━━━\n"
             + (f"🆕 <b>{n_new} новых</b> · " if n_new else "") + f"всего <b>{len(shown)}</b>\n"
             + " · ".join(x for x in [f"🎓 JDPO/DP <b>{len(jdp)}</b>" if jdp else "",
-                                     f"🇬🇧 UK <b>{len(uk)}</b>" if uk else "",
+                                     f"🇬🇧 UK <b>{len(uk)}</b>",
                                      f"🛢 Оффшор <b>{len(off)}</b>" if off else "",
                                      f"🚢 Торговый <b>{len(rest)}</b>" if rest else ""] if x) + "\n"
             + (f"🙈 скрыто фильтрами: {n_hidden} (/settings)\n" if n_hidden else "")
-            + f"<i>обновлено в {datetime.now(LOCAL_TZ):%H:%M}</i>")
+            + f"<i>обновлено в {datetime.now(LOCAL_TZ):%H:%M}</i>" + uk_empty)
     parts = [head]
 
     # «Главное» — лучшие по оценке «подходит мне» (без ❌ и 🚩); новые — вперёд при равной оценке
@@ -1612,6 +1614,7 @@ def main():
     if new_day:
         # Новый день: очищаем чат за прошлые дни и начинаем новый список
         day = {"date": today, "jobs": [], "msg_ids": [], "last_list": "",
+               "uk_prev": sum(1 for j in day["jobs"] if j.get("uk")),
                "cleared_upto": day.get("cleared_upto", 0), "force": True}
     KEEP_IDS.extend(day.get("alert_ids", []))   # оповещения дня чистка не трогает (на новый день — удаляются)
 

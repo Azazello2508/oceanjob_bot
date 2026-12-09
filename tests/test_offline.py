@@ -337,3 +337,9 @@ assert 'data-tab="interview"' in _app and "function drawInterview" in _app
 import interview
 assert len(interview.INTERVIEW_TECH) >= 10 and all(len(x) == 2 for x in interview.INTERVIEW_TECH + interview.INTERVIEW_GENERAL)
 print("Интервью в приложении ✅")
+
+# --- строка 🇬🇧 UK в шапке списка есть всегда, даже когда UK-вакансий ещё нет ---
+_d0 = {"date": "2026-12-09", "jobs": [], "uk_prev": 14}
+_h = bot.render(_d0)[0]
+assert "🇬🇧 UK <b>0</b>" in _h and "вчера было 14" in _h, _h
+print("Строка UK ✅")
