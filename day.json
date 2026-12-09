@@ -927,7 +927,7 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": false,
 "time": "2026-12-09T05:00:10+00:00",
 "entry_seen": true,
@@ -957,31 +957,62 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": true,
 "time": "2026-12-09T05:10:03+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false
+},
+{
+"full": "⚓️ Компания ООО “Трэвелер Шиппинг” приглашает на работу: 🚢 Порт посадки Астрахань: ✅ Второй помощник капитана ✅ Старший матрос ✅ Матрос 🚢 Порт посадки С-Петербург: ✅ Третий механик 🚢 Порт посадки Синоп (Турция): ✅ Капитан ✅ Старший помощник капитана ✅ Электромеханик ✅ Матрос ✅ Повар ⚠️ Прочее: Посадка: декабрь 2026г ❗️ ☎️ Подробная информация о вакансии по телефону: 8 (863) 2618132 Оксана Юрьевна ",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-08",
+"uk": "",
+"title": "Компания ООО “Трэвелер Шиппинг” приглашает на работу:",
+"url": "https://t.me/rekamore_su/167274",
+"source": "Telegram: @rekamore_su",
+"found": [
+"старший помощник"
+],
+"fp": "fp-f73df8b5d80918f0",
+"offshore": false,
+"info": {
+"rank": "Chief Officer",
+"vessel": "Chemical tanker",
+"joining": "декабрь 2026г",
+"email": "gavrilova_o@astonfleet.com",
+"company": "astonfleet.com"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": true,
+"time": "2026-12-09T05:15:10+00:00",
 "entry_seen": true,
 "junior_dp": false,
 "dp_officer": false
 }
 ],
 "msg_ids": [
-11589,
-11590,
-11591,
-11592,
-11593
+11594,
+11595,
+11596,
+11597,
+11598
 ],
-"last_list": "2026-12-09T04:54:17.659766+00:00",
-"cleared_upto": 11588,
-"last_full": "2026-12-09T04:32:47.331921+00:00",
-"last_msg_id": 11593,
+"last_list": "2026-12-09T05:31:54.279336+00:00",
+"cleared_upto": 11593,
+"last_full": "2026-12-09T05:28:58.479598+00:00",
+"last_msg_id": 11599,
 "alert_ids": [
 11563,
 11569,
 11570,
 11571,
 11582,
-11588
+11588,
+11599
 ]
 }
