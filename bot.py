@@ -85,18 +85,23 @@ def wanted(text, uk_site=False):
 
 # Публичные Telegram-каналы с вакансиями: имя канала из ссылки t.me/ИМЯ
 CHANNELS = [
-    "maritimeforum", "seajobfinder", "onboard_su", "CREW_ARIA", "marinejobs",
+    "maritimeforum", "seajobfinder", "onboard_su", "marinejobs",
     "crewingua", "jobfor_seamen", "seamenjob", "andreeyVstart", "job_for_seaman",
     "marineman_ltd", "balticcareer", "BSMCSCUKRAINE", "olive_crew", "allcrewing",
-    "crewtrud", "merchantFleetJob", "JobForMariners", "seamenvacancy", "merchantNavyrealjob",
+    "JobForMariners", "seamenvacancy", "merchantNavyrealjob",
     "shipscreweu", "supermariner_ua", "SM_job_center", "offshorecv", "offshorevacancies",
     "help_seafarers", "OffshoreFleetJob", "ALPHACREW", "OnlyOffshore", "roster_marine",
     "galaxymaritimeua", "oilrigs", "vshipsoffshore",
-    "OnlyYacht", "Yacht_Vacancies", "truemalina_offshore", "Crew_Radar", "Offshore_Vacancies", "Sea_format", "univis_crewing", "Merchant_Fleet", "sidantey", "passengerFleetJob", "ismira_agency", "cruiseshipjobs", "marinejobz", "rekamore_su", "shipjobsindia", "ukrcrewing_official", "TSMexp", "marinecareerorg", "findseajobs", "morehod_ru", "offshoreatsea", "gm_seaman_cv", "cvcrewcom", "vesselsea", "cvsenderseaman",
-    "Official_SSA", "seavacancies", "oceancrewjobs", "stellamarine_public", "crs_vacancies", "sea111work", "MarineOdessa",
-    # @cwyjh и @teamspirit — группы, у них нет открытой веб-страницы, читать нельзя,
+    "OnlyYacht", "truemalina_offshore", "Crew_Radar", "Sea_format", "univis_crewing", "sidantey", "ismira_agency", "cruiseshipjobs", "marinejobz", "rekamore_su", "shipjobsindia", "ukrcrewing_official", "TSMexp", "marinecareerorg", "findseajobs", "morehod_ru", "offshoreatsea", "gm_seaman_cv", "cvcrewcom", "vesselsea", "cvsenderseaman",
+    "oceancrewjobs", "crs_vacancies",
+    # @cwyjh и @teamspirit — группы, у них нет открытой веб-страницы, читать нельзя
     "pervoemorskoe", "ecrewing", "SeaSeaWorks",  # добавлены: проверены, публичные, с вакансиями
-    "RBGroupVacancies", "Seamanwork", "SeaViewMaritime", "hotoffshorejobs", "alla_mariner_vacancies",  # RB Group (Батуми) и канал, на который ссылается maritimeforum
+    "SeaViewMaritime", "hotoffshorejobs", "alla_mariner_vacancies",  # каналы, на которые ссылается maritimeforum
+    "marine_vacancy", "teamLSCofficial",  # NEXMAR (оффшор, бывает UK PSV) и LSC — зонд 09.12.2026
+    # Убраны 09.12.2026 — веб-страницы t.me/s/ нет, читать нельзя:
+    # группы: crewtrud, MarineOdessa, Official_SSA, Seamanwork, sea111work, RBGroupVacancies;
+    # каналы с выключенным веб-просмотром: CREW_ARIA, Merchant_Fleet, Offshore_Vacancies, Yacht_Vacancies (jobatsea),
+    # merchantFleetJob, passengerFleetJob (crewings.me), seavacancies (crewell), stellamarine_public.
 ]
 # Каналы, подключённые из чата командой /addchannel (их находит discover.py)
 CHANNELS += [c for c in discover.extra_channels() if c.lower() not in {x.lower() for x in CHANNELS}]
@@ -394,9 +399,27 @@ SITES = {
     "maritime-union.com": {
         "pages": ["https://maritime-union.com/jobs",
                   "https://maritime-union.com/jobs?p=2",
-                  "https://maritime-union.com/jobs/dpo"],
+                  "https://maritime-union.com/jobs/dpo",
+                  # разделы (зонд 09.12.2026): оффшор, старпомы, SDPO, AHTS, PSV — по 20 свежих в каждом
+                  "https://maritime-union.com/jobs/offshore", "https://maritime-union.com/jobs/chief-officer",
+                  "https://maritime-union.com/jobs/sdpo", "https://maritime-union.com/jobs/ahts",
+                  "https://maritime-union.com/jobs/psv"],
         "pattern": r"/job/(\d+)",
         "base": "https://maritime-union.com",
+    },
+    "jobatsea.online": {          # агрегатор (зонд 09.12.2026): RSS — 100 свежих, много оффшора: Select Offshore,
+        # OffshoreCrew AS, Anglo-Eastern Offshore, OJ Crew, WRS, TOS; бывают «UK Work Permit». Страницы сайта — 403.
+        "pages": ["https://jobatsea.online/rss/all/"],
+        "rss": True,
+        "pattern": r"/job/(\d+)/",
+        "clean": r"^\[[\w -]+\]\s*",   # «[Full-time] », «[Urgent] »
+        "base": "https://jobatsea.online",
+    },
+    "crewplanet.eu": {            # CrewPlanet (зонд 09.12.2026): RSS ~150 вакансий, бывают 3rd Officer JDPO на OSV
+        "pages": ["https://crewplanet.eu/v2/en/vacancies/feed/rss"],
+        "rss": True,
+        "pattern": r"/vacId/(\d+)",
+        "base": "https://crewplanet.eu",
     },
     "seafarerjobs.com": {
         "pages": ["https://www.seafarerjobs.com/hot-jobs"],
@@ -578,13 +601,20 @@ SEQUENTIAL = {"crewell", "ukrcrewing", "seajobs.ru", "seacareer.com", "maritime-
               "bourbonoffshore.com", "kuokmaritime.com", "spinnaker-global.com"}
 
 
+CDATA_RE = re.compile(r"<!\[CDATA\[|\]\]>")
+
+
 def get_site(name):
     """Собирает вакансии с сайта из SITES: ищет ссылки по шаблону и фильтрует по словам."""
     site = SITES[name]
     jobs, ids = [], set()
     for page in site["pages"]:
         html = http_get(page, timeout=30).text
-        for a in BeautifulSoup(html, "html.parser").find_all("a", href=True):
+        if site.get("rss"):   # RSS-лента: <item><title>…</title><link>…</link> → обычные ссылки <a>
+            items = re.findall(r"<item\b.*?<title>(.*?)</title>.*?<link>(.*?)</link>", html, re.S)
+            html = "".join('<a href="%s">%s</a>' % (link.strip(), CDATA_RE.sub("", title)) for title, link in items)
+        anchors = BeautifulSoup(html, "html.parser").find_all("a", href=True)
+        for a in anchors:
             m = re.search(site["pattern"], a["href"])
             title = a.get_text(" ", strip=True)
             if m and site.get("slug_title"):   # True — название из номера в адресе, строка — свой шаблон
