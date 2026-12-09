@@ -26,6 +26,13 @@ MIN_JOBS = 4           # предложить: хотя бы 4 вакансии 
 AUTO_JOBS = 10         # подключить самому: 10+ вакансий за неделю и 2+ JDPO/DP или 5+ оффшор
 SUGGEST_PER_RUN = 2
 RECHECK_DAYS = 14
+# Поиск Telegram со второго аккаунта владельца (tguser.search): по одному запросу за полную проверку,
+# не больше SEARCH_PER_DAY в день — чтобы Telegram не счёл аккаунт ботом
+SEARCH_QUERIES = ["crewing", "offshore vacancies", "DPO vacancy", "seaman jobs", "крюинг", "вакансии моряков",
+                  "offshore jobs", "seafarer jobs", "chief officer vacancy", "морские вакансии", "crew vacancies",
+                  "работа в море", "dp officer", "maritime jobs", "вакансии оффшор", "marine vacancy",
+                  "крюинговая компания", "vessel jobs", "seaman vacancy", "вакансии для моряков"]
+SEARCH_PER_DAY = 12
 DEAD_DAYS = 30         # канал без подходящих вакансий столько дней — предложить убрать
 
 
@@ -57,11 +64,24 @@ def extra_channels():
         return []
 
 
+def user_channels():
+    """Найденные группы/каналы без веб-страницы — читаются под аккаунтом владельца (tguser)."""
+    s = load_state()
+    return [c for c in s.get("user_chans", []) if NAME_RE.fullmatch(c) and c.lower() not in s["removed"]]
+
+
 def add_channel(name):
-    extra = extra_channels()
-    if name.lower() not in {c.lower() for c in extra}:
-        extra.append(name)
-        EXTRA_FILE.write_text(json.dumps(extra, indent=1))
+    s = load_state()
+    if s.get("checked", {}).get(name.lower(), {}).get("via") == "user":   # нет веб-страницы — читать под аккаунтом
+        uc = s.setdefault("user_chans", [])
+        if name.lower() not in {c.lower() for c in uc}:
+            uc.append(name)
+        save_state(s)
+    else:
+        extra = extra_channels()
+        if name.lower() not in {c.lower() for c in extra}:
+            extra.append(name)
+            EXTRA_FILE.write_text(json.dumps(extra, indent=1))
     s = load_state()
     s["suggested"].pop(name.lower(), None)
     s["skip"].pop(name.lower(), None)
@@ -174,9 +194,50 @@ def check(bot, name):
         url = f"https://t.me/s/{name}?before={min(bot.num(m['data-post']) for m in msgs)}"
     if not opened:
         return None
+    return _count(bot, posts)
+
+
+def _count(bot, posts):
     jobs = [t for t in posts if bot.wanted(t)]
     return {"jobs": len(jobs), "jdpo": sum(bool(bot.is_junior_dp(t) or bot.is_dp_officer(t)) for t in jobs),
             "off": sum(bool(bot.is_offshore(t)) for t in jobs), "posts": len(posts)}
+
+
+def check_user(bot, name):
+    """То же, что check(), но под аккаунтом владельца (группы и каналы без веб-страницы), без вступления."""
+    import tguser
+    week_ago = datetime.now(timezone.utc) - timedelta(days=7)
+    res = _count(bot, [t for _, t, _, _ in tguser.messages(name, week_ago, limit=200, join_first=False)])
+    return dict(res, via="user")
+
+
+def tg_search(s, known, today):
+    """Один запрос в поиск Telegram (по кругу), найденные группы/каналы — кандидаты (вес 2)."""
+    try:
+        import tguser
+        if not tguser.available():
+            return
+    except Exception:
+        return
+    cnt = s.setdefault("search_cnt", {})
+    if cnt.get(today, 0) >= SEARCH_PER_DAY:
+        return
+    i = s.get("search_i", 0) % len(SEARCH_QUERIES)
+    q = SEARCH_QUERIES[i]
+    s["search_i"] = i + 1
+    s["search_cnt"] = {today: cnt.get(today, 0) + 1}
+    try:
+        found = tguser.search(q)
+    except Exception as e:
+        print(f"Поиск Telegram «{q}»: {e}")
+        return
+    print(f"Поиск Telegram «{q}»: {[f[0] for f in found]}")
+    for name, kind, members in found:
+        low = name.lower()
+        if low in known or low.endswith("bot") or low in s["skip"] or low in s["notchan"]:
+            continue
+        if "поиск Telegram" not in s["mentions"].get(low, {}).get("how", []):
+            _bump(s, name, 2, today, "поиск Telegram")
 
 
 def run(bot, day):
@@ -184,9 +245,16 @@ def run(bot, day):
     средние (до 2 за раз) предлагает."""
     s = load_state()
     today = datetime.now(bot.LOCAL_TZ).strftime("%Y-%m-%d")
-    known = {c.lower() for c in bot.CHANNELS} | set(s["removed"])
+    known = {c.lower() for c in bot.CHANNELS} | set(s["removed"]) | {c.lower() for c in user_channels()}
+    try:
+        import tguser
+        known |= {c.lower() for c in tguser.USER_CHANNELS}
+        by_user = tguser.available()
+    except Exception:
+        by_user = False
     scan(s, bot.ALL_POSTS, known, today, getattr(bot, "FORWARDS", {}), bot.wanted)
     from_directory(s, known, today)
+    tg_search(s, known, today)
     recheck = (datetime.now(bot.LOCAL_TZ) - timedelta(days=RECHECK_DAYS)).strftime("%Y-%m-%d")
     cands = sorted([(v["n"], k) for k, v in s["mentions"].items()
                     if v["n"] >= MIN_SCORE and k not in known and k not in s["suggested"] and k not in s["skip"]
@@ -197,6 +265,8 @@ def run(bot, day):
         name = s["mentions"][low]["name"]
         try:
             res = check(bot, name)
+            if res is None and by_user:           # нет веб-страницы (группа) — смотрим под аккаунтом владельца
+                res = check_user(bot, name)
         except Exception as e:
             print(f"Новый канал @{name}: не открылся ({e})")
             continue                              # сеть — попробуем в другой раз
@@ -212,6 +282,8 @@ def run(bot, day):
     for name, r in good:
         strong = r["jobs"] >= AUTO_JOBS and (r["jdpo"] >= 2 or r["off"] >= 5)
         how = ", ".join(s["mentions"][name.lower()].get("how", [])) or "упоминание"
+        if r.get("via") == "user":
+            how += " (без веб-страницы — читаю со второго аккаунта)"
         stat = (f"За неделю: {r['jobs']} вакансий по твоим должностям (JDPO / DP — {r['jdpo']}, оффшор — {r['off']}).\n"
                 f"Где нашёл: {how}.")
         if strong:

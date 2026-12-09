@@ -1797,7 +1797,7 @@ def main():
         import tguser
         if tguser.available():      # группы и закрытые каналы — под аккаунтом владельца
             sources += [(f"tg:{c}", f"Telegram: @{c}", lambda c=c: get_user_channel(c), f"tg-{c}/")
-                        for c in tguser.USER_CHANNELS if c not in CHANNELS]
+                        for c in tguser.USER_CHANNELS + discover.user_channels() if c not in CHANNELS]
     except Exception as e:
         print(f"Telegram под аккаунтом недоступен: {e}")
 
