@@ -740,19 +740,58 @@
 "entry_seen": true,
 "junior_dp": false,
 "dp_officer": false
+},
+{
+"full": "⚓ Компания ООО \"Легаси Марин\" приглашает на работу: ❗️ Срочно ❗️ 🚢 На бункеровщик, 6976 DWT ✅ 2nd Officer - 2 помощник капитана Зарплата: 300 000 руб. на руки ✅ 3rd Officer - 3 помощник капитана Зарплата: 200 000 руб. на руки ✅ Bosun - Боцман Зарплата: 220 000 руб. на руки ✅ Pumpman - Донкерман Зарплата: 260 000 руб. на руки ✅ AB - Квалифицированный матрос Зарплата: 200 000 руб. на руки ✅ Fitter -",
+"req": [
+{
+"kind": "age",
+"need": 65,
+"text": "удовой договор ⚠️ Требования: Возраст до 65 лет Опыт работы в заявленной"
+}
+],
+"flags": [],
+"first_seen": "2026-12-08",
+"uk": "",
+"title": "Компания ООО \"Легаси Марин\" приглашает на работу:",
+"url": "https://t.me/rekamore_su/167248",
+"source": "Telegram: @rekamore_su",
+"found": [
+"chief officer",
+"2nd officer",
+"2nd off",
+"старший помощник"
+],
+"fp": "fp-4e7c51bf565cd548",
+"offshore": false,
+"info": {
+"rank": "Chief Officer / 2nd Officer / 3rd Officer",
+"vessel": "Aframax",
+"salary": "300 000 руб. на руки",
+"contract": "6-8 недель",
+"company": "ООО \"Легаси Марин\""
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": true,
+"time": "2026-12-09T04:12:05+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false
 }
 ],
 "msg_ids": [
-11577,
-11578,
-11579,
-11580,
-11581
+11583,
+11584,
+11585,
+11586,
+11587
 ],
-"last_list": "2026-12-09T03:20:35.257023+00:00",
-"cleared_upto": 11576,
+"last_list": "2026-12-09T04:16:41.752047+00:00",
+"cleared_upto": 11582,
 "last_full": "2026-12-09T03:36:40.877761+00:00",
-"last_msg_id": 11582,
+"last_msg_id": 11587,
 "alert_ids": [
 11563,
 11569,
