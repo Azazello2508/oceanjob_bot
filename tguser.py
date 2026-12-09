@@ -52,8 +52,13 @@ def has_keys():
 def _load(path):
     if not path.exists():
         return None
+    data = path.read_bytes()
     try:
-        return json.loads(_fernet().decrypt(path.read_bytes()))
+        try:
+            return json.loads(_fernet().decrypt(data))
+        except Exception:
+            import match    # файл, записанный до 09.12.2026 (ключ только из токена) — перешифруем при записи
+            return json.loads(match._fernet().decrypt(data))
     except Exception as e:
         print(f"Telegram-вход: {path} не расшифровался (сменился токен?): {e}")
         return None
