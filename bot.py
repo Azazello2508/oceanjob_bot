@@ -85,18 +85,22 @@ def wanted(text, uk_site=False):
 
 # Публичные Telegram-каналы с вакансиями: имя канала из ссылки t.me/ИМЯ
 CHANNELS = [
-    "maritimeforum", "seajobfinder", "onboard_su", "CREW_ARIA", "marinejobs",
+    "maritimeforum", "seajobfinder", "onboard_su", "marinejobs",
     "crewingua", "jobfor_seamen", "seamenjob", "andreeyVstart", "job_for_seaman",
     "marineman_ltd", "balticcareer", "BSMCSCUKRAINE", "olive_crew", "allcrewing",
-    "crewtrud", "merchantFleetJob", "JobForMariners", "seamenvacancy", "merchantNavyrealjob",
+    "JobForMariners", "seamenvacancy", "merchantNavyrealjob",
     "shipscreweu", "supermariner_ua", "SM_job_center", "offshorecv", "offshorevacancies",
     "help_seafarers", "OffshoreFleetJob", "ALPHACREW", "OnlyOffshore", "roster_marine",
     "galaxymaritimeua", "oilrigs", "vshipsoffshore",
-    "OnlyYacht", "Yacht_Vacancies", "truemalina_offshore", "Crew_Radar", "Offshore_Vacancies", "Sea_format", "univis_crewing", "Merchant_Fleet", "sidantey", "passengerFleetJob", "ismira_agency", "cruiseshipjobs", "marinejobz", "rekamore_su", "shipjobsindia", "ukrcrewing_official", "TSMexp", "marinecareerorg", "findseajobs", "morehod_ru", "offshoreatsea", "gm_seaman_cv", "cvcrewcom", "vesselsea", "cvsenderseaman",
-    "Official_SSA", "seavacancies", "oceancrewjobs", "stellamarine_public", "crs_vacancies", "sea111work", "MarineOdessa",
-    # @cwyjh и @teamspirit — группы, у них нет открытой веб-страницы, читать нельзя,
+    "OnlyYacht", "truemalina_offshore", "Crew_Radar", "Sea_format", "univis_crewing", "sidantey", "ismira_agency", "cruiseshipjobs", "marinejobz", "rekamore_su", "shipjobsindia", "ukrcrewing_official", "TSMexp", "marinecareerorg", "findseajobs", "morehod_ru", "offshoreatsea", "gm_seaman_cv", "cvcrewcom", "vesselsea", "cvsenderseaman",
+    "oceancrewjobs", "crs_vacancies",
+    # @cwyjh и @teamspirit — группы, у них нет открытой веб-страницы, читать нельзя
     "pervoemorskoe", "ecrewing", "SeaSeaWorks",  # добавлены: проверены, публичные, с вакансиями
-    "RBGroupVacancies", "Seamanwork", "SeaViewMaritime", "hotoffshorejobs", "alla_mariner_vacancies",  # RB Group (Батуми) и канал, на который ссылается maritimeforum
+    "SeaViewMaritime", "hotoffshorejobs", "alla_mariner_vacancies",  # каналы, на которые ссылается maritimeforum
+    # Убраны 09.12.2026 — веб-страницы t.me/s/ нет, читать нельзя:
+    # группы: crewtrud, MarineOdessa, Official_SSA, Seamanwork, sea111work, RBGroupVacancies;
+    # каналы с выключенным веб-просмотром: CREW_ARIA, Merchant_Fleet, Offshore_Vacancies, Yacht_Vacancies (jobatsea),
+    # merchantFleetJob, passengerFleetJob (crewings.me), seavacancies (crewell), stellamarine_public.
 ]
 # Каналы, подключённые из чата командой /addchannel (их находит discover.py)
 CHANNELS += [c for c in discover.extra_channels() if c.lower() not in {x.lower() for x in CHANNELS}]
