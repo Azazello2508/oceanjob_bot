@@ -1,21 +1,20 @@
-import os, re, sys
+import os, re, sys, json, html
 os.environ.setdefault("TELEGRAM_TOKEN", "x"); os.environ.setdefault("TELEGRAM_CHAT_ID", "1")
 import bot
-for url in bot.CREWELL_URLS + ["https://crewell.net/en/vacancies/", "https://crewell.net/en/"]:
-    try:
-        r = bot.http_get(url, timeout=30)
-        t = r.text
-        print("====", url, r.status_code, r.url, len(t))
-        hrefs = re.findall(r'href="([^"]+)"', t)
-        vac = [h for h in hrefs if "vacanc" in h]
-        print("vacancy-like hrefs:", len(vac), vac[:25])
-        print("numeric:", sorted(set(re.findall(r"/vacancies/(\d+)", t)))[-10:])
-        print("other id-like:", sorted(set(re.findall(r"/vacanc\w*/[\w-]*?(\d{5,})", t)))[-10:])
-        i = t.find("Chief")
-        print("snippet:", re.sub(r"\s+", " ", t[max(0, i-1500):i+1500]))
-    except Exception as e:
-        print("ERR", url, e)
-try:
-    print("get_crewell ->", len(bot.get_crewell()), bot.get_crewell()[:3])
-except Exception as e:
-    print("get_crewell ERR", e)
+t = bot.http_get("https://crewell.net/en/").text
+for m in re.finditer(r'data-vacancies="([^"]+)"', t):
+    d = json.loads(html.unescape(m.group(1)))
+    print("KEYS", {k: len(v) for k, v in d.items()})
+    for k, v in d.items():
+        for x in v:
+            print(k, json.dumps(x, ensure_ascii=False))
+print("==== status of all SITES pages")
+for k, s in bot.SITES.items():
+    for p in s["pages"][:2]:
+        try:
+            r = bot.http_get(p)
+            print(r.status_code, k, p, len(r.text))
+        except Exception as e:
+            print("ERR", k, p, e)
+print(bot.http_get("https://ukrcrewing.com.ua/en").status_code, "ukrcrewing")
+print(bot.http_get("https://crewell.net/en/companies/").status_code, "crewell companies (справочник)")
