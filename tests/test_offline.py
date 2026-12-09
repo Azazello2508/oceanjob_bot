@@ -351,6 +351,56 @@ _sf_state = {"sites": {}, "tried": {}, "pos": 0}
 assert [r[1] for r in sitefinder.candidates(bot, _cr, _sf_state, date.today())] == ["small-off.com", "big-merchant.com"]
 print("Оффшор первым ✅")
 
+# --- crewell: страницы вакансий закрыты (403), берём свежие с главной (data-vacancies) ---
+import html as _html
+_cw = {"new": [{"t": "Chief Officer", "v": "General Cargo Vessel", "s": "$5 500 / month", "j": "Joining 13.01.2027",
+                "h": "/en/vacancies/469960/"},
+               {"t": "Chief Engineer", "v": "Oil tanker", "s": "Negotiable", "j": "Joining ASAP", "h": "/en/vacancies/469963/"}],
+       "radar": [{"t": "DPO", "v": "Construction vessel", "s": "Negotiable", "j": "Joining 16.12.2026",
+                  "h": "/en/vacancies/469935/"},
+                 {"t": "Chief Officer", "v": "General Cargo Vessel", "s": "$5 500 / month", "j": "Joining 13.01.2027",
+                  "h": "/en/vacancies/469960/"}],
+       "you": []}
+_page = '<div data-vacancies="' + _html.escape(json.dumps(_cw).replace("/", "\\/"), quote=True) + '"></div>'
+_cj = bot.crewell_home(_page)
+assert [j["id"] for j in _cj] == ["crewell-469960", "crewell-469935"], _cj
+assert _cj[0]["title"] == "Chief Officer · General Cargo Vessel · $5 500 / month · Joining 13.01.2027", _cj[0]
+assert _cj[0]["url"] == "https://crewell.net/en/vacancies/469960/"
+print("crewell с главной ✅")
+
+# --- martide (текст ссылки «Details & apply») и scm-crew (ссылки без «/» в начале) ---
+class _R:
+    def __init__(self, t): self.text, self.status_code = t, 200
+_pages = {
+    "martide": '<a href="https://www.martide.com/en/jobs/inter-gulf-marine-anchor-handling-tug-supply-ahts-chief-officer-993045">Details &amp; apply</a>',
+    "scm": '<a href="vacancies/vessel-vacancies/dry-cargo-fleet/pctc/910/1059.html"></a>'
+           '<a href="vacancies/vessel-vacancies/dry-cargo-fleet/pctc/910/1060.html">Старший помощник на PCTC</a>',
+}
+_orig_get = bot.http_get
+bot.http_get = lambda url, **kw: _R(_pages["martide" if "martide" in url else "scm"])
+try:
+    _m = bot.get_site("martide.com")
+    assert _m and _m[0]["id"] == "martide.com-993045", _m
+    assert _m[0]["title"] == "Inter Gulf Marine Anchor Handling Tug Supply Ahts Chief Officer", _m
+    _s = bot.get_site("scm-crew.com")
+    assert [j["url"] for j in _s] == ["https://scm-crew.com/vacancies/vessel-vacancies/dry-cargo-fleet/pctc/910/1060.html"], _s
+finally:
+    bot.http_get = _orig_get
+print("martide и scm-crew ✅")
+
+# --- seafarerjobs: текст ссылки «More», название берём из карточки ---
+_pages["sj"] = ('<article class="job-card"><h3>Required Chief Officer for AHTS</h3><p>Joining Date:</p><p>14 Dec, 2026</p>'
+                '<div class="card-footer"><a href="https://www.seafarerjobs.com/hot-jobs/1260">More</a></div></article>'
+                '<article class="job-card"><h3>Required 4th Engr. for Bulk Carrier</h3>'
+                '<div class="card-footer"><a href="https://www.seafarerjobs.com/hot-jobs/1254">More</a></div></article>')
+bot.http_get = lambda url, **kw: _R(_pages["sj"])
+try:
+    _sj = bot.get_site("seafarerjobs.com")
+    assert [(j["id"], j["title"]) for j in _sj] == [("seafarerjobs.com-1260",
+                                                    "Required Chief Officer for AHTS · Joining 14 Dec, 2026")], _sj
+finally:
+    bot.http_get = _orig_get
+print("seafarerjobs ✅")
 # --- RSS-источники (jobatsea.online, crewplanet.eu): из ленты берутся нужные должности ---
 # У jobatsea в <item> сначала description и link, потом title — каждая вакансия разбирается отдельно.
 class _RssR:
