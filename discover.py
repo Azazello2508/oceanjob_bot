@@ -18,6 +18,11 @@ from pathlib import Path
 STATE_FILE = Path("discover.json")
 EXTRA_FILE = Path("channels_extra.json")
 MENTION_RE = re.compile(r"(?:t(?:elegram)?\.me/(?:s/)?|(?<![\w.@])@)([A-Za-z][A-Za-z0-9_]{3,31})\b")
+INVITE_RE = re.compile(r"t(?:elegram)?\.me/(?:\+|joinchat/)([A-Za-z0-9_-]{12,40})")
+INVITE_TITLE_RE = re.compile(r"crew|vacanc|job|offshore|seam[ae]n|seafar|marine|maritime|\bdpo\b|officer|fleet|"
+                             r"моряк|вакан|крюинг|флот|работа|море", re.I)
+INVITES_PER_DAY = 1    # вступлений по приглашениям в день (закрытые группы)
+INVITE_MIN = 2         # приглашение встретилось хотя бы в 2 постах (или в 2 группах)
 NAME_RE = re.compile(r"[A-Za-z][A-Za-z0-9_]{3,31}")
 SKIP_WORDS = ("joinchat", "share", "addstickers", "proxy", "iv", "contact")
 CHECKS_PER_RUN = 8
@@ -85,7 +90,8 @@ def _add_user(s, name):
 def add_channel(name, state=None):
     """state — состояние run(), которое сохранится потом (иначе run затрёт запись)."""
     s = state if state is not None else load_state()
-    if s.get("checked", {}).get(name.lower(), {}).get("via") == "user":   # нет веб-страницы — читать под аккаунтом
+    if s.get("checked", {}).get(name.lower(), {}).get("via") == "user" or re.fullmatch(r"id\d+", name):
+        # нет веб-страницы (или закрытая группа «id<номер>») — читать под аккаунтом
         _add_user(s, name)
         for k in ("suggested", "skip", "removed"):
             s.setdefault(k, {}).pop(name.lower(), None)
@@ -146,6 +152,12 @@ def scan(s, all_posts, known, today, forwards=None, wanted=None):
         upto = s["upto"].get(chan.lower(), 0)
         fresh = [(n, text) for n, text in posts if n > upto]
         for n, text in fresh:
+            for code in set(INVITE_RE.findall(text)):
+                rec = s.setdefault("invites", {}).setdefault(code, {"n": 0, "from": [], "last": today})
+                rec["n"] += 1
+                rec["last"] = today
+                if chan not in rec["from"]:
+                    rec["from"].append(chan)
             for low, orig in {m.lower(): m for m in MENTION_RE.findall(text)}.items():
                 if not skip(low, chan):
                     _bump(s, orig, 1, today, "упоминание")
@@ -160,6 +172,7 @@ def scan(s, all_posts, known, today, forwards=None, wanted=None):
             s.setdefault("since", {}).setdefault(chan.lower(), min(s["yield"].get(chan.lower()) or [today]))  # читаю с …
     old = (datetime.fromisoformat(today) - timedelta(days=60)).strftime("%Y-%m-%d")
     s["mentions"] = {k: v for k, v in s["mentions"].items() if v["last"] >= old}
+    s["invites"] = {k: v for k, v in s.get("invites", {}).items() if v["last"] >= old or v.get("done")}
     cut = (datetime.fromisoformat(today) - timedelta(days=45)).strftime("%Y-%m-%d")
     for chan, y in s["yield"].items():
         s["yield"][chan] = {d: n for d, n in y.items() if d >= cut}
@@ -227,6 +240,62 @@ def check_user(bot, name):
     return dict(res, via="user")
 
 
+def label(name):
+    """Как показывать группу: @имя, у закрытой — её название."""
+    t = load_state().get("titles", {}).get(name.lower())
+    return f"«{t}»" if t else f"@{name}"
+
+
+def try_invites(bot, s, day, today):
+    """Закрытые группы по ссылкам-приглашениям из постов: смотрим название без вступления; похожа на вакансии —
+    вступаем (не больше INVITES_PER_DAY в день), считаем вакансии за неделю: 4+ — читаем дальше и сообщаем,
+    меньше — выходим из группы."""
+    import tguser
+    cnt = s.setdefault("invite_cnt", {})
+    if cnt.get(today, 0) >= INVITES_PER_DAY:
+        return
+    cands = sorted(((v["n"], len(v["from"]), k) for k, v in s.get("invites", {}).items()
+                    if not v.get("done") and (v["n"] >= INVITE_MIN or len(v["from"]) >= 2)), reverse=True)[:3]
+    for _, _, code in cands:
+        rec = s["invites"][code]
+        rec["done"] = today              # каждое приглашение смотрим один раз
+        try:
+            info = tguser.check_invite(code)
+        except Exception as e:
+            print(f"Приглашение {code[:6]}…: не открылось ({e})")
+            continue
+        rec["title"] = info["title"]
+        if info["chat"]:                 # аккаунт уже в группе
+            continue
+        if not INVITE_TITLE_RE.search(info["title"]):
+            print(f"Приглашение «{info['title']}»: не похоже на вакансии")
+            continue
+        name = tguser.join_invite(code)
+        s["invite_cnt"] = {today: cnt.get(today, 0) + 1}
+        if not name:
+            return
+        res = check_user(bot, name)
+        rec["res"] = res
+        s.setdefault("titles", {})[name.lower()] = info["title"][:40]
+        if res["jobs"] < MIN_JOBS:
+            tguser.leave(name)
+            print(f"Закрытая группа «{info['title']}»: {res} — мало, вышел")
+            return
+        _add_user(s, name)
+        s.setdefault("since", {})[name.lower()] = today
+        where = ", ".join("@" + c for c in rec["from"][:3])
+        text = (f"🔐 <b>Вступил в закрытую группу</b> «{bot.html.escape(info['title'])}»"
+                f" ({info['members']} участников)\n"
+                f"За неделю: {res['jobs']} вакансий по твоим должностям (JDPO / DP — {res['jdpo']}, оффшор — {res['off']}).\n"
+                f"Ссылку-приглашение нашёл в {where}. Читаю её со второго аккаунта.\n\nНе нужна: /removechannel {name}")
+        try:
+            mid = bot.send(text, html_mode=True)
+            day.setdefault("alert_ids", []).append(mid)
+        except Exception as e:
+            print(f"Не отправил сообщение о группе: {e}")
+        return
+
+
 def tg_search(s, known, today):
     """Один запрос в поиск Telegram (по кругу), найденные группы/каналы — кандидаты (вес 2)."""
     try:
@@ -271,6 +340,8 @@ def run(bot, day):
     scan(s, bot.ALL_POSTS, known, today, getattr(bot, "FORWARDS", {}), bot.wanted)
     from_directory(s, known, today)
     tg_search(s, known, today)
+    if by_user:
+        try_invites(bot, s, day, today)
     auto_off(bot, s, day, today)
     # сильные группы без веб-страницы, подключённые до 09.12.2026 13:40 (их запись затиралась) — восстановить
     for low, r in s["checked"].items():

@@ -1,18 +1,35 @@
-import os, sys, time
+import os, sys, time, re
 os.environ.setdefault("TELEGRAM_TOKEN", "x"); os.environ.setdefault("TELEGRAM_CHAT_ID", "1")
 sys.path.insert(0, os.getcwd())
 import bot, ocr
 ocr.OCR_BUDGET = 400
-print("tesseract:", ocr.available())
-tot = img = 0
-t0 = time.time()
-for c in bot.CHANNELS:
+for c in bot.CHANNELS[:40]:
     try:
-        jobs = bot.get_channel(c)
+        bot.get_channel(c)
     except Exception as e:
-        print(c, "ошибка", e); continue
-    o = [j for j in jobs if bot.OCR_MARK in j["title"]]
-    tot += len(jobs); img += len(o)
-    for j in o[:3]:
-        print(f"--- {c} {j['url']}\n{j['title'][:400]}\n")
-print("каналов", len(bot.CHANNELS), "вакансий", tot, "из них с картинок", img, "картинок распознано", ocr._used, "секунд", int(time.time() - t0))
+        pass
+n = 0
+for k, (d, t) in ocr._load().items():
+    w = bot.wanted(t)
+    if n < 45:
+        print(f"=== {k} wanted={w} len={len(t)}\n{t[:300]}\n")
+    n += 1
+print("всего", n, "подходящих", sum(bot.wanted(t) for _, t in ocr._load().values()))
+# Bing RSS
+from urllib.parse import quote
+for q in ["JDPO vacancy", "\"DP trainee\" vacancy", "junior DPO job offshore", "2nd officer DPO vacancy", "chief officer offshore vacancy"]:
+    for extra in ["", '&filters=ex1%3a"ez1"']:
+        u = f"https://www.bing.com/search?format=rss&q={quote(q)}{extra}"
+        try:
+            r = bot.http_get(u, timeout=30)
+            items = re.findall(r"<item>.*?<title>(.*?)</title>.*?<link>(.*?)</link>", r.text, re.S)
+            print("BING", q, extra[:10], r.status_code, len(r.text), len(items))
+            for t, l in items[:6]:
+                print("   ", t[:90], l[:110])
+        except Exception as e:
+            print("BING", q, "ошибка", e)
+for u in ["https://html.duckduckgo.com/html/?q=JDPO+vacancy&df=d", "https://www.google.com/search?q=JDPO+vacancy&tbs=qdr:d"]:
+    try:
+        r = bot.http_get(u, timeout=30); print("OTHER", u[:40], r.status_code, len(r.text), r.text.count("result__a"))
+    except Exception as e:
+        print("OTHER", u, e)

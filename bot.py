@@ -994,6 +994,7 @@ def get_user_channel(name):
     if msgs:
         LAST_POST[f"tg:{name}"] = max(m[0] for m in msgs)
     jobs = []
+    private = tguser.is_private(name)
     for mid, text, when, fwd in msgs:
         post = f"{name}/{mid}"
         media = tguser.MEDIA.get((name, mid))
@@ -1009,7 +1010,8 @@ def get_user_channel(name):
                 "id": "tg-" + post,
                 "title": text[:1500] + ("…" if len(text) > 1500 else ""),
                 "found": [k for k in KEYWORDS if k in text.lower()],
-                "url": "https://t.me/" + post,
+                "url": (f"https://t.me/c/{name[len(tguser.PRIVATE_PREFIX):]}/{mid}" if private
+                        else "https://t.me/" + post),
                 "fp": fingerprint(text),
                 "date": when.isoformat(),
             })
@@ -1882,7 +1884,7 @@ def main():
     try:
         import tguser
         if tguser.available():      # группы и закрытые каналы — под аккаунтом владельца
-            sources += [(f"tg:{c}", f"Telegram: @{c}", lambda c=c: get_user_channel(c), f"tg-{c}/")
+            sources += [(f"tg:{c}", f"Telegram: {discover.label(c)}", lambda c=c: get_user_channel(c), f"tg-{c}/")
                         for c in tguser.USER_CHANNELS + discover.user_channels()
                         if c not in CHANNELS and c.lower() not in discover.removed_channels()]
     except Exception as e:

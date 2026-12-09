@@ -200,6 +200,80 @@ def join(name):
     print(f"Telegram: вступил в @{name}")
 
 
+# ---------- Закрытые группы по ссылкам-приглашениям (t.me/+…) ----------
+PRIVATE_PREFIX = "id"   # закрытая группа без @имени хранится как «id<номер>»
+
+
+def is_private(name):
+    return name.startswith(PRIVATE_PREFIX) and name[len(PRIVATE_PREFIX):].isdigit()
+
+
+def check_invite(code):
+    """Что за группа по приглашению, без вступления: {"title", "members", "chat" (номер, если уже в ней)}."""
+    from telethon.tl.functions.messages import CheckChatInviteRequest
+    r = client()(CheckChatInviteRequest(code))
+    chat = getattr(r, "chat", None)
+    return {"title": getattr(r, "title", None) or getattr(chat, "title", "") or "",
+            "members": getattr(r, "participants_count", 0) or getattr(chat, "participants_count", 0) or 0,
+            "chat": getattr(chat, "id", None) if type(r).__name__ == "ChatInviteAlready" else None}
+
+
+def join_invite(code):
+    """Вступить по приглашению (учитывается в лимите вступлений JOIN_PER_RUN и FloodWait).
+    Возвращает «id<номер>» группы или ""."""
+    import time
+    from telethon.tl.functions.messages import ImportChatInviteRequest
+    st = _load(SESSION_FILE) or {}
+    if len(_JOINED_NOW) >= JOIN_PER_RUN or st.get("flood_until", "") > datetime.now(timezone.utc).isoformat():
+        return ""
+    if _JOINED_NOW:
+        time.sleep(15)
+    try:
+        upd = client()(ImportChatInviteRequest(code))
+    except Exception as e:
+        secs = getattr(e, "seconds", 0)
+        if secs:
+            from datetime import timedelta
+            st["flood_until"] = (datetime.now(timezone.utc) + timedelta(seconds=secs)).isoformat()
+            _save(SESSION_FILE, st)
+        print(f"Telegram: не вступил по приглашению: {e}")
+        return ""
+    chats = getattr(upd, "chats", []) or []
+    if not chats:
+        return ""
+    name = f"{PRIVATE_PREFIX}{chats[0].id}"
+    _JOINED_NOW.append(name)
+    st.setdefault("joined", []).append(name)
+    _save(SESSION_FILE, st)
+    print(f"Telegram: вступил в закрытую группу «{getattr(chats[0], 'title', '')}»")
+    return name
+
+
+def leave(name):
+    """Выйти из группы (если она оказалась пустой для нас)."""
+    from telethon.tl.functions.channels import LeaveChannelRequest
+    try:
+        client()(LeaveChannelRequest(_entity(name)))
+    except Exception as e:
+        print(f"Telegram: не вышел из {name}: {e}")
+
+
+_DIALOGS = []
+
+
+def _entity(name):
+    """@имя → как есть; «id<номер>» → группа из списка диалогов аккаунта (у закрытых групп нет имени)."""
+    if not is_private(name):
+        return name
+    cid = int(name[len(PRIVATE_PREFIX):])
+    if not _DIALOGS:
+        _DIALOGS.extend(client().get_dialogs(limit=500))
+    for d in _DIALOGS:
+        if getattr(d.entity, "id", None) == cid:
+            return d.entity
+    raise ValueError(f"группы {name} нет среди диалогов аккаунта")
+
+
 def search(query, limit=20):
     """Поиск Telegram (как строка поиска в приложении): публичные группы и каналы по названию.
     [(username, «группа»/«канал», участников)]."""
@@ -239,10 +313,10 @@ def download(media):
 
 def messages(name, since, stop_at=0, limit=150, join_first=True):
     """Посты/сообщения за сегодня: [(номер, текст, время, @источник пересылки или "")], новые сверху."""
-    if join_first:
+    if join_first and not is_private(name):
         join(name)
     out = []
-    for m in client().iter_messages(name, limit=limit):
+    for m in client().iter_messages(_entity(name), limit=limit):
         if m.date < since or (stop_at and m.id <= stop_at):
             break
         text = m.message or ""

@@ -530,3 +530,22 @@ ocr._cache = {"k": ["2026-12-09", "готово"]}
 assert ocr.text_for("k", lambda: 1 / 0) == "готово"   # из кэша, без скачивания
 ocr._cache = _c
 print("Текст с картинок ✅")
+
+# --- закрытые группы по приглашениям ---
+_s = {"mentions": {}, "upto": {}, "skip": {}, "yield": {}, "notchan": {}, "removed": {}, "suggested": {}, "checked": {}}
+discover.scan(_s, {"chA": [(1, "Вакансии тут https://t.me/+AbCdEfGhIjKl12 и t.me/joinchat/ZZZZZZZZZZZZZZ")],
+                   "chB": [(5, "Join https://t.me/+AbCdEfGhIjKl12")]}, set(), "2026-12-09")
+assert _s["invites"]["AbCdEfGhIjKl12"]["n"] == 2 and len(_s["invites"]["AbCdEfGhIjKl12"]["from"]) == 2, _s["invites"]
+_calls, _msgs = [], tguser.messages
+tguser.check_invite = lambda code: {"title": "Offshore Crew Vacancies", "members": 3000, "chat": None}
+tguser.join_invite = lambda code: _calls.append(code) or "id777"
+tguser.messages = lambda name, since, stop_at=0, limit=150, join_first=True: [
+    (i, "Chief Officer for PSV DP2 offshore", datetime.now(timezone.utc), "") for i in range(6)]
+_sent = []
+_send, bot.send = bot.send, lambda text, **kw: _sent.append(text) or 1
+discover.try_invites(bot, _s, {}, "2026-12-09")
+discover.try_invites(bot, _s, {}, "2026-12-09")      # второй раз в тот же день — не вступает
+bot.send, tguser.messages = _send, _msgs
+assert _calls == ["AbCdEfGhIjKl12"] and _s["user_chans"] == ["id777"] and "закрытую группу" in _sent[0], (_calls, _sent)
+assert tguser.is_private("id777") and not tguser.is_private("idiots")
+print("Закрытые группы по приглашениям ✅")
