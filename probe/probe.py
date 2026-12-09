@@ -19,6 +19,13 @@ def site(u):
     txt = html.unescape(re.sub(r"<[^>]+>", " ", t))
     ranks = RANK.findall(txt); off = OFF.findall(txt)
     print(f"\n### {u}\n  status={st} size={len(t)} final={final} links={len(links)} rank_hits={len(ranks)} offshore_hits={len(off)}")
+    if "<item" in t or "<entry" in t:
+        items = re.findall(r"<(?:item|entry)\b.*?</(?:item|entry)>", t, re.S)
+        print(f"  RSS items={len(items)}")
+        for it in items[:40]:
+            ti = re.search(r"<title>(.*?)</title>", it, re.S); li = re.search(r"<link[^>]*>(.*?)</link>|<link[^>]*href=\"([^\"]+)", it, re.S)
+            d = re.search(r"<(?:pubDate|updated|published)>(.*?)<", it)
+            print("    *", html.unescape((ti.group(1) if ti else "")).strip()[:110], "|", (d.group(1) if d else "")[:22], "|", (li.group(1) or li.group(2) if li else "")[:90])
     jobish = [l for l in links if re.search(r"job|vacanc|career|position|stilling|vacature|/\d{3,}", l, re.I)]
     for l in sorted(jobish)[:25]:
         print("   ", l[:150])
