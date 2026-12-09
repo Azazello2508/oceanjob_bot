@@ -441,3 +441,17 @@ for _t in ["2nd Officer / DPO", "3rd Officer for Bunkering Tankers", "Chief Offi
 assert bot.title_key("1st Officer SDPO to join AHTS — 400 USD/day net") == bot.title_key("1st Officer SDPO to join AHTS - 400 USD/day NET")
 assert bot.title_key("Chief Officer") == ""
 print("3rd Officer/DPO и одинаковые вакансии ✅")
+
+# --- полный текст вакансии: без меню и заглушек; условия из текста ---
+_html = ('<html><nav>Home Jobs Login Register Companies About</nav><header>Menu</header>'
+         '<div class="job-description"><p>2nd Officer DP2 PSV. EU Passport required. Min. 24 months in rank. '
+         'DP Induction certificate is a must. Salary 7000 USD, joining 15 Jan, contract 5/5 weeks, vessel PSV.</p></div>'
+         '<footer>Cookies Privacy</footer></html>')
+_txt = bot.page_text(_html)
+assert "EU Passport" in _txt and "Login" not in _txt and "Cookies" not in _txt, _txt
+assert bot.page_text("<html><title>Just a moment...</title>Enable JavaScript and cookies to continue</html>") == ""
+_req = {r["kind"]: r["need"] for r in match.requirements(_txt)}
+assert _req.get("nation") and _req.get("dp") == "induction" and _req.get("exp") == 2, _req
+assert match.requirements("DP induction will be provided by the company") == []
+assert {r["kind"] for r in match.requirements("Must hold a valid UK passport. 12 months sea time as 3/O")} == {"nation", "exp"}
+print("Полный текст вакансии и условия ✅")
