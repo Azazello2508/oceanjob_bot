@@ -1452,6 +1452,86 @@
    "how": [
     "поиск Telegram"
    ]
+  },
+  "work_sea_land": {
+   "name": "Work_Sea_Land",
+   "n": 2,
+   "last": "2026-12-10",
+   "how": [
+    "поиск Telegram"
+   ]
+  },
+  "denmax_ua": {
+   "name": "denmax_ua",
+   "n": 2,
+   "last": "2026-12-10",
+   "how": [
+    "поиск Telegram"
+   ]
+  },
+  "astorscotpio": {
+   "name": "AstorScotpio",
+   "n": 2,
+   "last": "2026-12-10",
+   "how": [
+    "поиск Telegram"
+   ]
+  },
+  "rabota_v_more_i": {
+   "name": "rabota_v_more_i",
+   "n": 2,
+   "last": "2026-12-10",
+   "how": [
+    "поиск Telegram"
+   ]
+  },
+  "morerabotaparus": {
+   "name": "morerabotaparus",
+   "n": 2,
+   "last": "2026-12-10",
+   "how": [
+    "поиск Telegram"
+   ]
+  },
+  "rabota_wsl_chat": {
+   "name": "Rabota_WSL_Chat",
+   "n": 2,
+   "last": "2026-12-10",
+   "how": [
+    "поиск Telegram"
+   ]
+  },
+  "crewport": {
+   "name": "crewport",
+   "n": 2,
+   "last": "2026-12-10",
+   "how": [
+    "поиск Telegram"
+   ]
+  },
+  "rabota_v_more": {
+   "name": "Rabota_v_more",
+   "n": 2,
+   "last": "2026-12-10",
+   "how": [
+    "поиск Telegram"
+   ]
+  },
+  "rabota_v_more4": {
+   "name": "rabota_v_more4",
+   "n": 2,
+   "last": "2026-12-10",
+   "how": [
+    "поиск Telegram"
+   ]
+  },
+  "rabota_v_more2": {
+   "name": "rabota_v_more2",
+   "n": 2,
+   "last": "2026-12-10",
+   "how": [
+    "поиск Telegram"
+   ]
   }
  },
  "upto": {
@@ -2054,12 +2134,73 @@
    "off": 0,
    "posts": 0,
    "date": "2026-12-10"
+  },
+  "work_sea_land": {
+   "jobs": 0,
+   "jdpo": 0,
+   "off": 0,
+   "posts": 0,
+   "date": "2026-12-10"
+  },
+  "rabota_wsl_chat": {
+   "jobs": 0,
+   "jdpo": 0,
+   "off": 0,
+   "posts": 0,
+   "via": "user",
+   "date": "2026-12-10"
+  },
+  "rabota_v_more_i": {
+   "jobs": 0,
+   "jdpo": 0,
+   "off": 0,
+   "posts": 1,
+   "via": "user",
+   "date": "2026-12-10"
+  },
+  "rabota_v_more4": {
+   "jobs": 14,
+   "jdpo": 0,
+   "off": 1,
+   "posts": 17,
+   "date": "2026-12-10"
+  },
+  "rabota_v_more2": {
+   "jobs": 69,
+   "jdpo": 0,
+   "off": 6,
+   "posts": 200,
+   "via": "user",
+   "date": "2026-12-10"
+  },
+  "rabota_v_more": {
+   "jobs": 0,
+   "jdpo": 0,
+   "off": 0,
+   "posts": 8,
+   "via": "user",
+   "date": "2026-12-10"
+  },
+  "morerabotaparus": {
+   "jobs": 0,
+   "jdpo": 0,
+   "off": 0,
+   "posts": 0,
+   "date": "2026-12-10"
+  },
+  "denmax_ua": {
+   "jobs": 3,
+   "jdpo": 0,
+   "off": 0,
+   "posts": 5,
+   "date": "2026-12-10"
   }
  },
  "suggested": {
   "ariesnav": "2026-12-09",
   "ukrcrewingsgroup": "2026-12-09",
-  "sealander_crewing": "2026-12-10"
+  "sealander_crewing": "2026-12-10",
+  "rabota_v_more4": "2026-12-10"
  },
  "skip": {
   "lng_seafarer_jobs_channel": "2026-12-09"
@@ -2262,12 +2403,13 @@
  },
  "dir_day": "2026-12-10",
  "search_cnt": {
-  "2026-12-10": 2
+  "2026-12-10": 3
  },
- "search_i": 11,
+ "search_i": 12,
  "user_chans": [
   "vak261",
-  "vacanciess_at_sea"
+  "vacanciess_at_sea",
+  "rabota_v_more2"
  ],
  "since": {
   "maritimeforum": "2026-12-08",
