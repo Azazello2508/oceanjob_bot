@@ -222,7 +222,10 @@ def get_agencies(bot):
     today = date.today().isoformat()
     jobs, fails = [], 0
     off_doms = _offshore_domains()
+    known = known_domains(bot)
     for d, v in batch:
+        if d in known:
+            continue   # сайт уже читается отдельным источником (SITES) — не дублировать
         try:
             r = bot.http_get(v["page"], timeout=15)
             if r.status_code >= 400:

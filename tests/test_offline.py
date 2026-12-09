@@ -350,3 +350,19 @@ _cr = {"companies": {"big-merchant.com": {"website": "big-merchant.com", "off": 
 _sf_state = {"sites": {}, "tried": {}, "pos": 0}
 assert [r[1] for r in sitefinder.candidates(bot, _cr, _sf_state, date.today())] == ["small-off.com", "big-merchant.com"]
 print("Оффшор первым ✅")
+
+# --- RSS-источники (jobatsea.online, crewplanet.eu): из ленты берутся нужные должности ---
+class _RssR:
+    status_code, url = 200, ""
+    text = ('<rss><channel><title>x</title><link>https://jobatsea.online/</link>'
+            '<item><title>[Full-time] 2nd Officer DPO - CSOV DP3 at Select Offshore</title>'
+            '<link>http://jobatsea.online/job/627299/2nd-officer-dpo/</link></item>'
+            '<item><title>[Urgent] Cook at World Wide Crew</title><link>http://jobatsea.online/job/627292/cook/</link></item>'
+            '<item><title><![CDATA[Third Officer JDPO for OSV]]></title>'
+            '<link>https://crewplanet.eu/v2/en/vacancies/search/card/vacId/79016</link></item></channel></rss>')
+bot.http_get = lambda url, **kw: _RssR()
+_ja = bot.get_site("jobatsea.online")
+assert [j["id"] for j in _ja] == ["jobatsea.online-627299"] and _ja[0]["title"].startswith("2nd Officer DPO"), _ja
+assert [j["id"] for j in bot.get_site("crewplanet.eu")] == ["crewplanet.eu-79016"]
+bot.http_get = real_get
+print("RSS-источники ✅")
