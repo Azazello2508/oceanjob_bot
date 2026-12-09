@@ -469,3 +469,20 @@ tguser.messages = _orig
 assert [j["id"] for j in _jobs] == ["tg-crewtrud/77"] and _jobs[0]["url"] == "https://t.me/crewtrud/77", _jobs
 assert ("crewtrud" in bot.FORWARDS) and not set(tguser.USER_CHANNELS) & set(bot.CHANNELS)
 print("Telegram под аккаунтом ✅")
+
+# --- поиск Telegram со второго аккаунта: кандидаты, проверка группы без веб-страницы, подключение ---
+import discover  # noqa: E402
+_s = {"mentions": {}, "skip": {}, "notchan": {}, "removed": {}, "suggested": {}, "checked": {}}
+tguser.available = lambda: True
+tguser.search = lambda q, limit=20: [("OffshoreCrewJobs", "группа", 5000), ("crewtrud", "группа", 900)]
+discover.tg_search(_s, {"crewtrud"}, "2026-12-09")
+assert "offshorecrewjobs" in _s["mentions"] and "crewtrud" not in _s["mentions"] and _s["mentions"]["offshorecrewjobs"]["n"] == 2
+_s["search_cnt"] = {"2026-12-09": discover.SEARCH_PER_DAY}
+discover.tg_search(_s, set(), "2026-12-10")   # новый день — счётчик сбрасывается
+assert _s["search_cnt"] == {"2026-12-10": 1}
+tguser.messages = lambda name, since, stop_at=0, limit=150, join_first=True: [
+    (i, "2nd Officer DPO for PSV, DP2 offshore", datetime.now(timezone.utc), "") for i in range(5)]
+_r = discover.check_user(bot, "OffshoreCrewJobs")
+assert _r["jobs"] == 5 and _r["via"] == "user" and _r["off"] == 5, _r
+tguser.messages, tguser.available = _orig, lambda: False
+print("Поиск Telegram ✅")

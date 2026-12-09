@@ -199,9 +199,23 @@ def join(name):
     print(f"Telegram: вступил в @{name}")
 
 
-def messages(name, since, stop_at=0, limit=150):
+def search(query, limit=20):
+    """Поиск Telegram (как строка поиска в приложении): публичные группы и каналы по названию.
+    [(username, «группа»/«канал», участников)]."""
+    from telethon.tl.functions.contacts import SearchRequest
+    res = client()(SearchRequest(q=query, limit=limit))
+    out = []
+    for ch in res.chats:
+        name = getattr(ch, "username", None)
+        if name and (getattr(ch, "broadcast", False) or getattr(ch, "megagroup", False)):
+            out.append((name, "канал" if ch.broadcast else "группа", getattr(ch, "participants_count", 0) or 0))
+    return out
+
+
+def messages(name, since, stop_at=0, limit=150, join_first=True):
     """Посты/сообщения за сегодня: [(номер, текст, время, @источник пересылки или "")], новые сверху."""
-    join(name)
+    if join_first:
+        join(name)
     out = []
     for m in client().iter_messages(name, limit=limit):
         if m.date < since or (stop_at and m.id <= stop_at):
