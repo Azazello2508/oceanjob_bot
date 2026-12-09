@@ -804,25 +804,117 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": false,
 "time": "2026-12-09T04:20:03+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false
+},
+{
+"full": "⚓️ Компания ООО \"Белозерское пароходство\" приглашает на работу: НА НАВИГАЦИЮ 2027 года: 🚢 На т/х \"Волго-Дон 225\" ✅ Сменный капитан-сменный механик ✅ Моторист-рулевой (3 вакансии) 🚢 На т/х \"Волго-Дон 5007\": ✅ Старший механик На ремонт с выходом в последующую навигацию ✅ Сменный капитан ✅ Помощник капитана-помощник механика ✅ Матрос 🚢 На т/х \"Сескар\" ✅ Матрос ✅ Моторист-рулевой 🚢 На т/х \"Соммерс\" ✅ ",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-08",
+"uk": "",
+"title": "Компания ООО \"Белозерское пароходство\" приглашает на работу:",
+"url": "https://t.me/rekamore_su/167261",
+"source": "Telegram: @rekamore_su",
+"found": [
+"старший помощник"
+],
+"fp": "fp-e858390b5668ddbf",
+"offshore": false,
+"info": {
+"rank": "Chief Officer",
+"email": "k.vasileva@karelkamen.ru",
+"company": "karelkamen.ru"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": true,
+"time": "2026-12-09T04:44:07+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false
+},
+{
+"full": "⚓️ Судоходная компания \"Eco Shipping\" приглашает на работу: 🚢 На сухогруз с кранами (17300 DWT) ✅ Старший помощник капитана Зарплата: 365 000 рублей ⚠️ Требования: ❗️ Расширенный диплом для работы в полярных водах ❗️ ⚠️ Условия: Посадка: декабрь ‼️ Порт приписки: Архангельск Оформление по ТК РФ с первого дня работы Контракт 5/5 ( +/-1) Северный морской путь Выплата возвратного бонуса с третьего ко",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-08",
+"uk": "",
+"title": "Судоходная компания \"Eco Shipping\" приглашает на работу:",
+"url": "https://t.me/rekamore_su/167265",
+"source": "Telegram: @rekamore_su",
+"found": [
+"старший помощник"
+],
+"fp": "fp-d0884ddc780ff750",
+"offshore": false,
+"info": {
+"rank": "Chief Officer",
+"vessel": "General cargo",
+"salary": "365 000 рублей",
+"joining": "декабрь",
+"contract": "5/5 ( +/-1)",
+"email": "e.kievskaya@ecoshp.ru",
+"company": "ecoshp.ru"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": true,
+"time": "2026-12-09T04:48:10+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false
+},
+{
+"full": "⚓️ Компания ООО НП «Балтийское Морское Пароходство» приглашает на работу: ❗️ ASAP ❗️ 🚢 Oil tanker // DWT 105000 // электронный двигатель ✅ 4 Engineer Зарплата: 4 000 - 4 500 USD ✅ Cook Зарплата: 2 800–3 000 USD 🚢 Crude Oil Tanker 2009 y.o.b. (CHINA at New Times Shipbuilding Co Ltd - Jingjiang JS) DWT: 162,418; Flag: MARSHALL ISLANDS ✅ Master ✅ Chief Off. ✅ 2Off ✅ 3Off ✅ J. Off ✅ Chief Engineer ✅ 2",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-08",
+"uk": "",
+"title": "Компания ООО НП «Балтийское Морское Пароходство» приглашает на работу:",
+"url": "https://t.me/rekamore_su/167267",
+"source": "Telegram: @rekamore_su",
+"found": [
+"chief officer",
+"2off"
+],
+"fp": "fp-bd0d92895c2f8f08",
+"offshore": false,
+"info": {
+"rank": "Chief Officer / 2nd Officer / 3rd Officer",
+"vessel": "Crude oil tanker",
+"salary": "4 000 - 4 500 USD",
+"joining": "ETA ASAP OMAN (transit of the",
+"email": "crew.dep@bsc-spb.com",
+"company": "bsc-spb.com"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": true,
+"time": "2026-12-09T04:50:06+00:00",
 "entry_seen": true,
 "junior_dp": false,
 "dp_officer": false
 }
 ],
 "msg_ids": [
-11583,
-11584,
-11585,
-11586,
-11587
+11589,
+11590,
+11591,
+11592,
+11593
 ],
-"last_list": "2026-12-09T04:16:41.752047+00:00",
-"cleared_upto": 11582,
+"last_list": "2026-12-09T04:54:17.659766+00:00",
+"cleared_upto": 11588,
 "last_full": "2026-12-09T04:32:47.331921+00:00",
-"last_msg_id": 11588,
+"last_msg_id": 11593,
 "alert_ids": [
 11563,
 11569,
