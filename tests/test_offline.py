@@ -367,3 +367,23 @@ assert [j["id"] for j in _cj] == ["crewell-469960", "crewell-469935"], _cj
 assert _cj[0]["title"] == "Chief Officer · General Cargo Vessel · $5 500 / month · Joining 13.01.2027", _cj[0]
 assert _cj[0]["url"] == "https://crewell.net/en/vacancies/469960/"
 print("crewell с главной ✅")
+
+# --- martide (текст ссылки «Details & apply») и scm-crew (ссылки без «/» в начале) ---
+class _R:
+    def __init__(self, t): self.text, self.status_code = t, 200
+_pages = {
+    "martide": '<a href="https://www.martide.com/en/jobs/inter-gulf-marine-anchor-handling-tug-supply-ahts-chief-officer-993045">Details &amp; apply</a>',
+    "scm": '<a href="vacancies/vessel-vacancies/dry-cargo-fleet/pctc/910/1059.html"></a>'
+           '<a href="vacancies/vessel-vacancies/dry-cargo-fleet/pctc/910/1060.html">Старший помощник на PCTC</a>',
+}
+_orig_get = bot.http_get
+bot.http_get = lambda url, **kw: _R(_pages["martide" if "martide" in url else "scm"])
+try:
+    _m = bot.get_site("martide.com")
+    assert _m and _m[0]["id"] == "martide.com-993045", _m
+    assert _m[0]["title"] == "Inter Gulf Marine Anchor Handling Tug Supply Ahts Chief Officer", _m
+    _s = bot.get_site("scm-crew.com")
+    assert [j["url"] for j in _s] == ["https://scm-crew.com/vacancies/vessel-vacancies/dry-cargo-fleet/pctc/910/1060.html"], _s
+finally:
+    bot.http_get = _orig_get
+print("martide и scm-crew ✅")
