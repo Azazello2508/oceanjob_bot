@@ -4685,7 +4685,7 @@
 "ukrcrewing": "https://ukrcrewing.com.ua/en/agency/alpha_crew"
 },
 "name": "AlphaCrew Maritime",
-"off": 804,
+"off": 805,
 "offshore_hint": true,
 "phones": [
 "+35726000899",
@@ -4721,7 +4721,7 @@
 "@Olga_Alpha_Crew",
 "@irina_alpha"
 ],
-"total": 871,
+"total": 872,
 "uk": 35,
 "vessels": [
 "Bulk",
@@ -7521,7 +7521,7 @@
 "rabota@ashipping.ru"
 ],
 "first": "2026-11-03",
-"last": "2026-12-08",
+"last": "2026-12-09",
 "links": {},
 "name": "ООО “ТК Северный проект”",
 "off": 0,
@@ -7536,7 +7536,7 @@
 "@seamenjob"
 ],
 "telegram": [],
-"total": 89,
+"total": 90,
 "vessels": [
 "General cargo",
 "Tanker"
@@ -9329,6 +9329,32 @@
 "vessels": [],
 "website": "bahri.sa"
 },
+"bakermarinesolutions.com": {
+"address": "",
+"city": "",
+"co": 0,
+"country": "",
+"emails": [
+"careers@bakermarinesolutions.com"
+],
+"first": "2026-12-09",
+"last": "2026-12-09",
+"links": {},
+"name": "Offshore Project Baker Crewing",
+"off": 1,
+"offshore_hint": false,
+"phones": [],
+"so": 0,
+"sources": [
+"@seamenjob"
+],
+"telegram": [],
+"total": 1,
+"vessels": [
+"Offshore"
+],
+"website": ""
+},
 "baltcrew.ee": {
 "address": "A.H. Tammsaare iela 131-16",
 "city": "Tallinn",
@@ -9515,14 +9541,14 @@
 "balticss.com": {
 "address": "Pobeda sq. 4? office 18",
 "city": "Kaliningrad",
-"co": 44,
+"co": 45,
 "country": "Russia",
 "emails": [
 "crew@balticss.com",
 "info@balticss.com"
 ],
 "first": "2026-11-03",
-"last": "2026-12-08",
+"last": "2026-12-09",
 "links": {
 "crewell": "https://crewell.net/en/companies/262841/"
 },
@@ -9541,7 +9567,7 @@
 "crewell.net"
 ],
 "telegram": [],
-"total": 72,
+"total": 74,
 "vessels": [
 "Bulk",
 "Tanker"
@@ -11048,12 +11074,12 @@
 "vbranca@pg-global.com"
 ],
 "first": "2026-11-03",
-"last": "2026-12-08",
+"last": "2026-12-09",
 "links": {
 "crewell": "https://crewell.net/en/companies/6567/"
 },
 "name": "BSC",
-"off": 114,
+"off": 115,
 "offshore_hint": false,
 "phones": [
 "+380487373381",
@@ -11078,7 +11104,7 @@
 "@offshoreatsea"
 ],
 "telegram": [],
-"total": 213,
+"total": 214,
 "uk": 9,
 "vessels": [
 "Chemical",
@@ -12068,7 +12094,7 @@
 "personal@cdc.business"
 ],
 "first": "2026-11-03",
-"last": "2026-12-08",
+"last": "2026-12-09",
 "links": {},
 "name": "ООО «Строительная дноуглубительная компания»",
 "off": 0,
@@ -12083,7 +12109,7 @@
 "@seamenjob"
 ],
 "telegram": [],
-"total": 48,
+"total": 49,
 "vessels": [
 "Dredger"
 ],
@@ -13344,7 +13370,7 @@
 "alteam@crew-alteam.com"
 ],
 "first": "2026-11-03",
-"last": "2026-12-08",
+"last": "2026-12-09",
 "links": {
 "ukrcrewing": "https://ukrcrewing.com.ua/en/agency/crew_alteam"
 },
@@ -13366,7 +13392,7 @@
 "ukrcrewing.com.ua"
 ],
 "telegram": [],
-"total": 51,
+"total": 52,
 "vessels": [],
 "website": "crew-alteam.com"
 },
@@ -13409,7 +13435,7 @@
 "crew-srs@yandex.ru"
 ],
 "first": "2026-12-04",
-"last": "2026-12-08",
+"last": "2026-12-09",
 "links": {},
 "name": "",
 "off": 0,
@@ -13422,7 +13448,7 @@
 "@rekamore_su"
 ],
 "telegram": [],
-"total": 10,
+"total": 12,
 "vessels": [],
 "website": ""
 },
@@ -16433,10 +16459,11 @@
 "so": 0,
 "sources": [
 "@morehod_ru",
+"@rabota_v_more_russia",
 "@rekamore_su"
 ],
 "telegram": [],
-"total": 29,
+"total": 32,
 "vessels": [
 "General cargo",
 "Tug"
@@ -16908,7 +16935,7 @@
 "last": "2026-12-09",
 "links": {},
 "name": "EMES Crewing Agency",
-"off": 51,
+"off": 52,
 "offshore_hint": false,
 "phones": [
 "+380756698754"
@@ -16923,7 +16950,7 @@
 "@supermariner_ua"
 ],
 "telegram": [],
-"total": 91,
+"total": 92,
 "vessels": [
 "Bulk",
 "Container",
@@ -18076,10 +18103,11 @@
 "so": 0,
 "sources": [
 "@morehod_ru",
+"@rabota_v_more_russia",
 "@rekamore_su"
 ],
 "telegram": [],
-"total": 5,
+"total": 7,
 "vessels": [],
 "website": ""
 },
@@ -25584,10 +25612,10 @@
 "lyudmila@lerus-online.com"
 ],
 "first": "2026-11-03",
-"last": "2026-12-08",
+"last": "2026-12-09",
 "links": {},
 "name": "Lerus Limited",
-"off": 42,
+"off": 43,
 "offshore_hint": false,
 "phones": [],
 "so": 5,
@@ -25603,7 +25631,7 @@
 "@shipscreweu"
 ],
 "telegram": [],
-"total": 46,
+"total": 47,
 "vessels": [
 "Offshore"
 ],
@@ -29127,7 +29155,7 @@
 "v.nadeeva@mgflot.com"
 ],
 "first": "2026-11-03",
-"last": "2026-12-03",
+"last": "2026-12-09",
 "links": {},
 "name": "",
 "off": 0,
@@ -29141,7 +29169,7 @@
 "@seamenjob"
 ],
 "telegram": [],
-"total": 10,
+"total": 11,
 "vessels": [
 "Ro-Ro/PCTC"
 ],
@@ -29268,7 +29296,7 @@
 "@seamenjob"
 ],
 "telegram": [],
-"total": 57,
+"total": 58,
 "vessels": [
 "General cargo",
 "Tanker"
@@ -29630,10 +29658,11 @@
 "so": 0,
 "sources": [
 "@morehod_ru",
+"@rabota_v_more_russia",
 "@rekamore_su"
 ],
 "telegram": [],
-"total": 23,
+"total": 24,
 "vessels": [
 "Bulk"
 ],
@@ -47088,13 +47117,13 @@
 "north-alliance.com": {
 "address": "",
 "city": "",
-"co": 75,
+"co": 77,
 "country": "",
 "emails": [
 "vacancy@north-alliance.com"
 ],
 "first": "2026-11-03",
-"last": "2026-12-08",
+"last": "2026-12-09",
 "links": {},
 "name": "",
 "off": 36,
@@ -47110,7 +47139,7 @@
 "@vesselsea"
 ],
 "telegram": [],
-"total": 232,
+"total": 238,
 "vessels": [
 "Offshore",
 "Passenger",
@@ -48512,12 +48541,12 @@
 "fin.maguire@selectoffshore.com"
 ],
 "first": "2026-11-03",
-"last": "2026-12-08",
+"last": "2026-12-09",
 "links": {
 "crewell": "https://crewell.net/en/companies/296784/"
 },
 "name": "OJ Crew Poland",
-"off": 271,
+"off": 272,
 "offshore_hint": false,
 "phones": [],
 "so": 34,
@@ -48536,7 +48565,7 @@
 "@maritimeforum"
 ],
 "telegram": [],
-"total": 404,
+"total": 405,
 "uk": 16,
 "vessels": [
 "Bulk",
@@ -52670,7 +52699,7 @@
 "zalikovaaa@rusgeology.ru"
 ],
 "first": "2026-11-03",
-"last": "2026-12-08",
+"last": "2026-12-09",
 "links": {
 "crewell": "https://crewell.net/en/companies/266347/"
 },
@@ -52690,7 +52719,7 @@
 "crewell.net"
 ],
 "telegram": [],
-"total": 65,
+"total": 66,
 "vessels": [],
 "website": "rusgeology.ru"
 },
@@ -52724,14 +52753,14 @@
 "rusship.com": {
 "address": "",
 "city": "",
-"co": 28,
+"co": 29,
 "country": "",
 "emails": [
 "crew-srs@yandex.ru",
 "crew@rusship.com"
 ],
 "first": "2026-11-03",
-"last": "2026-12-08",
+"last": "2026-12-09",
 "links": {},
 "name": "ООО \"Руссшип\"",
 "off": 0,
@@ -52745,7 +52774,7 @@
 "@rekamore_su"
 ],
 "telegram": [],
-"total": 68,
+"total": 69,
 "vessels": [],
 "website": ""
 },
@@ -55873,12 +55902,12 @@
 "anketa@nordvegr.ru"
 ],
 "first": "2026-11-03",
-"last": "2026-12-08",
+"last": "2026-12-09",
 "links": {
 "crewell": "https://crewell.net/en/companies/64960/"
 },
 "name": "Advance Global Recruitment Ltd",
-"off": 960,
+"off": 962,
 "offshore_hint": false,
 "phones": [
 "+971505804690",
@@ -55902,7 +55931,7 @@
 "telegram": [
 "@cvpro_mailing"
 ],
-"total": 961,
+"total": 963,
 "uk": 123,
 "vessels": [
 "Bulk",
@@ -61938,21 +61967,22 @@
 "career@uos.ag"
 ],
 "first": "2026-11-03",
-"last": "2026-12-01",
+"last": "2026-12-09",
 "links": {
 "crewell": "https://crewell.net/en/companies/259228/"
 },
 "name": "United Offshore Support GmbH",
-"off": 1,
+"off": 2,
 "offshore_hint": false,
 "phones": [],
-"so": 0,
+"so": 1,
 "sources": [
 "@cvsenderseaman",
+"@offshoreatsea",
 "crewell.net"
 ],
 "telegram": [],
-"total": 1,
+"total": 2,
 "vessels": [
 "Offshore"
 ],
@@ -67178,6 +67208,7 @@
 "offshore mcneill marine": "ipspowerfulpeople.com",
 "offshore oil engineering": "name:offshore oil engineering",
 "offshore operations": "jobatsea.online",
+"offshore project baker crewing": "bakermarinesolutions.com",
 "offshore vessel orca crew services": "orca-crew.com",
 "offshorecrew": "jobatsea.online",
 "ogenus offshore": "ogenusoffshore.com",
@@ -68231,7 +68262,7 @@
 "Sea_format": 12375,
 "TSMexp": 888,
 "Yacht_Vacancies": 290,
-"alla_mariner_vacancies": 1276,
+"alla_mariner_vacancies": 1278,
 "allcrewing": 3843,
 "andreeyVstart": 1459,
 "balticcareer": 6601,
@@ -68255,20 +68286,20 @@
 "marineman_ltd": 48595,
 "maritimeforum": 262944,
 "merchantNavyrealjob": 265,
-"morehod_ru": 31629,
-"oceancrewjobs": 33169,
-"offshoreatsea": 26699,
+"morehod_ru": 31630,
+"oceancrewjobs": 33172,
+"offshoreatsea": 26705,
 "offshorecv": 1644,
 "offshorevacancies": 47788,
 "oilrigs": 778,
 "olive_crew": 3033,
 "onboard_su": 20958,
 "pervoemorskoe": 4565,
-"rabota_v_more_russia": 17989,
-"rekamore_su": 167277,
+"rabota_v_more_russia": 17992,
+"rekamore_su": 167295,
 "roster_marine": 1758,
 "seajobfinder": 42990,
-"seamenjob": 107061,
+"seamenjob": 107063,
 "seamenvacancy": 1421,
 "seavacancies": 25275,
 "shipjobsindia": 420,

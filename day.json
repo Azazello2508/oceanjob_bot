@@ -1023,7 +1023,7 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": true,
 "time": "2026-12-09T05:45:04+00:00",
 "entry_seen": true,
@@ -1051,7 +1051,7 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": true,
 "time": "2026-12-09T05:50:17+00:00",
 "entry_seen": true,
@@ -1082,25 +1082,238 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": true,
 "time": "2026-12-09T05:50:21+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false
+},
+{
+"full": "2nd Officer — Subsea Construction Vessel — Selectoffshore | SeaJobs.pro Maritime jobs from crewing agencies across Europe EN SeaJobs .pro Vacancies Make a CV Salaries Forum News Guides For Companies 🇬🇧 Log in Home Vacancies Second Officer 2nd Officer — Subsea Construction Vessel Selectoffshore · USA / Canada 2nd Officer — Subsea Construction Vessel 2nd Officer Subsea Construction Vessel Contract 6",
+"req": [
+{
+"kind": "dp",
+"need": "unlimited",
+"text": "tion activities. Requirements DP Unlimited certificate Extensive backgro"
+}
+],
+"flags": [],
+"first_seen": "2026-12-09",
+"uk": "",
+"title": "2nd Officer — Subsea Construction Vessel",
+"url": "https://seajobs.pro/jobs/2nd-officer-subsea-construction-vessel-f4dc42c9-2530-4a08-a577-2014d4424e1c",
+"source": "seajobs.pro",
+"found": [],
+"fp": null,
+"offshore": true,
+"info": {
+"rank": "2nd Officer"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-09T06:12:31.821621+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false
+},
+{
+"full": "👤 Personnel for Offshore Project Baker Crewing Solutions is expanding its network of qualified U.S. marine and offshore professionals for upcoming contract opportunities across vessel operations and offshore projects. The company welcomes experienced U.S. citizens who are currently available, approaching the end of their rotation, or interested in exploring future contract assignments. Opportuniti",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-09",
+"uk": "",
+"title": "Personnel for Offshore Project",
+"url": "https://t.me/seamenjob/107062",
+"source": "Telegram: @seamenjob",
+"found": [
+"dpo"
+],
+"fp": "fp-6b8f5d33df132851",
+"offshore": true,
+"info": {
+"rank": "DPO",
+"contract": "opportunities across vess",
+"email": "careers@bakermarinesolutions.com",
+"company": "bakermarinesolutions.com"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-09T06:00:40+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false
+},
+{
+"full": "НА Т/Х «ОМСКИЙ» ТРЕБУЕТСЯ: СТАРШИЙ ПОМОЩНИК КАПИТАНА З/П 260 000 РУБ. НАЛИЧИЕ СВИДЕТЕЛЬСТВА ВВП ИЛИ ДИПЛОМА ВВП. ПОСАДКА В АСТРАХАНИ 15 ДЕКАБРЯ 2026Г. РАЙОН РАБОТЫ – КАСПИЙ: ЛИНИЯ ЗЕРНО АСТРАХАНЬ - ИРАН. ОФИЦИАЛЬНОЕ ОФОРМЛЕНИЕ / ЛЬГОТНЫЙ СТАЖ. ТРУДОУСТРОЙСТВО БЕСПЛАТНОЕ. ТЕЛ ОТДЕЛА КАДРОВ: МАКСИМ АЛЕКСАНДРОВИЧ +79269209619 //CREW@RUSSHIP.COM TELEGRAM // MAX. ID:uaKWry40oS",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-08",
+"uk": "",
+"title": "НА Т/Х «ОМСКИЙ» ТРЕБУЕТСЯ:",
+"url": "https://t.me/rekamore_su/167291",
+"source": "Telegram: @rekamore_su",
+"found": [
+"старший помощник"
+],
+"fp": "fp-4873918cab7d6c7d",
+"offshore": false,
+"info": {
+"rank": "Chief Officer",
+"salary": "260 000 РУБ",
+"joining": "В АСТРАХАНИ 15 ДЕКАБРЯ 2026Г",
+"email": "CREW@RUSSHIP.COM",
+"company": "rusship.com"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": true,
+"time": "2026-12-09T06:00:07+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false
+},
+{
+"full": "⚓ Master DPO 🚢 Vessel: AHTS DP2 🌍 Region: South America ⏱️ Duration: 60-90 days 📄 Documents/Certificates: • DP Unlimited certificate • HUET CA-EBS ✅ Requirements: • Static towing background • Tanker lifting background ℹ️ 2 openings; urgent hiring 📩 Contact: joe.carey@selectoffshore.com #MasterSDPO #AHTS #OffshoreFleet 🔗 @EasyWayAtSea_bot",
+"req": [
+{
+"kind": "dp",
+"need": "unlimited",
+"text": "s 📄 Documents/Certificates: • DP Unlimited certificate • HUET CA-EBS ✅ R"
+}
+],
+"flags": [],
+"first_seen": "2026-12-09",
+"uk": "",
+"title": "Master DPO",
+"url": "https://t.me/offshoreatsea/26703",
+"source": "Telegram: @offshoreatsea",
+"found": [
+"sdpo",
+"dpo"
+],
+"fp": "fp-94a2ea17793db77a",
+"offshore": true,
+"info": {
+"rank": "SDPO",
+"vessel": "AHTS",
+"contract": "60-90 days",
+"email": "joe.carey@selectoffshore.com",
+"company": "selectoffshore.com"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-09T06:07:39+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false
+},
+{
+"full": "⚓ 2nd Officer 🚢 Vessel: PSV ℹ️ Company: United Offshore Support GmbH 📩 Contact: career@uos.ag #SecondOfficer #PSV #OffshoreFleet 🔗 @EasyWayAtSea_bot",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-09",
+"uk": "",
+"title": "2nd Officer",
+"url": "https://t.me/offshoreatsea/26704",
+"source": "Telegram: @offshoreatsea",
+"found": [
+"2nd officer",
+"2nd off"
+],
+"fp": "fp-a406180175cb3ed6",
+"offshore": true,
+"info": {
+"rank": "2nd Officer",
+"vessel": "PSV",
+"email": "career@uos.ag",
+"company": "uos.ag"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-09T06:07:39+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false
+},
+{
+"full": "Crew for Oil Tanker Vessel 👇 👇 👇 https://oceancrew.org/vacancies/merchant/full-crew/crew-for-oil-tanker-vessel-8_08-12-2026?code=378247 ❗️ APPLY NOW ❗️ Second Officer | 1 Chief Engineer | 1 Second Engineer | 1 Oiler (III/4) | 2 Able Seaman (AB – II/4) | 3 Fitter | 1 Cook | 1 General Steward (GS – Salon Rating) | 1 #marine #seaman #seafarer #jobatsea #maritime #merchant #tanker #oman This picture d",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-09",
+"uk": "",
+"title": "Crew for Oil Tanker Vessel",
+"url": "https://t.me/oceancrewjobs/33170",
+"source": "Telegram: @oceancrewjobs",
+"found": [
+"second officer"
+],
+"fp": "fp-fa4c026193703800",
+"offshore": false,
+"info": {
+"rank": "2nd Officer / AB",
+"vessel": "Tanker",
+"company": "Crew for Oil Tanker Vessel"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-09T05:59:32+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false
+},
+{
+"full": "Open Roles for Bulk Carrier and General Cargo Vessels 👇 👇 👇 https://oceancrew.org/vacancies/merchant/full-crew/open-roles-for-bulk-carrier-and-general-cargo-vessels_08-12-2026?code=378247 ❗️ APPLY NOW ❗️ Master Chief Officer Second Officer Third Officer Chief Engineer Second Engineer Third Engineer Fourth Engineer Bosun Able Seaman Oiler Cadet Cook Steward #marine #seaman #seafarer #jobatsea #mari",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-09",
+"uk": "",
+"title": "Open Roles for Bulk Carrier and General Cargo Vessels",
+"url": "https://t.me/oceancrewjobs/33171",
+"source": "Telegram: @oceancrewjobs",
+"found": [
+"chief officer",
+"second officer"
+],
+"fp": "fp-5aa59f2cff3a6246",
+"offshore": false,
+"info": {
+"rank": "Chief Officer / 2nd Officer / 3rd Officer",
+"vessel": "Bulk carrier, General cargo",
+"company": "https://oceancrew.org/vacancies/mer…"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-09T05:59:44+00:00",
 "entry_seen": true,
 "junior_dp": false,
 "dp_officer": false
 }
 ],
 "msg_ids": [
-11594,
-11595,
-11596,
-11597,
-11598
+11601,
+11602,
+11603,
+11604,
+11605
 ],
-"last_list": "2026-12-09T05:31:54.279336+00:00",
-"cleared_upto": 11593,
-"last_full": "2026-12-09T05:28:58.479598+00:00",
-"last_msg_id": 11599,
+"last_list": "2026-12-09T06:13:50.494387+00:00",
+"cleared_upto": 11600,
+"last_full": "2026-12-09T06:09:04.415725+00:00",
+"last_msg_id": 11606,
 "alert_ids": [
 11563,
 11569,
@@ -1108,6 +1321,7 @@
 11571,
 11582,
 11588,
-11599
+11599,
+11606
 ]
 }
