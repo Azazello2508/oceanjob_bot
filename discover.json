@@ -26,7 +26,7 @@
   },
   "artemraymarine": {
    "name": "ArtemRayMarine",
-   "n": 26,
+   "n": 29,
    "last": "2026-12-09",
    "how": [
     "справочник",
@@ -48,7 +48,7 @@
   },
   "igorraymarine": {
    "name": "igorraymarine",
-   "n": 11,
+   "n": 12,
    "last": "2026-12-09",
    "how": [
     "справочник",
@@ -57,7 +57,7 @@
   },
   "maksraymarine": {
    "name": "MaksRaymarine",
-   "n": 12,
+   "n": 15,
    "last": "2026-12-09",
    "how": [
     "справочник",
@@ -66,10 +66,11 @@
   },
   "andreyvstart": {
    "name": "AndreyVStart",
-   "n": 4,
-   "last": "2026-12-08",
+   "n": 5,
+   "last": "2026-12-09",
    "how": [
-    "справочник"
+    "справочник",
+    "упоминание"
    ]
   },
   "xedos199": {
@@ -991,31 +992,55 @@
    "how": [
     "упоминание"
    ]
+  },
+  "karina_danica_crewing": {
+   "name": "Karina_Danica_Crewing",
+   "n": 3,
+   "last": "2026-12-09",
+   "how": [
+    "упоминание"
+   ]
+  },
+  "elena_danica_crewing": {
+   "name": "Elena_Danica_Crewing",
+   "n": 2,
+   "last": "2026-12-09",
+   "how": [
+    "упоминание"
+   ]
+  },
+  "serhii_danica_crewing": {
+   "name": "Serhii_Danica_Crewing",
+   "n": 7,
+   "last": "2026-12-09",
+   "how": [
+    "упоминание"
+   ]
   }
  },
  "upto": {
-  "maritimeforum": 263017,
-  "seajobfinder": 42990,
+  "maritimeforum": 263023,
+  "seajobfinder": 42991,
   "onboard_su": 20958,
-  "marinejobs": 44782,
-  "crewingua": 45378,
-  "jobfor_seamen": 12938,
-  "seamenjob": 107087,
+  "marinejobs": 44792,
+  "crewingua": 45381,
+  "jobfor_seamen": 12939,
+  "seamenjob": 107091,
   "andreeyvstart": 1467,
-  "job_for_seaman": 17195,
+  "job_for_seaman": 17197,
   "marineman_ltd": 48595,
-  "balticcareer": 6616,
-  "bsmcscukraine": 4593,
+  "balticcareer": 6621,
+  "bsmcscukraine": 4595,
   "olive_crew": 3036,
-  "allcrewing": 3843,
+  "allcrewing": 3844,
   "jobformariners": 1224,
   "seamenvacancy": 1421,
   "merchantnavyrealjob": 265,
-  "shipscreweu": 16782,
-  "supermariner_ua": 4018,
-  "sm_job_center": 2571,
+  "shipscreweu": 16783,
+  "supermariner_ua": 4019,
+  "sm_job_center": 2572,
   "offshorecv": 1644,
-  "offshorevacancies": 47793,
+  "offshorevacancies": 47796,
   "help_seafarers": 4950,
   "offshorefleetjob": 11132,
   "alphacrew": 3615,
@@ -1025,35 +1050,38 @@
   "oilrigs": 778,
   "vshipsoffshore": 1070,
   "onlyyacht": 2387,
-  "truemalina_offshore": 888,
-  "crew_radar": 3977,
+  "truemalina_offshore": 889,
+  "crew_radar": 3984,
   "sea_format": 12375,
   "univis_crewing": 5078,
   "sidantey": 399,
   "ismira_agency": 440,
   "cruiseshipjobs": 17,
   "marinejobz": 194158,
-  "rekamore_su": 167325,
+  "rekamore_su": 167327,
   "shipjobsindia": 1,
   "ukrcrewing_official": 2419,
   "tsmexp": 888,
   "marinecareerorg": 17788,
   "findseajobs": 32582,
-  "morehod_ru": 31643,
-  "offshoreatsea": 26722,
-  "gm_seaman_cv": 2831,
+  "morehod_ru": 31645,
+  "offshoreatsea": 26730,
+  "gm_seaman_cv": 2832,
   "cvcrewcom": 12921,
   "vesselsea": 3202,
-  "cvsenderseaman": 18427,
+  "cvsenderseaman": 18450,
   "oceancrewjobs": 33175,
   "crs_vacancies": 3619,
   "pervoemorskoe": 4565,
   "ecrewing": 3299,
   "seaseaworks": 3934,
   "seaviewmaritime": 599,
-  "hotoffshorejobs": 1215,
-  "alla_mariner_vacancies": 1287,
-  "rabota_v_more_russia": 18002
+  "hotoffshorejobs": 1216,
+  "alla_mariner_vacancies": 1288,
+  "rabota_v_more_russia": 18005,
+  "marine_vacancy": 5004,
+  "teamlscofficial": 226,
+  "danicacrewing": 1784
  },
  "checked": {
   "univisltd": {
@@ -1208,7 +1236,8 @@
  "skip": {},
  "yield": {
   "seajobfinder": {
-   "2026-12-08": 1
+   "2026-12-08": 1,
+   "2026-12-09": 1
   },
   "onboard_su": {
    "2026-12-08": 0,
@@ -1216,11 +1245,11 @@
   },
   "marinejobs": {
    "2026-12-08": 3,
-   "2026-12-09": 3
+   "2026-12-09": 6
   },
   "offshorevacancies": {
    "2026-12-08": 0,
-   "2026-12-09": 2
+   "2026-12-09": 3
   },
   "onlyoffshore": {
    "2026-12-08": 1
@@ -1234,7 +1263,8 @@
    "2026-12-09": 4
   },
   "crew_radar": {
-   "2026-12-08": 0
+   "2026-12-08": 0,
+   "2026-12-09": 4
   },
   "oceancrewjobs": {
    "2026-12-08": 0,
@@ -1242,19 +1272,19 @@
   },
   "hotoffshorejobs": {
    "2026-12-08": 2,
-   "2026-12-09": 2
+   "2026-12-09": 3
   },
   "rabota_v_more_russia": {
    "2026-12-08": 0,
-   "2026-12-09": 1
+   "2026-12-09": 2
   },
   "maritimeforum": {
    "2026-12-08": 0,
-   "2026-12-09": 4
+   "2026-12-09": 6
   },
   "seamenjob": {
    "2026-12-08": 0,
-   "2026-12-09": 5
+   "2026-12-09": 7
   },
   "supermariner_ua": {
    "2026-12-08": 0,
@@ -1273,7 +1303,7 @@
    "2026-12-09": 0
   },
   "sm_job_center": {
-   "2026-12-09": 1
+   "2026-12-09": 2
   },
   "truemalina_offshore": {
    "2026-12-09": 0
@@ -1282,10 +1312,10 @@
    "2026-12-09": 2
   },
   "offshoreatsea": {
-   "2026-12-09": 9
+   "2026-12-09": 14
   },
   "crewingua": {
-   "2026-12-09": 4
+   "2026-12-09": 6
   },
   "job_for_seaman": {
    "2026-12-09": 1
@@ -1297,19 +1327,19 @@
    "2026-12-09": 0
   },
   "jobfor_seamen": {
-   "2026-12-09": 1
+   "2026-12-09": 2
   },
   "andreeyvstart": {
    "2026-12-09": 1
   },
   "balticcareer": {
-   "2026-12-09": 6
+   "2026-12-09": 9
   },
   "offshorefleetjob": {
    "2026-12-09": 2
   },
   "gm_seaman_cv": {
-   "2026-12-09": 4
+   "2026-12-09": 5
   },
   "crs_vacancies": {
    "2026-12-09": 0
@@ -1318,13 +1348,28 @@
    "2026-12-09": 1
   },
   "bsmcscukraine": {
-   "2026-12-09": 2
+   "2026-12-09": 3
   },
   "ukrcrewing_official": {
    "2026-12-09": 1
   },
   "cvsenderseaman": {
-   "2026-12-09": 5
+   "2026-12-09": 10
+  },
+  "allcrewing": {
+   "2026-12-09": 1
+  },
+  "shipscreweu": {
+   "2026-12-09": 1
+  },
+  "marine_vacancy": {
+   "2026-12-09": 19
+  },
+  "teamlscofficial": {
+   "2026-12-09": 7
+  },
+  "danicacrewing": {
+   "2026-12-09": 6
   }
  },
  "removed": {},
@@ -1340,7 +1385,10 @@
   "devichnikhr": "2026-12-08",
   "crewofficer": "2026-12-08",
   "podhvatov": "2026-12-09",
-  "xedos199": "2026-12-09"
+  "xedos199": "2026-12-09",
+  "serhii_danica_crewing": "2026-12-09",
+  "karina_danica_crewing": "2026-12-09",
+  "elena_danica_crewing": "2026-12-09"
  },
  "dir_day": "2026-12-09"
 }
