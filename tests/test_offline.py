@@ -425,3 +425,9 @@ assert "300 EUR" in bot.PAGE_TEXT[_ja[0]["url"]]                   # описа�
 assert [j["id"] for j in bot.get_site("crewplanet.eu")] == ["crewplanet.eu-79016"]
 bot.http_get = real_get
 print("RSS-источники ✅")
+
+# --- все написания Junior DPO ловятся и считаются JDPO ---
+for _t in ["Junior DPO for PSV", "Jr DPO - CSOV", "Jnr DPO wanted", "Junior DP Operator on SOV", "Junior DP Officer",
+           "Junior-DPO", "J/DPO on OSV", "DPO (Junior) DP2", "Младший DPO на PSV"]:
+    assert bot.wanted(_t) and bot.is_junior_dp(_t), _t
+print("Junior DPO ✅")
