@@ -1,5 +1,5 @@
 {
-"pos": 27,
+"pos": 17,
 "sites": {
 "armatorcrew.com": {
 "added": "2026-12-09",
@@ -418,6 +418,16 @@
 "name": "The Best Crew",
 "page": "https://tbc-shipmanagement.com/vacancies/tanker-fleet/"
 },
+"velafe.com": {
+"added": "2026-12-10",
+"base": [
+"ag-309826bf3bad"
+],
+"fails": 0,
+"last_hit": "2026-12-10",
+"name": "VelaFarEast",
+"page": "https://velafe.com/vakansii/"
+},
 "wayatsea.com": {
 "added": "2026-12-09",
 "base": [
@@ -441,6 +451,7 @@
 }
 },
 "tried": {
+"3bees.co": "2026-12-10",
 "a-m-s.com.ua": "2026-12-09",
 "a-vendocrewing.com": "2026-12-10",
 "aavishka.com": "2026-12-08",
@@ -722,6 +733,7 @@
 "tramontana.biz": "2026-12-10",
 "tsmexp.com": "2026-12-08",
 "udyashipping.com": "2026-12-09",
+"ukrmarservice.com": "2026-12-10",
 "ultradeepsolutions.com": "2026-12-09",
 "ultramarin.lv": "2026-12-09",
 "ulysses-agency.com": "2026-12-09",
@@ -729,16 +741,19 @@
 "united-lloyd.com": "2026-12-10",
 "uos.ag": "2026-12-09",
 "uviscompany.com": "2026-12-09",
+"velafe.com": "2026-12-10",
 "veratamaglobalmandiri.com": "2026-12-10",
 "vesselfinder.com": "2026-12-10",
 "vitamaritime.com": "2026-12-09",
 "vk.com": "2026-12-09",
 "vrmaritime.net": "2026-12-09",
 "wa.me": "2026-12-09",
+"wallem.com": "2026-12-10",
 "wayatsea.com": "2026-12-09",
 "well.lv": "2026-12-10",
 "wellteam-marine.com": "2026-12-09",
 "wilhelmsen.com": "2026-12-09",
+"wilsonship.no": "2026-12-10",
 "winot-ou.com": "2026-12-09",
 "workshipping.com": "2026-12-09",
 "world-maritime.com.ua": "2026-12-09",
@@ -748,6 +763,7 @@
 "yoacrew.com": "2026-12-09",
 "zabrama.ae": "2026-12-10",
 "zenithmarine.com.ua": "2026-12-10",
-"zeythragroup.com": "2026-12-10"
+"zeythragroup.com": "2026-12-10",
+"zodiac-maritime.com": "2026-12-10"
 }
 }
