@@ -1874,7 +1874,7 @@
   "official_ssa": 20293,
   "crewjoin": 3969,
   "vak261": 4080,
-  "offshorejobatsea": 12535,
+  "offshorejobatsea": 12536,
   "lng_seafarer_jobs_channel": 220,
   "marinemaneuseafarers": 14511,
   "mca_7_seas": 3542,
@@ -2910,7 +2910,8 @@
   },
   "offshorejobatsea": {
    "2026-12-09": 9,
-   "2026-12-10": 48
+   "2026-12-10": 48,
+   "2026-12-11": 0
   },
   "lng_seafarer_jobs_channel": {
    "2026-12-09": 6
@@ -2997,9 +2998,9 @@
  },
  "dir_day": "2026-12-11",
  "search_cnt": {
-  "2026-12-11": 4
+  "2026-12-11": 5
  },
- "search_i": 5,
+ "search_i": 6,
  "user_chans": [
   "vak261",
   "vacanciess_at_sea",
