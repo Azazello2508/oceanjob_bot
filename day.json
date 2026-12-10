@@ -869,20 +869,46 @@
 "entry_seen": true,
 "junior_dp": false,
 "dp_officer": false
+},
+{
+"full": "Chief Officer on the ship General Cargo Citizenship: Ukraine Duration: 2 months Landing date: 04.01.2027 DWT: 6 300 — *** › *** › *** Position *** on vessel *** *** *** *** Salary *** *** Citizenship *** Contract duration *** Joining date *** Main engine *** DWT *** Year built *** *** Company *** Company *** *** Vessel Vessel type *** Year built *** DWT *** Sign in or register to open this vacancy",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-11",
+"uk": "",
+"title": "Chief Officer on the ship General Cargo Citizenship: Ukraine Duration: 2 months Landing date: 04.01.2027 DWT: 6 300",
+"url": "https://gloap.net/en/vacancy/item/437337/",
+"source": "gloap.net",
+"found": [],
+"fp": null,
+"offshore": false,
+"info": {
+"rank": "Chief Officer",
+"vessel": "General cargo",
+"contract": "2 months Landing date: 04"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-10T23:06:46.956067+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false
 }
 ],
 "msg_ids": [
-12346,
-12347,
-12348,
-12349,
-12350,
-12351,
-12352
+12353,
+12354,
+12355,
+12356,
+12357,
+12358,
+12359
 ],
-"last_list": "2026-12-10T21:51:32.245911+00:00",
+"last_list": "2026-12-10T23:08:32.544495+00:00",
 "uk_prev": 25,
-"cleared_upto": 12345,
+"cleared_upto": 12352,
 "last_full": "2026-12-10T22:26:44.337938+00:00",
-"last_msg_id": 12352
+"last_msg_id": 12359
 }
