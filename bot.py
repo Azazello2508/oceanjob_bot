@@ -722,7 +722,8 @@ LINKEDIN_QUERIES = ['Junior DPO vessel', '"DP Trainee"', '"2nd Officer" offshore
                     '"Chief Officer" DPO', 'deck officer DP vessel offshore', '2nd Officer SOV', '"Second Officer" vessel',
                     'Deck Officer offshore wind', '"Deck Officer" offshore',
                     'Chief Officer AHTS', '2nd Officer AHTS anchor handling', 'Chief Officer DSV',
-                    '2nd Officer CSOV', 'Deck Officer construction vessel subsea']
+                    '2nd Officer CSOV', 'Deck Officer construction vessel subsea', 'Chief Officer ERRV',
+                    'Deck Officer drillship', 'Chief Officer seismic vessel', 'Officer well intervention vessel']
 LINKEDIN_PER_RUN = 3   # если вызвать fetch_linkedin() без списка запросов
 LINKEDIN_PAUSE = 12    # секунд между запросами
 LINKEDIN_CACHE = Path("linkedin_cache.json")   # пишет linkedin.py (задача linkedin.yml)
