@@ -1684,6 +1684,22 @@
    "how": [
     "поиск Telegram"
    ]
+  },
+  "pvjobs": {
+   "name": "pvjobs",
+   "n": 2,
+   "last": "2026-12-10",
+   "how": [
+    "поиск Telegram"
+   ]
+  },
+  "seajobsavailable": {
+   "name": "seajobsavailable",
+   "n": 2,
+   "last": "2026-12-10",
+   "how": [
+    "поиск Telegram"
+   ]
   }
  },
  "upto": {
@@ -1751,12 +1767,13 @@
   "teamlscofficial": 226,
   "danicacrewing": 1784,
   "official_ssa": 20257,
-  "crewjoin": 3891,
+  "crewjoin": 3896,
   "vak261": 4070,
   "offshorejobatsea": 12421,
   "lng_seafarer_jobs_channel": 220,
   "marinemaneuseafarers": 14508,
-  "mca_7_seas": 3533
+  "mca_7_seas": 3533,
+  "vacanciess_at_sea": 149563
  },
  "checked": {
   "univisltd": {
@@ -2497,6 +2514,20 @@
    "off": 0,
    "posts": 0,
    "date": "2026-12-10"
+  },
+  "seajobsavailable": {
+   "jobs": 0,
+   "jdpo": 0,
+   "off": 0,
+   "posts": 0,
+   "date": "2026-12-10"
+  },
+  "pvjobs": {
+   "jobs": 0,
+   "jdpo": 0,
+   "off": 0,
+   "posts": 0,
+   "date": "2026-12-10"
   }
  },
  "suggested": {
@@ -2667,7 +2698,8 @@
    "2026-12-09": 1
   },
   "crewjoin": {
-   "2026-12-09": 1
+   "2026-12-09": 1,
+   "2026-12-10": 0
   },
   "vak261": {
    "2026-12-09": 1
@@ -2684,6 +2716,9 @@
   },
   "mca_7_seas": {
    "2026-12-10": 3
+  },
+  "vacanciess_at_sea": {
+   "2026-12-10": 0
   }
  },
  "removed": {},
@@ -2707,9 +2742,9 @@
  },
  "dir_day": "2026-12-10",
  "search_cnt": {
-  "2026-12-10": 8
+  "2026-12-10": 9
  },
- "search_i": 17,
+ "search_i": 18,
  "user_chans": [
   "vak261",
   "vacanciess_at_sea",
@@ -2784,7 +2819,8 @@
   "lng_seafarer_jobs_channel": "2026-12-09",
   "marinemaneuseafarers": "2026-12-09",
   "official_ssa": "2026-12-09",
-  "mca_7_seas": "2026-12-10"
+  "mca_7_seas": "2026-12-10",
+  "vacanciess_at_sea": "2026-12-10"
  },
  "off_day": "2026-12-10"
 }
