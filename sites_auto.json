@@ -1,5 +1,5 @@
 {
-"pos": 34,
+"pos": 29,
 "sites": {
 "armatorcrew.com": {
 "added": "2026-12-09",
@@ -141,6 +141,19 @@
 "name": "MNR Ltd",
 "page": "https://mnrltd.com/browse-jobs/"
 },
+"oceanlink.com.ua": {
+"added": "2026-12-10",
+"base": [
+"ag-883f8720cb0a",
+"ag-ed398b190244",
+"ag-f9743a4926d8",
+"ag-bc9f5a17289f"
+],
+"fails": 0,
+"last_hit": "2026-12-10",
+"name": "Ocean Link Ltd.",
+"page": "https://www.oceanlink.com.ua/"
+},
 "orcamsg.com": {
 "added": "2026-12-09",
 "base": [
@@ -237,6 +250,17 @@
 "last_hit": "2026-12-10",
 "name": "Advance Global Recruitment Ltd",
 "page": "https://www.selectoffshore.com/job-search/"
+},
+"spliethoff.com": {
+"added": "2026-12-10",
+"base": [
+"ag-cba55aed063e",
+"ag-ca9ed003a82a"
+],
+"fails": 0,
+"last_hit": "2026-12-10",
+"name": "Spliethoff Group Ukraine",
+"page": "https://www.spliethoff.com/about-us/vacancies/"
 },
 "stma-group.com": {
 "added": "2026-12-09",
@@ -486,6 +510,7 @@
 "konturspb.ru": "2026-12-10",
 "ktship.ee": "2026-12-09",
 "l-stream.com.ua": "2026-12-09",
+"langhship.fi": "2026-12-10",
 "lapamarine.com": "2026-12-09",
 "lemissoler.com": "2026-12-09",
 "lnkd.in": "2026-12-09",
@@ -527,6 +552,7 @@
 "ocean-armada.com": "2026-12-09",
 "ocean-force.com": "2026-12-10",
 "oceanicstarshipping.com": "2026-12-09",
+"oceanlink.com.ua": "2026-12-10",
 "oceanwidecrew.com": "2026-12-09",
 "offshore-operations.com": "2026-12-08",
 "offshorecrew.no": "2026-12-09",
@@ -552,6 +578,7 @@
 "riversea.ru": "2026-12-10",
 "romanov-crewing.com": "2026-12-09",
 "romor.pl": "2026-12-09",
+"rosatomflot.ru": "2026-12-10",
 "rusgeology.ru": "2026-12-09",
 "ryan-shipmanagement.com": "2026-12-08",
 "s4point.com": "2026-12-10",
@@ -580,6 +607,7 @@
 "skcrewing.od.ua": "2026-12-09",
 "smacrewing.com": "2026-12-09",
 "southpointmy.com": "2026-12-10",
+"spliethoff.com": "2026-12-10",
 "stanship.com.pl": "2026-12-09",
 "starseamgmt.com": "2026-12-09",
 "start-manning.com": "2026-12-08",
@@ -603,6 +631,7 @@
 "ultramarin.lv": "2026-12-09",
 "ulysses-agency.com": "2026-12-09",
 "uniship-crewing.com": "2026-12-10",
+"united-lloyd.com": "2026-12-10",
 "uos.ag": "2026-12-09",
 "uviscompany.com": "2026-12-09",
 "veratamaglobalmandiri.com": "2026-12-10",
@@ -619,6 +648,7 @@
 "world-maritime.com.ua": "2026-12-09",
 "xtholdings.com": "2026-12-10",
 "ycrewing.com": "2026-12-09",
+"yialos.com.ua": "2026-12-10",
 "yoacrew.com": "2026-12-09",
 "zenithmarine.com.ua": "2026-12-10"
 }
