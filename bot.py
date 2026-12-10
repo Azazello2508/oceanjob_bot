@@ -472,7 +472,8 @@ SITES = {
     },
     "gloap.net": {                # Gloap (Украина): агрегатор крюингов, ~30 свежих CO и 2/3 Officer на страницу, с зарплатой,
         # датой посадки и гражданством; в основном торговый флот, бывают буксиры/кабельные баржи — зонд 10.12.2026
-        "pages": ["https://gloap.net/en/vacancy/f/r_462/", "https://gloap.net/en/vacancy/f/r_433,435,489,611/"],
+        "pages": ["https://gloap.net/en/vacancy/f/r_462/", "https://gloap.net/en/vacancy/f/r_433,435,489,611/",
+                  "https://gloap.net/en/vacancy/f/r_472,487,515/"],   # DPO, JDPO, SDPO (10.12 пусто — ждём),
         "pattern": r"/en/vacancy/item/(\d+)/",
         "base": "https://gloap.net",
         "clean": r"\s*Date created.*$",
