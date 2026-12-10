@@ -1959,6 +1959,10 @@ def main():
                "uk_prev": sum(1 for j in day["jobs"] if j.get("uk")),
                "cleared_upto": day.get("cleared_upto", 0), "force": True}
     KEEP_IDS.extend(day.get("alert_ids", []))   # оповещения дня чистка не трогает (на новый день — удаляются)
+    try:                                         # ответы на /addchannel и т.п. (commands.py) — тоже до конца дня
+        KEEP_IDS.extend(k[0] for k in json.loads(Path("commands.json").read_text()).get("keep", []) if k[1] == today)
+    except Exception:
+        pass
 
     # (ключ, подпись, функция, начало id вакансий этого источника)
     sources = [("crewell", "crewell.net", get_crewell, "crewell-"),

@@ -18,6 +18,7 @@ import match
 import tracker
 
 STATE_FILE = Path("commands.json")
+KEEP_CMDS = ("/addchannel", "/removechannel", "/skipchannel")   # ответы, которые держатся в чате весь день
 MENU_VERSION = 7
 STATE = {}          # состояние commands.json (нужно /open)
 # Компании с сайтов (bot.TRACKED_COMPANIES) — как их искать в тексте вакансии; при изменении списка +1 к версии
@@ -388,7 +389,10 @@ def main():
                 bot.send(answer, html_mode=True, markup=profile_keyboard())
             else:
                 for part in (answer if isinstance(answer, list) else [answer]):
-                    bot.send(part, html_mode=True)
+                    mid = bot.send(part, html_mode=True)
+                    if cmd in KEEP_CMDS:           # подтверждение про каналы не стирается чисткой до конца дня
+                        today = datetime.now(bot.LOCAL_TZ).strftime("%Y-%m-%d")
+                        state["keep"] = [k for k in state.get("keep", []) if k[1] == today] + [[mid, today]]
         except Exception as e:
             print(f"Команды: не отправил ответ: {e}")
     if changed_any or settings != features.load_settings():
