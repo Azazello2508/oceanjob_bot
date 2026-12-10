@@ -1790,18 +1790,20 @@
   },
   "anastasiia_konst": {
    "name": "Anastasiia_Konst",
-   "n": 1,
-   "last": "2026-12-10",
+   "n": 2,
+   "last": "2026-12-11",
    "how": [
-    "упоминание"
+    "упоминание",
+    "справочник"
    ]
   },
   "diana_globalvisas": {
    "name": "diana_globalvisas",
-   "n": 1,
-   "last": "2026-12-10",
+   "n": 2,
+   "last": "2026-12-11",
    "how": [
-    "упоминание"
+    "упоминание",
+    "справочник"
    ]
   }
  },
@@ -1869,15 +1871,15 @@
   "marine_vacancy": 5192,
   "teamlscofficial": 226,
   "danicacrewing": 1786,
-  "official_ssa": 20291,
+  "official_ssa": 20293,
   "crewjoin": 3969,
   "vak261": 4080,
   "offshorejobatsea": 12535,
   "lng_seafarer_jobs_channel": 220,
   "marinemaneuseafarers": 14511,
   "mca_7_seas": 3542,
-  "vacanciess_at_sea": 149630,
-  "rabota_v_more2": 136457,
+  "vacanciess_at_sea": 149662,
+  "rabota_v_more2": 136458,
   "crewtrud": 15182,
   "sea111work": 349,
   "crew_aria": 14440,
@@ -2685,6 +2687,14 @@
    "posts": 0,
    "via": "user",
    "date": "2026-12-10"
+  },
+  "anastasiia_konst": {
+   "jobs": 0,
+   "jdpo": 0,
+   "off": 0,
+   "posts": 0,
+   "via": "user",
+   "date": "2026-12-11"
   }
  },
  "suggested": {
@@ -2879,7 +2889,8 @@
   },
   "official_ssa": {
    "2026-12-09": 0,
-   "2026-12-10": 2
+   "2026-12-10": 2,
+   "2026-12-11": 0
   },
   "marineman_ltd": {
    "2026-12-09": 1,
@@ -2912,10 +2923,12 @@
    "2026-12-10": 4
   },
   "vacanciess_at_sea": {
-   "2026-12-10": 6
+   "2026-12-10": 6,
+   "2026-12-11": 0
   },
   "rabota_v_more2": {
-   "2026-12-10": 7
+   "2026-12-10": 7,
+   "2026-12-11": 0
   },
   "cruiseshipjobs": {
    "2026-12-10": 0
@@ -2982,11 +2995,11 @@
   "elena_danica_crewing": "2026-12-09",
   "sonia_olivecrew": "2026-12-09"
  },
- "dir_day": "2026-12-10",
+ "dir_day": "2026-12-11",
  "search_cnt": {
-  "2026-12-10": 12
+  "2026-12-11": 1
  },
- "search_i": 1,
+ "search_i": 2,
  "user_chans": [
   "vak261",
   "vacanciess_at_sea",
@@ -3073,5 +3086,5 @@
   "seamanwork": "2026-12-10",
   "maritimeukraine": "2026-12-10"
  },
- "off_day": "2026-12-10"
+ "off_day": "2026-12-11"
 }
