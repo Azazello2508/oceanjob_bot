@@ -538,3 +538,14 @@ for _t in ["Chief Officer AHT", "2/O for AHTS/PSV DP2", "A.H.T.S vessel", "Ancho
 for _t in ["yacht", "what", "Ahtisaari", "chief officer bulk"]:
     assert not bot.is_aht(_t), _t
 print("AHT / AHTS ✅")
+
+# --- весь спектр оффшорных судов ---
+for _t, _want in [("2nd Officer DPO for CSOV", "SOV / CSOV"), ("Chief Officer, Diving Support Vessel", "DSV"),
+                  ("Master ERRV North Sea", "ERRV"), ("CO on WTIV", "WTIV"), ("2/O drillship DP3", "Drillship / semi-sub"),
+                  ("Chief Mate FPSO", "FPSO / FSO"), ("DPO Shuttle Tanker", "Shuttle tanker"), ("2/O pipelay vessel", "Pipelay"),
+                  ("Chief Officer cable laying vessel", "Cable layer"), ("CO liftboat GoM", "Jack-up / liftboat"),
+                  ("2nd Officer IMR vessel", "ROVSV / IMR"), ("Chief Officer Flotel", "Flotel"), ("2/O CTV", "CTV")]:
+    assert _want in bot.offshore_types(_t) and bot.is_offshore(_t), (_t, bot.offshore_types(_t))
+assert bot.offshore_types("Chief Officer bulk carrier 82000 DWT") == []
+assert bot.summarize("Chief Officer AHTS 12000 bhp tug")["vessel"] == "AHTS"
+print("Оффшорные суда ✅")

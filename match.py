@@ -46,11 +46,13 @@ DP_LEVELS = ["", "induction", "simulator", "limited", "unlimited"]
 DP_NAMES = {"": "нет", "induction": "DP Induction", "simulator": "DP Simulator", "limited": "DP Limited",
             "unlimited": "DP Unlimited"}
 VESSEL_GROUPS = {
-    "PSV / OSV": ["psv", "osv", "supply"],
+    "PSV / OSV": ["psv", "osv", "supply", "errv", "standby vessel", "stand-by vessel"],
     "AHTS": ["ahts", "aht", "anchor handl", "a/h tug", "tug supply"],
-    "MPSV / DSV / Subsea": ["mpsv", "dsv", "subsea", "diving", "rov", "survey", "cable", "pipe lay", "pipelay"],
-    "SOV / CSOV / ветер": ["sov", "csov", "w2w", "walk to work", "wind", "ctv"],
-    "Jack-up / Rig": ["jack-up", "jack up", "rig", "drill", "fpso", "platform"],
+    "MPSV / DSV / Subsea": ["mpsv", "dsv", "subsea", "diving", "rov", "survey", "cable", "pipe lay", "pipelay", "csv",
+                            "imr", "construction vessel", "seismic", "well intervention", "crane vessel", "heavy lift vessel"],
+    "SOV / CSOV / ветер": ["sov", "csov", "w2w", "walk to work", "wind", "ctv", "wtiv", "crew boat", "crewboat", "fsv"],
+    "Jack-up / Rig": ["jack-up", "jack up", "rig", "drill", "fpso", "platform", "semi-sub", "modu", "fso", "fpu",
+                      "liftboat", "lift boat", "flotel", "accommodation vessel", "shuttle tanker"],
     "Буксиры": ["tug"],
     "Земснаряды": ["dredg"],
     "Танкеры": ["tanker", "vlcc", "aframax", "suezmax", "chemical", "crude", "product"],
