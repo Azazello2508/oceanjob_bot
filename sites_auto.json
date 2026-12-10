@@ -1,5 +1,5 @@
 {
-"pos": 17,
+"pos": 32,
 "sites": {
 "armatorcrew.com": {
 "added": "2026-12-09",
@@ -416,17 +416,31 @@
 "last_hit": "2026-12-10",
 "name": "Company Aba Crewing",
 "page": "https://www.wayatsea.com/vacancies"
+},
+"zabrama.ae": {
+"added": "2026-12-10",
+"base": [
+"ag-7d352c2036f5",
+"ag-81ac0034b6cf"
+],
+"fails": 0,
+"last_hit": "2026-12-10",
+"name": "ZABRAMA SHIP MANAGEMENT",
+"page": "https://zabrama.ae/seafarers/"
 }
 },
 "tried": {
 "a-m-s.com.ua": "2026-12-09",
+"a-vendocrewing.com": "2026-12-10",
 "aavishka.com": "2026-12-08",
+"abcmaritime.ch": "2026-12-10",
 "ablyresources.com": "2026-12-09",
 "admiralmm.com": "2026-12-10",
 "afalina-crew.ru": "2026-12-10",
 "agaaqua.com": "2026-12-10",
 "agw.od.ua": "2026-12-09",
 "aielym.com": "2026-12-10",
+"albacoremaritime.com": "2026-12-10",
 "alisglobal.com": "2026-12-09",
 "all-marine.com.ua": "2026-12-10",
 "allcrew.net": "2026-12-08",
@@ -444,6 +458,7 @@
 "armada-holding.com": "2026-12-09",
 "armatorcrew.com": "2026-12-09",
 "arrowstartrading.com": "2026-12-10",
+"asabage.com": "2026-12-10",
 "asap-crew.com": "2026-12-09",
 "asiagroup.co.in": "2026-12-09",
 "aspi.ph": "2026-12-09",
@@ -454,6 +469,7 @@
 "astrallimited.pl": "2026-12-10",
 "atis.od.ua": "2026-12-10",
 "atlantic-marine.net": "2026-12-09",
+"atlanticcrewing.com": "2026-12-10",
 "att-bermudas.com": "2026-12-10",
 "aug-bolten.de": "2026-12-09",
 "avrek.com.ua": "2026-12-10",
@@ -695,6 +711,7 @@
 "ycrewing.com": "2026-12-09",
 "yialos.com.ua": "2026-12-10",
 "yoacrew.com": "2026-12-09",
+"zabrama.ae": "2026-12-10",
 "zenithmarine.com.ua": "2026-12-10",
 "zeythragroup.com": "2026-12-10"
 }
