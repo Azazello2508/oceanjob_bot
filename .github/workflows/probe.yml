@@ -9,4 +9,4 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: pip install requests
-      - run: python probe/p.py $(cat probe/urls.txt)
+      - run: python probe/p2.py
