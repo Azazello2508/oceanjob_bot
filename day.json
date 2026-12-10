@@ -1569,7 +1569,7 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": false,
 "time": "2026-12-10T06:46:30.224951+00:00",
 "entry_seen": true,
@@ -1596,7 +1596,7 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": false,
 "time": "2026-12-10T06:46:30.401702+00:00",
 "entry_seen": true,
@@ -1623,7 +1623,7 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": false,
 "time": "2026-12-10T06:46:30.577868+00:00",
 "entry_seen": true,
@@ -1648,25 +1648,181 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": false,
 "time": "2026-12-10T06:48:27.472980+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false
+},
+{
+"full": "🌊 AQUAMARINE SHIPPING LLC ⚓️ URGENT OPEN POSITIONS — VLGC ⚓️ 🔹 MASTER — USD 15,750 | 3 months 🔹 CHIEF OFFICER — USD 12,250 | 3 months 🔹 3RD OFFICER — USD 4,300 | 4 months 🔹 CHIEF ENGINEER — USD 15,150 | 3 months 🔹 2ND ENGINEER — USD 12,250 | 3 months 🔹 3RD ENGINEER — USD 5,750 | 4 months 🔹 4TH ENGINEER — USD 4,300 | 4 months 🔹 GAS ENGINEER — USD 8,700 | 4 months 🔹 ETO — USD 7,200 | 4 months 🚢 Vessel Type: VLGC ✔️ Required experience in rank: • Master / Chief Engineer — minimum 24 months • Chief Officer / 2nd Engineer / Gas Engineer — minimum 12 months • 2nd Officer / 3rd Engineer — minimum 8 months • 3rd Officer / 4th Engineer / ETO — minimum 6 months ✔️ Nationality: Ukrainian, Georgian, Latvian, Romanian & European 📧 Apply now: Ukrainian Seafarers: application@aquamarine-crew.com All Nationalities: application@aquamarine-shipping.ae 📱 WhatsApp / Telegram / Viber: +380 63 345 9525 +92 339 810 1994 +380 98 945 51 06 +380 68 864 2795 Вакансии для моряков: 🔥 https://t.me/crewingua",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-08",
+"uk": "",
+"title": "AQUAMARINE SHIPPING LLC",
+"url": "https://t.me/crewingua/45392",
+"source": "Telegram: @crewingua",
+"found": [
+"chief officer",
+"2nd officer",
+"2nd off"
+],
+"fp": "fp-5dfc37f5148786f5",
+"offshore": false,
+"info": {
+"rank": "Chief Officer / 2nd Officer / 3rd Officer",
+"email": "application@aquamarine-crew.com",
+"company": "aquamarine-crew.com"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": true,
+"time": "2026-12-10T07:04:03+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false
+},
+{
+"full": "🌊 AQUAMARINE SHIPPING LLC ⚓️ OPEN POSITIONS ⚓️ 🔹 CHIEF OFFICER — USD 8,000 | 3 months 🔹 CHIEF ENGINEER — USD 9,400 | 3 months 🔹 ETO — USD 6,100 | 4 months 🚢 Vessel Type: BULKER 📍 Joining: URGENT ✔️ Required experience in rank: • Chief Engineer — minimum 24 months • Chief Officer / ETO — minimum 12 months ✔️ Nationality: Ukrainian, Georgian, Latvian, Romanian & European 📧 Apply now: Ukrainian Seafarers: application@aquamarine-crew.com All Nationalities: application@aquamarine-shipping.ae 📱 WhatsApp / Telegram / Viber: +380 63 345 9525 +92 339 810 1994 +380 98 945 51 06 +380 68 864 2795 Вакансии для моряков: 🔥 https://t.me/crewingua",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-08",
+"uk": "",
+"title": "AQUAMARINE SHIPPING LLC",
+"url": "https://t.me/crewingua/45394",
+"source": "Telegram: @crewingua",
+"found": [
+"chief officer"
+],
+"fp": "fp-891c1351a04c05bf",
+"offshore": false,
+"info": {
+"rank": "Chief Officer",
+"vessel": "Bulk carrier",
+"joining": "URGENT",
+"email": "application@aquamarine-crew.com",
+"company": "aquamarine-crew.com"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": true,
+"time": "2026-12-10T07:05:28+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false
+},
+{
+"full": "👤 Open Roles for Offshore Vessels IPS Powerful People is inviting applications from experienced maritime and offshore professionals for upcoming opportunities onboard offshore vessels. The available positions cover offshore vessel operations, coordination of offshore activities, heavy-lifting operations, and welding work. Successful candidates will contribute to the safe, efficient, and timely execution of offshore and maritime projects. Available Positions Second Officer DPO Bargemaster Able Seaman / Cook (AB/Cook) Crane Operator Welder 📧 Email: info@ipspowerfulpeople.com",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-10",
+"uk": "",
+"title": "Open Roles for Offshore Vessels",
+"url": "https://t.me/seamenjob/107121",
+"source": "Telegram: @seamenjob",
+"found": [
+"second officer",
+"dpo"
+],
+"fp": "fp-b14a942f2aabc2d1",
+"offshore": true,
+"info": {
+"rank": "2nd Officer / DPO / AB",
+"vessel": "Barge",
+"email": "info@ipspowerfulpeople.com",
+"company": "ipspowerfulpeople.com"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-10T07:00:39+00:00",
+"also": [
+"Telegram: @offshorejobatsea"
+],
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": true
+},
+{
+"full": "В компанию \"Кама\", для работы на судне тип \"Сормовский\" \" Омский\" флаг РФ, требуются специалисты: ✅ Старший помощник капитана (грузовой) ✅ Вахтенный матрос Контракт 4+1 месяца. Посадка в Астрахани ориентировочно 15.12. Район плавания: Каспий Прямой работодатель, официальное оформление, достойный уровень оплаты труда, различные различные доплаты! ☎️ Телефон: mob +79185825740 mob +79091673593 ✉️ Анкеты на почту: crewing@kamaship.ru",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-10",
+"uk": "",
+"title": "В компанию \"Кама\", для работы на судне тип \"Сормовский\" \" Омский\"",
+"url": "https://t.me/vacanciess_at_sea/149568",
+"source": "Telegram: @vacanciess_at_sea",
+"found": [
+"старший помощник"
+],
+"fp": "fp-b84c649f58be1a8d",
+"offshore": false,
+"info": {
+"rank": "Chief Officer",
+"joining": "в Астрахани ориентировочно 15",
+"contract": "4+1 месяца",
+"email": "crewing@kamaship.ru",
+"company": "kamaship.ru"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-10T06:53:08+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false
+},
+{
+"full": "🔠🔠🔠🔠 🔠🅰️🔠🅰️🔠🔠🔠🔠🔠 ☑️ ☆Капитан (Master)☆, 💵 оклад 💲15.000 /в месяц ⚓️▫️ Посадка: 13 - 15 декабря 2026 года — Танкер (Crude Oil Tanker / Aframax)- ▫️ DWT: 107.123 ▫️ GT: 58.166 ▫️ Год: 2003 ▫️ Машина (main engine): MAN - B&W 6S60MC - C ▫️ Мощность (engine power): 11344 kw ▫️ Флаг: Sierra Leone 🇸🇱 ▫️ Продолжительность контракта: 4 + /-1 месяцев ▫️ Регион: Worldwide ▫️ Экипаж (crew): Russian ----------------------------------------------------- ☑️ ☆Вахтенный матрос (Ordinary Seaman)☆, 💵 оклад 💲1.500 /в месяц ⚓️▫️ Посадка: 15 - 20 декабря 2026 года — Танкер (Crude Oil Tanker / Aframax)- ▫️ DWT: 105.330 ▫️ GT: 57.301 ▫️ Год: 2004 ▫️ Машина (main engine): MAN - B&W 6S60MC Mk6 ▫️ Мощность (engine power): 13826 kw ▫️ Флаг: Sierra Leone 🇸🇱 ▫️ Продолжительность контракта: 4 + /-1 месяцев ▫️ Регион: Worldwide ▫️ Экипаж (crew): Russian ----------------------------------------------------- ☑️ ☆Матрос 1-го класса (Able seafarer deck)☆, 💵 оклад 💲2.200 /в месяц ⚓️▫️ Посадка: Порт - Саид, Египет, 17 декабря 2026 года — Танкер (Crude Oil Tanker / Suezmax)- ▫️ DWT: 159.149 ▫️ GT: 84.855 ▫️ Год: 2004 ▫️ Машина (main engine): MAN - B&W 6S70MC ▫️ Мощность (engine power): 16860 kw ▫️ Флаг: Sierra Leone 🇸🇱 ",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-09",
+"uk": "",
+"title": "🔠🔠🔠🔠",
+"url": "https://t.me/vacanciess_at_sea/149572",
+"source": "Telegram: @vacanciess_at_sea",
+"found": [
+"second officer"
+],
+"fp": "fp-b281d17fd6c55680",
+"offshore": false,
+"info": {
+"vessel": "Aframax, Suezmax",
+"salary": "💲15.000  /в месяц",
+"joining": "13 - 15 декабря 2026 года",
+"contract": "а: 4 + /-1 месяцев"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": true,
+"time": "2026-12-10T07:02:32+00:00",
+"also": [
+"Telegram: @rabota_v_more2"
+],
 "entry_seen": true,
 "junior_dp": false,
 "dp_officer": false
 }
 ],
 "msg_ids": [
-12035,
-12036,
-12037,
-12038,
-12039,
-12040
+12042,
+12043,
+12044,
+12045,
+12046,
+12047,
+12048
 ],
-"last_list": "2026-12-10T06:30:02.577462+00:00",
+"last_list": "2026-12-10T07:10:08.105855+00:00",
 "uk_prev": 19,
-"cleared_upto": 12034,
+"cleared_upto": 12041,
 "last_full": "2026-12-10T06:26:17.439076+00:00",
 "alert_ids": [
 11968,
@@ -1678,5 +1834,5 @@
 12009,
 12041
 ],
-"last_msg_id": 12041
+"last_msg_id": 12048
 }
