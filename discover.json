@@ -386,8 +386,11 @@
   },
   "marine": {
    "name": "marine",
-   "n": 1,
-   "last": "2026-12-08"
+   "n": 2,
+   "last": "2026-12-10",
+   "how": [
+    "упоминание"
+   ]
   },
   "onboard_law": {
    "name": "onboard_law",
@@ -1700,16 +1703,32 @@
    "how": [
     "поиск Telegram"
    ]
+  },
+  "maapril2023": {
+   "name": "MaApril2023",
+   "n": 2,
+   "last": "2026-12-10",
+   "how": [
+    "поиск Telegram"
+   ]
+  },
+  "seaman_vacancy": {
+   "name": "seaman_vacancy",
+   "n": 2,
+   "last": "2026-12-10",
+   "how": [
+    "поиск Telegram"
+   ]
   }
  },
  "upto": {
-  "maritimeforum": 263191,
+  "maritimeforum": 263215,
   "seajobfinder": 43002,
   "onboard_su": 20959,
-  "marinejobs": 44832,
+  "marinejobs": 44834,
   "crewingua": 45389,
   "jobfor_seamen": 12942,
-  "seamenjob": 107114,
+  "seamenjob": 107115,
   "andreeyvstart": 1469,
   "job_for_seaman": 17200,
   "marineman_ltd": 48604,
@@ -1742,7 +1761,7 @@
   "ismira_agency": 440,
   "cruiseshipjobs": 17,
   "marinejobz": 194158,
-  "rekamore_su": 167344,
+  "rekamore_su": 167362,
   "shipjobsindia": 1,
   "ukrcrewing_official": 2419,
   "tsmexp": 891,
@@ -1767,13 +1786,14 @@
   "teamlscofficial": 226,
   "danicacrewing": 1784,
   "official_ssa": 20257,
-  "crewjoin": 3896,
+  "crewjoin": 3902,
   "vak261": 4070,
   "offshorejobatsea": 12421,
   "lng_seafarer_jobs_channel": 220,
   "marinemaneuseafarers": 14508,
   "mca_7_seas": 3533,
-  "vacanciess_at_sea": 149563
+  "vacanciess_at_sea": 149563,
+  "rabota_v_more2": 136418
  },
  "checked": {
   "univisltd": {
@@ -2528,6 +2548,29 @@
    "off": 0,
    "posts": 0,
    "date": "2026-12-10"
+  },
+  "seaman_vacancy": {
+   "jobs": 0,
+   "jdpo": 0,
+   "off": 0,
+   "posts": 0,
+   "date": "2026-12-10"
+  },
+  "marine": {
+   "jobs": 0,
+   "jdpo": 0,
+   "off": 0,
+   "posts": 0,
+   "via": "user",
+   "date": "2026-12-10"
+  },
+  "maapril2023": {
+   "jobs": 0,
+   "jdpo": 0,
+   "off": 0,
+   "posts": 1,
+   "via": "user",
+   "date": "2026-12-10"
   }
  },
  "suggested": {
@@ -2562,7 +2605,8 @@
   },
   "rekamore_su": {
    "2026-12-08": 0,
-   "2026-12-09": 18
+   "2026-12-09": 18,
+   "2026-12-10": 4
   },
   "alla_mariner_vacancies": {
    "2026-12-08": 1,
@@ -2699,7 +2743,7 @@
   },
   "crewjoin": {
    "2026-12-09": 1,
-   "2026-12-10": 0
+   "2026-12-10": 2
   },
   "vak261": {
    "2026-12-09": 1
@@ -2718,6 +2762,9 @@
    "2026-12-10": 3
   },
   "vacanciess_at_sea": {
+   "2026-12-10": 0
+  },
+  "rabota_v_more2": {
    "2026-12-10": 0
   }
  },
@@ -2742,9 +2789,9 @@
  },
  "dir_day": "2026-12-10",
  "search_cnt": {
-  "2026-12-10": 9
+  "2026-12-10": 10
  },
- "search_i": 18,
+ "search_i": 19,
  "user_chans": [
   "vak261",
   "vacanciess_at_sea",
@@ -2820,7 +2867,8 @@
   "marinemaneuseafarers": "2026-12-09",
   "official_ssa": "2026-12-09",
   "mca_7_seas": "2026-12-10",
-  "vacanciess_at_sea": "2026-12-10"
+  "vacanciess_at_sea": "2026-12-10",
+  "rabota_v_more2": "2026-12-10"
  },
  "off_day": "2026-12-10"
 }
