@@ -721,7 +721,8 @@ LINKEDIN_QUERIES = ['Junior DPO vessel', '"DP Trainee"', '"2nd Officer" offshore
                     'Deck Officer DP2', '"2nd Officer" DPO', '"Second Mate" DP', '"Junior Officer" offshore',
                     '"Chief Officer" DPO', 'deck officer DP vessel offshore', '2nd Officer SOV', '"Second Officer" vessel',
                     'Deck Officer offshore wind', '"Deck Officer" offshore',
-                    'Chief Officer AHTS', '2nd Officer AHTS anchor handling']
+                    'Chief Officer AHTS', '2nd Officer AHTS anchor handling', 'Chief Officer DSV',
+                    '2nd Officer CSOV', 'Deck Officer construction vessel subsea']
 LINKEDIN_PER_RUN = 3   # если вызвать fetch_linkedin() без списка запросов
 LINKEDIN_PAUSE = 12    # секунд между запросами
 LINKEDIN_CACHE = Path("linkedin_cache.json")   # пишет linkedin.py (задача linkedin.yml)
@@ -1307,6 +1308,41 @@ def is_dp_officer(text):
 # AHT / AHTS (Anchor Handling Tug / Tug Supply) во всех написаниях: «AHT», «AHTS/PSV», «A/H tug», «AHTSV»
 AHT_RE = re.compile(r"\ba\.?h\.?t\.?s?\.?v?\b(?![-']?\d)|anchor[\s-]*handl|\ba/h[\s-]*tug|tug[\s/-]*supply", re.I)
 
+# Весь спектр оффшорных судов: (название в карточке, подзаголовок в блоке «🛢 Оффшор», признаки)
+OFF_AHT, OFF_PSV, OFF_BUILD, OFF_RIG, OFF_WIND = ("AHTS / AHT", "PSV / OSV / MPSV / ERRV",
+                                                  "Стройка · DSV / IMR / трубы / кабель / съёмка",
+                                                  "Буровые / FPSO / Jack-up / шаттлы", "Ветропарки · SOV / CTV / WTIV / crew boat")
+OFFSHORE_TYPES = [(n, g, re.compile(rx, re.I)) for n, g, rx in [
+    ("AHTS", OFF_AHT, r"\ba\.?h\.?t\.?s\.?v?\b|anchor[\s-]*handling[\s-]*tug[\s-]*supply|tug[\s/-]*supply"),
+    ("AHT", OFF_AHT, r"\ba\.?h\.?t\b(?![-'.]?\d)|anchor[\s-]*handl|\ba/h[\s-]*tug"),
+    ("PSV", OFF_PSV, r"\bpsv\b|platform supply|offshore supply vessel"),
+    ("OSV", OFF_PSV, r"\bosv\b|offshore support vessel"),
+    ("MPSV", OFF_PSV, r"\bmpsv\b|multi[\s-]*purpose support vessel"),
+    ("ERRV", OFF_PSV, r"\berrv?\b|\bssv\b|stand[\s-]?by (?:safety |rescue )?vessel|emergency response (?:rescue )?vessel"),
+    ("CSV", OFF_BUILD, r"\b(?:csv|ocv)\b|construction support vessel|offshore construction vessel|subsea construction"),
+    ("DSV", OFF_BUILD, r"\bdsv\b|div(?:ing|e) support|saturation div"),
+    ("ROVSV / IMR", OFF_BUILD, r"\brovsv\b|\bimr\b|rov support|inspection,? maintenance (?:and|&) repair"),
+    ("Pipelay", OFF_BUILD, r"pipe[\s-]?lay|\bplv\b|reel[\s-]?lay"),
+    ("Cable layer", OFF_BUILD, r"cable[\s-]?lay|\bclv\b|cable (?:ship|vessel)|\btrencher\b"),
+    ("Heavy lift / crane", OFF_BUILD, r"crane vessel|heavy[\s-]?lift vessel|\bhlv\b|sheerleg|derrick (?:barge|vessel)"),
+    ("Well intervention", OFF_BUILD, r"well[\s-]?intervention|stimulation vessel|\blwiv\b|\brlwi\b"),
+    ("Seismic / survey", OFF_BUILD, r"seismic|survey vessel|research vessel|hydrographic|geotechnical vessel"),
+    ("Drillship / semi-sub", OFF_RIG, r"drill[\s-]?ship|semi[\s-]?sub|\bmodu\b|drilling (?:rig|unit|vessel)"),
+    ("Jack-up / liftboat", OFF_RIG, r"jack[\s-]?up|lift[\s-]?boat"),
+    ("FPSO / FSO", OFF_RIG, r"\bfpso\b|\bfso\b|\bfpu\b|\bflng\b|floating production"),
+    ("Shuttle tanker", OFF_RIG, r"shuttle tanker|\bdpst\b"),
+    ("Flotel", OFF_RIG, r"flotel|accommodation (?:vessel|barge|unit|platform)"),
+    ("SOV / CSOV", OFF_WIND, r"\bc?sov\b|service operation vessel|walk[\s-]*to[\s-]*work|\bw2w\b"),
+    ("CTV", OFF_WIND, r"\bctv\b|crew transfer vessel"),
+    ("WTIV", OFF_WIND, r"\bwtiv\b|turbine installation vessel|wind (?:turbine )?installation"),
+    ("Crew boat / FSV", OFF_WIND, r"crew[\s-]?boat|\bfsv\b|fast (?:supply|crew) (?:vessel|boat)|\bfcs\b"),
+]]
+
+
+def offshore_types(text):
+    """Названия оффшорных судов из текста вакансии (по порядку списка, без повторов)."""
+    return [n for n, _, rx in OFFSHORE_TYPES if rx.search(text or "")]
+
 
 def is_aht(text):
     return bool(AHT_RE.search(text or ""))
@@ -1315,7 +1351,7 @@ def is_aht(text):
 def is_offshore(text):
     """Оффшор ли это. Короткие слова (ROV, ERV, rig…) ищем только целиком,
     чтобы не путать с «provide», «service», «origin» и т.п."""
-    if is_aht(text):
+    if is_aht(text) or offshore_types(text):
         return True
     t = " " + text.lower() + " "
     for w in OFFSHORE_WORDS:
@@ -1458,10 +1494,7 @@ VESSEL_TYPES = [("VLCC", ["vlcc"]), ("Aframax", ["aframax"]), ("Suezmax", ["suez
                 ("Container", ["container", "контейнеровоз"]), ("General cargo", ["general cargo", "сухогруз"]),
                 ("MPP", ["mpp", "multi-purpose", "multipurpose"]), ("Ro-Ro", ["ro-ro", "roro", "ro/ro"]),
                 ("PCTC", ["pctc", "car carrier", "pcc"]), ("Reefer", ["reefer", "рефрижер"]),
-                ("PSV", ["psv"]), ("AHTS", ["ahts", "anchor handling tug supply", "tug supply"]),
-                ("AHT", ["aht ", "aht,", "aht/", "aht)", "aht.", "anchor handl", "a/h tug"]), ("OSV", ["osv"]), ("MPSV", ["mpsv"]),
-                ("DSV", ["dsv", "diving support"]), ("FSV", ["fsv"]), ("Crew boat", ["crew boat", "crewboat"]),
-                ("Tug", ["tug", "буксир"]), ("Dredger", ["dredg", "земснаряд"]), ("Jack-up", ["jack-up", "jack up"]),
+                ("Tug", ["tug", "буксир"]), ("Dredger", ["dredg", "земснаряд"]),
                 ("Cruise", ["cruise"]), ("Passenger", ["passenger", "пассажир"]), ("Barge", ["barge", "баржа"])]
 FIELD_RE = {
     "salary": r"(?:salary|wage|оклад|зарплата|з/п|зп)\s*[:\-–]?\s*([^\n]{2,40})",
@@ -1490,7 +1523,11 @@ def summarize(text, found=None, contact=None):
                  text):
         ranks.append("AB")
     info["rank"] = " / ".join(ranks[:3])
-    vessels = [name for name, ws in VESSEL_TYPES if any(w in low for w in ws)]
+    vessels = offshore_types(text) + [name for name, ws in VESSEL_TYPES if any(w in low for w in ws)]
+    if "AHTS" in vessels and "AHT" in vessels:
+        vessels.remove("AHT")
+    if "Tug" in vessels and any(v.startswith("AHT") for v in vessels):
+        vessels.remove("Tug")
     if "Tanker" in vessels and len(vessels) > 1:
         vessels.remove("Tanker")
     info["vessel"] = ", ".join(vessels[:2])
@@ -1614,14 +1651,14 @@ def letter_link(j, i):
     return f' · <a href="{html.escape(href)}">{html.escape(label)}</a>'
 
 
-OFFSHORE_GROUPS = [
-    ("🛢 Оффшор · AHTS / AHT", ["ahts", "aht", "anchor handl", "a/h tug", "tug supply"]),
-    ("🛢 Оффшор · PSV / OSV / MPSV", ["psv", "osv", "mpsv", "supply"]),
-    ("🛢 Оффшор · DSV / Survey / ROV / Cable", ["dsv", "diving", "survey", "seismic", "rov", "cable", "pipe"]),
-    ("🛢 Оффшор · Jack-up / Rig / Barge", ["jack-up", "jack up", "rig", "platform", "barge", "fpso", "lift boat"]),
-    ("🛢 Оффшор · Crew boat / FSV / ветропарки", ["crew boat", "crewboat", "fsv", "fcs", "ctv", "sov", "wind"]),
-    ("🛢 Оффшор · Буксиры", ["tug"]),
-]
+OFFSHORE_GROUPS = [("🛢 Оффшор · " + g, [n.lower() for n, gg, _ in OFFSHORE_TYPES if gg == g])
+                   for g in (OFF_AHT, OFF_PSV, OFF_BUILD, OFF_RIG, OFF_WIND)]
+OFFSHORE_GROUPS[0][1].extend(["anchor handl", "a/h tug", "tug supply"])
+OFFSHORE_GROUPS[1][1].extend(["supply"])
+OFFSHORE_GROUPS[2][1].extend(["diving", "survey", "rov", "cable", "pipe"])
+OFFSHORE_GROUPS[3][1].extend(["rig", "platform", "barge", "jack up"])
+OFFSHORE_GROUPS[4][1].extend(["wind", "crewboat", "fcs"])
+OFFSHORE_GROUPS.append(("🛢 Оффшор · Буксиры", ["tug"]))
 
 MERCHANT_GROUPS = [
     ("🔥 Газовозы (LPG/LNG)", ["lpg", "lng", "gas carrier"]),
