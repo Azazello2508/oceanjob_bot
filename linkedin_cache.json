@@ -1,6 +1,14 @@
 {
- "ok": "2026-12-10T21:21:26.985834+00:00",
+ "ok": "2026-12-10T21:41:54.112778+00:00",
  "jobs": [
+  {
+   "id": "linkedin-4499855520",
+   "title": "Chief Mate.Hull 1621 · Gulf Drilling International · Doha, Qatar",
+   "url": "https://www.linkedin.com/jobs/view/4499855520",
+   "company": "Gulf Drilling International",
+   "place": "Doha, Qatar",
+   "found_at": "2026-12-10T21:41:54.112778+00:00"
+  },
   {
    "id": "linkedin-4499339518",
    "title": "CHIEF MATE · Manning | Fratelli Cosulich · Italy",
@@ -77,12 +85,19 @@
    "title": "CHIEF MATE",
    "place": "Italy",
    "link": "https://it.linkedin.com/company/manning-fratelli-cosulich"
+  },
+  {
+   "id": "4499855520",
+   "company": "Gulf Drilling International",
+   "title": "Chief Mate.Hull 1621",
+   "place": "Doha, Qatar",
+   "link": "https://qa.linkedin.com/company/gulf-drilling-international"
   }
  ],
  "last": {
-  "time": "2026-12-10T21:21:26.985834+00:00",
-  "answered": 16,
+  "time": "2026-12-10T21:41:54.112778+00:00",
+  "answered": 15,
   "total": 27
  },
- "start": 24
+ "start": 39
 }
