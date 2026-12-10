@@ -1652,6 +1652,38 @@
    "how": [
     "поиск Telegram"
    ]
+  },
+  "ukrcommarine": {
+   "name": "ukrcommarine",
+   "n": 2,
+   "last": "2026-12-10",
+   "how": [
+    "поиск Telegram"
+   ]
+  },
+  "vsmarinemore": {
+   "name": "vsmarinemore",
+   "n": 2,
+   "last": "2026-12-10",
+   "how": [
+    "поиск Telegram"
+   ]
+  },
+  "shipping_vacancy": {
+   "name": "shipping_vacancy",
+   "n": 2,
+   "last": "2026-12-10",
+   "how": [
+    "поиск Telegram"
+   ]
+  },
+  "shipping_vacancyyglls": {
+   "name": "shipping_vacancyyglls",
+   "n": 2,
+   "last": "2026-12-10",
+   "how": [
+    "поиск Telegram"
+   ]
   }
  },
  "upto": {
@@ -1708,7 +1740,7 @@
   "cvsenderseaman": 18505,
   "oceancrewjobs": 33190,
   "crs_vacancies": 3619,
-  "pervoemorskoe": 4567,
+  "pervoemorskoe": 4568,
   "ecrewing": 3301,
   "seaseaworks": 3934,
   "seaviewmaritime": 599,
@@ -2437,6 +2469,34 @@
    "off": 0,
    "posts": 0,
    "date": "2026-12-10"
+  },
+  "vsmarinemore": {
+   "jobs": 0,
+   "jdpo": 0,
+   "off": 0,
+   "posts": 0,
+   "date": "2026-12-10"
+  },
+  "ukrcommarine": {
+   "jobs": 0,
+   "jdpo": 0,
+   "off": 0,
+   "posts": 0,
+   "date": "2026-12-10"
+  },
+  "shipping_vacancyyglls": {
+   "jobs": 0,
+   "jdpo": 0,
+   "off": 0,
+   "posts": 0,
+   "date": "2026-12-10"
+  },
+  "shipping_vacancy": {
+   "jobs": 0,
+   "jdpo": 0,
+   "off": 0,
+   "posts": 0,
+   "date": "2026-12-10"
   }
  },
  "suggested": {
@@ -2521,7 +2581,8 @@
    "2026-12-09": 1
   },
   "pervoemorskoe": {
-   "2026-12-09": 0
+   "2026-12-09": 0,
+   "2026-12-10": 0
   },
   "sm_job_center": {
    "2026-12-09": 3
@@ -2646,9 +2707,9 @@
  },
  "dir_day": "2026-12-10",
  "search_cnt": {
-  "2026-12-10": 7
+  "2026-12-10": 8
  },
- "search_i": 16,
+ "search_i": 17,
  "user_chans": [
   "vak261",
   "vacanciess_at_sea",
