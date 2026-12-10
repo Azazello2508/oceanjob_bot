@@ -1,5 +1,5 @@
 {
-"pos": 28,
+"pos": 24,
 "sites": {
 "armatorcrew.com": {
 "added": "2026-12-09",
@@ -21,6 +21,17 @@
 "last_hit": "2026-12-10",
 "name": "Atlantic Marine",
 "page": "https://www.atlantic-marine.net/candidates/"
+},
+"baltic-transocean.com": {
+"added": "2026-12-10",
+"base": [
+"ag-b8d80ccab3cc",
+"ag-e45c50ed03ae"
+],
+"fails": 0,
+"last_hit": "2026-12-10",
+"name": "Baltic Transocean Shipping & Crewing SIA",
+"page": "https://baltic-transocean.com/"
 },
 "balticss.com": {
 "added": "2026-12-09",
@@ -393,6 +404,7 @@
 "ariesnav.com": "2026-12-09",
 "armada-holding.com": "2026-12-09",
 "armatorcrew.com": "2026-12-09",
+"arrowstartrading.com": "2026-12-10",
 "asap-crew.com": "2026-12-09",
 "asiagroup.co.in": "2026-12-09",
 "aspi.ph": "2026-12-09",
@@ -405,6 +417,7 @@
 "atlantic-marine.net": "2026-12-09",
 "aug-bolten.de": "2026-12-09",
 "balteam.pl": "2026-12-09",
+"baltic-transocean.com": "2026-12-10",
 "balticss.com": "2026-12-09",
 "baltnautic.lt": "2026-12-10",
 "barklav.ro": "2026-12-10",
@@ -482,9 +495,11 @@
 "maritime.pl": "2026-12-08",
 "marlow.pl": "2026-12-09",
 "marstaff.com.ua": "2026-12-10",
+"martracon.eu": "2026-12-10",
 "master-crewing.com": "2026-12-10",
 "mau.com.ua": "2026-12-09",
 "mercglobal.com.tr": "2026-12-09",
+"merrowcrewing.com": "2026-12-10",
 "milaha.com": "2026-12-09",
 "mnrltd.com": "2026-12-09",
 "morspas.ru": "2026-12-09",
@@ -554,6 +569,7 @@
 "sitelia.com": "2026-12-09",
 "skcrewing.od.ua": "2026-12-09",
 "smacrewing.com": "2026-12-09",
+"southpointmy.com": "2026-12-10",
 "stanship.com.pl": "2026-12-09",
 "starseamgmt.com": "2026-12-09",
 "start-manning.com": "2026-12-08",
@@ -591,6 +607,7 @@
 "world-maritime.com.ua": "2026-12-09",
 "xtholdings.com": "2026-12-10",
 "ycrewing.com": "2026-12-09",
-"yoacrew.com": "2026-12-09"
+"yoacrew.com": "2026-12-09",
+"zenithmarine.com.ua": "2026-12-10"
 }
 }

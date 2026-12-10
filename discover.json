@@ -295,13 +295,19 @@
   },
   "nextid": {
    "name": "Nextid",
-   "n": 3,
-   "last": "2026-12-08"
+   "n": 4,
+   "last": "2026-12-10",
+   "how": [
+    "упоминание"
+   ]
   },
   "nftstore": {
    "name": "nftStore",
-   "n": 3,
-   "last": "2026-12-08"
+   "n": 4,
+   "last": "2026-12-10",
+   "how": [
+    "упоминание"
+   ]
   },
   "nfthunt": {
    "name": "NFThunt",
@@ -1733,10 +1739,10 @@
   "maritimeforum": 263215,
   "seajobfinder": 43002,
   "onboard_su": 20959,
-  "marinejobs": 44834,
+  "marinejobs": 44835,
   "crewingua": 45389,
   "jobfor_seamen": 12942,
-  "seamenjob": 107117,
+  "seamenjob": 107119,
   "andreeyvstart": 1469,
   "job_for_seaman": 17200,
   "marineman_ltd": 48604,
@@ -1767,15 +1773,15 @@
   "univis_crewing": 5078,
   "sidantey": 399,
   "ismira_agency": 440,
-  "cruiseshipjobs": 17,
+  "cruiseshipjobs": 20,
   "marinejobz": 194158,
-  "rekamore_su": 167384,
+  "rekamore_su": 167407,
   "shipjobsindia": 1,
   "ukrcrewing_official": 2419,
   "tsmexp": 891,
   "marinecareerorg": 17789,
   "findseajobs": 32582,
-  "morehod_ru": 31658,
+  "morehod_ru": 31661,
   "offshoreatsea": 26745,
   "gm_seaman_cv": 2834,
   "cvcrewcom": 12922,
@@ -1789,19 +1795,19 @@
   "seaviewmaritime": 599,
   "hotoffshorejobs": 1221,
   "alla_mariner_vacancies": 1299,
-  "rabota_v_more_russia": 18018,
+  "rabota_v_more_russia": 18020,
   "marine_vacancy": 5061,
   "teamlscofficial": 226,
   "danicacrewing": 1784,
   "official_ssa": 20257,
-  "crewjoin": 3907,
+  "crewjoin": 3913,
   "vak261": 4070,
   "offshorejobatsea": 12422,
   "lng_seafarer_jobs_channel": 220,
   "marinemaneuseafarers": 14508,
   "mca_7_seas": 3533,
-  "vacanciess_at_sea": 149563,
-  "rabota_v_more2": 136418
+  "vacanciess_at_sea": 149566,
+  "rabota_v_more2": 136424
  },
  "checked": {
   "univisltd": {
@@ -2622,7 +2628,7 @@
   "rekamore_su": {
    "2026-12-08": 0,
    "2026-12-09": 18,
-   "2026-12-10": 9
+   "2026-12-10": 13
   },
   "alla_mariner_vacancies": {
    "2026-12-08": 1,
@@ -2764,7 +2770,7 @@
   },
   "crewjoin": {
    "2026-12-09": 1,
-   "2026-12-10": 3
+   "2026-12-10": 5
   },
   "vak261": {
    "2026-12-09": 1
@@ -2783,9 +2789,12 @@
    "2026-12-10": 3
   },
   "vacanciess_at_sea": {
-   "2026-12-10": 0
+   "2026-12-10": 1
   },
   "rabota_v_more2": {
+   "2026-12-10": 0
+  },
+  "cruiseshipjobs": {
    "2026-12-10": 0
   }
  },
@@ -2810,9 +2819,9 @@
  },
  "dir_day": "2026-12-10",
  "search_cnt": {
-  "2026-12-10": 11
+  "2026-12-10": 12
  },
- "search_i": 20,
+ "search_i": 1,
  "user_chans": [
   "vak261",
   "vacanciess_at_sea",
