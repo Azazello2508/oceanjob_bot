@@ -715,20 +715,49 @@
 "entry_seen": true,
 "junior_dp": false,
 "dp_officer": false
+},
+{
+"full": "НА Т/Х «ОМСКИЙ» ТРЕБУЕТСЯ: СТАРШИЙ ПОМОЩНИК КАПИТАНА З/П 265 000 РУБ. НАЛИЧИЕ СВИДЕТЕЛЬСТВА ВВП ИЛИ ДИПЛОМА ВВП. ПОСАДКА В АСТРАХАНИ ПОСЛЕ 15 ДЕКАБРЯ 2026Г. РАЙОН РАБОТЫ – КАСПИЙ: ЛИНИЯ ЗЕРНО АСТРАХАНЬ - ИРАН. ОФИЦИАЛЬНОЕ ОФОРМЛЕНИЕ / ЛЬГОТНЫЙ СТАЖ. ТРУДОУСТРОЙСТВО БЕСПЛАТНОЕ. ТЕЛ ОТДЕЛА КАДРОВ: МАКСИМ АЛЕКСАНДРОВИЧ +79269209619 //CREW@RUSSHIP.COM TELEGRAM // MAX. ID:uaKWry40oS",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-10",
+"uk": "",
+"title": "НА Т/Х «ОМСКИЙ» ТРЕБУЕТСЯ:",
+"url": "https://t.me/rekamore_su/167347",
+"source": "Telegram: @rekamore_su",
+"found": [
+"старший помощник"
+],
+"fp": "fp-5db0ab499be2d8ff",
+"offshore": false,
+"info": {
+"rank": "Chief Officer",
+"salary": "265 000 РУБ",
+"joining": "В АСТРАХАНИ  ПОСЛЕ 15 ДЕКАБРЯ",
+"email": "CREW@RUSSHIP.COM",
+"company": "rusship.com"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-10T03:54:38+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false
 }
 ],
 "msg_ids": [
-12002,
-12003,
-12004,
-12005,
-12006,
-12007,
-12008
+12010,
+12011,
+12012,
+12013,
+12014,
+12015
 ],
-"last_list": "2026-12-09T22:25:12.753035+00:00",
+"last_list": "2026-12-10T03:57:36.812164+00:00",
 "uk_prev": 19,
-"cleared_upto": 12001,
+"cleared_upto": 12009,
 "last_full": "2026-12-10T03:34:09.687170+00:00",
 "alert_ids": [
 11968,
@@ -739,5 +768,5 @@
 12001,
 12009
 ],
-"last_msg_id": 12009
+"last_msg_id": 12015
 }
