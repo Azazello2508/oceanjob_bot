@@ -1,5 +1,5 @@
 {
-"pos": 33,
+"pos": 26,
 "sites": {
 "armatorcrew.com": {
 "added": "2026-12-09",
@@ -81,6 +81,16 @@
 "last_hit": "2026-12-10",
 "name": "CSM Baltija",
 "page": "https://csmlv.com/en/job-vacancies/"
+},
+"dunamarine.com": {
+"added": "2026-12-10",
+"base": [
+"ag-72bd5d322f6a"
+],
+"fails": 0,
+"last_hit": "2026-12-10",
+"name": "Duna Marine Shipmanagement SIA",
+"page": "https://dunamarine.com/vacancies"
 },
 "fesco.com": {
 "added": "2026-12-10",
@@ -469,6 +479,7 @@
 "centrum-sm.com": "2026-12-10",
 "chaharshippingco.in": "2026-12-09",
 "choko.link": "2026-12-10",
+"complex-ms.com": "2026-12-10",
 "conshipping.ro": "2026-12-09",
 "crew-alteam.com": "2026-12-09",
 "crewingoscar.com": "2026-12-09",
@@ -484,6 +495,7 @@
 "dark-waves.com": "2026-12-10",
 "deniz-maritime.com.ua": "2026-12-10",
 "desecrew.com": "2026-12-08",
+"dunamarine.com": "2026-12-10",
 "elvictor.com": "2026-12-09",
 "ersg-global.com": "2026-12-09",
 "eugenia.com.ua": "2026-12-10",
@@ -491,6 +503,7 @@
 "eurotanker.net": "2026-12-10",
 "evernautic.com": "2026-12-10",
 "fesco.com": "2026-12-10",
+"fjordshipping.no": "2026-12-10",
 "gdflot.ru": "2026-12-09",
 "genco-south.com": "2026-12-10",
 "globalseaways.com": "2026-12-10",
@@ -508,6 +521,7 @@
 "hncrewing.com": "2026-12-09",
 "i-muromets.com": "2026-12-09",
 "intercrewing.com": "2026-12-09",
+"intercrewing.ru": "2026-12-10",
 "interorient.com": "2026-12-09",
 "iqrewing.com": "2026-12-09",
 "iresshipmanagement.com": "2026-12-09",
@@ -519,6 +533,7 @@
 "kisamos-shipping.com": "2026-12-09",
 "kiwashipping.com": "2026-12-09",
 "konturspb.ru": "2026-12-10",
+"krumaritime.ro": "2026-12-10",
 "ktship.ee": "2026-12-09",
 "l-stream.com.ua": "2026-12-09",
 "langhship.fi": "2026-12-10",
@@ -530,6 +545,7 @@
 "mandarinmarine.lv": "2026-12-10",
 "maps.app.goo.gl": "2026-12-10",
 "maria-maritime.com": "2026-12-09",
+"marin-ts.com": "2026-12-10",
 "marineproservice.com.ua": "2026-12-09",
 "mariner.com.hr": "2026-12-09",
 "mariscrewing.com": "2026-12-09",
