@@ -47,7 +47,7 @@ DP_NAMES = {"": "нет", "induction": "DP Induction", "simulator": "DP Simulato
             "unlimited": "DP Unlimited"}
 VESSEL_GROUPS = {
     "PSV / OSV": ["psv", "osv", "supply"],
-    "AHTS": ["ahts", "aht", "anchor handl"],
+    "AHTS": ["ahts", "aht", "anchor handl", "a/h tug", "tug supply"],
     "MPSV / DSV / Subsea": ["mpsv", "dsv", "subsea", "diving", "rov", "survey", "cable", "pipe lay", "pipelay"],
     "SOV / CSOV / ветер": ["sov", "csov", "w2w", "walk to work", "wind", "ctv"],
     "Jack-up / Rig": ["jack-up", "jack up", "rig", "drill", "fpso", "platform"],

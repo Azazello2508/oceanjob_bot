@@ -720,7 +720,8 @@ LINKEDIN_QUERIES = ['Junior DPO vessel', '"DP Trainee"', '"2nd Officer" offshore
                     '2nd Officer DP2', 'Third Officer DP2', '"Third Officer" offshore', '"Chief Mate" offshore',
                     'Deck Officer DP2', '"2nd Officer" DPO', '"Second Mate" DP', '"Junior Officer" offshore',
                     '"Chief Officer" DPO', 'deck officer DP vessel offshore', '2nd Officer SOV', '"Second Officer" vessel',
-                    'Deck Officer offshore wind', '"Deck Officer" offshore']
+                    'Deck Officer offshore wind', '"Deck Officer" offshore',
+                    'Chief Officer AHTS', '2nd Officer AHTS anchor handling']
 LINKEDIN_PER_RUN = 3   # если вызвать fetch_linkedin() без списка запросов
 LINKEDIN_PAUSE = 12    # секунд между запросами
 LINKEDIN_CACHE = Path("linkedin_cache.json")   # пишет linkedin.py (задача linkedin.yml)
@@ -1303,9 +1304,19 @@ def is_dp_officer(text):
     return bool(DP_OFFICER_RANK_RE.search(text) and DP_WORD_RE.search(text))
 
 
+# AHT / AHTS (Anchor Handling Tug / Tug Supply) во всех написаниях: «AHT», «AHTS/PSV», «A/H tug», «AHTSV»
+AHT_RE = re.compile(r"\ba\.?h\.?t\.?s?\.?v?\b(?![-']?\d)|anchor[\s-]*handl|\ba/h[\s-]*tug|tug[\s/-]*supply", re.I)
+
+
+def is_aht(text):
+    return bool(AHT_RE.search(text or ""))
+
+
 def is_offshore(text):
     """Оффшор ли это. Короткие слова (ROV, ERV, rig…) ищем только целиком,
     чтобы не путать с «provide», «service», «origin» и т.п."""
+    if is_aht(text):
+        return True
     t = " " + text.lower() + " "
     for w in OFFSHORE_WORDS:
         w = w.strip()
@@ -1447,7 +1458,8 @@ VESSEL_TYPES = [("VLCC", ["vlcc"]), ("Aframax", ["aframax"]), ("Suezmax", ["suez
                 ("Container", ["container", "контейнеровоз"]), ("General cargo", ["general cargo", "сухогруз"]),
                 ("MPP", ["mpp", "multi-purpose", "multipurpose"]), ("Ro-Ro", ["ro-ro", "roro", "ro/ro"]),
                 ("PCTC", ["pctc", "car carrier", "pcc"]), ("Reefer", ["reefer", "рефрижер"]),
-                ("PSV", ["psv"]), ("AHTS", ["ahts"]), ("AHT", ["aht "]), ("OSV", ["osv"]), ("MPSV", ["mpsv"]),
+                ("PSV", ["psv"]), ("AHTS", ["ahts", "anchor handling tug supply", "tug supply"]),
+                ("AHT", ["aht ", "aht,", "aht/", "aht)", "aht.", "anchor handl", "a/h tug"]), ("OSV", ["osv"]), ("MPSV", ["mpsv"]),
                 ("DSV", ["dsv", "diving support"]), ("FSV", ["fsv"]), ("Crew boat", ["crew boat", "crewboat"]),
                 ("Tug", ["tug", "буксир"]), ("Dredger", ["dredg", "земснаряд"]), ("Jack-up", ["jack-up", "jack up"]),
                 ("Cruise", ["cruise"]), ("Passenger", ["passenger", "пассажир"]), ("Barge", ["barge", "баржа"])]
@@ -1603,7 +1615,7 @@ def letter_link(j, i):
 
 
 OFFSHORE_GROUPS = [
-    ("🛢 Оффшор · AHTS / AHT", ["ahts", "aht", "anchor handl"]),
+    ("🛢 Оффшор · AHTS / AHT", ["ahts", "aht", "anchor handl", "a/h tug", "tug supply"]),
     ("🛢 Оффшор · PSV / OSV / MPSV", ["psv", "osv", "mpsv", "supply"]),
     ("🛢 Оффшор · DSV / Survey / ROV / Cable", ["dsv", "diving", "survey", "seismic", "rov", "cable", "pipe"]),
     ("🛢 Оффшор · Jack-up / Rig / Barge", ["jack-up", "jack up", "rig", "platform", "barge", "fpso", "lift boat"]),
@@ -1854,7 +1866,7 @@ SO_WORDS = ["second officer", "2nd officer", "2/o", "2off", "2nd off", "2/off", 
 VESSELS = {"Bulk": ["bulk", "балкер"], "Tanker": ["tanker", "танкер", "vlcc", "aframax"],
            "Chemical": ["chem"], "LPG/LNG": ["lpg", "lng", "gas carrier", "газовоз"],
            "Container": ["container", "контейнер"], "General cargo": ["general cargo", "mpp", "сухогруз"],
-           "Offshore": ["psv", "ahts", "aht ", "offshore", "dp2", "dp1", "оффшор", "mpsv", "dsv"],
+           "Offshore": ["psv", "ahts", "aht ", "aht,", "aht/", "anchor handl", "offshore", "dp2", "dp1", "оффшор", "mpsv", "dsv"],
            "Tug": ["tug", "буксир"], "Ro-Ro/PCTC": ["ro-ro", "roro", "pctc", "car carrier"],
            "Reefer": ["reefer", "рефрижер"], "Passenger": ["passenger", "cruise", "пассажир"],
            "Dredger": ["dredg", "земснаряд"]}

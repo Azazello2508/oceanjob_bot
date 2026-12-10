@@ -31,7 +31,8 @@ RECHECK_DAYS = 14
 SEARCH_QUERIES = ["crewing", "offshore vacancies", "DPO vacancy", "seaman jobs", "крюинг", "вакансии моряков",
                   "offshore jobs", "seafarer jobs", "chief officer vacancy", "морские вакансии", "crew vacancies",
                   "работа в море", "dp officer", "maritime jobs", "вакансии оффшор", "marine vacancy",
-                  "крюинговая компания", "vessel jobs", "seaman vacancy", "вакансии для моряков"]
+                  "крюинговая компания", "vessel jobs", "seaman vacancy", "вакансии для моряков",
+                  "AHTS vacancy", "anchor handling jobs"]
 SEARCH_PER_DAY = 12
 DEAD_DAYS = 30         # канал без подходящих вакансий столько дней — в /channels «молчащие»
 AUTO_OFF_DAYS = 14     # столько дней читаю канал и ни одной подходящей вакансии — отключаю сам
