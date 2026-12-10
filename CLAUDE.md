@@ -65,6 +65,8 @@ GitHub часто пропускает запуски по расписанию,
 
 - 09.12.2026 (поздний вечер, ещё один ручной поиск: другие страны/языки): подключён Wilhelmsen Ship Management — careers-page.com/wsmjobs (Manatal, ~290 вакансий, 15 страниц по 20; ~40 подходящих: CO газовозы/балкеры/контейнеровозы/круизы, 2/O, DP-шаттлы, AHTS/PSV). Не подошли: jobmarineman.com (список грузится скриптом), seamanjobsite.workabroad.ph (читается, но только для филиппинцев через агентства POEA), womenoffshore.org (вакансии для членов), magnet.me (NL, по «dpo» — айтишники), arbeidsplassen.nav.no (1 Senior DPO, по-норвежски), jobbsafari.no (404), jobs.stena.com (только внутренние), philjobnet.gov.ph (не работает), talentmate. Турецкий и польский поиск выдал уже подключённые сайты.
 
+- 10.12.2026 (плановый поиск): подключены gloap.net (агрегатор крюингов, разделы Chief Officer и 2nd/3rd Officer, ~30 свежих в каждом, с зарплатой и датой посадки; номера по порядку → SEQUENTIAL; хвост карточки «Date created…» срезается `clean`) и CSM Baltija (careers-page.com/csm-baltija-sia, 2 страницы, есть Ch.Mate AHTS DP2). Не подошли: columbiagroup.org/jobs (Cloudflare), vacancies.james-fisher.com (старые ссылки 404/410).
+
 - Закрытые сайты (09.12.2026, 5-й круг): portalmorski — подробности вакансий только по платной подписке (от 27,99 PLN/мес); balticcareer — полный текст для зарегистрированных, публично видны поля Location/Salary/Duration/Joining/Vessel; crewell и findajob закрыты защитой от ботов, OSM Thome — список только через внутренний API сайта. Защиту от ботов и внутренние API не обходим.
 
 ## Качество списка (09.12.2026)
