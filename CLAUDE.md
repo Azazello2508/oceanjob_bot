@@ -67,6 +67,8 @@ GitHub часто пропускает запуски по расписанию,
 
 - 10.12.2026 (плановый поиск): подключены gloap.net (агрегатор крюингов, разделы Chief Officer и 2nd/3rd Officer, ~30 свежих в каждом, с зарплатой и датой посадки; номера по порядку → SEQUENTIAL; хвост карточки «Date created…» срезается `clean`) и CSM Baltija (careers-page.com/csm-baltija-sia, 2 страницы, есть Ch.Mate AHTS DP2). Не подошли: columbiagroup.org/jobs (Cloudflare), vacancies.james-fisher.com (старые ссылки 404/410).
 
+- 10.12.2026 (плановый, вечер): подключён ariacrew.com/eng — сайт CREW ARIA (их Telegram без веб-просмотра): ~35 свежих на главной, много оффшора (2/O DPO, C/O SDPO, AHTS, PSV, jack-up), с зарплатой; разделы сайта грузятся скриптом. Хвост карточки после «\u200b» срезается `clean`; у карточек-картинок без текста название берётся из адреса — новый ключ SITES `slug_fallback`. Не подошли: youngcapital.uk (поиск на скрипте), jobtoday (410).
+
 - Закрытые сайты (09.12.2026, 5-й круг): portalmorski — подробности вакансий только по платной подписке (от 27,99 PLN/мес); balticcareer — полный текст для зарегистрированных, публично видны поля Location/Salary/Duration/Joining/Vessel; crewell и findajob закрыты защитой от ботов, OSM Thome — список только через внутренний API сайта. Защиту от ботов и внутренние API не обходим.
 
 ## Качество списка (09.12.2026)

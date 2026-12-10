@@ -483,6 +483,15 @@ SITES = {
         "base": "https://careers-page.com",
         "company": "CSM Baltija",
     },
+    "ariacrew.com": {             # CREW ARIA: сайт того же Telegram-канала (@CREW_ARIA без веб-просмотра) — ~35 свежих
+        # вакансий на главной, много оффшора (2/O DPO, C/O SDPO, AHTS, PSV), с зарплатой; разделы сайта грузятся
+        # скриптом, читается только главная — зонд 10.12.2026. У части карточек-картинок нет текста — название из адреса.
+        "pages": ["https://ariacrew.com/eng"],
+        "pattern": r"ariacrew\.com/eng/[\w-]+/[\w-]+-(\d+)$",
+        "base": "https://ariacrew.com",
+        "clean": r"\s*\u200b.*$",
+        "slug_fallback": r"/eng/([\w-]+)/",
+    },
     "tschudishipmanagement.com": {  # Tschudi: есть вакансии «UK Work Permit Required» (оффшорный ветер)
         "pages": ["https://www.tschudishipmanagement.com/vacancies-at-sea"],
         "pattern": r"/vacancies/([\w-]+)",
@@ -628,7 +637,7 @@ MARINE_WORDS = ["vessel", "ship", "marine", "maritime", "offshore", "seafarer", 
 JUNK_TITLES = {"details & apply", "details", "apply", "view", "view & apply »", "view & apply",
                "read more", "more", "подробнее"}
 # На этих сайтах у вакансий номера идут по порядку: новая вакансия = номер больше прежних
-SEQUENTIAL = {"crewell", "gloap.net", "ukrcrewing", "seajobs.ru", "seacareer.com", "maritime-union.com",
+SEQUENTIAL = {"crewell", "gloap.net", "ariacrew.com", "ukrcrewing", "seajobs.ru", "seacareer.com", "maritime-union.com",
               "crewlinker.com", "rigzone.com", "seafarerjobs.com", "findajob.dwp.gov.uk",
               "northstarshipping.co.uk", "ainostri.ro", "findseajobs.com",
               "bourbonoffshore.com", "kuokmaritime.com", "spinnaker-global.com"}
@@ -678,6 +687,10 @@ def get_site(name):
             if m and site.get("slug_title"):   # True — название из номера в адресе, строка — свой шаблон
                 sm = re.search(site["slug_title"], a["href"]) if isinstance(site["slug_title"], str) else m
                 title = (sm or m).group(1).replace("-", " ").strip().title()
+            if m and not title and site.get("slug_fallback"):   # карточка-картинка без текста: должность из адреса
+                sm = re.search(site["slug_fallback"], a["href"])
+                title = " ".join(w.upper() if w in ("dpo", "sdpo", "jdpo") else w if w[0].isdigit() else w.capitalize()
+                                 for w in sm.group(1).split("-")) if sm else ""
             if m and site.get("card_title") and a.find_parent(site["card_title"]):
                 parts = a.find_parent(site["card_title"]).get_text("|", strip=True).split("|")
                 title = parts[0] + (f" · Joining {parts[parts.index('Joining Date:') + 1]}"
