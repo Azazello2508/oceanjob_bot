@@ -7995,7 +7995,8 @@
 "Telegram: @vacanciess_at_sea",
 "Telegram: @rabota_v_more2",
 "Telegram: @crewingua",
-"Telegram: @crewtrud"
+"Telegram: @crewtrud",
+"Telegram: @vak261"
 ],
 "entry_seen": true,
 "junior_dp": false,
@@ -12415,7 +12416,7 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": false,
 "time": "2026-12-10T13:35:24.758069+00:00",
 "entry_seen": true,
@@ -12442,7 +12443,7 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": false,
 "time": "2026-12-10T13:36:28.852579+00:00",
 "entry_seen": true,
@@ -12469,7 +12470,7 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": false,
 "time": "2026-12-10T13:36:29.034019+00:00",
 "entry_seen": true,
@@ -12494,7 +12495,7 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": false,
 "time": "2026-12-10T13:36:37.941649+00:00",
 "entry_seen": true,
@@ -12525,7 +12526,7 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": false,
 "time": "2026-12-10T13:36:12+00:00",
 "entry_seen": true,
@@ -12554,7 +12555,7 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": false,
 "time": "2026-12-10T13:30:33+00:00",
 "entry_seen": true,
@@ -12588,7 +12589,7 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": false,
 "time": "2026-12-10T13:34:05+00:00",
 "entry_seen": true,
@@ -12617,7 +12618,7 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": false,
 "time": "2026-12-10T13:30:22+00:00",
 "entry_seen": true,
@@ -12648,7 +12649,7 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": false,
 "time": "2026-12-10T13:35:58+00:00",
 "entry_seen": true,
@@ -12679,33 +12680,208 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": false,
 "time": "2026-12-10T13:35:59+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false
+},
+{
+"full": "2/O DPO Unlimited for PSV DP2 — ",
+"req": [
+{
+"kind": "dp",
+"need": "unlimited",
+"text": "2/O DPO Unlimited for PSV DP2 —"
+}
+],
+"flags": [],
+"first_seen": "2026-12-10",
+"uk": "",
+"title": "2/O DPO Unlimited for PSV DP2",
+"url": "https://crewing.portalmorski.pl/en/sea-jobs/2-o-dpo-unlimited-for-psv-dp2-10/",
+"source": "portalmorski.pl",
+"found": [],
+"fp": null,
+"offshore": true,
+"info": {
+"rank": "2nd Officer / DPO",
+"vessel": "PSV"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-10T13:56:25.581294+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": true
+},
+{
+"full": "❗ URGENT ❗ We are looking for experienced 1st Mate SDPO to join AHTS DP2 vessel. 🚢 Joining: 21st of December 📌 Contract: 6weeks +-2 🛠️ Requirements: DP FULL, HUET, Bosiet+CaEbs. Good AHTS experience. Please contact us for more details: cv.lv@angloeastern.com",
+"req": [
+{
+"kind": "dp",
+"need": "unlimited",
+"text": "6weeks +-2 🛠️ Requirements: DP FULL, HUET, Bosiet+CaEbs. Good AHT"
+}
+],
+"flags": [],
+"first_seen": "2026-12-10",
+"uk": "",
+"title": "URGENT",
+"url": "https://t.me/seajobfinder/43007",
+"source": "Telegram: @seajobfinder",
+"found": [
+"1st mate",
+"sdpo",
+"dpo"
+],
+"fp": "fp-f1c3bb5bf4e6e458",
+"offshore": true,
+"info": {
+"rank": "Chief Officer / SDPO",
+"vessel": "AHTS",
+"joining": "21st of December",
+"contract": "6weeks +-2",
+"email": "cv.lv@angloeastern.com",
+"company": "angloeastern.com"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-10T13:45:13+00:00",
+"also": [
+"Telegram: @shipscreweu"
+],
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false
+},
+{
+"full": "Accommodation Vessel in Trinidad on the following dates 17-Dec Position with no B2B Motorman Bosun / Crane Operator ABHLO(HERTL) ABHDA (HERTM) Accommodation Tech 22-Dec Position with no B2B ABHLO Accommodation Tech Fitter 29-Dec Position with no B2B DPO 2nd Engineer 3rd Engineer ETO All must have: Relevant COC STCW’S Passport Seamans Book BOSIET/FOET CA-EBS Yellow Fever Vaccination If interested, send your CV to Max.OS@worldwide-rs.com",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-10",
+"uk": "",
+"title": "Accommodation Vessel in Trinidad on the following dates",
+"url": "https://t.me/seajobfinder/43008",
+"source": "Telegram: @seajobfinder",
+"found": [
+"dpo"
+],
+"fp": "fp-37ad0875659a093a",
+"offshore": true,
+"info": {
+"rank": "DPO",
+"vessel": "Flotel",
+"email": "Max.OS@worldwide-rs.com",
+"company": "worldwide-rs.com"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-10T13:45:55+00:00",
+"also": [
+"Telegram: @shipscreweu",
+"Telegram: @offshorejobatsea"
+],
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false
+},
+{
+"full": "CHIEF OFFICER · Chemical tanker 💵 $11,300 / month 📅 Joining ASAP · 2 months 🔗 t.me/balticcareer/6159 ↗ Open or share this berth 🔎 Your rank, vessel, region and wage: @crewjoin_bot",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-10",
+"uk": "",
+"title": "CHIEF OFFICER",
+"url": "https://t.me/crewjoin/3956",
+"source": "Telegram: @crewjoin",
+"found": [
+"chief officer"
+],
+"fp": "fp-bf5300d3aa1a288f",
+"offshore": false,
+"info": {
+"rank": "Chief Officer",
+"vessel": "Chemical tanker",
+"salary": "@crewjoinbot 3956",
+"joining": "ASAP · 2 months"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-10T13:40:27+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false
+},
+{
+"full": "🚢 Position: 1st Mate SDPO ⚓ Vessel type: AHTS DP2 📄 Contract: 6 weeks ±2 📅 Joining date: 21st of December ✅ Requirements: DP FULL, HUET, BOSIET + CA-EBS, good AHTS experience 📩 Contacts: cv.lv@angloeastern.com 📝 Notes: Urgent vacancy. Experienced 1st Mate SDPO required. 🔗 Source: https://t.me/MaritimeUkraine/342904 #1stMateSDPO #AHTSDP2",
+"req": [
+{
+"kind": "dp",
+"need": "unlimited",
+"text": "t of December ✅ Requirements: DP FULL, HUET, BOSIET + CA-EBS, good"
+}
+],
+"flags": [],
+"first_seen": "2026-12-10",
+"uk": "",
+"title": "Position: 1st Mate SDPO",
+"url": "https://t.me/offshorejobatsea/12494",
+"source": "Telegram: @offshorejobatsea",
+"found": [
+"1st mate",
+"sdpo",
+"dpo"
+],
+"fp": "fp-679d164b0ef58abd",
+"offshore": true,
+"info": {
+"rank": "Chief Officer / SDPO",
+"vessel": "AHTS",
+"joining": "21st of December",
+"contract": "6 weeks ±2",
+"email": "cv.lv@angloeastern.com",
+"company": "angloeastern.com"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-10T13:49:09+00:00",
 "entry_seen": true,
 "junior_dp": false,
 "dp_officer": false
 }
 ],
 "msg_ids": [
-12142,
-12143,
-12144,
-12145,
-12146,
-12147,
-12148,
-12149,
-12150,
-12151,
-12152,
-12153,
-12154,
-12155
+12156,
+12157,
+12158,
+12159,
+12160,
+12161,
+12162,
+12163,
+12164,
+12165,
+12166,
+12167,
+12168,
+12169,
+12170
 ],
-"last_list": "2026-12-10T13:18:42.119749+00:00",
+"last_list": "2026-12-10T13:58:22.246899+00:00",
 "uk_prev": 19,
-"cleared_upto": 12141,
+"cleared_upto": 12155,
 "last_full": "2026-12-10T13:34:48.446862+00:00",
 "alert_ids": [
 11968,
@@ -12720,5 +12896,5 @@
 12087,
 12141
 ],
-"last_msg_id": 12155
+"last_msg_id": 12170
 }
