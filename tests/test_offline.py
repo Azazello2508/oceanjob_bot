@@ -530,3 +530,11 @@ ocr._cache = {"k": ["2026-12-09", "готово"]}
 assert ocr.text_for("k", lambda: 1 / 0) == "готово"   # из кэша, без скачивания
 ocr._cache = _c
 print("Текст с картинок ✅")
+
+# --- AHT / AHTS — оффшор во всех написаниях ---
+for _t in ["Chief Officer AHT", "2/O for AHTS/PSV DP2", "A.H.T.S vessel", "Anchor-Handling Tug", "Master A/H tug",
+           "2nd Officer on AHT, Nigeria"]:
+    assert bot.is_aht(_t) and bot.is_offshore(_t), _t
+for _t in ["yacht", "what", "Ahtisaari", "chief officer bulk"]:
+    assert not bot.is_aht(_t), _t
+print("AHT / AHTS ✅")
