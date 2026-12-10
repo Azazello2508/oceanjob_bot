@@ -1,5 +1,5 @@
 {
-"pos": 19,
+"pos": 16,
 "sites": {
 "armatorcrew.com": {
 "added": "2026-12-09",
@@ -70,6 +70,16 @@
 "last_hit": "2026-12-10",
 "name": "CSM Baltija",
 "page": "https://csmlv.com/en/job-vacancies/"
+},
+"fesco.com": {
+"added": "2026-12-10",
+"base": [
+"ag-d28f7086b4fb"
+],
+"fails": 0,
+"last_hit": "2026-12-10",
+"name": "ПАО \"Дальневосточное морское пароходство\"",
+"page": "https://www.fesco.com/en/career/"
 },
 "gretimybe.lt": {
 "added": "2026-12-09",
@@ -386,6 +396,7 @@
 "assedo.net": "2026-12-09",
 "asteamshipmanagement.com": "2026-12-09",
 "aston.ru": "2026-12-09",
+"astorship.com": "2026-12-10",
 "atlantic-marine.net": "2026-12-09",
 "aug-bolten.de": "2026-12-09",
 "balteam.pl": "2026-12-09",
@@ -415,6 +426,7 @@
 "elvictor.com": "2026-12-09",
 "ersg-global.com": "2026-12-09",
 "eurocrew-ua.com": "2026-12-08",
+"fesco.com": "2026-12-10",
 "gdflot.ru": "2026-12-09",
 "gm-services.com.ua": "2026-12-09",
 "gmsplc.com": "2026-12-09",
@@ -451,6 +463,7 @@
 "maritime-universal.com": "2026-12-09",
 "maritime.pl": "2026-12-08",
 "marlow.pl": "2026-12-09",
+"marstaff.com.ua": "2026-12-10",
 "mau.com.ua": "2026-12-09",
 "mercglobal.com.tr": "2026-12-09",
 "milaha.com": "2026-12-09",
@@ -460,6 +473,7 @@
 "mw-maritime.com": "2026-12-09",
 "n-o-s.eu": "2026-12-09",
 "nautilus.mk.ua": "2026-12-09",
+"navilands.com": "2026-12-10",
 "navis.eu": "2026-12-08",
 "nerey.net": "2026-12-09",
 "nimbusmarinegroup.com": "2026-12-09",
@@ -483,10 +497,12 @@
 "pasat.hr": "2026-12-09",
 "pegasusmanagement.net": "2026-12-09",
 "pg-global.com": "2026-12-08",
+"phoenix-maritime.com": "2026-12-10",
 "polluks-star.com": "2026-12-09",
 "primeoceangroup.com": "2026-12-09",
 "rawabivallianz.com": "2026-12-09",
 "raymarinecrewing.com": "2026-12-08",
+"riversea.ru": "2026-12-10",
 "romanov-crewing.com": "2026-12-09",
 "romor.pl": "2026-12-09",
 "rusgeology.ru": "2026-12-09",

@@ -1604,6 +1604,22 @@
    "how": [
     "поиск Telegram"
    ]
+  },
+  "offshorelinkbio": {
+   "name": "OffshoreLinkBio",
+   "n": 2,
+   "last": "2026-12-10",
+   "how": [
+    "поиск Telegram"
+   ]
+  },
+  "sea_jobs_today": {
+   "name": "sea_jobs_today",
+   "n": 2,
+   "last": "2026-12-10",
+   "how": [
+    "поиск Telegram"
+   ]
   }
  },
  "upto": {
@@ -2346,6 +2362,20 @@
    "off": 0,
    "posts": 0,
    "date": "2026-12-10"
+  },
+  "sea_jobs_today": {
+   "jobs": 0,
+   "jdpo": 0,
+   "off": 0,
+   "posts": 0,
+   "date": "2026-12-10"
+  },
+  "offshorelinkbio": {
+   "jobs": 0,
+   "jdpo": 0,
+   "off": 0,
+   "posts": 0,
+   "date": "2026-12-10"
   }
  },
  "suggested": {
@@ -2555,9 +2585,9 @@
  },
  "dir_day": "2026-12-10",
  "search_cnt": {
-  "2026-12-10": 5
+  "2026-12-10": 6
  },
- "search_i": 14,
+ "search_i": 15,
  "user_chans": [
   "vak261",
   "vacanciess_at_sea",
