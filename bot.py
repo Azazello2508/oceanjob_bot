@@ -470,6 +470,19 @@ SITES = {
         "base": "https://careers-page.com",
         "company": "Wilhelmsen Ship Management",
     },
+    "gloap.net": {                # Gloap (Украина): агрегатор крюингов, ~30 свежих CO и 2/3 Officer на страницу, с зарплатой,
+        # датой посадки и гражданством; в основном торговый флот, бывают буксиры/кабельные баржи — зонд 10.12.2026
+        "pages": ["https://gloap.net/en/vacancy/f/r_462/", "https://gloap.net/en/vacancy/f/r_433,435,489,611/"],
+        "pattern": r"/en/vacancy/item/(\d+)/",
+        "base": "https://gloap.net",
+        "clean": r"\s*Date created.*$",
+    },
+    "csm-baltija": {              # CSM Baltija (Рига): careers-page.com (Manatal), бывают AHTS DP2 — зонд 10.12.2026
+        "pages": ["https://careers-page.com/csm-baltija-sia", "https://careers-page.com/csm-baltija-sia?page=2"],
+        "pattern": r"/csm-baltija-sia/job/(\w+)",
+        "base": "https://careers-page.com",
+        "company": "CSM Baltija",
+    },
     "tschudishipmanagement.com": {  # Tschudi: есть вакансии «UK Work Permit Required» (оффшорный ветер)
         "pages": ["https://www.tschudishipmanagement.com/vacancies-at-sea"],
         "pattern": r"/vacancies/([\w-]+)",
@@ -615,7 +628,7 @@ MARINE_WORDS = ["vessel", "ship", "marine", "maritime", "offshore", "seafarer", 
 JUNK_TITLES = {"details & apply", "details", "apply", "view", "view & apply »", "view & apply",
                "read more", "more", "подробнее"}
 # На этих сайтах у вакансий номера идут по порядку: новая вакансия = номер больше прежних
-SEQUENTIAL = {"crewell", "ukrcrewing", "seajobs.ru", "seacareer.com", "maritime-union.com",
+SEQUENTIAL = {"crewell", "gloap.net", "ukrcrewing", "seajobs.ru", "seacareer.com", "maritime-union.com",
               "crewlinker.com", "rigzone.com", "seafarerjobs.com", "findajob.dwp.gov.uk",
               "northstarshipping.co.uk", "ainostri.ro", "findseajobs.com",
               "bourbonoffshore.com", "kuokmaritime.com", "spinnaker-global.com"}
