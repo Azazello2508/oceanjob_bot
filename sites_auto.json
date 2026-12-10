@@ -1,5 +1,5 @@
 {
-"pos": 17,
+"pos": 32,
 "sites": {
 "armatorcrew.com": {
 "added": "2026-12-09",
@@ -150,6 +150,17 @@
 "last_hit": "2026-12-10",
 "name": "MNR Ltd",
 "page": "https://mnrltd.com/browse-jobs/"
+},
+"oca-crewing.com": {
+"added": "2026-12-10",
+"base": [
+"ag-d920294272b6",
+"ag-d2530f16197e"
+],
+"fails": 0,
+"last_hit": "2026-12-10",
+"name": "OCA (Odessa Crewing Agency)",
+"page": "https://oca-crewing.com/"
 },
 "oceanlink.com.ua": {
 "added": "2026-12-10",
@@ -538,7 +549,9 @@
 "gmsplc.com": "2026-12-09",
 "goa.od.ua": "2026-12-09",
 "goldorion.eu": "2026-12-08",
+"goodcrew.pro": "2026-12-10",
 "goodwinds.ro": "2026-12-10",
+"gotaship.com": "2026-12-10",
 "gpkmms.com": "2026-12-09",
 "greenlight.ge": "2026-12-10",
 "gretimybe.lt": "2026-12-09",
@@ -552,6 +565,7 @@
 "interorient.com": "2026-12-09",
 "iqrewing.com": "2026-12-09",
 "iresshipmanagement.com": "2026-12-09",
+"ismira.lt": "2026-12-10",
 "jak.net": "2026-12-09",
 "jenmar-crewing.com": "2026-12-09",
 "jesseena.com": "2026-12-09",
@@ -561,11 +575,13 @@
 "kiwashipping.com": "2026-12-09",
 "konturspb.ru": "2026-12-10",
 "krumaritime.ro": "2026-12-10",
+"ksm-world.net": "2026-12-10",
 "ktship.ee": "2026-12-09",
 "l-stream.com.ua": "2026-12-09",
 "langhship.fi": "2026-12-10",
 "lapamarine.com": "2026-12-09",
 "lemissoler.com": "2026-12-09",
+"limarko.com": "2026-12-10",
 "lnkd.in": "2026-12-09",
 "lowland.com": "2026-12-09",
 "lscgroup.lv": "2026-12-09",
@@ -614,6 +630,7 @@
 "novocrewing.com": "2026-12-10",
 "nsb-group.com": "2026-12-10",
 "nykicrew.com": "2026-12-09",
+"oca-crewing.com": "2026-12-10",
 "ocean-armada.com": "2026-12-09",
 "ocean-force.com": "2026-12-10",
 "oceanicstarshipping.com": "2026-12-09",
