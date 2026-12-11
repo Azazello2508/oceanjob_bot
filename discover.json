@@ -1861,7 +1861,7 @@
   "cvsenderseaman": 18571,
   "oceancrewjobs": 33210,
   "crs_vacancies": 3620,
-  "pervoemorskoe": 4568,
+  "pervoemorskoe": 4570,
   "ecrewing": 3307,
   "seaseaworks": 3934,
   "seaviewmaritime": 601,
@@ -2791,7 +2791,8 @@
   },
   "pervoemorskoe": {
    "2026-12-09": 0,
-   "2026-12-10": 0
+   "2026-12-10": 0,
+   "2026-12-11": 0
   },
   "sm_job_center": {
    "2026-12-09": 3,
@@ -2998,9 +2999,9 @@
  },
  "dir_day": "2026-12-11",
  "search_cnt": {
-  "2026-12-11": 6
+  "2026-12-11": 7
  },
- "search_i": 7,
+ "search_i": 8,
  "user_chans": [
   "vak261",
   "vacanciess_at_sea",
