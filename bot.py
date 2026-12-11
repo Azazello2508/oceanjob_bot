@@ -2002,9 +2002,12 @@ def export_app(day, settings, n_hidden):
     """docs/jobs.json — данные для страницы-приложения (docs/app.html на GitHub Pages)."""
     from urllib.parse import urlencode
     jobs = []
-    for j in day["jobs"]:
+    for j in merge_dups(day["jobs"]):   # репосты одной вакансии — одной карточкой, как в чате
         i = features.tidy_info(j.get("info") or summarize(j["title"]))
         mail = mail_url(j, i)
+        more = [m["source"] for m in j.get("_more") or [] if m["source"] != j["source"]]
+        if more:
+            j["also"] = list(dict.fromkeys((j.get("also") or []) + more))
         jobs.append({"rank": i.get("rank") or "Вакансия", "vessel": i.get("vessel", ""),
                      "salary": i.get("salary", ""), "usd": features.salary_usd_month(i.get("salary")),
                      "joining": i.get("joining", ""), "contract": i.get("contract", ""),
@@ -2017,7 +2020,9 @@ def export_app(day, settings, n_hidden):
                      "jdpo": bool(j["junior_dp"]), "score": j["ev"]["score"], "why": j["ev"]["reasons"],
                      "blocked": j["ev"]["blocked"], "flag": j["ev"]["flag"], "watch": j["ev"]["watch"],
                      "entry": j["ev"].get("entry", False), "key": job_key(j["url"]),
-                     "first_seen": j.get("first_seen", "")})
+                     "first_seen": j.get("first_seen", ""),
+                     # «мои должности» (как в чате, но и висящие с прошлых дней) — в приложении сверху
+                     "mine": my_rank(j) and not is_junk(j), "old": is_old(j)})
     stats = features.load_stats()
     now = datetime.now(LOCAL_TZ)
     try:

@@ -127,7 +127,11 @@ const saved = store("saved");
 const APPLIED = JSON.parse(localStorage.getItem("applied2") || "{}");
 const applied = { has: u => u in APPLIED };
 const keep = () => { localStorage.setItem("saved", JSON.stringify([...saved])); localStorage.setItem("applied2", JSON.stringify(APPLIED)); };
+// «главное»: мои должности в оффшоре / DP / UK / вход в оффшор / высокая оценка — то, что владелец ищет в первую очередь
+const main = j => j.mine && !j.blocked && !j.flag && (j.off || j.dp || j.uk || j.entry || j.score >= 70);
 const FILTERS = [
+  ["mine", "🎯 Главное для меня", j => main(j)],
+  ["today", "📅 Сегодня · все мои", j => j.mine && !j.old],
   ["all", "Все", () => true],
   ["top", "⭐ Лучшее для меня", j => j.score >= 70 && !j.blocked && !j.flag],
   ["dp", "🎓 JDPO / DP", j => j.dp],
@@ -137,13 +141,15 @@ const FILTERS = [
   ["off", "🛢 Оффшор", j => j.off],
   ["co", "Chief Officer", j => j.rank.includes("Chief Officer")],
   ["2o", "2nd Officer", j => j.rank.includes("2nd Officer")],
+  ["3o", "3rd Officer · оффшор", j => j.off && j.rank.includes("3rd Officer")],
+  ["ab", "AB · UK", j => j.uk && /\bAB\b/.test(j.rank)],
   ["pay", "💰 С зарплатой", j => j.usd],
   ["saved", "⭐ Отложенные", j => saved.has(j.url)],
   ["bad", "❌ Не подходят", j => j.blocked || j.flag],
 ];
 const VESSEL_ICON = [["PSV","🚢"],["AHTS","⚓"],["AHT","⚓"],["DSV","🤿"],["Jack-up","🏗"],["Tug","⛴"],["LNG","🔥"],
   ["LPG","🔥"],["anker","🛢"],["Bulk","🪨"],["Container","📦"],["Cruise","🛳"],["Passenger","🛳"],["Dredger","🏗"]];
-let active = "all", tab = (location.hash || "#jobs").slice(1).split("=")[0];
+let active = "mine", shown = 150, tab = (location.hash || "#jobs").slice(1).split("=")[0];
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const icon = j => (VESSEL_ICON.find(([k]) => (j.vessel || "").includes(k)) || [0, j.off ? "🛢" : "🚢"])[1];
 const hhmm = iso => new Date(iso).toLocaleTimeString("ru-RU", {hour: "2-digit", minute: "2-digit", timeZone: "Asia/Tbilisi"});
@@ -177,7 +183,7 @@ function card(j) {
   const why = (j.why || []).slice(0, 5).map(w => `<div>${esc(w)}</div>`).join("");
   return `<div class="card ${applied.has(j.url) ? "done" : ""} ${j.blocked || j.flag ? "blocked" : ""}">
     <div class="top"><div class="icon ${j.off ? "off" : ""}">${icon(j)}</div>
-      <div><div class="title">${esc(j.rank)}</div><div class="vessel">${esc(sub)} · ${hhmm(j.time)}</div></div>
+      <div><div class="title">${esc(j.rank)}</div><div class="vessel">${esc(sub)} · ${j.old && j.first_seen ? "📌 с " + j.first_seen.slice(8, 10) + "." + j.first_seen.slice(5, 7) : hhmm(j.time)}</div></div>
       <div class="score ${scls}"><b>${sc}</b><small>подходит</small></div></div>
     ${why ? `<div class="why">${why}</div>` : ""}
     ${tags ? `<div class="tags">${tags}</div>` : ""}
@@ -199,15 +205,17 @@ function drawJobs() {
   let list = JOBS.filter(f).filter(j => !q || JSON.stringify(j).toLowerCase().includes(q));
   const how = document.getElementById("sort").value;
   const rank = j => (j.blocked || j.flag) ? -1 : j.score;
-  if (how === "pay") list = [...list].sort((a, b) => (b.usd || 0) - (a.usd || 0));
-  else if (how === "fit") list = [...list].sort((a, b) => rank(b) - rank(a) || (b.new - a.new));
-  else list = [...list].sort((a, b) => (b.new - a.new) || b.time.localeCompare(a.time));
+  // всегда сначала «главное» (оффшор/DP/UK), потом остальные мои должности; среди них сегодняшние, потом висящие с прошлых дней (📌)
+  const head = (a, b) => (main(b) - main(a)) || (b.mine - a.mine) || (a.old - b.old);
+  if (how === "pay") list = [...list].sort((a, b) => head(a, b) || (b.usd || 0) - (a.usd || 0));
+  else if (how === "fit") list = [...list].sort((a, b) => head(a, b) || rank(b) - rank(a) || b.time.localeCompare(a.time));
+  else list = [...list].sort((a, b) => head(a, b) || (b.new - a.new) || b.time.localeCompare(a.time));
   document.getElementById("chips").innerHTML = FILTERS.map(([k, name, fn]) => {
     const n = JOBS.filter(fn).length;
     return (n || k === active || k === "all") ? `<button class="chip ${k === active ? "on" : ""}" data-f="${k}">${name}<b>${n}</b></button>` : "";
   }).join("");
-  const more = list.length > 150 ? `<div class="empty">Показаны первые 150 из ${list.length} — уточните поиск или фильтр</div>` : "";
-  document.getElementById("list").innerHTML = list.slice(0, 150).map(card).join("") + more
+  const more = list.length > shown ? `<div class="empty">Показаны ${shown} из ${list.length}<br><button class="btn main" data-more="1">Показать ещё</button></div>` : "";
+  document.getElementById("list").innerHTML = list.slice(0, shown).map(card).join("") + more
     || '<div class="empty">Ничего не найдено</div>';
 }
 
@@ -361,7 +369,8 @@ function draw() {
 
 document.addEventListener("click", e => {
   const t = e.target.closest("[data-tab]"); if (t) { tab = t.dataset.tab; history.replaceState(null, "", "#" + tab); draw(); window.scrollTo(0, 0); }
-  const c = e.target.closest("[data-f]"); if (c) { active = c.dataset.f; draw(); }
+  const c = e.target.closest("[data-f]"); if (c) { active = c.dataset.f; shown = 150; draw(); }
+  if (e.target.closest("[data-more]")) { shown += 150; draw(); }
   const qa = e.target.closest("[data-qa]"); if (qa) qa.classList.toggle("open");
   const iv = e.target.closest("[data-iv]");
   if (iv) { IVCO = iv.dataset.iv; localStorage.setItem("iv_co", IVCO); tab = "interview"; history.replaceState(null, "", "#interview"); draw(); window.scrollTo(0, 0); }
@@ -408,6 +417,7 @@ document.getElementById("sort").onchange = draw;
 
 fetch("jobs.json?t=" + Date.now()).then(r => r.json()).then(d => {
   DATA = d; JOBS = d.jobs;
+  if (!JOBS.some(j => "mine" in j)) active = "all";   // старые данные без пометки «мои должности»
   document.getElementById("h1").textContent = `⚓ Вакансии · ${d.date.slice(8, 10)}.${d.date.slice(5, 7)}`;
   document.getElementById("sub").textContent = `🆕 ${JOBS.filter(j => j.new).length} новых · всего ${JOBS.length} · обновлено в ${d.updated.slice(11, 16)}`;
   draw();
