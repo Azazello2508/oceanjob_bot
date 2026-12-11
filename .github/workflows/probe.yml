@@ -1,0 +1,12 @@
+name: probe
+on:
+  push:
+    branches: [claude/project-thread-7rt7gr]
+    paths: ["probe/**", ".github/workflows/probe.yml"]
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q requests beautifulsoup4
+      - run: python probe/probe.py
