@@ -138,8 +138,8 @@
   },
   "rudomyotova": {
    "name": "rudomyotova",
-   "n": 12,
-   "last": "2026-12-11",
+   "n": 13,
+   "last": "2026-12-12",
    "how": [
     "справочник",
     "упоминание"
@@ -147,8 +147,8 @@
   },
   "kotobanmarineman": {
    "name": "kotobanMarineMAN",
-   "n": 18,
-   "last": "2026-12-11",
+   "n": 19,
+   "last": "2026-12-12",
    "how": [
     "справочник",
     "упоминание"
@@ -1833,10 +1833,11 @@
   },
   "erofeev_ruslan": {
    "name": "erofeev_ruslan",
-   "n": 1,
-   "last": "2026-12-11",
+   "n": 2,
+   "last": "2026-12-12",
    "how": [
-    "упоминание"
+    "упоминание",
+    "справочник"
    ]
   },
   "vesselwork1": {
@@ -1857,13 +1858,13 @@
   }
  },
  "upto": {
-  "maritimeforum": 263582,
+  "maritimeforum": 263597,
   "seajobfinder": 43045,
   "onboard_su": 20982,
   "marinejobs": 44988,
   "crewingua": 45445,
   "jobfor_seamen": 12963,
-  "seamenjob": 107221,
+  "seamenjob": 107222,
   "andreeyvstart": 1475,
   "job_for_seaman": 17216,
   "marineman_ltd": 48626,
@@ -1915,20 +1916,20 @@
   "seaseaworks": 3934,
   "seaviewmaritime": 602,
   "hotoffshorejobs": 1232,
-  "alla_mariner_vacancies": 1338,
+  "alla_mariner_vacancies": 1339,
   "rabota_v_more_russia": 18063,
   "marine_vacancy": 5231,
   "teamlscofficial": 227,
   "danicacrewing": 1786,
   "official_ssa": 20310,
-  "crewjoin": 4052,
+  "crewjoin": 4056,
   "vak261": 4089,
-  "offshorejobatsea": 12637,
+  "offshorejobatsea": 12642,
   "lng_seafarer_jobs_channel": 225,
-  "marinemaneuseafarers": 14579,
+  "marinemaneuseafarers": 14581,
   "mca_7_seas": 3542,
-  "vacanciess_at_sea": 149751,
-  "rabota_v_more2": 136504,
+  "vacanciess_at_sea": 149772,
+  "rabota_v_more2": 136505,
   "crewtrud": 15184,
   "sea111work": 349,
   "crew_aria": 14453,
@@ -2762,6 +2763,14 @@
    "off": 4,
    "posts": 21,
    "date": "2026-12-11"
+  },
+  "erofeev_ruslan": {
+   "jobs": 0,
+   "jdpo": 0,
+   "off": 0,
+   "posts": 0,
+   "via": "user",
+   "date": "2026-12-12"
   }
  },
  "suggested": {
@@ -2814,7 +2823,8 @@
    "2026-12-08": 1,
    "2026-12-09": 7,
    "2026-12-10": 7,
-   "2026-12-11": 4
+   "2026-12-11": 4,
+   "2026-12-12": 0
   },
   "crew_radar": {
    "2026-12-08": 0,
@@ -2844,13 +2854,15 @@
    "2026-12-08": 0,
    "2026-12-09": 25,
    "2026-12-10": 29,
-   "2026-12-11": 21
+   "2026-12-11": 21,
+   "2026-12-12": 0
   },
   "seamenjob": {
    "2026-12-08": 0,
    "2026-12-09": 10,
    "2026-12-10": 10,
-   "2026-12-11": 10
+   "2026-12-11": 10,
+   "2026-12-12": 0
   },
   "supermariner_ua": {
    "2026-12-08": 0,
@@ -3012,7 +3024,8 @@
   "crewjoin": {
    "2026-12-09": 1,
    "2026-12-10": 20,
-   "2026-12-11": 16
+   "2026-12-11": 16,
+   "2026-12-12": 0
   },
   "vak261": {
    "2026-12-09": 1,
@@ -3022,7 +3035,8 @@
   "offshorejobatsea": {
    "2026-12-09": 9,
    "2026-12-10": 48,
-   "2026-12-11": 44
+   "2026-12-11": 44,
+   "2026-12-12": 0
   },
   "lng_seafarer_jobs_channel": {
    "2026-12-09": 6,
@@ -3031,18 +3045,21 @@
   "marinemaneuseafarers": {
    "2026-12-09": 2,
    "2026-12-10": 0,
-   "2026-12-11": 5
+   "2026-12-11": 5,
+   "2026-12-12": 0
   },
   "mca_7_seas": {
    "2026-12-10": 4
   },
   "vacanciess_at_sea": {
    "2026-12-10": 6,
-   "2026-12-11": 4
+   "2026-12-11": 4,
+   "2026-12-12": 0
   },
   "rabota_v_more2": {
    "2026-12-10": 7,
-   "2026-12-11": 3
+   "2026-12-11": 3,
+   "2026-12-12": 0
   },
   "cruiseshipjobs": {
    "2026-12-10": 0
@@ -3138,11 +3155,11 @@
   "elena_danica_crewing": "2026-12-09",
   "sonia_olivecrew": "2026-12-09"
  },
- "dir_day": "2026-12-11",
+ "dir_day": "2026-12-12",
  "search_cnt": {
-  "2026-12-11": 12
+  "2026-12-12": 1
  },
- "search_i": 13,
+ "search_i": 14,
  "user_chans": [
   "vak261",
   "vacanciess_at_sea",
@@ -3233,5 +3250,5 @@
   "stellamarine_public": "2026-12-11",
   "merchant_fleet": "2026-12-11"
  },
- "off_day": "2026-12-11"
+ "off_day": "2026-12-12"
 }
