@@ -57,6 +57,9 @@ UK_RANK_RE = re.compile(
     r"|\boow\b|\bmates?\b|\bdeckhands?\b|\b3o\b|\b3[\s-]+off\b)"
     r"|\bABs?\b(?!\s*[&.])")
 
+# 3-й помощник: берём, если вакансия оффшорная (просьба владельца 11.12.2026) или с UK permit
+THIRD_RE = re.compile(r"\b(?:third|3rd)[\s-]*(?:officer|mate|off)\b|\b3/o\b|\b3/?off\b|\b3o\b", re.I)
+
 # «CO for C-CSOV», «MST, CO, 3O»: Chief Officer сокращением CO (только заглавными, чтобы не путать с CO2 и «Co.»)
 CO_RE = re.compile(r"(?<![\w/&.-])CO(?![\w/&.-])")
 # Слабый признак UK: просто слово UK / British в названии («AB UK», «Crew Vacancies (UK)»)
@@ -77,6 +80,8 @@ def wanted(text, uk_site=False):
         return True
     if CO_RE.search(text):
         return True
+    if THIRD_RE.search(text) and is_offshore(text):
+        return True   # 3rd Officer в оффшоре — всегда
     if NON_DECK_RE.search(text):
         return bool(UK_RANK_RE.search(text)) and (uk_site or bool(uk_permit(text)))
     if uk_permit(text) and UK_CREW_RE.search(text):
@@ -724,7 +729,8 @@ def get_site(name):
             if job_id in ids:
                 continue
             if not (site.get("digest") or wanted(title + " " + a["href"].replace("-", " "),
-                                                 uk_site=bool(site.get("uk_note")))):
+                                                 uk_site=bool(site.get("uk_note")))
+                    or (site.get("offshore") and THIRD_RE.search(where))):   # 3rd Officer на оффшорном сайте
                 entry = entry_in_text(title, PAGE_TEXT.get(url, ""))   # 3rd Officer и т.п. — но вход в оффшор
                 if not entry:
                     continue
@@ -1768,6 +1774,7 @@ def my_rank(j):
     i = j.get("info") or {}
     rank = i.get("rank") or summarize(j["title"]).get("rank", "")
     return bool(MY_RANKS_RE.search(rank) or j.get("uk") or j.get("junior_dp") or j.get("dp_officer")
+                or (j.get("offshore") and THIRD_RE.search(rank + " " + j["title"]))   # 3rd Officer в оффшоре
                 or (j.get("ev") or {}).get("entry"))
 
 
