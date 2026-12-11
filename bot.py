@@ -466,6 +466,15 @@ SITES = {
         "base": "https://careers.northstarshipping.co.uk",
         "uk_note": "North Star Shipping (UK): проверь условия по праву работать в UK",
     },
+    "serco.com": {                 # Serco Marine Services (UK): суда обеспечения ВМФ, буксиры, оффшор — Master, 2nd Officer
+        # (зонд 11.12.2026: SuccessFactors, поиск в HTML; много не морских «Officer» — берём только с морским словом)
+        "pages": [f"https://apply-now.serco.com/search/?q={q}" for q in ["shipboard", "2nd+officer", "chief+officer", "chief+mate"]],
+        "pattern": r"/job/[^/]+/(\d+)/",
+        "base": "https://apply-now.serco.com",
+        "company": "Serco Marine Services",
+        "marine_only": True,
+        "uk_note": "Serco (UK): нужно право работать в UK, часто проверка допуска MoD",
+    },
     "briggsmarine.com": {          # Briggs Marine (Шотландия, UK): мультикаты, рабочие суда, Mate / OOW / Chief Officer
         # (зонд 11.12.2026: 13 вакансий, из них Mate - UK WIDE; ссылка — вся карточка, название в <h2>)
         "pages": ["https://careers.briggsmarine.com/vacancies"],
