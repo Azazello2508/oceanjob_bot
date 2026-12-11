@@ -15,6 +15,7 @@ os.environ.setdefault("TELEGRAM_TOKEN", "test")
 os.environ.setdefault("TELEGRAM_CHAT_ID", "1")
 
 import bot        # noqa: E402
+bot.APP_DATA = Path(tempfile.mkdtemp()) / "jobs.json"   # тест не должен затирать настоящий docs/jobs.json (11.12.2026: приложение опустело)
 import commands   # noqa: E402
 import features   # noqa: E402
 import match      # noqa: E402
