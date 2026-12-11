@@ -1782,6 +1782,9 @@ def my_rank(j):
     3rd Officer / AB / кадеты без UK и без DP — в чат не идут (остаются в приложении)."""
     i = j.get("info") or {}
     rank = i.get("rank") or summarize(j["title"]).get("rank", "")
+    if not MY_RANKS_RE.search(rank) and NON_DECK_RE.search(j["title"]):
+        return False   # «Mud Engineer», «Crane Operator» с UK — не палубная должность
+    # AB (матрос) — только с UK Work Permit (просьба владельца 11.12.2026): j["uk"]
     return bool(MY_RANKS_RE.search(rank) or j.get("uk") or j.get("junior_dp") or j.get("dp_officer")
                 or (j.get("offshore") and THIRD_RE.search(rank + " " + j["title"]))   # 3rd Officer в оффшоре
                 or (j.get("ev") or {}).get("entry"))
