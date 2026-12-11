@@ -549,3 +549,27 @@ for _t, _want in [("2nd Officer DPO for CSOV", "SOV / CSOV"), ("Chief Officer, D
 assert bot.offshore_types("Chief Officer bulk carrier 82000 DWT") == []
 assert bot.summarize("Chief Officer AHTS 12000 bhp tug")["vessel"] == "AHTS"
 print("Оффшорные суда ✅")
+
+# --- порядок в списке (11.12.2026): компания без мусора, повторы, «Second Mate», номер поста ≠ зарплата ---
+assert bot.nice_company({"company": "https://oceancrew.org/vacancies/off…"}, {}) == "oceancrew.org"
+assert bot.nice_company({}, {"company": "Company: E-CREWING (via Maritime-Zo…"}) == "E-CREWING"
+assert bot.nice_company({}, {"company": "NEED FULL CREW FOR CRUDE OIL TANKER…"}) == ""
+assert bot.summarize("Second Mate H/F").get("rank") == "2nd Officer"
+assert "salary" not in features.tidy_info({"salary": "@crewjoinbot 3976"})
+_now = datetime.now(bot.LOCAL_TZ)
+_t = lambda m: (_now.replace(hour=10, minute=0, second=0) + __import__("datetime").timedelta(minutes=m)).isoformat()
+_jobs = [{"title": "CO AHTS", "url": "a", "source": "Telegram: @x", "time": _t(0), "new": True,
+          "info": {"rank": "Chief Officer", "vessel": "AHTS", "salary": "$9000"}},
+         {"title": "CO AHTS", "url": "b", "source": "Telegram: @y", "time": _t(5), "new": False,
+          "info": {"rank": "Chief Officer", "vessel": "AHTS"}},
+         {"title": "CO AHTS", "url": "c", "source": "Telegram: @z", "time": _t(90), "new": False,
+          "info": {"rank": "Chief Officer", "vessel": "AHTS"}},
+         {"title": "CO", "url": "d", "source": "gloap.net", "time": _t(0), "new": False,
+          "info": {"rank": "Chief Officer", "vessel": "Container"}},
+         {"title": "CO", "url": "e", "source": "gloap.net", "time": _t(0), "new": False,
+          "info": {"rank": "Chief Officer", "vessel": "Container"}}]
+_m = bot.merge_dups(_jobs)
+assert len(_m) == 3, [j["url"] for j in _m]
+assert [x["url"] for x in next(j for j in _m if j["url"] == "a")["_more"]] == ["b"]
+assert "ещё такие же" in bot.card_line(dict(next(j for j in _m if j["url"] in "de"), ev={}))
+print("Порядок в списке ✅")
