@@ -456,6 +456,15 @@ SITES = {
         "base": "https://careers.northstarshipping.co.uk",
         "uk_note": "North Star Shipping (UK): проверь условия по праву работать в UK",
     },
+    "briggsmarine.com": {          # Briggs Marine (Шотландия, UK): мультикаты, рабочие суда, Mate / OOW / Chief Officer
+        # (зонд 11.12.2026: 13 вакансий, из них Mate - UK WIDE; ссылка — вся карточка, название в <h2>)
+        "pages": ["https://careers.briggsmarine.com/vacancies"],
+        "pattern": r"/job/(\d+)",
+        "base": "https://careers.briggsmarine.com",
+        "title_tag": "h2",
+        "company": "Briggs Marine",
+        "uk_note": "Briggs Marine (UK): нужно право работать в UK, проверь условия",
+    },
     "imarest.org": {               # IMarEST (UK, институт морских инженеров): доска вакансий, в т.ч. Global Marine
         # (кабельные суда, Chief Officer, 2nd Officer/DPO, 8/8 недель) — зонд 09.12.2026, ~10 вакансий
         "pages": ["https://www.imarest.org/marine-jobs.html"],
@@ -692,6 +701,8 @@ def get_site(name):
                 sm = re.search(site["slug_fallback"], a["href"])
                 title = " ".join(w.upper() if w in ("dpo", "sdpo", "jdpo") else w if w[0].isdigit() else w.capitalize()
                                  for w in sm.group(1).split("-")) if sm else ""
+            if m and site.get("title_tag") and a.find(site["title_tag"]):   # в ссылке и название, и описание
+                title = a.find(site["title_tag"]).get_text(" ", strip=True)
             if m and site.get("card_title") and a.find_parent(site["card_title"]):
                 parts = a.find_parent(site["card_title"]).get_text("|", strip=True).split("|")
                 title = parts[0] + (f" · Joining {parts[parts.index('Joining Date:') + 1]}"
