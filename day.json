@@ -1740,6 +1740,87 @@
 "entry_seen": true,
 "junior_dp": false,
 "dp_officer": false
+},
+{
+"full": "2nd Officer (DPO) - Heavy Lift Offshore — V.Group — ",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-11",
+"uk": "",
+"title": "2nd Officer (DPO) - Heavy Lift Offshore — V.Group",
+"url": "https://vgroup.pinpointhq.com/en/postings/6349ff67-d5d4-4f87-a67d-ef5ac2970c77",
+"source": "Сайты компаний",
+"found": [],
+"fp": null,
+"offshore": true,
+"info": {
+"rank": "2nd Officer / DPO"
+},
+"company": "V.Group",
+"place": "",
+"new": true,
+"repeat": false,
+"time": "2026-12-11T06:10:17.308443+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": true
+},
+{
+"full": "CHIEF OFFICER · Offshore / supply 💵 Wage not stated 📅 Joining ... · 2 months 🏢 atlasnextwave.com 🇩🇰 🔗 atlasnextwave.com/jobs ↗ Open or share this berth 🔎 Your rank, vessel, region and wage: @crewjoin_bot",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-11",
+"uk": "",
+"title": "CHIEF OFFICER",
+"url": "https://t.me/crewjoin/3974",
+"source": "Telegram: @crewjoin",
+"found": [
+"chief officer"
+],
+"fp": "fp-2776b8defa74d5b5",
+"offshore": true,
+"info": {
+"rank": "Chief Officer",
+"salary": "not stated",
+"joining": "· 2 months"
+},
+"company": "",
+"place": "",
+"new": true,
+"repeat": false,
+"time": "2026-12-11T06:00:22+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false
+},
+{
+"full": "CHIEF OFFICER · Oil tanker 💵 Wage not stated 📅 Joining ASAP 🏢 alphacrew.com 🇪🇪 🔗 alphacrew.com/vacancies ↗ Open or share this berth 🔎 Your rank, vessel, region and wage: @crewjoin_bot",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-11",
+"uk": "",
+"title": "CHIEF OFFICER",
+"url": "https://t.me/crewjoin/3975",
+"source": "Telegram: @crewjoin",
+"found": [
+"chief officer"
+],
+"fp": "fp-87991986165afb06",
+"offshore": false,
+"info": {
+"rank": "Chief Officer",
+"vessel": "Tanker",
+"salary": "not stated",
+"joining": "ASAP"
+},
+"company": "",
+"place": "",
+"new": true,
+"repeat": false,
+"time": "2026-12-11T06:10:28+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false
 }
 ],
 "msg_ids": [
