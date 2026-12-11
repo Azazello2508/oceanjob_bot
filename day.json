@@ -1054,23 +1054,54 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": false,
 "time": "2026-12-11T21:25:21.037118+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false
+},
+{
+"full": "CHIEF OFFICER · Tug / salvage 💵 Wage not stated 📅 Joining ASAP 🏢 nordcrewing.com 🇪🇪 ✉️ info@nordcrewing.com 🔗 nordcrewing.com/careers ↗ Open or share this berth 🔎 Your rank, vessel, region and wage: @crewjoin_bot",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-12",
+"uk": "",
+"title": "CHIEF OFFICER",
+"url": "https://t.me/crewjoin/4066",
+"source": "Telegram: @crewjoin",
+"found": [
+"chief officer"
+],
+"fp": "fp-79b3ac752ee6a871",
+"offshore": false,
+"info": {
+"rank": "Chief Officer",
+"vessel": "Tug",
+"salary": "not stated",
+"joining": "ASAP",
+"email": "info@nordcrewing.com",
+"company": "nordcrewing.com"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-11T21:39:20+00:00",
 "entry_seen": true,
 "junior_dp": false,
 "dp_officer": false
 }
 ],
 "msg_ids": [
-12719,
-12720,
-12721,
-12722
+12723,
+12724,
+12725,
+12726
 ],
-"last_list": "2026-12-11T21:07:33.721823+00:00",
+"last_list": "2026-12-11T21:46:11.616195+00:00",
 "uk_prev": 22,
-"cleared_upto": 12718,
-"last_full": "2026-12-11T20:44:42.530615+00:00",
-"last_msg_id": 12722
+"cleared_upto": 12722,
+"last_full": "2026-12-11T21:42:58.487511+00:00",
+"last_msg_id": 12726
 }
