@@ -1349,6 +1349,7 @@ OFFSHORE_TYPES = [(n, g, re.compile(rx, re.I)) for n, g, rx in [
     ("PSV", OFF_PSV, r"\bpsv\b|platform supply|offshore supply vessel"),
     ("OSV", OFF_PSV, r"\bosv\b|offshore support vessel"),
     ("MPSV", OFF_PSV, r"\bmpsv\b|multi[\s-]*purpose support vessel"),
+    ("MUV", OFF_PSV, r"\bmuv\b|multi[\s-]*utility vessel"),
     ("ERRV", OFF_PSV, r"\berrv?\b|\bssv\b|stand[\s-]?by (?:safety |rescue )?vessel|emergency response (?:rescue )?vessel"),
     ("CSV", OFF_BUILD, r"\b(?:csv|ocv)\b|construction support vessel|(?:offshore |dp\s?[23] )?construction vessel|subsea construction"),
     ("DSV", OFF_BUILD, r"\bdsv\b|div(?:ing|e) support|saturation div"),
@@ -1510,14 +1511,16 @@ def deep_uk_check(url):
 RANKS = [("Chief Officer", ["chief officer", "c/o", "chief mate", "1st officer", "first officer",
                              "first mate", "1st mate", "choff", "ch/off", "co/dpo", "co/sdpo",
                             "старпом", "старший помощник", "ст. помощник", "ст.помощник"]),
-         ("2nd Officer", ["second officer", "2nd officer", "2/o", "2off", "2nd off", "2/off", "2o/dpo"]),
+         ("2nd Officer", ["second officer", "2nd officer", "2/o", "2off", "2nd off", "2/off", "2o/dpo",
+                          "second mate", "2nd mate"]),
          ("JDPO", ["jdpo", "junior dpo", "jr dpo", "jr. dpo", "junior dp operator", "junior dp officer", "junior dynamic positioning", "jnr dpo", "jr.dpo", "junior-dpo", "j/dpo", "j.dpo", "dpo junior", "dpo (junior)", "младший dpo", "младший dp", "младший дпо"]),
          ("DP Trainee", ["trainee dpo", "dpo trainee", "dp trainee", "trainee dp", "dp sea time",
                          "dp seatime", "dp sea-time", "sea time dp"]),
          ("3rd Officer", ["third officer", "3rd officer", "third mate", "3rd mate", "3/o", "3off", "3rd off", "3/off"]),
          ("SDPO", ["sdpo"]), ("DPO", ["dpo", "dp operator"]),
          ("DP Basic/Induction", ["dp basic", "basic dp", "dp induction", "induction dp",
-                                 "dp familiarization", "dp limited"])]
+                                 "dp familiarization", "dp limited"]),
+         ("Deck Officer", ["deck officer"])]
 VESSEL_TYPES = [("VLCC", ["vlcc"]), ("Aframax", ["aframax"]), ("Suezmax", ["suezmax"]),
                 ("LPG", ["lpg"]), ("LNG", ["lng"]), ("Chemical tanker", ["chemical", "chem tanker", "oil/chem", "химовоз"]),
                 ("Crude oil tanker", ["crude"]), ("Product tanker", ["product tanker"]),
@@ -1553,6 +1556,8 @@ def summarize(text, found=None, contact=None):
     if re.search(r"(?i:\bable[\s-]*bodied\b|\bable[\s-]+seam[ae]n\b|\bA/B\b|\bAB[\s-]+seaman\b)|\bABs?\b(?!\s*[&.])",
                  text):
         ranks.append("AB")
+    if "Deck Officer" in ranks and len(ranks) > 1:
+        ranks.remove("Deck Officer")   # «Deck Officer» — только если конкретной должности нет
     info["rank"] = " / ".join(ranks[:3])
     vessels = offshore_types(text) + [name for name, ws in VESSEL_TYPES if any(w in low for w in ws)]
     if "AHTS" in vessels and "AHT" in vessels:
@@ -1713,6 +1718,8 @@ def classify(day):
     """Проставляет каждой вакансии признаки: оффшор, JDPO/DP, помощник на DP-судне, «важность»."""
     for j in day["jobs"]:
         j.setdefault("offshore", is_offshore(j["title"]))
+        if not j["offshore"] and (j.get("company") in TRACKED_COMPANIES or is_offshore((j.get("info") or {}).get("vessel", ""))):
+            j["offshore"] = True   # DOF, Olympic, Kuok… — оффшорная компания, даже если в названии нет «offshore»
         t = j["title"] + " " + " ".join(j.get("found") or []) + " " + (j.get("info") or {}).get("rank", "")
         j["junior_dp"] = is_junior_dp(t)
         j["dp_officer"] = not j["junior_dp"] and is_dp_officer(t)
@@ -1724,40 +1731,119 @@ def is_old(j):
     return bool(fs) and fs < datetime.now(LOCAL_TZ).strftime("%Y-%m-%d")
 
 
+COMPANY_JUNK_RE = re.compile(r"\b(need|needed|required?|urgent|vacanc|position|jobs?|candidates?|crew for|"
+                             r"onboard|hiring|looking|приглаша|требу|ваканси)\b", re.I)
+NOT_OFFICER_RE = re.compile(r"\b(ordinary seam[ae]n|o/?s\b|oiler|wiper|motorman|cook|steward|fitter|messman|"
+                            r"engineer|electrician|eto|bosun|pumpman|матрос|моторист|повар|механик)", re.I)
+
+
+def nice_company(j, i):
+    """Компания для карточки без мусора: «Company: X» → X, ссылка → домен, заголовок поста → не компания."""
+    raw = (j.get("company") or i.get("company") or "").strip()
+    raw = re.sub(r"^(company|компания|employer)\s*[:\-–]\s*", "", raw, flags=re.I)
+    raw = re.sub(r"\s*\((via|через)[^)]*\)?…?$", "", raw, flags=re.I).strip()
+    m = re.match(r"https?://(?:www\.)?([^/\s]+)", raw)
+    if m:
+        raw = m.group(1)
+    if COMPANY_JUNK_RE.search(raw) or (len(raw) > 12 and raw.isupper() and " " in raw):
+        raw = ""
+    return raw.rstrip("…").strip()
+
+
+def is_junk(j):
+    """Мусор для списка в чате (в приложении остаётся): «только для своих» и вакансии не на штурмана."""
+    if (j.get("ev") or {}).get("blocked"):
+        return True
+    rank = ((j.get("info") or {}).get("rank") or "") or summarize(j["title"]).get("rank", "")
+    return not rank and not j.get("found") and bool(NOT_OFFICER_RE.search(j["title"])) \
+        and not re.search(r"officer|mate|dpo|помощник|штурман", j["title"], re.I)
+
+
+def dup_key(j):
+    i = features.tidy_info(j.get("info") or summarize(j["title"]))
+    v = (i.get("vessel") or "").split(",")[0].strip().lower()
+    return (i.get("rank") or "").lower(), v, i.get("salary", ""), i
+
+
+def merge_dups(jobs):
+    """Одна и та же вакансия несколько раз: репост в другом канале в пределах 20 минут
+    (та же должность, судно, зарплата) или одинаковые карточки одного сайта (gloap: 3× «Chief Officer · Container»).
+    Остаётся одна карточка, остальные — ссылками в ней («ещё: …»). Возвращает новый список."""
+    keep = []
+    for j in sorted(jobs, key=lambda x: -len(json.dumps(x.get("info") or {}))):   # самые подробные — первыми
+        rank, v, sal, i = dup_key(j)
+        t = datetime.fromisoformat(j["time"]).timestamp()
+        tg = j["source"].startswith("Telegram")
+        host = None
+        for k in keep:
+            r2, v2, s2, i2 = dup_key(k)
+            if not rank or rank != r2 or v != v2 or (sal and s2 and sal != s2) or is_old(j) != is_old(k):
+                continue
+            t2 = datetime.fromisoformat(k["time"]).timestamp()
+            if tg and k["source"].startswith("Telegram") and k["source"] != j["source"] and v and abs(t - t2) <= 1200:
+                host = k
+                break
+            if (not tg and k["source"] == j["source"] and sal == s2 and (v or j["title"] == k["title"]) and i.get("joining") == i2.get("joining")
+                    and nice_company(j, i) == nice_company(k, i2)):
+                host = k
+                break
+        if host:
+            host.setdefault("_more", []).append(j)
+            host["new"] = host["new"] or j["new"]
+        else:
+            keep.append(dict(j))
+    return keep
+
+
 def card_line(j, why=False):
-    """Карточка в одну-две строки: оценка, время, должность, судно, зарплата, посадка, компания, ссылки.
-    why=True — третьей строкой главные причины оценки."""
+    """Карточка в две строки: 1) отметки, время, должность, судно, зарплата, посадка;
+    2) компания · канал/сайт · ссылки. why=True — третьей строкой главные причины оценки."""
     e = html.escape
     ev = j.get("ev") or {}
     i = features.tidy_info(j.get("info") or summarize(j["title"]))
+    if not i.get("rank"):   # вакансия найдена до того, как бот научился понимать «Second Mate», «Deck Officer»
+        i["rank"] = summarize(j["title"]).get("rank", "")
+    old = is_old(j)
     when = datetime.fromisoformat(j["time"]).astimezone(LOCAL_TZ).strftime("%H:%M")
-    if is_old(j):   # открытая вакансия, которую бот уже показывал в прошлые дни, — не выдаём её за свежую
+    if old:   # открытая вакансия, которую бот уже показывал в прошлые дни, — не выдаём её за свежую
         when = f"📌 с {j['first_seen'][8:10]}.{j['first_seen'][5:7]}"
-    also = j.get("also") or []
-    mark = (("🆕 " if j["new"] else "") + ("🔁 " if j.get("repeat") else "") + ("🇬🇧 " if j.get("uk") else "")
-            + ("🚪 " if ev.get("entry") else ""))
-    if ev.get("flag"):
-        mark = "🚩 " + mark
-    elif ev.get("blocked"):
-        mark = "❌ " + mark
-    elif ev.get("score", 0) >= 70:
-        mark = f"⭐{ev['score']} " + mark
-    rank = e(i.get("rank") or ", ".join(j.get("found") or []) or "Вакансия")
-    bits = [f"<b>{rank}</b>"] + ([e(i["vessel"])] if i.get("vessel") else [])
+    # одна отметка состояния: ❌/🚩 важнее оценки; 🆕 и 🔁 у висящих (📌) не ставим — и так ясно
+    mark = ("🚩 " if ev.get("flag") else "❌ " if ev.get("blocked")
+            else f"⭐{ev['score']} " if ev.get("score", 0) >= 70 else "")
+    mark += (("🆕 " if j["new"] and not old else "") + ("🔁 " if j.get("repeat") and not old else "")
+             + ("🇬🇧 " if j.get("uk") else "") + ("🚪 " if ev.get("entry") else ""))
+    rank = i.get("rank") or ", ".join(j.get("found") or []) or "Вакансия"
+    bits = [f"<b>{e(rank)}</b>"] + ([e(i["vessel"])] if i.get("vessel") else [])
     if i.get("salary"):
         bits.append(f"💰 {e(i['salary'])}")
     if i.get("joining"):
         bits.append(f"📅 {e(i['joining'])}")
-    if not i.get("vessel") and not i.get("salary"):
-        bits.append(f"<i>{e(short(j['title'], 60))}</i>")
+    company = nice_company(j, i)
+    # название вакансии — только если оно что-то добавляет к должности (не «CHIEF OFFICER» и не «… — DOF»)
+    title = re.sub(r"\s+[—–-]\s+" + re.escape(company) + r"\s*$", "", j["title"].strip(), flags=re.I) if company else j["title"].strip()
+    plain = lambda t: re.sub(r"[^a-zа-я0-9]+", " ", t.lower()).strip()
+    if not i.get("vessel") and not i.get("salary") and plain(title) not in (plain(rank), plain(rank.replace("/", " "))):
+        bits.append(f"<i>{e(short(title, 60))}</i>")
     src = j["source"].replace("Telegram: ", "")
-    company = j.get("company") or i.get("company") or src
-    where = e(company[:30]) + ("" if company.lower() == src.lower() else f" · <i>{e(src[:25])}</i>")   # и откуда
-    line = (f"{mark}{when} " + " · ".join(bits) + f"\n   {where} · <a href=\"{e(j['url'])}\">открыть</a>"
+    if src in ("Сайты компаний", "Сайты агентств"):
+        src = ""   # компания и так указана
+    company = company or src or "—"
+    where = f"<b>{e(company[:32])}</b>" if company != src else e(company[:32])
+    if src and company.lower() != src.lower():
+        where += f" · {e(src[:32])}"
+    line = (f"{mark}{when} · " + " · ".join(bits) + f"\n   {where} · <a href=\"{e(j['url'])}\">открыть</a>"
             + gmail_link(j, i))
-    if also:
-        line += "\n   <i>также в: " + e(", ".join(a.replace("Telegram: ", "") for a in also[:4])) \
-            + (f" и ещё {len(also) - 4}" if len(also) > 4 else "") + "</i>"
+    more = j.get("_more") or []
+    other_src = [m for m in more if m["source"] != j["source"]]
+    same_src = [m for m in more if m["source"] == j["source"]]
+    if same_src:
+        line += " · ещё такие же: " + ", ".join(f'<a href="{e(m["url"])}">{n}</a>' for n, m in enumerate(same_src[:6], 2))
+    also = [a.replace("Telegram: ", "") for a in j.get("also") or []]
+    links = [f'<a href="{e(m["url"])}">{e(m["source"].replace("Telegram: ", ""))}</a>' for m in other_src[:4]]
+    links += [e(a) for a in also if a not in {m["source"].replace("Telegram: ", "") for m in other_src}][:max(0, 4 - len(links))]
+    if links:
+        extra = len(other_src) + len(also) - len(links)
+        line += "\n   <i>также в: " + ", ".join(links) + (f" и ещё {extra}" if extra > 0 else "") + "</i>"
     if why and ev.get("reasons"):
         line += "\n   <i>" + e(" · ".join(ev["reasons"][:3])) + "</i>"
     return line
@@ -1777,7 +1863,15 @@ def render(day):
     prof, mkt = match.load_profile(), match.market(features.load_stats())
     for j in shown:
         j["ev"] = match.evaluate(j, prof, mkt, today)
-    order = lambda j: (not j["new"], is_old(j), -datetime.fromisoformat(j["time"]).timestamp())
+    app_day = day                  # приложению — всё, как было
+    junk = [j for j in shown if is_junk(j)]
+    listed = merge_dups([j for j in shown if not is_junk(j)])
+    n_dups = len(shown) - len(junk) - len(listed)
+    shown = listed
+    # порядок в каждом блоке: сегодняшние → висящие с прошлых дней (📌); среди сегодняшних
+    # сначала ⭐ (оценка 70+), потом остальные — по времени, свежие выше; висящие — по оценке
+    order = lambda j: (is_old(j), j["ev"]["score"] < 70, -j["ev"]["score"] if is_old(j) else 0,
+                       -datetime.fromisoformat(j["time"]).timestamp())
 
     lin = sorted([j for j in shown if j["source"] == "LinkedIn"], key=order)
     others = [j for j in shown if j["source"] != "LinkedIn"]
@@ -1811,7 +1905,7 @@ def render(day):
     if lin:
         blocks.append(("🔗 LINKEDIN · ОФФШОР / DP", [("", lin)]))
     if off:
-        blocks.append(("🛢 ОФФШОР", grouped(off, off_groups, "прочие")))
+        blocks.append(("🛢 ОФФШОР", grouped(off, off_groups, "тип судна не указан")))
     if rest:
         blocks.append(("🚢 ТОРГОВЫЙ ФЛОТ", grouped(rest, MERCHANT_GROUPS, "❔ тип не указан")))
 
@@ -1824,6 +1918,8 @@ def render(day):
                                      f"🚢 Торговый <b>{len(rest)}</b>" if rest else ""] if x) + "\n"
             + (f"📌 висят с прошлых дней (уже присылал): {n_old}\n" if n_old else "")
             + (f"🙈 скрыто фильтрами: {n_hidden} (/settings)\n" if n_hidden else "")
+            + (f"🧹 убрал повторы: {n_dups}" + (f", «только для своих» и не штурман: {len(junk)}" if junk else "")
+               + " (всё есть в 📱)\n" if n_dups or junk else "")
             + f"<i>обновлено в {datetime.now(LOCAL_TZ):%H:%M}</i>" + uk_empty)
     parts = [head]
 
@@ -1848,12 +1944,12 @@ def render(day):
         for n, js in subs:
             if n:
                 lines.append(f"<b>▸ {n}</b>")
-            lines += [card_line(j) for j in js]
+            lines += [card_line(j) + "\n" for j in js]   # пустая строка между карточками — легче читать
         chunk, k = [], 0
 
         def flush(chunk, k):
             t = title if not k else f"<b>{name}</b> · продолжение {k + 1}"
-            return t + "\n<blockquote expandable>" + "\n".join(chunk) + "</blockquote>"
+            return t + "\n<blockquote expandable>" + "\n".join(chunk).rstrip() + "</blockquote>"
         for c in lines:
             trial = flush(chunk + [c], k)
             if chunk and (visible(trial) > MAX_LEN or len(trial) > 8000 or trial.count("<a ") > 90):
@@ -1862,7 +1958,7 @@ def render(day):
             chunk.append(c)
         if chunk:
             parts.append(flush(chunk, k))
-    export_app(day, settings, n_hidden)
+    export_app(app_day, settings, n_hidden)
     return parts
 
 

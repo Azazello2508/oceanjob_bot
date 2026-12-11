@@ -142,15 +142,17 @@ def tidy_info(info, today=None):
     посадка — если в ней есть дата или «срочно», контракт — если есть срок. Иначе поле не показываем
     (раньше туда попадали обрывки вроде «opportunities!» или «s – 870 USD»)."""
     out = dict(info or {})
-    sal = out.get("salary", "")
+    sal = re.sub(r"@\w+\s*\d*", "", out.get("salary", "")).strip()   # «@crewjoinbot 3976» — номер поста, не зарплата
     if sal:
         m = re.search(r"[$€£]|\d", sal)
         sal = sal[m.start():] if m else ""          # «s – 870 USD per day» → «870 USD per day»
         if not (re.search(r"\d{3}|\dk\b", sal, re.I) and (salary_usd_month(sal) or re.search(r"руб|₽|rub", sal, re.I))):
             sal = ""
     out["salary"] = sal
-    if out.get("joining") and not joining_date(out["joining"], today or date.today()):
-        out["joining"] = ""
+    jn = re.sub(r"\s*\([^)]*\)?$", "", out.get("joining", "")).strip(" ·,;")   # хвост «(20-12-2…» не нужен
+    if jn and not joining_date(jn, today or date.today()):
+        jn = ""
+    out["joining"] = jn
     if out.get("contract") and not CONTRACT_RE.search(out["contract"]):
         out["contract"] = ""
     return {k: v for k, v in out.items() if v}
