@@ -1906,7 +1906,7 @@
 },
 "company": "V.Group",
 "place": "",
-"new": true,
+"new": false,
 "repeat": false,
 "time": "2026-12-11T06:57:54.857455+00:00",
 "entry_seen": true,
@@ -1935,7 +1935,7 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": false,
 "time": "2026-12-11T06:54:47+00:00",
 "entry_seen": true,
@@ -1966,7 +1966,7 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": false,
 "time": "2026-12-11T07:01:23+00:00",
 "entry_seen": true,
@@ -1994,27 +1994,209 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": false,
 "time": "2026-12-11T06:59:12+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false
+},
+{
+"full": "Chief Officer · Oil/chemical tanker · $9 000 – 9 500 / month · Joining 23.12.2026 — ",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-11",
+"uk": "",
+"title": "Chief Officer · Oil/chemical tanker · $9 000 – 9 500 / month · Joining 23.12.2026",
+"url": "https://crewell.net/en/vacancies/470276/",
+"source": "crewell.net",
+"found": [],
+"fp": null,
+"offshore": false,
+"info": {
+"rank": "Chief Officer",
+"vessel": "Chemical tanker",
+"joining": "23.12.2026",
+"salary": "$9 000 – 9 500"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-11T07:13:16.522123+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false
+},
+{
+"full": "🌊 AQUAMARINE SHIPPING LLC ⚓️ URGENT OPEN POSITIONS — SUEZMAX ⚓️ 🔹 MASTER — USD 15,010 | 3 months 🔹 CHIEF ENGINEER — USD 14,345 | 3 months 🔹 CHIEF OFFICER — USD 11,637.5 | 3 months 🔹 2ND ENGINEER — USD 11,637.5 | 3 months 🔹 3RD ENGINEER — USD 4,750 | 4 months 🔹 4TH ENGINEER — USD 3,990 | 4 months 🔹 3RD OFFICER — USD 3,990 | 4 months 🔹 2ND OFFICER — USD 4,750 | 4 months 🔹 ETO — USD 7,000 | 4 months 🚢 Vessel Type: SUEZMAX 📍 Joining: URGENT ✔️ Required experience in rank: • Master / Chief Engineer — minimum 24 months • Chief Officer — minimum 12 months • 2nd Engineer / 3rd Engineer / 4th Engineer / 3rd Officer — minimum 24 months • 2nd Officer / ETO — minimum 8 months 🌍 Nationality: Ukrainian, Georgian, Latvian, Romanian & European 📧 Apply now: Ukrainian Seafarers: application@aquamarine-crew.com All Nationalities: application@aquamarine-shipping.ae 📱 WhatsApp / Telegram / Viber: +380 63 345 9525 +92 339 810 1994 +380 98 945 51 06 +380 68 864 2795 Вакансии для моряков: 🔥 https://t.me/crewingua",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-09",
+"uk": "",
+"title": "AQUAMARINE SHIPPING LLC",
+"url": "https://t.me/crewingua/45422",
+"source": "Telegram: @crewingua",
+"found": [
+"chief officer",
+"2nd officer",
+"2nd off"
+],
+"fp": "fp-fc4b976a35470d24",
+"offshore": false,
+"info": {
+"rank": "Chief Officer / 2nd Officer / 3rd Officer",
+"vessel": "Suezmax",
+"joining": "URGENT",
+"email": "application@aquamarine-crew.com",
+"company": "aquamarine-crew.com"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": true,
+"time": "2026-12-11T07:06:03+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false
+},
+{
+"full": "🌊 AQUAMARINE SHIPPING LLC ⚓️ URGENT OPEN POSITIONS — LNG ⚓️ 🔹 CHIEF OFFICER — USD 17,100 | 3 months 🔹 CHIEF ENGINEER — USD 20,800 | 3 months 🔹 2ND ENGINEER — USD 17,100 | 3 months 🔹 3RD ENGINEER — USD 9,430 | 4 months 🔹 4TH ENGINEER — USD 8,150 | 4 months 🔹 GAS ENGINEER — USD 15,300 | 4 months 🔹 ETO — USD 13,500 | 4 months 🚢 Vessel Type: LNG ⚓️ JOINING ASAP ✔️ Required experience in rank: • Chief Officer — minimum 12 months • Chief Engineer — minimum 24 months • 2nd Engineer — minimum 12 months • 3rd Engineer — minimum 8 months • 4th Engineer — minimum 8 months • Gas Engineer — minimum 12 months • ETO — minimum 6 months ✔️ Nationality: Ukrainian, Georgian, Latvian, Romanian & European 📧 Apply now: Ukrainian Seafarers: application@aquamarine-crew.com All Nationalities: application@aquamarine-shipping.ae 📱 WhatsApp / Telegram / Viber: +380 63 345 9525 +92 339 810 1994 +380 98 945 51 06 +380 68 864 2795 Вакансии для моряков: 🔥 https://t.me/crewingua",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-09",
+"uk": "",
+"title": "AQUAMARINE SHIPPING LLC",
+"url": "https://t.me/crewingua/45423",
+"source": "Telegram: @crewingua",
+"found": [
+"chief officer"
+],
+"fp": "fp-e84e6732b461fcc8",
+"offshore": false,
+"info": {
+"rank": "Chief Officer",
+"vessel": "LNG",
+"joining": "ASAP",
+"email": "application@aquamarine-crew.com",
+"company": "aquamarine-crew.com"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": true,
+"time": "2026-12-11T07:07:03+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false
+},
+{
+"full": "Need Crew for AHTS DP2 Vessel 👇 👇 👇 https://oceancrew.org/vacancies/offshore/full-crew/need-crew-for-ahts-dp2-vessel_07-12-2026?code=378247 ❗️ APPLY NOW ❗️ Master – COC II/2 Chief Officer – COC II/2 Second Engineer – COC III/2 ETO – COC III/6 AB – COP II/5 #marine #seaman #seafarer #jobatsea #maritime #offshore #international This picture does not relevant to this job offer.",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-11",
+"uk": "",
+"title": "Need Crew for AHTS DP2 Vessel",
+"url": "https://t.me/oceancrewjobs/33217",
+"source": "Telegram: @oceancrewjobs",
+"found": [
+"chief officer"
+],
+"fp": "fp-26ada024931da5a3",
+"offshore": true,
+"info": {
+"rank": "Chief Officer / AB",
+"vessel": "AHTS",
+"company": "Need Crew for AHTS DP2 Vessel"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-11T07:06:13+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false
+},
+{
+"full": "❗ ❗ ❗ ❗ ❗ ❗ ❗ ❗ ❗ ❗ 🚢 Position: Master – COC II/2; Chief Officer – COC II/2; Second Engineer – COC III/2; ETO – COC III/6; AB – COP II/5 ⚓ Vessel type: AHTS DP2 ✅ Requirements: Master – COC II/2; Chief Officer – COC II/2; Second Engineer – COC III/2; ETO – COC III/6; AB – COP II/5 📝 Notes: Full crew required. Apply now. The picture in the original post is not relevant to this job offer. 🔗 Source: https://oceancrew.org/vacancies/offshore/full-crew/need-crew-for-ahts-dp2-vessel_07-12-2026?code=378247 #MasterCOCII #ChiefOfficerCOCII #SecondEngineerCOCIII #ETOCOCIII #ABCOPII #AHTSDP2",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-11",
+"uk": "",
+"title": "Position: Master – COC II/2; Chief Officer – COC II/2; Second Engineer – COC III/2; ETO – COC III/6; AB – COP II/5",
+"url": "https://t.me/offshorejobatsea/12542",
+"source": "Telegram: @offshorejobatsea",
+"found": [
+"chief officer"
+],
+"fp": "fp-7af323d5f06c604f",
+"offshore": true,
+"info": {
+"rank": "Chief Officer / AB",
+"vessel": "AHTS"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-11T07:10:47+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false
+},
+{
+"full": "LNG SEAFARER JOB Positions: Gas Engineer, 3rd Engineer, 2nd Officer Company: E-CREWING (via Maritime-Zone) Vessel: LNG tanker SEA CHARITY, 92,600 DWT, Hong Kong flag Terms: Gas Engineer USD 11,000/mo; 3rd Engineer and 2nd Officer USD 8,300/mo; 4 months, join 20 Dec 2026; valid US C1/D visa required Apply / info: link | link | link Posted: 10 Dec 2026 #LNG #LNGcarrier #seafarer #maritimejobs #shipping",
+"req": [
+{
+"kind": "visa",
+"need": "US",
+"text": "s, join 20 Dec 2026; valid US C1/D visa required Apply / info: l"
+}
+],
+"flags": [],
+"first_seen": "2026-12-11",
+"uk": "",
+"title": "LNG SEAFARER JOB",
+"url": "https://t.me/lng_seafarer_jobs_channel/223",
+"source": "Telegram: @lng_seafarer_jobs_channel",
+"found": [
+"2nd officer",
+"2nd off"
+],
+"fp": "fp-5a5974a9a6011462",
+"offshore": false,
+"info": {
+"rank": "2nd Officer",
+"vessel": "LNG",
+"company": "Company: E-CREWING (via Maritime-Zo…"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-11T07:07:22+00:00",
 "entry_seen": true,
 "junior_dp": false,
 "dp_officer": false
 }
 ],
 "msg_ids": [
-12418,
-12419,
-12420,
-12421,
-12422,
-12423,
-12424,
-12425
+12426,
+12427,
+12428,
+12429,
+12430,
+12431,
+12432,
+12433
 ],
-"last_list": "2026-12-11T06:41:15.606761+00:00",
+"last_list": "2026-12-11T07:21:28.196479+00:00",
 "uk_prev": 25,
-"cleared_upto": 12417,
-"last_full": "2026-12-11T06:33:33.241724+00:00",
-"last_msg_id": 12425
+"cleared_upto": 12425,
+"last_full": "2026-12-11T07:13:15.728344+00:00",
+"last_msg_id": 12434,
+"alert_ids": [
+12434
+]
 }
