@@ -1,6 +1,14 @@
 {
- "ok": "2026-12-11T07:54:33.367218+00:00",
+ "ok": "2026-12-11T08:40:28.312665+00:00",
  "jobs": [
+  {
+   "id": "linkedin-4499140088",
+   "title": "2nd Officer DPO · NMDC Energy · Dammam, Eastern, Saudi Arabia",
+   "url": "https://www.linkedin.com/jobs/view/4499140088",
+   "company": "NMDC Energy",
+   "place": "Dammam, Eastern, Saudi Arabia",
+   "found_at": "2026-12-11T08:40:28.312665+00:00"
+  },
   {
    "id": "linkedin-4499855520",
    "title": "Chief Mate.Hull 1621 · Gulf Drilling International · Doha, Qatar",
@@ -92,12 +100,19 @@
    "title": "Chief Mate.Hull 1621",
    "place": "Doha, Qatar",
    "link": "https://qa.linkedin.com/company/gulf-drilling-international"
+  },
+  {
+   "id": "4499140088",
+   "company": "NMDC Energy",
+   "title": "2nd Officer DPO",
+   "place": "Dammam, Eastern, Saudi Arabia",
+   "link": "https://ae.linkedin.com/company/nmdcenergy"
   }
  ],
  "last": {
-  "time": "2026-12-11T07:54:33.367218+00:00",
-  "answered": 27,
+  "time": "2026-12-11T08:40:28.312665+00:00",
+  "answered": 13,
   "total": 27
  },
- "start": 32
+ "start": 18
 }
