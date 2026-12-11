@@ -1759,6 +1759,18 @@ def is_junk(j):
         and not re.search(r"officer|mate|dpo|помощник|штурман", j["title"], re.I)
 
 
+MY_RANKS_RE = re.compile(r"Chief Officer|2nd Officer|JDPO|DP Trainee|SDPO|\bDPO\b|DP Basic")
+
+
+def my_rank(j):
+    """Вакансия на должность владельца: Chief Officer, 2nd Officer, JDPO / DP (или UK, или «вход в оффшор»).
+    3rd Officer / AB / кадеты без UK и без DP — в чат не идут (остаются в приложении)."""
+    i = j.get("info") or {}
+    rank = i.get("rank") or summarize(j["title"]).get("rank", "")
+    return bool(MY_RANKS_RE.search(rank) or j.get("uk") or j.get("junior_dp") or j.get("dp_officer")
+                or (j.get("ev") or {}).get("entry"))
+
+
 def dup_key(j):
     i = features.tidy_info(j.get("info") or summarize(j["title"]))
     v = (i.get("vessel") or "").split(",")[0].strip().lower()
@@ -1865,8 +1877,11 @@ def render(day):
         j["ev"] = match.evaluate(j, prof, mkt, today)
     app_day = day                  # приложению — всё, как было
     junk = [j for j in shown if is_junk(j)]
-    listed = merge_dups([j for j in shown if not is_junk(j)])
-    n_dups = len(shown) - len(junk) - len(listed)
+    # в чате — только сегодняшнее и только на мои должности; висящие с прошлых дней (📌) и прочее — в 📱
+    stale = [j for j in shown if not is_junk(j) and is_old(j)]
+    other = [j for j in shown if not is_junk(j) and not is_old(j) and not my_rank(j)]
+    listed = merge_dups([j for j in shown if not is_junk(j) and not is_old(j) and my_rank(j)])
+    n_dups = len(shown) - len(junk) - len(stale) - len(other) - len(listed)
     shown = listed
     # порядок в каждом блоке: сегодняшние → висящие с прошлых дней (📌); среди сегодняшних
     # сначала ⭐ (оценка 70+), потом остальные — по времени, свежие выше; висящие — по оценке
@@ -1916,7 +1931,9 @@ def render(day):
                                      f"🇬🇧 UK <b>{len(uk)}</b>",
                                      f"🛢 Оффшор <b>{len(off)}</b>" if off else "",
                                      f"🚢 Торговый <b>{len(rest)}</b>" if rest else ""] if x) + "\n"
-            + (f"📌 висят с прошлых дней (уже присылал): {n_old}\n" if n_old else "")
+            + (f"📱 в приложении ещё: {len(stale)} открытых с прошлых дней" if stale else "")
+            + (f"{', ' if stale else '📱 в приложении ещё: '}{len(other)} на другие должности (3rd Officer, AB…)" if other else "")
+            + ("\n" if stale or other else "")
             + (f"🙈 скрыто фильтрами: {n_hidden} (/settings)\n" if n_hidden else "")
             + (f"🧹 убрал повторы: {n_dups}" + (f", «только для своих» и не штурман: {len(junk)}" if junk else "")
                + " (всё есть в 📱)\n" if n_dups or junk else "")
