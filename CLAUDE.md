@@ -75,6 +75,8 @@ GitHub часто пропускает запуски по расписанию,
 
 - 11.12.2026 (плановый, утро): подключён Briggs Marine (careers.briggsmarine.com/vacancies, Шотландия, UK) — 13 вакансий, сейчас подходит «Mate - UK WIDE», бывают Chief Officer / Chief Mate Multicat; ссылка — вся карточка, название берётся из `<h2>` (новый ключ SITES `title_tag`). Не подошли: NorthLink Ferries (сейчас только машинная команда, заявки через ankaarecruiter), manning.cosulich.com (в HTML только список рангов, без вакансий), CalMac, Ocean Infinity (нет списка в HTML), careerbeacon.com и karrierestart.no (Cloudflare).
 
+- 11.12.2026 (внеочередной, по просьбе владельца — оффшор: survey, AHTS и т.п.): у maritime-union.com добавлены разделы по типам судов — survey, dsv, osv, errv, seismic-vessel, construction-vessel (по 20 свежих, много 2/O DPO, C/O SDPO, Third Officer JDPO на OSV, ERRV UK). Разделов csv, sov, jack-up, aht, cable, tug, ctv, wind у сайта нет (404); после ~45 быстрых запросов подряд сайт отвечает 429. CSV в `OFFSHORE_TYPES` теперь ловит и «DP2 Construction Vessel». rigzone по ahts/psv/survey — почти пусто; @ALPHACREW и @Sea_format уже подключены; t.me/s/OffshoreCrewJobs — пусто.
+
 - Закрытые сайты (09.12.2026, 5-й круг): portalmorski — подробности вакансий только по платной подписке (от 27,99 PLN/мес); balticcareer — полный текст для зарегистрированных, публично видны поля Location/Salary/Duration/Joining/Vessel; crewell и findajob закрыты защитой от ботов, OSM Thome — список только через внутренний API сайта. Защиту от ботов и внутренние API не обходим.
 
 ## Качество списка (09.12.2026)
