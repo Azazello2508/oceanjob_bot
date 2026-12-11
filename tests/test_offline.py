@@ -573,3 +573,7 @@ assert len(_m) == 3, [j["url"] for j in _m]
 assert [x["url"] for x in next(j for j in _m if j["url"] == "a")["_more"]] == ["b"]
 assert "ещё такие же" in bot.card_line(dict(next(j for j in _m if j["url"] in "de"), ev={}))
 print("Порядок в списке ✅")
+assert bot.my_rank({"title": "Chief Officer AHTS", "info": {"rank": "Chief Officer"}})
+assert not bot.my_rank({"title": "Third Mate", "info": {"rank": "3rd Officer"}})
+assert bot.my_rank({"title": "Third Mate UK", "info": {"rank": "3rd Officer"}, "uk": "UK"})
+print("Только мои должности ✅")
