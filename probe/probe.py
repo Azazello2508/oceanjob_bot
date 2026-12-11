@@ -1,30 +1,13 @@
 import requests, re
 from bs4 import BeautifulSoup
 H={"User-Agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/124 Safari/537.36","Accept-Language":"en"}
-def soup(u):
-    r=requests.get(u,headers=H,timeout=30); print("=====",u,r.status_code,len(r.text)); return BeautifulSoup(r.text,"html.parser")
-# 1) category links
-for u,pat in [("https://maritime-union.com/jobs",r"^/jobs/[\w-]+$|maritime-union\.com/jobs/[\w-]+$"),
-              ("https://www.seacareer.com/offshore-jobs/",r"seacareer\.com/[\w-]+-jobs/?$|^/[\w-]+-jobs/?$"),
-              ("https://gloap.net/en/vacancy/",r"/vacancy/f/"),
-              ("https://oceancrew.org/vacancies/offshore",r"/vacancies/offshore/[\w-]+/?$"),
-              ("https://www.martide.com/en/jobs/offshore-vessels",r"/jobs/offshore-vessels/[\w-]+$|/jobs/[\w-]+/[\w-]+$")]:
+slugs="seismic seismic-vessel cable-layer cable cable-ship pipelay pipe-layer multicat tug tugs crew-boat crew-transfer ctv fpso drillship drilling-rig jack-up-rig jackup liftboat wind wind-farm offshore-wind sov-vessel service-operation-vessel walk-to-work construction-vessel csv-vessel heavy-lift crane-vessel mpsv rov rov-vessel errv standby-vessel research-vessel survey-vessel hydrographic dp2 dp sdpo-jobs junior-dpo jdpo dp-trainee supply-vessel psv-vessel oil-gas barge deck-officers well-intervention accommodation flotel shuttle-tanker dredger dredging".split()
+for sl in slugs:
+    u="https://maritime-union.com/jobs/"+sl
     try:
-        s=soup(u); seen=set()
-        for a in s.find_all("a",href=True):
-            if re.search(pat,a["href"]) and a["href"] not in seen:
-                seen.add(a["href"]); print("  ",a["href"][:100],"|"," ".join(a.get_text(" ").split())[:50])
-    except Exception as e: print("ERR",e)
-# 2) candidate pages: count job links
-for u,pat in [("https://www.martide.com/en/jobs/offshore-vessels/chief-officer",r"/en/job/"),
-              ("https://www.martide.com/en/jobs/offshore-vessels/second-officer",r"/en/job/"),
-              ("https://maritime-union.com/jobs/survey",r"/job/\d+"),("https://maritime-union.com/jobs/dsv",r"/job/\d+"),
-              ("https://maritime-union.com/jobs/osv",r"/job/\d+"),("https://maritime-union.com/jobs/csv",r"/job/\d+"),
-              ("https://maritime-union.com/jobs/sov",r"/job/\d+"),("https://maritime-union.com/jobs/jack-up",r"/job/\d+"),
-              ("https://maritime-union.com/jobs/aht",r"/job/\d+")]:
-    try:
-        s=soup(u); n=0
-        for a in s.find_all("a",href=True):
-            if re.search(pat,a["href"]) and n<12:
-                print("  ",a["href"][:90],"|"," ".join(a.get_text(" ").split())[:90]); n+=1
-    except Exception as e: print("ERR",e)
+        r=requests.get(u,headers=H,timeout=30)
+        if r.status_code!=200: print(sl,r.status_code); continue
+        s=BeautifulSoup(r.text,"html.parser")
+        t=[" ".join(a.get_text(" ").split())[:70] for a in s.find_all("a",href=True) if re.search(r"/job/\d+",a["href"])]
+        print("=====",sl,len(t)); [print("   ",x) for x in t[:8]]
+    except Exception as e: print(sl,"ERR",e)
