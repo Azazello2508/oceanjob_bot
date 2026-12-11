@@ -409,7 +409,12 @@ SITES = {
                   "https://maritime-union.com/jobs/sdpo", "https://maritime-union.com/jobs/ahts",
                   "https://maritime-union.com/jobs/psv",
                   # 3-и и 2-е помощники — там Third Officer JDPO на OSV/SOV (вход в оффшор)
-                  "https://maritime-union.com/jobs/third-officers", "https://maritime-union.com/jobs/second-officers"],
+                  "https://maritime-union.com/jobs/third-officers", "https://maritime-union.com/jobs/second-officers",
+                  # по типам оффшорных судов (зонд 11.12.2026, по 20 свежих): исследовательские (survey), DSV, OSV,
+                  # ERRV (UK), сейсмика (бывают «Offshore Vessel Trainee»), строительные (CSV, pipelay)
+                  "https://maritime-union.com/jobs/survey", "https://maritime-union.com/jobs/dsv",
+                  "https://maritime-union.com/jobs/osv", "https://maritime-union.com/jobs/errv",
+                  "https://maritime-union.com/jobs/seismic-vessel", "https://maritime-union.com/jobs/construction-vessel"],
         "pattern": r"/job/(\d+)",
         "base": "https://maritime-union.com",
     },
@@ -1345,7 +1350,7 @@ OFFSHORE_TYPES = [(n, g, re.compile(rx, re.I)) for n, g, rx in [
     ("OSV", OFF_PSV, r"\bosv\b|offshore support vessel"),
     ("MPSV", OFF_PSV, r"\bmpsv\b|multi[\s-]*purpose support vessel"),
     ("ERRV", OFF_PSV, r"\berrv?\b|\bssv\b|stand[\s-]?by (?:safety |rescue )?vessel|emergency response (?:rescue )?vessel"),
-    ("CSV", OFF_BUILD, r"\b(?:csv|ocv)\b|construction support vessel|offshore construction vessel|subsea construction"),
+    ("CSV", OFF_BUILD, r"\b(?:csv|ocv)\b|construction support vessel|(?:offshore |dp\s?[23] )?construction vessel|subsea construction"),
     ("DSV", OFF_BUILD, r"\bdsv\b|div(?:ing|e) support|saturation div"),
     ("ROVSV / IMR", OFF_BUILD, r"\brovsv\b|\bimr\b|rov support|inspection,? maintenance (?:and|&) repair"),
     ("Pipelay", OFF_BUILD, r"pipe[\s-]?lay|\bplv\b|reel[\s-]?lay"),
