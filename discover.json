@@ -1839,7 +1839,7 @@
   "oilrigs": 778,
   "vshipsoffshore": 1070,
   "onlyyacht": 2394,
-  "truemalina_offshore": 892,
+  "truemalina_offshore": 893,
   "crew_radar": 4036,
   "sea_format": 12377,
   "univis_crewing": 5081,
@@ -1847,7 +1847,7 @@
   "ismira_agency": 440,
   "cruiseshipjobs": 20,
   "marinejobz": 194158,
-  "rekamore_su": 167439,
+  "rekamore_su": 167448,
   "shipjobsindia": 1,
   "ukrcrewing_official": 2420,
   "tsmexp": 893,
@@ -1879,7 +1879,7 @@
   "marinemaneuseafarers": 14511,
   "mca_7_seas": 3542,
   "vacanciess_at_sea": 149662,
-  "rabota_v_more2": 136462,
+  "rabota_v_more2": 136463,
   "crewtrud": 15182,
   "sea111work": 349,
   "crew_aria": 14440,
@@ -2734,7 +2734,8 @@
   "rekamore_su": {
    "2026-12-08": 0,
    "2026-12-09": 18,
-   "2026-12-10": 21
+   "2026-12-10": 21,
+   "2026-12-11": 2
   },
   "alla_mariner_vacancies": {
    "2026-12-08": 1,
@@ -2800,7 +2801,8 @@
   },
   "truemalina_offshore": {
    "2026-12-09": 0,
-   "2026-12-10": 0
+   "2026-12-10": 0,
+   "2026-12-11": 0
   },
   "morehod_ru": {
    "2026-12-09": 4,
@@ -2999,9 +3001,9 @@
  },
  "dir_day": "2026-12-11",
  "search_cnt": {
-  "2026-12-11": 9
+  "2026-12-11": 10
  },
- "search_i": 10,
+ "search_i": 11,
  "user_chans": [
   "vak261",
   "vacanciess_at_sea",
