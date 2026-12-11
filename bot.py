@@ -1713,6 +1713,12 @@ def classify(day):
         j["dp_officer"] = not j["junior_dp"] and is_dp_officer(t)
 
 
+def is_old(j):
+    """Вакансия впервые попалась боту не сегодня (висит с прошлых дней: сайты компаний, повторы)."""
+    fs = j.get("first_seen") or ""
+    return bool(fs) and fs < datetime.now(LOCAL_TZ).strftime("%Y-%m-%d")
+
+
 def card_line(j, why=False):
     """Карточка в одну-две строки: оценка, время, должность, судно, зарплата, посадка, компания, ссылки.
     why=True — третьей строкой главные причины оценки."""
@@ -1720,6 +1726,8 @@ def card_line(j, why=False):
     ev = j.get("ev") or {}
     i = features.tidy_info(j.get("info") or summarize(j["title"]))
     when = datetime.fromisoformat(j["time"]).astimezone(LOCAL_TZ).strftime("%H:%M")
+    if is_old(j):   # открытая вакансия, которую бот уже показывал в прошлые дни, — не выдаём её за свежую
+        when = f"📌 с {j['first_seen'][8:10]}.{j['first_seen'][5:7]}"
     also = j.get("also") or []
     mark = (("🆕 " if j["new"] else "") + ("🔁 " if j.get("repeat") else "") + ("🇬🇧 " if j.get("uk") else "")
             + ("🚪 " if ev.get("entry") else ""))
@@ -1737,8 +1745,10 @@ def card_line(j, why=False):
         bits.append(f"📅 {e(i['joining'])}")
     if not i.get("vessel") and not i.get("salary"):
         bits.append(f"<i>{e(short(j['title'], 60))}</i>")
-    company = j.get("company") or i.get("company") or j["source"].replace("Telegram: ", "")
-    line = (f"{mark}{when} " + " · ".join(bits) + f"\n   {e(company[:30])} · <a href=\"{e(j['url'])}\">открыть</a>"
+    src = j["source"].replace("Telegram: ", "")
+    company = j.get("company") or i.get("company") or src
+    where = e(company[:30]) + ("" if company.lower() == src.lower() else f" · <i>{e(src[:25])}</i>")   # и откуда
+    line = (f"{mark}{when} " + " · ".join(bits) + f"\n   {where} · <a href=\"{e(j['url'])}\">открыть</a>"
             + gmail_link(j, i))
     if also:
         line += "\n   <i>также в: " + e(", ".join(a.replace("Telegram: ", "") for a in also[:4])) \
@@ -1762,7 +1772,7 @@ def render(day):
     prof, mkt = match.load_profile(), match.market(features.load_stats())
     for j in shown:
         j["ev"] = match.evaluate(j, prof, mkt, today)
-    order = lambda j: (not j["new"], -datetime.fromisoformat(j["time"]).timestamp())
+    order = lambda j: (not j["new"], is_old(j), -datetime.fromisoformat(j["time"]).timestamp())
 
     lin = sorted([j for j in shown if j["source"] == "LinkedIn"], key=order)
     others = [j for j in shown if j["source"] != "LinkedIn"]
@@ -1772,6 +1782,7 @@ def render(day):
     off = sorted([j for j in plain if j["offshore"] and not (j["junior_dp"] or j["dp_officer"])], key=order)
     rest = sorted([j for j in plain if not j["offshore"] and not (j["junior_dp"] or j["dp_officer"])], key=order)
     n_new = sum(j["new"] for j in shown)
+    n_old = sum(is_old(j) for j in shown)
 
     def sub_name(j, groups, other):
         v = ((j.get("info") or {}).get("vessel") or "").lower() + " " + j["title"].lower()
@@ -1806,13 +1817,15 @@ def render(day):
                                      f"🇬🇧 UK <b>{len(uk)}</b>",
                                      f"🛢 Оффшор <b>{len(off)}</b>" if off else "",
                                      f"🚢 Торговый <b>{len(rest)}</b>" if rest else ""] if x) + "\n"
+            + (f"📌 висят с прошлых дней (уже присылал): {n_old}\n" if n_old else "")
             + (f"🙈 скрыто фильтрами: {n_hidden} (/settings)\n" if n_hidden else "")
             + f"<i>обновлено в {datetime.now(LOCAL_TZ):%H:%M}</i>" + uk_empty)
     parts = [head]
 
     # «Главное» — лучшие по оценке «подходит мне» (без ❌ и 🚩); новые — вперёд при равной оценке
     good = [j for j in shown if j["ev"]["score"] >= 60 and not j["ev"]["blocked"] and not j["ev"]["flag"]]
-    top = sorted(good, key=lambda j: (-j["ev"]["score"], not j["new"]))[:TOP_MAX]
+    # сегодняшние — вперёд, висящие с прошлых дней (📌) — после них, чтобы «Главное» не было одним и тем же
+    top = sorted(good, key=lambda j: (is_old(j), -j["ev"]["score"], not j["new"]))[:TOP_MAX]
     if top:
         nn = sum(j["new"] for j in top)
         title = "⭐ <b>Лучшее для тебя</b>" + (f" · 🆕 {nn}" if nn else "")
