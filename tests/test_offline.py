@@ -420,7 +420,7 @@ bot.http_get = lambda url, **kw: _RssR()
 _ja = bot.get_site("jobatsea.online")
 assert [j["id"] for j in _ja] == ["jobatsea.online-627299", "jobatsea.online-627400"], _ja
 assert _ja[0]["title"].startswith("2nd Officer DPO") and _ja[0]["url"].endswith("/627299/2nd-officer-dpo/"), _ja
-assert "no offshore experience" in _ja[1]["title"], _ja[1]        # вход в оффшор — найден в описании
+assert _ja[1]["title"].startswith("3rd Officer - SOV"), _ja[1]   # 3rd Officer в оффшоре (SOV) берётся всегда
 assert "300 EUR" in bot.PAGE_TEXT[_ja[0]["url"]]                   # описание = полный текст вакансии
 assert [j["id"] for j in bot.get_site("crewplanet.eu")] == ["crewplanet.eu-79016"]
 bot.http_get = real_get
@@ -577,3 +577,8 @@ assert bot.my_rank({"title": "Chief Officer AHTS", "info": {"rank": "Chief Offic
 assert not bot.my_rank({"title": "Third Mate", "info": {"rank": "3rd Officer"}})
 assert bot.my_rank({"title": "Third Mate UK", "info": {"rank": "3rd Officer"}, "uk": "UK"})
 print("Только мои должности ✅")
+assert bot.wanted("Third Officer - PSV DP2")
+assert bot.wanted("3rd Officer AHTS")
+assert not bot.wanted("Third Officer bulk carrier")
+assert bot.my_rank({"title": "Third Mate", "info": {"rank": "3rd Officer"}, "offshore": True})
+print("3rd Officer в оффшоре ✅")
