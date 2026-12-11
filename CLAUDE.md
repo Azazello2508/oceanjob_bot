@@ -72,6 +72,8 @@ GitHub часто пропускает запуски по расписанию,
 
 - 10.12.2026 (внеочередной поиск, вечер): у gloap.net добавлен раздел DPO/JDPO/SDPO (r_472,487,515; сейчас пуст, страница рабочая). TG-каналы из подборок (ariacrew blog, jobmarineman marine-log, telegramadsarchive, @MCHUpdate) — новых с вакансиями нет (новые каналы бот и так находит сам через discover). Не подошли: work.ua (Cloudflare), robota.ua (скрипт), layboard.com (по морским — «нефтяные платформы без языка», похоже на обман), jobs.ua (не отвечает).
 
+- 11.12.2026 (плановый, утро): подключён Briggs Marine (careers.briggsmarine.com/vacancies, Шотландия, UK) — 13 вакансий, сейчас подходит «Mate - UK WIDE», бывают Chief Officer / Chief Mate Multicat; ссылка — вся карточка, название берётся из `<h2>` (новый ключ SITES `title_tag`). Не подошли: NorthLink Ferries (сейчас только машинная команда, заявки через ankaarecruiter), manning.cosulich.com (в HTML только список рангов, без вакансий), CalMac, Ocean Infinity (нет списка в HTML), careerbeacon.com и karrierestart.no (Cloudflare).
+
 - Закрытые сайты (09.12.2026, 5-й круг): portalmorski — подробности вакансий только по платной подписке (от 27,99 PLN/мес); balticcareer — полный текст для зарегистрированных, публично видны поля Location/Salary/Duration/Joining/Vessel; crewell и findajob закрыты защитой от ботов, OSM Thome — список только через внутренний API сайта. Защиту от ботов и внутренние API не обходим.
 
 ## Качество списка (09.12.2026)
