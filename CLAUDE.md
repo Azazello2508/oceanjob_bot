@@ -80,6 +80,8 @@ GitHub часто пропускает запуски по расписанию,
 
 - 11.12.2026 (внеочередной, по просьбе владельца — оффшор: survey, AHTS и т.п.): у maritime-union.com добавлены разделы по типам судов — survey, dsv, osv, errv, seismic-vessel, construction-vessel (по 20 свежих, много 2/O DPO, C/O SDPO, Third Officer JDPO на OSV, ERRV UK). Разделов csv, sov, jack-up, aht, cable, tug, ctv, wind у сайта нет (404); после ~45 быстрых запросов подряд сайт отвечает 429. CSV в `OFFSHORE_TYPES` теперь ловит и «DP2 Construction Vessel». rigzone по ahts/psv/survey — почти пусто; @ALPHACREW и @Sea_format уже подключены; t.me/s/OffshoreCrewJobs — пусто.
 
+- 11.12.2026 (плановый, вечер): подключён Serco Marine Services (apply-now.serco.com, SuccessFactors, UK — суда обеспечения ВМФ, буксиры): поиск shipboard / 2nd officer / chief officer / chief mate, сейчас 2nd Officer и Master; много не морских «Officer» (тюрьмы, финансы) — `marine_only`. Не подошли: rejobs.org, simplyhired.co.uk (Cloudflare).
+
 - Закрытые сайты (09.12.2026, 5-й круг): portalmorski — подробности вакансий только по платной подписке (от 27,99 PLN/мес); balticcareer — полный текст для зарегистрированных, публично видны поля Location/Salary/Duration/Joining/Vessel; crewell и findajob закрыты защитой от ботов, OSM Thome — список только через внутренний API сайта. Защиту от ботов и внутренние API не обходим.
 
 ## Качество списка (09.12.2026)
