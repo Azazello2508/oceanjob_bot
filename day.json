@@ -2318,7 +2318,7 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": false,
 "time": "2026-12-12T09:23:14.750694+00:00",
 "entry_seen": true,
@@ -2343,7 +2343,7 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": false,
 "time": "2026-12-12T09:23:14.752743+00:00",
 "entry_seen": true,
@@ -2368,7 +2368,7 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": false,
 "time": "2026-12-12T09:23:14.753590+00:00",
 "entry_seen": true,
@@ -2400,7 +2400,7 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": true,
 "time": "2026-12-12T09:18:02+00:00",
 "entry_seen": true,
@@ -2430,25 +2430,538 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": false,
 "time": "2026-12-12T09:21:38+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false
+},
+{
+"full": "https://jobatsea.online/job/627567/second-officerdpo-to-join-a-jack-up-windfarm-installation-vessel-in-the-uk-at-wrs/#google_vignette Second Officer/DPO to join a Jack Up Windfarm Installation vessel in the UK at WRS",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-12",
+"uk": "",
+"title": "https://jobatsea.online/job/627567/second-officerdpo-to-join-a-jack-up-windfarm-installation-vessel-in-the-uk-at-wrs/#google_vignette",
+"url": "https://t.me/offshorevacancies/47894",
+"source": "Telegram: @offshorevacancies",
+"found": [
+"second officer",
+"dpo"
+],
+"fp": "fp-93efa436edd527a5",
+"offshore": true,
+"info": {
+"rank": "2nd Officer / DPO",
+"vessel": "Jack-up / liftboat"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-12T09:41:46+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": true
+},
+{
+"full": "🚢 ⚡ General Cargo Vessel — Vacancy 💰 Chief Officer: 6,850 USD ⚓ 2nd Engineer: 6,850 USD 📅 Contract: 6 months 🗓 Joining: December 🛳 Vessel Type: General Cargo 📏 DWT: 6,650 | KWT: 2,720 🔧 Main Engine: MAN B&W 🌍 For: Ukrainian nationals 📞 Send CV: +380 97 220 4730 (WhatsApp/Telegram) #ChiefOfficer #SecondEngineer #GeneralCargo SUBSCRIBE FOR VACANCIES",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-12",
+"uk": "",
+"title": "General Cargo Vessel — Vacancy",
+"url": "https://t.me/marine_vacancy/5235",
+"source": "Telegram: @marine_vacancy",
+"found": [
+"chief officer"
+],
+"fp": "fp-f0e9e02ba40783bd",
+"offshore": false,
+"info": {
+"rank": "Chief Officer",
+"vessel": "General cargo",
+"joining": "December",
+"contract": "6 months",
+"salary": "6,850 USD"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-12T09:27:23+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false
+},
+{
+"full": "We are currently seeking experienced candidates for the following positions for AHTS DP2 & PSV DP2 vessels. For more details, view link below: 1) Master https://Inkd.in/d6q8tt83 2) Chief officer https://Inkd.in/dTJat3yi 3) Second officer https://Inkd.in/dTGYdVvS 4) Chief Engineer https://Inkd.in/dUF78bfS 5) Second Engineer https://Inkd.in/d2fktmCP 6) Third Engineer https://Inkd.in/d3VzskCb 7) ETO https://Inkd.in/dgdCdq3y You can also send your CVS on sourcingoffshore@columbiaaurus.com mentioning the rank applied in subject. SUBSCRIBE FOR VACANCIES",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-11",
+"uk": "",
+"title": "We are currently seeking experienced candidates for the following positions for AHTS DP2 & PSV DP2 vessels.",
+"url": "https://t.me/marine_vacancy/5241",
+"source": "Telegram: @marine_vacancy",
+"found": [
+"chief officer",
+"second officer"
+],
+"fp": "fp-ec62ea846277e6df",
+"offshore": true,
+"info": {
+"rank": "Chief Officer / 2nd Officer",
+"vessel": "AHTS, PSV",
+"email": "sourcingoffshore@columbiaaurus.com",
+"company": "columbiaaurus.com"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": true,
+"time": "2026-12-12T09:28:59+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": true
+},
+{
+"full": "Boreas Maritime is hiring | Second Officer DPO | Southern Africa ••• We’re looking for a Second Officer / Dynamic Positioning Operator (DPO) to join a DP2 offshore support vessel supporting ROV and survey operations in the oil and gas sector. Region: Southern Africa Joining date: 20 December 2026 Assignment: 6 weeks If you’re available to join on 20 December, please send your CV, details of your CoC and DP certification, and a brief summary of your DP2 vessel experience to both jh@boreasmaritime.com and cv@boreasmaritime.com. Email subject: Second Officer DPO | Southern Africa SUBSCRIBE FOR VACANCIES",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-11",
+"uk": "",
+"title": "Boreas Maritime is hiring | Second Officer DPO |",
+"url": "https://t.me/marine_vacancy/5244",
+"source": "Telegram: @marine_vacancy",
+"found": [
+"second officer",
+"dpo"
+],
+"fp": "fp-50d2689eb89fa299",
+"offshore": true,
+"info": {
+"rank": "2nd Officer / DPO",
+"vessel": "OSV",
+"joining": "20 December 2026",
+"email": "jh@boreasmaritime.com",
+"company": "boreasmaritime.com"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": true,
+"time": "2026-12-12T09:29:39+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": true
+},
+{
+"full": "URGENT VACANCY | 2ND OFFICER - CROWD & CRISIS MANAGEMENT We are looking for an experienced 2nd Officer with Crowd & Crisis Management certification for an approximately 4-week assignment. POSITION DETAILS: Position: 2nd Officer Duration: Approximately 4 weeks Crew Change: 16 December 2026 Travel: Must be available to travel to Istanbul no later than 14 December 2026. REQUIRED CERTIFICATES & QUALIFICATIONS: Certificate of Competency (CoC). Valid applicable STCW certificates (Basic & Advanced). STCW VI/6.4 - Security Duties / Security Awareness. ECDIS. Valid medical certificate. Good command of English (Marlins test may be required). DP Full. Crowd & Crisis Management. HUET with CA-EBS. ADVANTAGE: NOR endorsement. Candidates must be available at short notice and hold all required valid certificates. Interested and available? Please send your updated CV, certificates and availability as soon as possible to crewing@sailinga.lt SUBSCRIBE FOR VACANCIES",
+"req": [
+{
+"kind": "dp",
+"need": "unlimited",
+"text": "arlins test may be required). DP Full. Crowd & Crisis Management. H"
+}
+],
+"flags": [],
+"first_seen": "2026-12-11",
+"uk": "",
+"title": "URGENT VACANCY | 2ND OFFICER - CROWD &",
+"url": "https://t.me/marine_vacancy/5249",
+"source": "Telegram: @marine_vacancy",
+"found": [
+"2nd officer",
+"2nd off"
+],
+"fp": "fp-20a8d330bfb083ea",
+"offshore": false,
+"info": {
+"rank": "2nd Officer",
+"contract": "Approximately 4 weeks",
+"email": "crewing@sailinga.lt",
+"company": "sailinga.lt"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": true,
+"time": "2026-12-12T09:30:59+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false
+},
+{
+"full": "We’re hiring: AHTS crew for an assignment in Japan TOS is recruiting for AHTS DP 2 currently working in Japan. We are looking for experienced officers and a cook, and some positions need to start very soon. Open positions ﻿﻿Chief Officer: urgent, ASAP ﻿﻿1st Officer: joining by 8 January 2027 ﻿﻿2nd Officer DPO: urgent, ASAP ﻿﻿Cook: joining by 21 January 2027 Requirements for the Chief Officer, 1st Officer and 2nd Officer DPO At least 24 months of sea service in rank V Strong AHTS experience in international operations ¡ Valid BOSIET with CA-EBS V Valid DP Unlimited certificate Requirements for the Cook Able to cook Asian cuisine V Experienced as a solo cook catering for about 15 people Contract 7 Rotation of 8 weeks on / 8 weeks off ~ Candidates who perform well will be considered for a regular back-to-back rotation on the same vessel Please note: candidates must be able to enter Japan without a visa for short-term stays of up to 90 days. Interested? Send your CV to daria@tospeople.com, and put the position in the subject line. Please share this with anyone who might be a good fit! #offshore #AHTS #maritimejobs #seafarers #ChiefOfficer #DPO #DPUnlimited #shipcook #crewing #TOSPeople",
+"req": [
+{
+"kind": "dp",
+"need": "unlimited",
+"text": "id BOSIET with CA-EBS V Valid DP Unlimited certificate Requirements for"
+},
+{
+"kind": "exp",
+"need": 2,
+"text": "and 2nd Officer DPO At least 24 months of sea service in rank V Strong AHTS experie"
+}
+],
+"flags": [],
+"first_seen": "2026-12-11",
+"uk": "",
+"title": "We’re hiring: AHTS crew for an assignment in",
+"url": "https://t.me/marine_vacancy/5250",
+"source": "Telegram: @marine_vacancy",
+"found": [
+"chief officer",
+"1st officer",
+"2nd officer",
+"dpo",
+"2nd off"
+],
+"fp": "fp-205f3dba8a786044",
+"offshore": true,
+"info": {
+"rank": "Chief Officer / 2nd Officer / DPO",
+"vessel": "AHTS",
+"joining": "by 8 January 2027",
+"contract": "7 Rotation of 8 weeks on",
+"email": "daria@tospeople.com",
+"company": "tospeople.com"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": true,
+"time": "2026-12-12T09:31:12+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": true
+},
+{
+"full": "СТАРТ НА GEN CARGO 3500 DWT 2026 ГОДА CHOFF – € 4500 AB – € 1450 + MOTORMAN / SINGLE – € 1450 + СТАРТ !!! СМЕНА В ЯНВАРЕ ТОЛЬКО ДЛЯ УКРАИНЦЕВ ХОРОШИЙ АНГЛИЙСКИЙ COC FROM MARAD UKRAINE FREE EMPLOYMENT !!! SEND CV TO TELEGRAM / VIBER t.m/JobForMariners +380661718541 SUBSCRIBE FOR VACANCIES",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-12",
+"uk": "",
+"title": "СТАРТ  НА  GEN  CARGO  3500 DWT",
+"url": "https://t.me/marine_vacancy/5254",
+"source": "Telegram: @marine_vacancy",
+"found": [
+"choff"
+],
+"fp": "fp-e3f8df279375f9c6",
+"offshore": false,
+"info": {
+"rank": "Chief Officer / AB",
+"salary": "€ 4500\n"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-12T09:32:12+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false
+},
+{
+"full": "НА OIL/CHEM TANKER 50000 DWT 2025 YB MSTR / CHENG – $ 15000 CHOFF / 2ENG – $ 12000 ETO – $ 7500 СМЕНА В СЕЕДИНЕ ЯНВАРЯ ТОЛЬКО ДЛЯ УКРАИНЦЕВ ХОРОШИЙ АНГЛИЙСКИЙ COC FROM MARAD UKRAINE FREE EMPLOYMENT !!! SEND CV TO TELEGRAM / VIBER t.m/JobForMariners +380661718541 SUBSCRIBE FOR VACANCIES",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-12",
+"uk": "",
+"title": "НА  OIL/CHEM  TANKER  50000 DWT",
+"url": "https://t.me/marine_vacancy/5255",
+"source": "Telegram: @marine_vacancy",
+"found": [
+"choff"
+],
+"fp": "fp-a03850bf68a40068",
+"offshore": false,
+"info": {
+"rank": "Chief Officer",
+"vessel": "Chemical tanker",
+"salary": "$ 15000\n"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-12T09:32:29+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false
+},
+{
+"full": "📆 Bulkers. Job selection for 10/12/2026 ______________________________ Rank: Ordinary Seaman Salary: $1,380-$1,586/month Learn more 👈 JOB@L-STREAM.COM.UA ______________________________ Rank: Electrical Engineer Salary: $5,700/month Learn more 👈 apply@staff-centre.com ______________________________ Rank: Chief Officer Salary: $9,500-$11,000/month Learn more 👈 crew@armada-holding.com ______________________________ Rank: 3rd Officer Salary: $2,600-$2,850/month Learn more 👈 info@staff-service-expert.com ______________________________ Rank: 3rd Engineer Salary: $3,000-$3,350/month Learn more 👈 info@staff-service-expert.com SUBSCRIBE FOR VACANCIES",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-11",
+"uk": "",
+"title": "Bulkers. Job selection for 10/12/2026",
+"url": "https://t.me/marine_vacancy/5256",
+"source": "Telegram: @marine_vacancy",
+"found": [
+"chief officer"
+],
+"fp": "fp-60b8d766089eba3e",
+"offshore": false,
+"info": {
+"rank": "Chief Officer / 3rd Officer",
+"vessel": "Bulk carrier",
+"salary": "$1,380-$1,586/month",
+"email": "JOB@L-STREAM.COM.UA",
+"company": "l-stream.com.ua"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": true,
+"time": "2026-12-12T09:32:46+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false
+},
+{
+"full": "📋 VACANCY: SECOND OFFICER 💰 Salary: 2500-3000$ ⠀ 🚢 Vessel: General Cargo ⠀ CONDITIONS: 📆 Contract: 4 +/- 1 months 🕓 Joining: ASAP ⠀ REQUIREMENTS: ✅ English: Good working level ✅ Documents: Valid for at least 1 year ⠀ 📩 CONTACTS: Telegram: @igorraymarine Email: crew@raymarinecrewing.com ⠀ SUBSCRIBE FOR VACANCIES",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-12",
+"uk": "",
+"title": "VACANCY: SECOND OFFICER",
+"url": "https://t.me/marine_vacancy/5257",
+"source": "Telegram: @marine_vacancy",
+"found": [
+"second officer"
+],
+"fp": "fp-d0c21cbe6dbd748f",
+"offshore": false,
+"info": {
+"rank": "2nd Officer",
+"vessel": "General cargo",
+"salary": "2500-3000$",
+"joining": "ASAP",
+"contract": "4 +/- 1 months",
+"email": "crew@raymarinecrewing.com",
+"tg": "igorraymarine",
+"company": "raymarinecrewing.com"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-12T09:33:01+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false
+},
+{
+"full": "❗ ❗ ❗ ❗ ❗ ❗ ❗ ❗ ❗ ❗ 🚢 Position: Second Officer/DPO ⚓ Vessel type: Jack-Up Windfarm Installation Vessel 🌍 Region: United Kingdom 📝 Notes: Vacancy posted by WRS 🔗 Source: https://jobatsea.online/job/627567/second-officerdpo-to-join-a-jack-up-windfarm-installation-vessel-in-the-uk-at-wrs/#google_vignette #SecondOfficer #DPO",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-12",
+"uk": "",
+"title": "Position: Second Officer/DPO",
+"url": "https://t.me/offshorejobatsea/12646",
+"source": "Telegram: @offshorejobatsea",
+"found": [
+"second officer",
+"dpo"
+],
+"fp": "fp-d9e4767876e8eebc",
+"offshore": true,
+"info": {
+"rank": "2nd Officer / DPO",
+"vessel": "Jack-up / liftboat"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-12T09:42:47+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": true
+},
+{
+"full": "❗ ❗ ❗ ❗ ❗ ❗ ❗ ❗ ❗ ❗ 🚢 Position: Boatswain 💰 Salary: $5050 ⚓ Vessel type: ROV Support Vessel (Offshore Support Vessel) 📄 Contract: 2 months 📅 Joining date: 15.01.2027 (in 35 days) 🌍 Region: Not specified ✅ Requirements: English B1 Intermediate; American Visa not required; Schengen Visa not required; citizenship of seamen on board: Sri Lanka, Philippines, Georgia, Ukraine, European Union 📩 Contacts: Not specified 📝 Notes: Flag: Marshall Islands; Year of build: 2015; Deadweight (DWT): 4250; Gross tonnage: 6368; Internet: yes; Deck Officers Structure: Master, Chief Officer, Second Officer, Third Officer; Engine Room Officers Team: Chief Engineer, Second Engineer, Third Engineer, Electro-Technical Officer; Re-join bonus: not applicable; Crew agent Marine MAN is inviting for long-term cooperation. 🔗 Source: http://jobatsea.online/job/627641/boatswain-on-rov-support-vessel-5050-at-marine-man-ltd/ #Boatswain #ROVSupportVessel",
+"req": [
+{
+"kind": "visa",
+"need": "US",
+"text": "nts: English B1 Intermediate; American Visa not required; Schengen Visa n"
+},
+{
+"kind": "visa",
+"need": "Schengen",
+"text": "American Visa not required; Schengen Visa not required; citizenshi"
+}
+],
+"flags": [],
+"first_seen": "2026-12-12",
+"uk": "",
+"title": "Position: Boatswain",
+"url": "https://t.me/offshorejobatsea/12647",
+"source": "Telegram: @offshorejobatsea",
+"found": [
+"chief officer",
+"second officer"
+],
+"fp": "fp-061a8bf640fe4025",
+"offshore": true,
+"info": {
+"rank": "Chief Officer / 2nd Officer / 3rd Officer",
+"vessel": "OSV, ROVSV / IMR",
+"salary": "$5050",
+"joining": "15.01.2027 (in 35 days)",
+"contract": "2 months"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-12T09:43:01+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false
+},
+{
+"full": "❗ ❗ ❗ ❗ ❗ ❗ ❗ ❗ ❗ ❗ 🚢 Position: Oiler 💰 Salary: $3350 ⚓ Vessel type: Offshore Support Vessel (ROV Support Vessel) 📄 Contract: 2 months 📅 Joining date: 15.01.2027 (in 35 days) 🌍 Region: Not specified ✅ Requirements: US Visa: not required; Schengen Visa: not required; English speaking degree: B1 Intermediate 📩 Contacts: Not specified 📝 Notes: Company: Marine MAN Ltd. Flag: Marshall Islands. Year of build: 2015. Deadweight (DWT): 3621, Gross tonnage: 6368. Nationalities on board: Sri Lanka, Philippines, Georgia, Ukraine, European Union. Deck Officers Composition: Master, Chief Officer, Second Officer, Third Officer. Engine Room Officers Department: Chief Engineer, Second Engineer, Third Engineer, Electro-Technical Officer. Internet on ship: yes. Re-join bonus: not applicable. 🔗 Source: http://jobatsea.online/job/627642/oiler-on-rov-support-vessel-3350-at-marine-man-ltd/ #Oiler #OffshoreSupportVessel",
+"req": [
+{
+"kind": "visa",
+"need": "US",
+"text": "Not specified ✅ Requirements: US Visa: not required; Schengen Visa"
+},
+{
+"kind": "visa",
+"need": "Schengen",
+"text": "ments: US Visa: not required; Schengen Visa: not required; English s"
+}
+],
+"flags": [],
+"first_seen": "2026-12-12",
+"uk": "",
+"title": "Position: Oiler",
+"url": "https://t.me/offshorejobatsea/12648",
+"source": "Telegram: @offshorejobatsea",
+"found": [
+"chief officer",
+"second officer",
+"2/o"
+],
+"fp": "fp-4235f1eb6604c273",
+"offshore": true,
+"info": {
+"rank": "Chief Officer / 2nd Officer / 3rd Officer",
+"vessel": "OSV, ROVSV / IMR",
+"salary": "$3350",
+"joining": "15.01.2027 (in 35 days)",
+"contract": "2 months"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-12T09:43:03+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false
+},
+{
+"full": "❗ ❗ ❗ ❗ ❗ ❗ ❗ ❗ ❗ ❗ 🚢 Position: Second Officer 💰 Salary: $10,645 – $10,845 ⚓ Vessel type: Offshore Support Vessel (ROV Support Vessel) 📄 Contract: 2 months 📅 Joining date: 15.01.2027 (in 35 days) 🌍 Region: Not specified ✅ Requirements: US C1/D Visa: not required; Schengen Visa: not required; English proficiency: B2 Upper-Intermediate; crew nationalities: Sri Lanka, Philippines, Georgia, Ukraine, European Union 📩 Contacts: Submit your CV or write to us via the application link 📝 Notes: Flag: Marshall Islands; Year of build: 2015; Deadweight (DWT): 4406; Gross tonnage: 6368; Deck Officers Team: Master, Chief Officer, Second Officer, Third Officer; Engine Room Officers Personnel: Chief Engineer, Second Engineer, Third Engineer, Electro-Technical Officer; Web network: yes; Re-join bonus: not applicable; Crew manager Marine MAN is inviting for stable cooperation 🔗 Source: http://jobatsea.online/job/627643/second-officer-on-rov-support-vessel-10645-10845-at-marine-man-ltd/ #SecondOfficer #OffshoreSupportVessel",
+"req": [
+{
+"kind": "visa",
+"need": "US",
+"text": "specified ✅ Requirements: US C1/D Visa: not required; Schengen"
+},
+{
+"kind": "visa",
+"need": "Schengen",
+"text": "US C1/D Visa: not required; Schengen Visa: not required; English p"
+}
+],
+"flags": [],
+"first_seen": "2026-12-12",
+"uk": "",
+"title": "Position: Second Officer",
+"url": "https://t.me/offshorejobatsea/12649",
+"source": "Telegram: @offshorejobatsea",
+"found": [
+"chief officer",
+"second officer"
+],
+"fp": "fp-d0415f6b99098913",
+"offshore": true,
+"info": {
+"rank": "Chief Officer / 2nd Officer / 3rd Officer",
+"vessel": "OSV, ROVSV / IMR",
+"salary": "$10,645 – $10,845",
+"joining": "15.01.2027 (in 35 days)",
+"contract": "2 months"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-12T09:43:05+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false
+},
+{
+"full": "❗ ❗ ❗ ❗ ❗ ❗ ❗ ❗ ❗ ❗ 🚢 Position: Wiper 💰 Salary: $3051 per month ⚓ Vessel type: ROV Support Vessel (Offshore Support Vessel) 📄 Contract: 2 months 📅 Joining date: 15.01.2027 (in 35 days) 🌍 Region: Not specified ✅ Requirements: United States of America Visa: not required; Schengen Visa: not required; spoken English: B1 Intermediate 📩 Contacts: Not specified 📝 Notes: Crew agent: Marine MAN Ltd. Flag: Marshall Islands. Year of build: 2015. Crew nationalities on board: Sri Lanka, Philippines, Georgia, Ukraine, European Union. Deck Officers structure: Master, Chief Officer, Second Officer, Third Officer. Engine Room Officers: Chief Engineer, Second Engineer, Third Engineer, Electro-Technical Officer. Internet: yes. Deadweight (DWT): 4177 t, Gross tonnage: 6368 t. Re-join bonus: not applicable. Long-lasting partnership offered. 🔗 Source: http://jobatsea.online/job/627644/wiper-on-rov-support-vessel-3051-at-marine-man-ltd/ #Wiper #ROVSupportVessel",
+"req": [
+{
+"kind": "visa",
+"need": "Schengen",
+"text": "f America Visa: not required; Schengen Visa: not required; spoken En"
+}
+],
+"flags": [],
+"first_seen": "2026-12-12",
+"uk": "",
+"title": "Position: Wiper",
+"url": "https://t.me/offshorejobatsea/12650",
+"source": "Telegram: @offshorejobatsea",
+"found": [
+"chief officer",
+"second officer"
+],
+"fp": "fp-1ec199a24029f6c5",
+"offshore": true,
+"info": {
+"rank": "Chief Officer / 2nd Officer / 3rd Officer",
+"vessel": "OSV, ROVSV / IMR",
+"salary": "$3051 per month",
+"joining": "15.01.2027 (in 35 days)",
+"contract": "2 months"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-12T09:43:07+00:00",
 "entry_seen": true,
 "junior_dp": false,
 "dp_officer": false
 }
 ],
 "msg_ids": [
-12784,
-12785,
-12786,
-12787
+12788,
+12789,
+12790,
+12791,
+12792,
+12793
 ],
-"last_list": "2026-12-12T09:06:20.642620+00:00",
+"last_list": "2026-12-12T09:46:29.619663+00:00",
 "uk_prev": 22,
-"cleared_upto": 12783,
+"cleared_upto": 12787,
 "last_full": "2026-12-12T09:22:28.008505+00:00",
-"last_msg_id": 12787,
+"last_msg_id": 12793,
 "alert_ids": [
 12739,
 12775
