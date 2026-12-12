@@ -89,6 +89,9 @@ def wanted(text, uk_site=False):
         return True   # 3rd Officer в оффшоре — всегда
     if TRAINEE_RE.search(text) and is_offshore(text) and not NON_DECK_RE.search(text) and not ENGINE_TRAINEE_RE.search(text):
         return True   # стажёры в оффшор («Offshore Vessel Trainee Positions») — вход в оффшор, 12.12.2026
+    if (is_non_dp(text) and re.search(r"officer|\bmate\b|\boow\b|\b[23c]/o\b|помощник|штурман|старпом", text, re.I)
+            and not NON_DECK_RE.search(text) and not ENGINE_TRAINEE_RE.search(text)):
+        return True   # палубный офицер на non-DP оффшорном судне — всегда (владелец 12.12.2026)
     if NON_DECK_RE.search(text):
         return bool(UK_RANK_RE.search(text)) and (uk_site or bool(uk_permit(text)))
     if uk_permit(text) and UK_CREW_RE.search(text):
