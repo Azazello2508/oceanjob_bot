@@ -1233,6 +1233,61 @@
 "entry_seen": true,
 "junior_dp": false,
 "dp_officer": false
+},
+{
+"full": "2nd Officer on the ship Bulk Carrier Duration: 5m (+-1m) Landing date: 31.01.2027 Ch. engine: B&W DWT: 56 824 Year of construction: 2 012 4 000 $ per month — *** › *** › *** Position *** on vessel *** *** *** *** Salary *** *** Citizenship *** Contract duration *** Joining date *** Main engine *** DWT *** Year built *** *** Company *** Company *** *** Vessel Vessel type *** Year built *** DWT *** Sign in or register to open this vacancy",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-12",
+"uk": "",
+"title": "2nd Officer on the ship Bulk Carrier Duration: 5m (+-1m) Landing date: 31.01.2027 Ch. engine: B&W DWT: 56 824 Year of construction: 2 012 4 000 $ per month",
+"url": "https://gloap.net/en/vacancy/item/437651/",
+"source": "gloap.net",
+"found": [],
+"fp": null,
+"offshore": false,
+"info": {
+"rank": "2nd Officer",
+"vessel": "Bulk carrier",
+"contract": "5m (+-1m) Landing date: 3",
+"salary": "2 012 4 000 $"
+},
+"company": "",
+"place": "",
+"new": true,
+"repeat": false,
+"time": "2026-12-12T02:28:44.806365+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false
+},
+{
+"full": "CHIEF OFFICER · Chemical tanker, 80,000 dwt 💵 Wage not stated 📅 4 months 👥 Crew: mixed 🏢 scglobal.group 🇺🇦 📞 +380487378500 🔗 scglobal.group/vacancies ↗ Open or share this berth 🔎 Your rank, vessel, region and wage: @crewjoin_bot",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-12",
+"uk": "",
+"title": "CHIEF OFFICER",
+"url": "https://t.me/crewjoin/4093",
+"source": "Telegram: @crewjoin",
+"found": [
+"chief officer"
+],
+"fp": "fp-0a9d649bae599e17",
+"offshore": false,
+"info": {
+"rank": "Chief Officer",
+"vessel": "Chemical tanker",
+"salary": "not stated"
+},
+"company": "",
+"place": "",
+"new": true,
+"repeat": false,
+"time": "2026-12-12T02:11:02+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false
 }
 ],
 "msg_ids": [
