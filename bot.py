@@ -6,7 +6,7 @@ import time
 import html
 import json
 import os
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
 import re
 import xml.etree.ElementTree as ET
 from pathlib import Path
@@ -1026,6 +1026,10 @@ def fetch_linkedin(queries=None):
             where = (title + " " + company).lower()
             if job_id in ids or not title or LINKEDIN_SKIP_RE.search(where):
                 continue
+            tm = card.find("time")   # дата публикации на LinkedIn: старше 5 дней — не берём (владелец 12.12.2026)
+            if tm and re.fullmatch(r"\d{4}-\d\d-\d\d", tm.get("datetime") or "") and \
+                    tm["datetime"] < (datetime.now(timezone.utc) - timedelta(days=MAX_AGE_DAYS)).strftime("%Y-%m-%d"):
+                continue
             if LINKEDIN_SDPO_RE.search(title) and not any(w in title.lower() for w in CO_WORDS + SO_WORDS):
                 continue
             if not wanted(title):
@@ -1288,6 +1292,32 @@ def load_history():
         pass
 
 
+def history_keys(job, fp, tkey, words):
+    """Ключи «уже видел» для истории: ссылка/отпечаток, а ещё — чтобы та же вакансия, перепощенная на другой день
+    (другие ссылки, хэштеги, подпись) или на другом сайте, не считалась новой (владелец 12.12.2026: «не повторялись»):
+    набор слов поста (≥ 20 слов), подробное название сайта, должность + судно + зарплата + компания."""
+    keys = [fp or job["url"]]
+    if len(words) >= 20:
+        keys.append("w|" + hashlib.md5(" ".join(sorted(words)).encode()).hexdigest()[:16])
+    if tkey:
+        keys.append("t|" + tkey)
+    i = summarize(job["title"])
+    sal = (i.get("salary") or "").replace(" ", "")
+    co = (job.get("company") or i.get("company") or "").lower().strip()
+    if i.get("rank") and i.get("vessel") and re.search(r"\d{3}", sal) and co:
+        keys.append("k|" + "|".join([i["rank"].lower(), i["vessel"].split(",")[0].lower(), sal, co]))
+    return keys
+
+
+def seen_before(job, fp, tkey, words, today):
+    """Дата первого появления вакансии (самая ранняя по всем ключам) — и запоминает её под всеми ключами."""
+    keys = history_keys(job, fp, tkey, words)
+    first = min([HISTORY[k] for k in keys if k in HISTORY] + [today])
+    for k in keys:
+        HISTORY[k] = min(HISTORY.get(k, first), first)
+    return first
+
+
 def save_history():
     cut = (datetime.now(LOCAL_TZ) - timedelta(days=120)).strftime("%Y-%m-%d")
     keep = {k: v for k, v in HISTORY.items() if v >= cut}
@@ -1312,8 +1342,8 @@ def send_alerts(day):
     classify(day)
     cands = []
     for j in day["jobs"]:
-        if not j["new"] or j.get("alerted") or features.hidden_reason(j, settings, today):
-            continue
+        if not j["new"] or j.get("alerted") or features.hidden_reason(j, settings, today) or is_old(j) or stale(j):
+            continue   # 📌 повтор вакансии прошлых дней и устаревшие — без звука
         ev = j["ev"] = match.evaluate(j, prof, mkt, today)
         # со звуком: высокая оценка, компания из списка или главная должность из анкеты (JDPO)
         if (ev["score"] >= ALERT_SCORE or ev["watch"] or ev.get("focus")) and not ev["blocked"] and not ev["flag"]:
@@ -1563,12 +1593,17 @@ UK_PERMIT_RE = re.compile(
     re.I)
 
 
+# Отрицание рядом: вакансия БЕЗ UK permit владельцу не нужна («именно с work permit, не без», 12.12.2026)
+UK_NO_RE = re.compile(r"\b(?:no|not|without|cannot|can't|unable to|nor)\b[\w\s-]{0,18}$|(?:^|\s)(?:не|без|нет)\s[\w\s-]{0,18}$", re.I)
+UK_NO_AFTER_RE = re.compile(r"[\s,.-]*(?:is\s+|are\s+|will\s+)?(?:not\s+(?:provided|available|offered|sponsored)|n/a\b|не\s+(?:предоставл|оформля|дают))", re.I)
+
+
 def uk_permit(text):
     """Если в тексте есть упоминание UK Work Permit / визы / права на работу в UK —
     возвращает короткую цитату вокруг него (чтобы видеть, требуют это или помогают оформить)."""
     m = UK_PERMIT_RE.search(text or "")
-    if not m:
-        return ""
+    if not m or UK_NO_RE.search(text[max(0, m.start() - 30):m.start()]) or UK_NO_AFTER_RE.match(text[m.end():m.end() + 30]):
+        return ""   # «no UK visa sponsorship», «without UK work permit», «UK visa not provided» — это не про permit
     a, b = max(0, m.start() - 45), min(len(text), m.end() + 45)
     snippet = re.sub(r"\s+", " ", text[a:b]).strip(" .,;:-–|•")
     return ("…" if a else "") + snippet + ("…" if b < len(text) else "")
@@ -1882,6 +1917,58 @@ def classify(day):
             j["offshore"] = True   # «non-DP» пишут только про оффшорные суда (AHTS, supply, LCT, crew boat)
 
 
+MAX_AGE_DAYS = 5   # вакансии старше — нигде не показываем (владелец 12.12.2026: «максимум 5 дней»)
+_MON = r"(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec|янв|фев|мар|апр|мая|май|июн|июл|авг|сен|окт|ноя|дек)[a-zа-я]*\.?"
+DATE_RE = re.compile(rf"\b(\d{{1,2}})[./](\d{{1,2}})[./](20\d\d)\b|\b(20\d\d)-(\d\d)-(\d\d)\b|\b(\d{{1,2}})(?:st|nd|rd|th)?\s+({_MON})\s+(20\d\d)\b", re.I)
+POSTED_RE = re.compile(r"(?:опубликован\w*|размещен\w*|дата публикации|posted(?:\s+on)?|published|date posted|date created)\s*:?\s*", re.I)
+AGO_RE = re.compile(r"\b(\d+)\s+(days?|weeks?|months?|years?|дн\w*|недел\w*|месяц\w*|мес\.?|год\w*|лет)\s+(?:ago|назад)", re.I)
+JOIN_CTX_RE = re.compile(r"(?:joining|join date|date of joining|embarkation|embark|landing date|посадк\w*)\s*(?:date)?\s*:?\s*(?:from\s+)?$", re.I)
+
+
+def parse_date(m):
+    try:
+        if m.group(1):
+            return date(int(m.group(3)), int(m.group(2)), int(m.group(1)))
+        if m.group(4):
+            return date(int(m.group(4)), int(m.group(5)), int(m.group(6)))
+        mo = next(v for k, v in features.MONTHS.items() if m.group(8).lower().startswith(k))
+        return date(int(m.group(9)), mo, int(m.group(7)))
+    except (ValueError, StopIteration):
+        return None
+
+
+def stale(j, today=None):
+    """Вакансия устарела (больше MAX_AGE_DAYS): бот видит её дольше 5 дней (📌 висящие, компании из списка),
+    на странице дата публикации старше 5 дней («Опубликовано», «Posted», «3 weeks ago»)
+    или посадка уже прошла больше 5 дней назад («Joining: 25.11.2026»). У seajobs.ru дата после «Проверенная компания» —
+    не посадка и не публикация (у всех их вакансий одна и та же), её не трогаем."""
+    today = today or datetime.now(LOCAL_TZ).date()
+    edge = today - timedelta(days=MAX_AGE_DAYS)
+    fs = j.get("first_seen") or ""
+    if fs and fs < edge.isoformat():
+        return True
+    text = (j.get("full") or j.get("title") or "")
+    for m in AGO_RE.finditer(text):
+        n, u = int(m.group(1)), m.group(2).lower()
+        days = n * (365 if u[0] in "yгл" else 30 if u[0] in "mм" and not u.startswith("min") else 7 if u[0] in "wн" else 1)
+        if days > MAX_AGE_DAYS:
+            return True
+    joins = []
+    for m in DATE_RE.finditer(text):
+        d = parse_date(m)
+        if not d:
+            continue
+        before = text[max(0, m.start() - 40):m.start()]
+        if POSTED_RE.search(before[-25:]) and POSTED_RE.search(before[-25:]).end() == len(before[-25:]):
+            if d < edge:
+                return True   # опубликована давно
+        elif JOIN_CTX_RE.search(before):
+            joins.append(d)
+    jn = (j.get("info") or {}).get("joining") or ""
+    joins += [d for d in (parse_date(m) for m in DATE_RE.finditer(jn)) if d]
+    return bool(joins) and max(joins) < edge   # посадка давно прошла
+
+
 def is_old(j):
     """Вакансия впервые попалась боту не сегодня (висит с прошлых дней: сайты компаний, повторы)."""
     fs = j.get("first_seen") or ""
@@ -2035,7 +2122,7 @@ def render(day):
     # просто не показываются — если фильтр снять, они вернутся в список
     settings = features.load_settings()
     today = datetime.now(LOCAL_TZ).date()
-    shown = [j for j in day["jobs"] if not features.hidden_reason(j, settings, today)]
+    shown = [j for j in day["jobs"] if not features.hidden_reason(j, settings, today) and not stale(j)]
     n_hidden = len(day["jobs"]) - len(shown)
     day = dict(day, jobs=shown)
     classify(day)
@@ -2045,10 +2132,10 @@ def render(day):
     app_day = day                  # приложению — всё, как было
     junk = [j for j in shown if is_junk(j)]
     # в чате — только сегодняшнее и только на мои должности; висящие с прошлых дней (📌) и прочее — в 📱
-    stale = [j for j in shown if not is_junk(j) and is_old(j)]
+    hanging = [j for j in shown if not is_junk(j) and is_old(j)]
     other = [j for j in shown if not is_junk(j) and not is_old(j) and not my_rank(j)]
     listed = merge_dups([j for j in shown if not is_junk(j) and not is_old(j) and my_rank(j)])
-    n_dups = len(shown) - len(junk) - len(stale) - len(other) - len(listed)
+    n_dups = len(shown) - len(junk) - len(hanging) - len(other) - len(listed)
     shown = listed
     # порядок в каждом блоке: сегодняшние → висящие с прошлых дней (📌); среди сегодняшних
     # сначала ⭐ (оценка 70+), потом остальные — по времени, свежие выше; висящие — по оценке
@@ -2098,9 +2185,9 @@ def render(day):
                                      f"🇬🇧 UK <b>{len(uk)}</b>",
                                      f"🛢 Оффшор <b>{len(off)}</b>" if off else "",
                                      f"🚢 Торговый <b>{len(rest)}</b>" if rest else ""] if x) + "\n"
-            + (f"📱 в приложении ещё: {len(stale)} открытых с прошлых дней" if stale else "")
-            + (f"{', ' if stale else '📱 в приложении ещё: '}{len(other)} на другие должности (3rd Officer, AB…)" if other else "")
-            + ("\n" if stale or other else "")
+            + (f"📱 в приложении ещё: {len(hanging)} открытых с прошлых дней" if hanging else "")
+            + (f"{', ' if hanging else '📱 в приложении ещё: '}{len(other)} на другие должности (3rd Officer, AB…)" if other else "")
+            + ("\n" if hanging or other else "")
             + (f"🙈 скрыто фильтрами: {n_hidden} (/settings)\n" if n_hidden else "")
             + (f"🧹 убрал повторы: {n_dups}" + (f", «только для своих» и не штурман: {len(junk)}" if junk else "")
                + " (всё есть в 📱)\n" if n_dups or junk else "")
@@ -2159,7 +2246,7 @@ def export_app(day, settings, n_hidden):
     """docs/jobs.json — данные для страницы-приложения (docs/app.html на GitHub Pages)."""
     from urllib.parse import urlencode
     jobs = []
-    for j in merge_dups(day["jobs"]):   # репосты одной вакансии — одной карточкой, как в чате
+    for j in merge_dups([x for x in day["jobs"] if not stale(x)]):   # старше 5 дней — нет; репосты — одной карточкой
         i = features.tidy_info(j.get("info") or summarize(j["title"]))
         mail = mail_url(j, i)
         more = [m["source"] for m in j.get("_more") or [] if m["source"] != j["source"]]
@@ -2404,8 +2491,7 @@ def main():
                 job["title"] += deep_dp_note(job, key)
             # Полный текст (пост канала или открытая страница сайта): условия и признаки мошенников
             full = job["title"] if is_channel else job["title"] + " — " + PAGE_TEXT.get(job["url"], "")
-            hist_key = fp or job["url"]
-            first_seen = HISTORY.setdefault(hist_key, today)
+            first_seen = seen_before(job, fp, tkey, words, today)
             day["jobs"].append({
                 "full": re.sub(r"\s+", " ", full)[:FULL_KEEP],
                 "req": match.requirements(full), "flags": match.red_flags(full),
