@@ -37,7 +37,9 @@ SEARCH_QUERIES = ["crewing", "offshore vacancies", "DPO vacancy", "seaman jobs",
                   # 12.12.2026: владелец нашёл «Drilling & Marine Jobs» сам — таких запросов не было
                   "drilling marine jobs", "drilling jobs", "marine jobs", "rig jobs", "oil gas offshore jobs",
                   "jack-up jobs", "FPSO jobs",
-                  "ERRV jobs", "drillship jobs", "seismic vessel jobs", "flotel jobs", "survey vessel crew"]
+                  "ERRV jobs", "drillship jobs", "seismic vessel jobs", "flotel jobs", "survey vessel crew",
+                  # 12.12.2026: non-DP суда — вход в оффшор без DP (просьба владельца)
+                  "non DP vessel", "non DP AHTS", "tug supply vacancy", "offshore tug jobs"]
 SEARCH_PER_DAY = 12
 DEAD_DAYS = 30         # канал без подходящих вакансий столько дней — в /channels «молчащие»
 AUTO_OFF_DAYS = 14     # столько дней читаю канал и ни одной подходящей вакансии — отключаю сам
