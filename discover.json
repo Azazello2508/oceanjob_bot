@@ -427,10 +427,11 @@
   },
   "olg_445": {
    "name": "olg_445",
-   "n": 4,
-   "last": "2026-12-08",
+   "n": 5,
+   "last": "2026-12-12",
    "how": [
-    "справочник"
+    "справочник",
+    "упоминание"
    ]
   },
   "eka21k": {
@@ -1932,10 +1933,10 @@
   "seamenvacancy": 1429,
   "merchantnavyrealjob": 269,
   "shipscreweu": 16803,
-  "supermariner_ua": 4029,
+  "supermariner_ua": 4030,
   "sm_job_center": 2582,
   "offshorecv": 1646,
-  "offshorevacancies": 47896,
+  "offshorevacancies": 47897,
   "help_seafarers": 4950,
   "offshorefleetjob": 11137,
   "alphacrew": 3622,
@@ -1978,9 +1979,9 @@
   "teamlscofficial": 227,
   "danicacrewing": 1786,
   "official_ssa": 20310,
-  "crewjoin": 4144,
+  "crewjoin": 4145,
   "vak261": 4098,
-  "offshorejobatsea": 12652,
+  "offshorejobatsea": 12653,
   "lng_seafarer_jobs_channel": 225,
   "marinemaneuseafarers": 14581,
   "mca_7_seas": 3542,
@@ -1997,7 +1998,13 @@
   "passengerfleetjob": 3302,
   "stellamarine_public": 424,
   "merchant_fleet": 721,
-  "navis_ncm": 5528
+  "navis_ncm": 5528,
+  "ariesnav": 5296,
+  "rabota_v_more4": 14368,
+  "denmax_ua": 362,
+  "mariscrew_jobs": 135,
+  "offshoreoffer": 10275,
+  "sealander_crewing": 29371
  },
  "checked": {
   "univisltd": {
@@ -2917,7 +2924,7 @@
    "2026-12-09": 17,
    "2026-12-10": 11,
    "2026-12-11": 14,
-   "2026-12-12": 2
+   "2026-12-12": 3
   },
   "onlyoffshore": {
    "2026-12-08": 1,
@@ -2984,7 +2991,7 @@
    "2026-12-09": 0,
    "2026-12-10": 1,
    "2026-12-11": 0,
-   "2026-12-12": 0
+   "2026-12-12": 1
   },
   "marinecareerorg": {
    "2026-12-08": 1,
@@ -3158,7 +3165,7 @@
    "2026-12-09": 9,
    "2026-12-10": 48,
    "2026-12-11": 44,
-   "2026-12-12": 5
+   "2026-12-12": 6
   },
   "lng_seafarer_jobs_channel": {
    "2026-12-09": 6,
@@ -3262,6 +3269,24 @@
   },
   "navis_ncm": {
    "2026-12-12": 4
+  },
+  "ariesnav": {
+   "2026-12-12": 8
+  },
+  "rabota_v_more4": {
+   "2026-12-12": 10
+  },
+  "denmax_ua": {
+   "2026-12-12": 9
+  },
+  "mariscrew_jobs": {
+   "2026-12-12": 19
+  },
+  "offshoreoffer": {
+   "2026-12-12": 2
+  },
+  "sealander_crewing": {
+   "2026-12-12": 0
   }
  },
  "removed": {},
@@ -3377,7 +3402,13 @@
   "passengerfleetjob": "2026-12-11",
   "stellamarine_public": "2026-12-11",
   "merchant_fleet": "2026-12-11",
-  "navis_ncm": "2026-12-12"
+  "navis_ncm": "2026-12-12",
+  "ariesnav": "2026-12-12",
+  "rabota_v_more4": "2026-12-12",
+  "denmax_ua": "2026-12-12",
+  "mariscrew_jobs": "2026-12-12",
+  "offshoreoffer": "2026-12-12",
+  "sealander_crewing": "2026-12-12"
  },
  "off_day": "2026-12-12"
 }
