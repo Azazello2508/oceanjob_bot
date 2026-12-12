@@ -1,3 +1,4 @@
+import sys; sys.path.insert(0, ".")
 import re, bot
 H = bot.http_get
 def get(u):
