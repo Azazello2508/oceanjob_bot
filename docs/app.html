@@ -60,10 +60,10 @@
     background: var(--accent-soft); color: var(--accent); text-decoration: none; border: 0; }
   .btn.main { background: var(--accent); color: #fff; }
   .btn.icon-only { flex: 0 0 46px; font-size: 17px; padding: 8px 0; }
-  .tabs { display: flex; gap: 4px; background: var(--line); border-radius: 12px; padding: 3px; margin-top: 10px; }
+  .tabs { display: flex; gap: 2px; background: var(--line); border-radius: 12px; padding: 3px; margin-top: 10px; }
   .tab { flex: 1 1 0; min-width: 0; border: 0; background: transparent; color: var(--text); border-radius: 9px; padding: 5px 1px;
     font-size: 17px; line-height: 1.1; font-weight: 600; white-space: nowrap; }
-  .tab small { display: block; font-size: 10.5px; letter-spacing: -0.2px; margin-top: 2px; overflow: hidden; text-overflow: ellipsis; }
+  .tab small { display: block; font-size: 9px; letter-spacing: -0.4px; margin-top: 2px; overflow: hidden; text-overflow: ellipsis; }
   .tab.on { background: var(--card); box-shadow: 0 1px 2px rgba(0,0,0,.1); }
   .ukq { margin-top: 10px; font-size: 13.5px; color: var(--uk); background: var(--uk-soft); border-radius: 10px; padding: 7px 10px; }
   .done { opacity: .55; }
@@ -107,7 +107,7 @@
 <header>
   <h1 id="h1">⚓ Вакансии</h1>
   <div class="sub" id="sub">загружаю…</div>
-  <div class="tabs"><button class="tab" data-tab="jobs">⚓<small>Вакансии</small></button><button class="tab" data-tab="stats">📊<small>Зарплаты</small></button><button class="tab" data-tab="applied">✅<small>Отклики</small></button><button class="tab" data-tab="interview">🎤<small>Интервью</small></button><button class="tab" data-tab="settings">⚙️<small>Ещё</small></button></div>
+  <div class="tabs"><button class="tab" data-tab="jobs">⚓<small>Вакансии</small></button><button class="tab" data-tab="ab">🪢<small>AB·UK</small></button><button class="tab" data-tab="stats">📊<small>Зарплаты</small></button><button class="tab" data-tab="applied">✅<small>Отклики</small></button><button class="tab" data-tab="interview">🎤<small>Интервью</small></button><button class="tab" data-tab="settings">⚙️<small>Ещё</small></button></div>
   <div id="jobsbar">
   <div class="search">
     <input id="q" placeholder="Поиск: PSV, Bourbon, DP2…">
@@ -129,6 +129,8 @@ const applied = { has: u => u in APPLIED };
 const keep = () => { localStorage.setItem("saved", JSON.stringify([...saved])); localStorage.setItem("applied2", JSON.stringify(APPLIED)); };
 // «главное»: мои должности в оффшоре / DP / UK / вход в оффшор / высокая оценка — то, что владелец ищет в первую очередь
 const main = j => j.mine && !j.blocked && !j.flag && (j.off || j.dp || j.uk || j.entry || j.score >= 70);
+// матрос AB с UK Work Permit — отдельная вкладка «AB · UK» (просьба владельца 12.12.2026)
+const isAB = j => !!j.uk && (/\bAB\b/.test(j.rank) || /able[\s-]*(bodied|seam[ae]n|seafarer)|\bA\/B\b/i.test(j.text));
 const FILTERS = [
   ["mine", "🎯 Главное для меня", j => main(j)],
   ["today", "📅 Сегодня · все мои", j => j.mine && !j.old],
@@ -142,7 +144,7 @@ const FILTERS = [
   ["co", "Chief Officer", j => j.rank.includes("Chief Officer")],
   ["2o", "2nd Officer", j => j.rank.includes("2nd Officer")],
   ["3o", "3rd Officer · оффшор", j => j.off && j.rank.includes("3rd Officer")],
-  ["ab", "AB · UK", j => j.uk && /\bAB\b/.test(j.rank)],
+  ["ab", "AB · UK", j => isAB(j)],
   ["pay", "💰 С зарплатой", j => j.usd],
   ["saved", "⭐ Отложенные", j => saved.has(j.url)],
   ["bad", "❌ Не подходят", j => j.blocked || j.flag],
@@ -201,7 +203,7 @@ function card(j) {
 
 function drawJobs() {
   const q = document.getElementById("q").value.trim().toLowerCase();
-  const f = FILTERS.find(x => x[0] === active)[2];
+  const f = tab === "ab" ? isAB : FILTERS.find(x => x[0] === active)[2];
   let list = JOBS.filter(f).filter(j => !q || JSON.stringify(j).toLowerCase().includes(q));
   const how = document.getElementById("sort").value;
   const rank = j => (j.blocked || j.flag) ? -1 : j.score;
@@ -210,13 +212,14 @@ function drawJobs() {
   if (how === "pay") list = [...list].sort((a, b) => head(a, b) || (b.usd || 0) - (a.usd || 0));
   else if (how === "fit") list = [...list].sort((a, b) => head(a, b) || rank(b) - rank(a) || b.time.localeCompare(a.time));
   else list = [...list].sort((a, b) => head(a, b) || (b.new - a.new) || b.time.localeCompare(a.time));
+  document.getElementById("chips").style.display = tab === "ab" ? "none" : "";
   document.getElementById("chips").innerHTML = FILTERS.map(([k, name, fn]) => {
     const n = JOBS.filter(fn).length;
     return (n || k === active || k === "all") ? `<button class="chip ${k === active ? "on" : ""}" data-f="${k}">${name}<b>${n}</b></button>` : "";
   }).join("");
   const more = list.length > shown ? `<div class="empty">Показаны ${shown} из ${list.length}<br><button class="btn main" data-more="1">Показать ещё</button></div>` : "";
   document.getElementById("list").innerHTML = list.slice(0, shown).map(card).join("") + more
-    || '<div class="empty">Ничего не найдено</div>';
+    || `<div class="empty">${tab === "ab" ? "Сегодня вакансий AB с UK Work Permit пока нет" : "Ничего не найдено"}</div>`;
 }
 
 function drawStats() {
@@ -361,7 +364,7 @@ function readForm() {
 
 function draw() {
   document.querySelectorAll(".tab").forEach(b => b.classList.toggle("on", b.dataset.tab === tab));
-  document.getElementById("jobsbar").style.display = tab === "jobs" ? "" : "none";
+  document.getElementById("jobsbar").style.display = tab === "jobs" || tab === "ab" ? "" : "none";
   document.querySelector(".tabs").style.display = tab === "profile" ? "none" : "";
   const view = {stats: drawStats, settings: drawSettings, applied: drawApplied, profile: drawProfile, interview: drawInterview}[tab] || drawJobs;
   view();
