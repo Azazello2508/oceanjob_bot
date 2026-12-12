@@ -129,8 +129,8 @@
   },
   "marinemanapply": {
    "name": "marinemanapply",
-   "n": 9,
-   "last": "2026-12-11",
+   "n": 10,
+   "last": "2026-12-12",
    "how": [
     "справочник",
     "упоминание"
@@ -138,7 +138,7 @@
   },
   "rudomyotova": {
    "name": "rudomyotova",
-   "n": 13,
+   "n": 14,
    "last": "2026-12-12",
    "how": [
     "справочник",
@@ -147,7 +147,7 @@
   },
   "kotobanmarineman": {
    "name": "kotobanMarineMAN",
-   "n": 19,
+   "n": 20,
    "last": "2026-12-12",
    "how": [
     "справочник",
@@ -156,8 +156,8 @@
   },
   "galina_marineman": {
    "name": "galina_marineman",
-   "n": 7,
-   "last": "2026-12-11",
+   "n": 8,
+   "last": "2026-12-12",
    "how": [
     "справочник",
     "упоминание"
@@ -165,8 +165,8 @@
   },
   "balanadar": {
    "name": "Balanadar",
-   "n": 7,
-   "last": "2026-12-11",
+   "n": 8,
+   "last": "2026-12-12",
    "how": [
     "справочник",
     "упоминание"
@@ -174,8 +174,8 @@
   },
   "rinamarinemanindone": {
    "name": "RinaMarinemanIndone",
-   "n": 7,
-   "last": "2026-12-11",
+   "n": 8,
+   "last": "2026-12-12",
    "how": [
     "справочник",
     "упоминание"
@@ -1932,7 +1932,7 @@
   "seamenjob": 107223,
   "andreeyvstart": 1477,
   "job_for_seaman": 17216,
-  "marineman_ltd": 48626,
+  "marineman_ltd": 48634,
   "balticcareer": 6740,
   "bsmcscukraine": 4623,
   "olive_crew": 3051,
@@ -1962,13 +1962,13 @@
   "ismira_agency": 440,
   "cruiseshipjobs": 20,
   "marinejobz": 194158,
-  "rekamore_su": 167551,
+  "rekamore_su": 167553,
   "shipjobsindia": 1,
   "ukrcrewing_official": 2421,
   "tsmexp": 894,
   "marinecareerorg": 17791,
   "findseajobs": 32586,
-  "morehod_ru": 31709,
+  "morehod_ru": 31711,
   "offshoreatsea": 26783,
   "gm_seaman_cv": 2849,
   "cvcrewcom": 12925,
@@ -1982,19 +1982,19 @@
   "seaviewmaritime": 602,
   "hotoffshorejobs": 1233,
   "alla_mariner_vacancies": 1340,
-  "rabota_v_more_russia": 18068,
+  "rabota_v_more_russia": 18070,
   "marine_vacancy": 5265,
   "teamlscofficial": 227,
   "danicacrewing": 1786,
   "official_ssa": 20310,
-  "crewjoin": 4162,
-  "vak261": 4102,
+  "crewjoin": 4168,
+  "vak261": 4103,
   "offshorejobatsea": 12659,
   "lng_seafarer_jobs_channel": 225,
   "marinemaneuseafarers": 14581,
   "mca_7_seas": 3542,
   "vacanciess_at_sea": 149863,
-  "rabota_v_more2": 136522,
+  "rabota_v_more2": 136524,
   "crewtrud": 15188,
   "sea111work": 349,
   "crew_aria": 14453,
@@ -2007,7 +2007,7 @@
   "stellamarine_public": 424,
   "merchant_fleet": 721,
   "navis_ncm": 5528,
-  "ariesnav": 5296,
+  "ariesnav": 5300,
   "rabota_v_more4": 14368,
   "denmax_ua": 362,
   "mariscrew_jobs": 135,
@@ -2015,7 +2015,8 @@
   "sealander_crewing": 29371,
   "raymarinecrewing": 3238,
   "shiprecruitelegram": 7181,
-  "crewingservices": 42010
+  "crewingservices": 42010,
+  "ukrcrewingsgroup": 46204
  },
  "checked": {
   "univisltd": {
@@ -2956,7 +2957,7 @@
    "2026-12-09": 18,
    "2026-12-10": 21,
    "2026-12-11": 16,
-   "2026-12-12": 0
+   "2026-12-12": 1
   },
   "alla_mariner_vacancies": {
    "2026-12-08": 1,
@@ -2991,7 +2992,7 @@
    "2026-12-09": 4,
    "2026-12-10": 5,
    "2026-12-11": 6,
-   "2026-12-12": 0
+   "2026-12-12": 1
   },
   "maritimeforum": {
    "2026-12-08": 0,
@@ -3050,7 +3051,7 @@
    "2026-12-09": 4,
    "2026-12-10": 5,
    "2026-12-11": 6,
-   "2026-12-12": 0
+   "2026-12-12": 1
   },
   "offshoreatsea": {
    "2026-12-09": 20,
@@ -3164,7 +3165,8 @@
   "marineman_ltd": {
    "2026-12-09": 1,
    "2026-12-10": 2,
-   "2026-12-11": 2
+   "2026-12-11": 2,
+   "2026-12-12": 1
   },
   "sea_format": {
    "2026-12-09": 1,
@@ -3176,7 +3178,7 @@
    "2026-12-09": 1,
    "2026-12-10": 20,
    "2026-12-11": 16,
-   "2026-12-12": 15
+   "2026-12-12": 18
   },
   "vak261": {
    "2026-12-09": 1,
@@ -3320,6 +3322,9 @@
   },
   "crewingservices": {
    "2026-12-12": 3
+  },
+  "ukrcrewingsgroup": {
+   "2026-12-12": 0
   }
  },
  "removed": {},
@@ -3444,7 +3449,8 @@
   "sealander_crewing": "2026-12-12",
   "raymarinecrewing": "2026-12-12",
   "shiprecruitelegram": "2026-12-12",
-  "crewingservices": "2026-12-12"
+  "crewingservices": "2026-12-12",
+  "ukrcrewingsgroup": "2026-12-12"
  },
  "off_day": "2026-12-12"
 }
