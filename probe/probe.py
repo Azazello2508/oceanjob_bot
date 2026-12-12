@@ -2,16 +2,29 @@ import sys, os, re, time
 sys.path.insert(0, os.getcwd())
 import bot
 from bs4 import BeautifulSoup
-r = bot.http_get("https://careers-page.com/wsmjobs?page=1"); s = BeautifulSoup(r.text, "html.parser")
-a = [x for x in s.find_all("a", href=True) if "/wsmjobs/job/" in x["href"]]
-for x in a[:2]:
-    p = x
-    for i in range(4):
-        p = p.parent
-        print(f"--- parent{i} <{p.name} class={p.get('class')}> text={p.get_text(' | ', strip=True)[:200]}")
-print("ANCHOR HTML:", str(a[0])[:600])
-print("ANCHOR2 HTML:", str(a[1])[:600])
-for u in ["https://pal-applicant.tschudishipmanagement.com/", "https://findseajobs.com/tags/"]:
-    r = bot.http_get(u); s = BeautifulSoup(r.text, "html.parser")
-    print("==", u, r.status_code, len(r.text), s.title.get_text(strip=True)[:80] if s.title else "")
-    print("   ", sorted(set(x["href"] for x in s.find_all("a", href=True)))[:150])
+r = bot.http_get("https://careers-page.com/wsmjobs?page=1")
+i = r.text.find('/wsmjobs/job/')
+print("RAW1:", repr(r.text[i-200:i+900]))
+j = r.text.find('/wsmjobs/job/', i+1200)
+print("RAW2:", repr(r.text[j-100:j+500]))
+def show(u, pat, n=12):
+    try:
+        r = bot.http_get(u); s = BeautifulSoup(r.text, "html.parser")
+        M = list(dict.fromkeys((a.get_text(" ", strip=True)[:80], a["href"][:100]) for a in s.find_all("a", href=True) if re.search(pat, a["href"])))
+        print(f"== {u} {r.status_code} {len(r.text)} n={len(M)} | {s.title.get_text(strip=True)[:60] if s.title else ''}")
+        for m in M[:n]: print("    ", m)
+        if not M: print("    HREFS", sorted(set(a["href"][:80] for a in s.find_all("a", href=True)))[:50])
+    except Exception as e: print("==", u, "ERR", e)
+    time.sleep(1.5)
+show("https://www.careers-page.com/linked4hr-human-resources-consultancies-llc", r"/job/\w+")
+show("https://jobmarineman.com/vacancy", r"/vacancy/\d+")
+show("https://jobmarineman.com/vacancies", r"/vacancy/\d+")
+show("https://marinelike.com/en/seajobs/vesseltypes/325-researchsurvey_vessel.html", r"seajobs/.*\d")
+show("https://marinelike.com/en/seajobs/", r"seajobs/.*\d")
+show("https://shiplo.in/careers/survey-vessel/", r"/careers?/|/jobs?/")
+show("https://www.maritimetelegraph.com/vacancy/", r"/vacancy/")
+show("https://www.mncjobsgulf.com/jobs/search?q=chief+officer", r"/jobs/")
+show("https://findseajobs.com/tags/sdpo/", r"/seajobs/\d+\.html")
+show("https://findseajobs.com/tags/2nd_officer/", r"/seajobs/\d+\.html", 5)
+show("https://findseajobs.com/tags/dp_trainee/", r"/seajobs/\d+\.html", 5)
+show("https://findseajobs.com/tags/offshore/", r"/seajobs/\d+\.html", 5)
