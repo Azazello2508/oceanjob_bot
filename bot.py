@@ -73,6 +73,11 @@ NON_DECK_RE = re.compile(r"engineer|\beto\b|\bcook\b|steward|catering|chef|motor
 UK_CREW_RE = re.compile(r"\b(?:crew|deck|all ranks|candidates)\b", re.I)
 
 
+TRAINEE_RE = re.compile(r"\btrainee|traineeship|cross[- ]?over\b", re.I)
+ENGINE_TRAINEE_RE = re.compile(r"engine|engineer|eto\b|electric|motorman|oiler|cook|steward|rov\b|catering|"
+                               r"financ|account|analyst|graduate|planner|project|commercial|\bhse\b|\bhr\b|\boffice\b|onshore|data", re.I)
+
+
 def wanted(text, uk_site=False):
     """Нужна ли вакансия: подходит должность из KEYWORDS, либо (3-й помощник / AB) в вакансии с UK permit.
     uk_site=True — площадка, где UK-разрешение подразумевается (см. uk_note в SITES)."""
@@ -82,6 +87,8 @@ def wanted(text, uk_site=False):
         return True
     if THIRD_RE.search(text) and is_offshore(text):
         return True   # 3rd Officer в оффшоре — всегда
+    if TRAINEE_RE.search(text) and is_offshore(text) and not NON_DECK_RE.search(text) and not ENGINE_TRAINEE_RE.search(text):
+        return True   # стажёры в оффшор («Offshore Vessel Trainee Positions») — вход в оффшор, 12.12.2026
     if NON_DECK_RE.search(text):
         return bool(UK_RANK_RE.search(text)) and (uk_site or bool(uk_permit(text)))
     if uk_permit(text) and UK_CREW_RE.search(text):
@@ -1787,6 +1794,7 @@ def my_rank(j):
     # AB (матрос) — только с UK Work Permit (просьба владельца 11.12.2026): j["uk"]
     return bool(MY_RANKS_RE.search(rank) or j.get("uk") or j.get("junior_dp") or j.get("dp_officer")
                 or (j.get("offshore") and THIRD_RE.search(rank + " " + j["title"]))   # 3rd Officer в оффшоре
+                or (j.get("offshore") and TRAINEE_RE.search(j["title"]) and not ENGINE_TRAINEE_RE.search(j["title"]))
                 or (j.get("ev") or {}).get("entry"))
 
 
