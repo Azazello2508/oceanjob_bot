@@ -948,12 +948,10 @@ def get_jobapi():
 # Карты сайта (sitemap.xml), которые сайты сами публикуют для поисковиков, и robots.txt их разрешает
 # (12.12.2026, владелец: «найди легальный способ»). Название вакансии берём из адреса, свежесть — из <lastmod>.
 # OSM Thome: список вакансий на сайте грузится скриптом, а в sitemap — все вакансии (offshore AHTS/FSV/SOV, 2/O, C/O).
-# Rigzone: в sitemap — все вакансии сайта (в основном береговые, берём только нужные должности).
+# Rigzone (GoogleSSLSiteMapForJobPostings) проверен — за 3 дня ни одной морской, «CO» там — штат Колорадо; не подключён.
 SITEMAPS = {
     "osmthome": {"url": "https://jobs.osmthome.com/sitemap.xml", "company": "OSM Thome", "days": 3,
                  "slug": r"/jobs/\d+/([^/?#]+)"},
-    "rigzone-sitemap": {"url": "https://www.rigzone.com/GoogleSSLSiteMapForJobPostings.asp", "company": "", "days": 3,
-                        "slug": r"/postings/\d+_([^/?#]+)"},
 }
 
 
