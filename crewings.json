@@ -21453,7 +21453,7 @@
 "hr.recruit@gwdcthailand.com"
 ],
 "first": "2026-11-30",
-"last": "2026-11-30",
+"last": "2026-12-12",
 "links": {},
 "name": "",
 "off": 4,
@@ -21461,13 +21461,14 @@
 "phones": [],
 "so": 0,
 "sources": [
+"@crewjoin",
 "@cvsenderseaman",
 "@marinejobs",
 "@maritimeforum",
 "@seamenjob"
 ],
 "telegram": [],
-"total": 5,
+"total": 6,
 "vessels": [
 "Offshore"
 ],
@@ -47135,7 +47136,7 @@
 "navis.eu": {
 "address": "ONMA Educational building №3, Didrikhsona str. 13, Odessa, Ukraine",
 "city": "Odessa",
-"co": 25,
+"co": 27,
 "country": "Ukraine",
 "emails": [
 "amsjobs02@gmail.com",
@@ -47153,7 +47154,7 @@
 "crewell": "https://crewell.net/en/companies/58901/"
 },
 "name": "Navis Crew Management",
-"off": 256,
+"off": 272,
 "offshore_hint": false,
 "phones": [
 "+380507055005",
@@ -47161,11 +47162,12 @@
 "+380735343112",
 "+380735343113"
 ],
-"so": 68,
+"so": 69,
 "sources": [
 "@CREW_ARIA",
 "@MaritimeUkraine",
 "@Merchant_Fleet",
+"@Navis_NCM",
 "@OffshoreFleetJob",
 "@Offshore_Vacancies",
 "@Sea_format",
@@ -47173,11 +47175,10 @@
 "@cvsenderseaman",
 "@gm_seaman_cv",
 "@job_for_seaman",
-"@marine_vacancy",
-"@marinejobs"
+"@marine_vacancy"
 ],
 "telegram": [],
-"total": 266,
+"total": 284,
 "uk": 3,
 "vessels": [
 "Bulk",
@@ -70262,6 +70263,7 @@
 "MarineOdessa": 6375,
 "MaritimeUkraine": 343497,
 "Merchant_Fleet": 721,
+"Navis_NCM": 5527,
 "Official_SSA": 20310,
 "OffshoreFleetJob": 11137,
 "Offshore_Vacancies": 1111,
@@ -70279,7 +70281,7 @@
 "andreeyVstart": 1475,
 "balticcareer": 6740,
 "crewingua": 45445,
-"crewjoin": 4111,
+"crewjoin": 4115,
 "crewtrud": 15184,
 "crs_vacancies": 3620,
 "cruiseshipjobs": 20,
@@ -70298,7 +70300,7 @@
 "lng_seafarer_jobs_channel": 225,
 "marine_vacancy": 5231,
 "marinecareerorg": 17791,
-"marinejobs": 44991,
+"marinejobs": 44992,
 "marinejobz": 194158,
 "marineman_ltd": 48626,
 "marinemaneuseafarers": 14581,
@@ -70349,6 +70351,7 @@
 "MarineOdessa": 6375,
 "MaritimeUkraine": 343027,
 "Merchant_Fleet": 566,
+"Navis_NCM": 5508,
 "Official_SSA": 20249,
 "OffshoreFleetJob": 11036,
 "Offshore_Vacancies": 840,
