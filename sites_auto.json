@@ -1,5 +1,5 @@
 {
-"pos": 38,
+"pos": 26,
 "sites": {
 "anthonyveder.com": {
 "added": "2026-12-11",
@@ -82,6 +82,17 @@
 "name": "Marie Shipping Ltd",
 "page": "https://crewradar.net/"
 },
+"csm-georgia.com": {
+"added": "2026-12-12",
+"base": [
+"ag-bc511b31bca3",
+"ag-ee3c65aa62bc"
+],
+"fails": 0,
+"last_hit": "2026-12-12",
+"name": "Columbia shipmanagement georgia",
+"page": "https://csm-georgia.com/job-vacancies/"
+},
 "csmlv.com": {
 "added": "2026-12-09",
 "base": [
@@ -91,6 +102,29 @@
 "last_hit": "2026-12-12",
 "name": "CSM Baltija",
 "page": "https://csmlv.com/en/job-vacancies/"
+},
+"csmru.com": {
+"added": "2026-12-12",
+"base": [
+"ag-ad77464940ec",
+"ag-1f736a5e01c2",
+"ag-63907858b023"
+],
+"fails": 0,
+"last_hit": "2026-12-12",
+"name": "Columbia Shipmanagement St. Petersburg",
+"page": "https://csmru.com/job-vacancies/"
+},
+"cyansentinel.com": {
+"added": "2026-12-12",
+"base": [
+"ag-b6efa5d235d2",
+"ag-0136a87e9026"
+],
+"fails": 0,
+"last_hit": "2026-12-12",
+"name": "Cyan Sentinel Limited",
+"page": "https://cyansentinel.com/careers/"
 },
 "dunamarine.com": {
 "added": "2026-12-10",
@@ -749,14 +783,20 @@
 "crewing.wallem.com.ph": "2026-12-12",
 "crewingoscar.com": "2026-12-09",
 "crewmanagement.cz": "2026-12-12",
+"crewmanning.bg": "2026-12-12",
+"crewmkg.com": "2026-12-12",
 "crewmontenegro.com": "2026-12-09",
 "crewradar.net": "2026-12-09",
 "crewships.com": "2026-12-10",
 "crossworldmarine.com": "2026-12-09",
 "crs-marine.com": "2026-12-09",
+"csm-georgia.com": "2026-12-12",
 "csm-ua.com": "2026-12-08",
 "csmlv.com": "2026-12-09",
+"csmru.com": "2026-12-12",
+"cyansentinel.com": "2026-12-12",
 "cymare.com": "2026-12-09",
+"danaosshipping.gr": "2026-12-12",
 "danica-crewing.com": "2026-12-09",
 "dark-waves.com": "2026-12-10",
 "deniz-maritime.com.ua": "2026-12-10",
