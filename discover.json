@@ -1974,7 +1974,7 @@
   "cvcrewcom": 12925,
   "vesselsea": 3209,
   "cvsenderseaman": 18667,
-  "oceancrewjobs": 33232,
+  "oceancrewjobs": 33234,
   "crs_vacancies": 3620,
   "pervoemorskoe": 4570,
   "ecrewing": 3310,
@@ -1993,10 +1993,10 @@
   "lng_seafarer_jobs_channel": 225,
   "marinemaneuseafarers": 14581,
   "mca_7_seas": 3543,
-  "vacanciess_at_sea": 149863,
-  "rabota_v_more2": 136524,
+  "vacanciess_at_sea": 149894,
+  "rabota_v_more2": 136526,
   "crewtrud": 15189,
-  "sea111work": 349,
+  "sea111work": 353,
   "crew_aria": 14453,
   "offshore_vacancies": 1111,
   "marineodessa": 6375,
@@ -2016,7 +2016,8 @@
   "raymarinecrewing": 3238,
   "shiprecruitelegram": 7181,
   "crewingservices": 42010,
-  "ukrcrewingsgroup": 46204
+  "ukrcrewingsgroup": 46204,
+  "seavacancies": 25444
  },
  "checked": {
   "univisltd": {
@@ -2978,7 +2979,7 @@
    "2026-12-09": 8,
    "2026-12-10": 16,
    "2026-12-11": 11,
-   "2026-12-12": 3
+   "2026-12-12": 4
   },
   "hotoffshorejobs": {
    "2026-12-08": 2,
@@ -3244,7 +3245,8 @@
    "2026-12-11": 0
   },
   "sea111work": {
-   "2026-12-10": 1
+   "2026-12-10": 1,
+   "2026-12-12": 0
   },
   "crew_aria": {
    "2026-12-10": 1,
@@ -3325,6 +3327,9 @@
    "2026-12-12": 3
   },
   "ukrcrewingsgroup": {
+   "2026-12-12": 0
+  },
+  "seavacancies": {
    "2026-12-12": 0
   }
  },
@@ -3451,7 +3456,8 @@
   "raymarinecrewing": "2026-12-12",
   "shiprecruitelegram": "2026-12-12",
   "crewingservices": "2026-12-12",
-  "ukrcrewingsgroup": "2026-12-12"
+  "ukrcrewingsgroup": "2026-12-12",
+  "seavacancies": "2026-12-12"
  },
  "off_day": "2026-12-12"
 }
