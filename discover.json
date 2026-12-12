@@ -1863,6 +1863,54 @@
    "how": [
     "поиск Telegram"
    ]
+  },
+  "sovgavanrf_jobs": {
+   "name": "sovgavanrf_jobs",
+   "n": 2,
+   "last": "2026-12-12",
+   "how": [
+    "поиск Telegram"
+   ]
+  },
+  "sovrencrewjobs": {
+   "name": "sovrencrewjobs",
+   "n": 2,
+   "last": "2026-12-12",
+   "how": [
+    "поиск Telegram"
+   ]
+  },
+  "sovannith": {
+   "name": "sovannith",
+   "n": 2,
+   "last": "2026-12-12",
+   "how": [
+    "поиск Telegram"
+   ]
+  },
+  "longsovanlalajobs": {
+   "name": "longsovanlalajobs",
+   "n": 2,
+   "last": "2026-12-12",
+   "how": [
+    "поиск Telegram"
+   ]
+  },
+  "sovaraa": {
+   "name": "sovaraa",
+   "n": 2,
+   "last": "2026-12-12",
+   "how": [
+    "поиск Telegram"
+   ]
+  },
+  "sovetsk_jobs": {
+   "name": "sovetsk_jobs",
+   "n": 2,
+   "last": "2026-12-12",
+   "how": [
+    "поиск Telegram"
+   ]
   }
  },
  "upto": {
@@ -1884,7 +1932,7 @@
   "seamenvacancy": 1429,
   "merchantnavyrealjob": 269,
   "shipscreweu": 16803,
-  "supermariner_ua": 4028,
+  "supermariner_ua": 4029,
   "sm_job_center": 2582,
   "offshorecv": 1646,
   "offshorevacancies": 47891,
@@ -1897,7 +1945,7 @@
   "oilrigs": 778,
   "vshipsoffshore": 1070,
   "onlyyacht": 2395,
-  "truemalina_offshore": 893,
+  "truemalina_offshore": 894,
   "crew_radar": 4084,
   "sea_format": 12378,
   "univis_crewing": 5084,
@@ -1930,7 +1978,7 @@
   "teamlscofficial": 227,
   "danicacrewing": 1786,
   "official_ssa": 20310,
-  "crewjoin": 4106,
+  "crewjoin": 4111,
   "vak261": 4089,
   "offshorejobatsea": 12644,
   "lng_seafarer_jobs_channel": 225,
@@ -2786,6 +2834,51 @@
    "off": 0,
    "posts": 0,
    "date": "2026-12-12"
+  },
+  "sovrencrewjobs": {
+   "jobs": 0,
+   "jdpo": 0,
+   "off": 0,
+   "posts": 0,
+   "via": "user",
+   "date": "2026-12-12"
+  },
+  "sovgavanrf_jobs": {
+   "jobs": 0,
+   "jdpo": 0,
+   "off": 0,
+   "posts": 1,
+   "via": "user",
+   "date": "2026-12-12"
+  },
+  "sovetsk_jobs": {
+   "jobs": 0,
+   "jdpo": 0,
+   "off": 0,
+   "posts": 0,
+   "via": "user",
+   "date": "2026-12-12"
+  },
+  "sovaraa": {
+   "jobs": 0,
+   "jdpo": 0,
+   "off": 0,
+   "posts": 0,
+   "date": "2026-12-12"
+  },
+  "sovannith": {
+   "jobs": 0,
+   "jdpo": 0,
+   "off": 0,
+   "posts": 0,
+   "date": "2026-12-12"
+  },
+  "longsovanlalajobs": {
+   "jobs": 0,
+   "jdpo": 0,
+   "off": 0,
+   "posts": 0,
+   "date": "2026-12-12"
   }
  },
  "suggested": {
@@ -2885,7 +2978,8 @@
    "2026-12-08": 0,
    "2026-12-09": 0,
    "2026-12-10": 1,
-   "2026-12-11": 0
+   "2026-12-11": 0,
+   "2026-12-12": 0
   },
   "marinecareerorg": {
    "2026-12-08": 1,
@@ -2916,7 +3010,8 @@
   "truemalina_offshore": {
    "2026-12-09": 0,
    "2026-12-10": 0,
-   "2026-12-11": 0
+   "2026-12-11": 0,
+   "2026-12-12": 0
   },
   "morehod_ru": {
    "2026-12-09": 4,
@@ -3042,7 +3137,7 @@
    "2026-12-09": 1,
    "2026-12-10": 20,
    "2026-12-11": 16,
-   "2026-12-12": 8
+   "2026-12-12": 9
   },
   "vak261": {
    "2026-12-09": 1,
@@ -3174,9 +3269,9 @@
  },
  "dir_day": "2026-12-12",
  "search_cnt": {
-  "2026-12-12": 11
+  "2026-12-12": 12
  },
- "search_i": 24,
+ "search_i": 25,
  "user_chans": [
   "vak261",
   "vacanciess_at_sea",
