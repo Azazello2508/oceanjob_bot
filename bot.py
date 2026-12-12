@@ -870,6 +870,115 @@ def get_linkedin():
     return cache.get("jobs", [])
 
 
+# Официальные API досок вакансий UK (12.12.2026, владелец: «найди легальный способ»). Работают, только если
+# владелец завёл бесплатные ключи и положил их в секреты GitHub: ADZUNA_APP_ID + ADZUNA_APP_KEY
+# (developer.adzuna.com), REED_API_KEY (reed.co.uk/developers). Нет ключей — источника просто нет.
+# У Adzuna бесплатный лимит маленький, поэтому спрашиваем не чаще раза в 3 часа (кэш — jobapi_cache.json).
+JOBAPI_QUERIES = ["chief officer vessel", "second officer vessel", "deck officer", "chief mate",
+                  "dynamic positioning", "DPO offshore", "able seaman", "offshore mate"]
+JOBAPI_CACHE = Path("jobapi_cache.json")
+JOBAPI_EVERY = timedelta(hours=3)
+
+
+def jobapi_keys():
+    return {k: os.environ.get(k, "") for k in ("ADZUNA_APP_ID", "ADZUNA_APP_KEY", "REED_API_KEY")}
+
+
+def jobapi_take(title, desc, url):
+    """Морская ли вакансия и нужна ли владельцу (по названию и короткому описанию из API)."""
+    text = f"{title} {desc}"
+    if not LINKEDIN_MARINE_RE.search(text):
+        return False      # «Chief Officer» в банке, «Deck Officer» в порту без судна и т.п.
+    PAGE_TEXT[url] = re.sub(r"\s+", " ", desc).strip()
+    return wanted(title) or wanted(text) and bool(re.search(r"officer|mate|\bdpo\b|seaman|\bab\b|deck", title, re.I))
+
+
+def fetch_jobapi():
+    keys, jobs, errors, ids = jobapi_keys(), [], [], set()
+
+    def add(jid, title, url, company, desc):
+        if jid not in ids and url and jobapi_take(title, desc, url):
+            ids.add(jid)
+            jobs.append({"id": jid, "title": title, "url": url, "company": company, "desc": desc[:600]})
+
+    if keys["ADZUNA_APP_ID"] and keys["ADZUNA_APP_KEY"]:
+        for q in JOBAPI_QUERIES:
+            try:
+                r = http_get("https://api.adzuna.com/v1/api/jobs/gb/search/1", timeout=30, params={
+                    "app_id": keys["ADZUNA_APP_ID"], "app_key": keys["ADZUNA_APP_KEY"], "what": q,
+                    "results_per_page": 50, "max_days_old": 7, "sort_by": "date", "content-type": "application/json"})
+                r.raise_for_status()
+                for x in r.json().get("results", []):
+                    add(f"api-adz-{x.get('id')}", x.get("title", ""), x.get("redirect_url", ""),
+                        (x.get("company") or {}).get("display_name", ""), x.get("description", ""))
+            except Exception as e:
+                errors.append(f"Adzuna «{q}»: {str(e)[:80]}")
+    if keys["REED_API_KEY"]:
+        for q in JOBAPI_QUERIES:
+            try:
+                r = http_get("https://www.reed.co.uk/api/1.0/search", timeout=30, auth=(keys["REED_API_KEY"], ""),
+                             params={"keywords": q, "resultsToTake": 100})
+                r.raise_for_status()
+                for x in r.json().get("results", []):
+                    add(f"api-reed-{x.get('jobId')}", x.get("jobTitle", ""), x.get("jobUrl", ""),
+                        x.get("employerName", ""), x.get("jobDescription", ""))
+            except Exception as e:
+                errors.append(f"Reed «{q}»: {str(e)[:80]}")
+    return jobs, errors
+
+
+def get_jobapi():
+    """Вакансии из API Adzuna / Reed (UK) — из кэша, обновление раз в 3 часа."""
+    try:
+        cache = json.loads(JOBAPI_CACHE.read_text())
+    except Exception:
+        cache = {}
+    fresh = cache.get("ok") and datetime.now(timezone.utc) - datetime.fromisoformat(cache["ok"]) < JOBAPI_EVERY
+    if not fresh:
+        jobs, errors = fetch_jobapi()
+        if errors and not jobs:
+            raise RuntimeError("; ".join(errors[:3]))
+        cache = {"ok": datetime.now(timezone.utc).isoformat(), "jobs": jobs}
+        JOBAPI_CACHE.write_text(json.dumps(cache, ensure_ascii=False, indent=1))
+    for j in cache.get("jobs", []):
+        PAGE_TEXT.setdefault(j["url"], j.get("desc", ""))
+    return [{k: v for k, v in j.items() if k != "desc"} for j in cache.get("jobs", [])]
+
+
+# Карты сайта (sitemap.xml), которые сайты сами публикуют для поисковиков, и robots.txt их разрешает
+# (12.12.2026, владелец: «найди легальный способ»). Название вакансии берём из адреса, свежесть — из <lastmod>.
+# OSM Thome: список вакансий на сайте грузится скриптом, а в sitemap — все вакансии (offshore AHTS/FSV/SOV, 2/O, C/O).
+# Rigzone (GoogleSSLSiteMapForJobPostings) проверен — за 3 дня ни одной морской, «CO» там — штат Колорадо; не подключён.
+SITEMAPS = {
+    "osmthome": {"url": "https://jobs.osmthome.com/sitemap.xml", "company": "OSM Thome", "days": 3,
+                 "slug": r"/jobs/\d+/([^/?#]+)"},
+}
+
+
+def get_sitemap(name):
+    sm = SITEMAPS[name]
+    r = http_get(sm["url"], timeout=40)
+    if r.status_code >= 400:
+        raise ValueError(f"sitemap не открывается (ответ {r.status_code})")
+    since = (datetime.now(timezone.utc) - timedelta(days=sm["days"])).strftime("%Y-%m-%d")
+    jobs = []
+    for item in re.findall(r"<url>(.*?)</url>", r.text, re.S):
+        loc, lm = re.search(r"<loc>\s*([^<\s]+)", item), re.search(r"<lastmod>\s*([^<\s]+)", item)
+        if not loc or not lm or lm.group(1)[:10] < since:
+            continue
+        url = html.unescape(loc.group(1))
+        m = re.search(sm["slug"], url)
+        if not m:
+            continue
+        title = re.sub(r"\s+", " ", re.sub(r"[-_]+", " ", m.group(1))).strip()
+        title = re.sub(r"\b2o\b", "2/O", re.sub(r"\bco\b", "C/O", title))
+        if wanted(title):
+            jid = re.sub(r"\W+", "-", url.split("//", 1)[-1])[-80:]
+            jobs.append({"id": f"{name}-{jid}", "title": title[:1].upper() + title[1:], "url": url,
+                         "company": sm["company"]})
+    return jobs
+
+
 def fetch_linkedin(queries=None):
     """Спрашивает LinkedIn. Вакансии: [{'id', 'title', 'url', 'company', 'place'}], ответило запросов, всего."""
     jobs, ids, errors = [], set(), []
@@ -2186,7 +2295,10 @@ def main():
                ("ukrcrewing", "ukrcrewing.com.ua", get_ukrcrewing, "ukrcrewing-"),
                ("companies", "Сайты компаний", get_companies, "co-")]
     sources += [(n, n, lambda n=n: get_site(n), f"{n}-") for n in SITES]
+    sources += [(n, n, lambda n=n: get_sitemap(n), f"{n}-") for n in SITEMAPS]
     sources += [("linkedin", "LinkedIn", get_linkedin, "linkedin-")]
+    if any(jobapi_keys().values()):      # API Adzuna / Reed — только если владелец завёл ключи
+        sources += [("jobapi", "Adzuna / Reed (UK)", get_jobapi, "api-")]
     sources += [("agencies", "Сайты агентств", lambda: sitefinder.get_agencies(sys.modules[__name__]), "ag-")]
     user_list = []
     try:
