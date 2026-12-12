@@ -426,7 +426,8 @@ SITES = {
                   # ERRV (UK), сейсмика (бывают «Offshore Vessel Trainee»), строительные (CSV, pipelay)
                   "https://maritime-union.com/jobs/survey", "https://maritime-union.com/jobs/dsv",
                   "https://maritime-union.com/jobs/osv", "https://maritime-union.com/jobs/errv",
-                  "https://maritime-union.com/jobs/seismic-vessel", "https://maritime-union.com/jobs/construction-vessel"],
+                  "https://maritime-union.com/jobs/seismic-vessel", "https://maritime-union.com/jobs/construction-vessel",
+                  "https://maritime-union.com/jobs/deck-officers", "https://maritime-union.com/jobs/supply-vessel"],
         "pattern": r"/job/(\d+)",
         "base": "https://maritime-union.com",
     },
