@@ -2300,12 +2300,22 @@ def main():
                   for j in day["jobs"])
     last = datetime.fromisoformat(day["last_list"]) if day["last_list"] else None
     due = last is None or datetime.now(timezone.utc) - last >= LIST_EVERY - timedelta(minutes=10)
+    published = False
     if (has_new and due) or report or day.pop("force", False) or force_now:
         try:
             publish(day, report)
+            published = True
             print("Список обновлён")
         except Exception as e:  # даже если отправка не удалась — найденные вакансии сохраняем
             print(f"Не удалось отправить список: {e}")
+    if not published and day["jobs"]:
+        # Приложение обновляем при КАЖДОЙ проверке, не раз в 45 минут вместе со списком:
+        # иначе 🔔 о новой вакансии уже в чате, а в приложении её ещё нет (12.12.2026)
+        try:
+            import copy
+            render(copy.deepcopy(day))
+        except Exception as e:
+            print(f"Не обновил данные приложения: {e}")
 
     now = datetime.now(LOCAL_TZ)
     this_week = now.strftime("%G-%V")
