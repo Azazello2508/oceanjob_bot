@@ -598,3 +598,19 @@ assert "non-DP" in bot.card_line(dict(_d["jobs"][0], url="u", source="s", time="
 print("Non-DP ✅")
 assert bot.wanted("Mate non-DP tug supply") and bot.wanted("OOW non-DP PSV") and not bot.wanted("Chief Engineer non DP AHTS")
 print("Non-DP в сборе ✅")
+from datetime import date as _date
+_t = _date(2026, 12, 12)
+assert bot.stale({"first_seen": "2026-12-01"}, _t) and not bot.stale({"first_seen": "2026-12-09"}, _t)
+assert bot.stale({"full": "Chief Officer. Joining: 25.11.2026 Salary 9000"}, _t)
+assert not bot.stale({"full": "Planned joining dates: from 9 November 2026 to 6 February 2027"}, _t)
+assert bot.stale({"full": "Chief Officer — 3 weeks ago"}, _t) and not bot.stale({"full": "Chief Officer — 2 days ago"}, _t)
+assert bot.stale({"full": "Опубликовано 30 авг 2026"}, _t) and not bot.stale({"full": "Проверенная компания 30.08.2026 Riga Опубликовано 12 дек 2026"}, _t)
+print("Не старше 5 дней ✅")
+assert not bot.uk_permit("3rd Officer, no UK visa sponsorship") and not bot.uk_permit("AB without UK work permit")
+assert bot.uk_permit("2nd Officer DPO — UK work permit provided")
+print("UK только с permit ✅")
+bot.HISTORY.clear()
+_w = set("one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty".split())
+assert bot.seen_before({"title": "Chief Officer AHTS", "url": "a"}, "fp1", "", _w, "2026-12-10") == "2026-12-10"
+assert bot.seen_before({"title": "Chief Officer AHTS #repost", "url": "b"}, "fp2", "", _w, "2026-12-12") == "2026-12-10"
+print("Повтор на другой день — не новая ✅")
