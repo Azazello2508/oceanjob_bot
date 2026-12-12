@@ -174,20 +174,21 @@ def close():
         _CLIENT = None
 
 
-JOIN_PER_RUN = 3
+JOIN_PER_DAY = 1   # безопасный режим (просьба владельца 12.12.2026): не больше 1 вступления в сутки — не увеличивать
 _JOINED_NOW = []
 
 
 def join(name):
-    """Вступить в группу/канал (один раз; не больше JOIN_PER_RUN за запуск, с паузой — защита от флуда)."""
-    import time
+    """Вступить в группу/канал (один раз; не больше JOIN_PER_DAY в сутки — защита аккаунта от блокировки)."""
     from telethon.tl.functions.channels import JoinChannelRequest
     st = _load(SESSION_FILE) or {}
     joined = st.setdefault("joined", [])
-    if name in joined or len(_JOINED_NOW) >= JOIN_PER_RUN or st.get("flood_until", "") > datetime.now(timezone.utc).isoformat():
+    today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    if (name in joined or st.get("join_day", {}).get(today, 0) >= JOIN_PER_DAY
+            or st.get("flood_until", "") > datetime.now(timezone.utc).isoformat()):
         return
-    if _JOINED_NOW:
-        time.sleep(15)
+    st["join_day"] = {today: st.get("join_day", {}).get(today, 0) + 1}   # считаем и неудачную попытку
+    _save(SESSION_FILE, st)
     try:
         client()(JoinChannelRequest(name))
     except Exception as e:
