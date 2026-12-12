@@ -12,12 +12,8 @@ def show(u, pat, n=12, nav=None):
         if nav: print("    NAV", sorted(set(a["href"][:90] for a in s.find_all("a", href=True) if re.search(nav, a["href"])))[:80])
     except Exception as e: print("==", u, "ERR", e)
     time.sleep(1.5)
-show("https://careers-page.com/wsmjobs?page=1", r"/wsmjobs/job/\w+", 6)
-show("https://www.careers-page.com/linked4hr-human-resources-consultancies-llc", r"/job/\w+", 20)
-show("https://jobmarineman.com/vacancies/f-offshore-5", r"jobmarineman|^/", 40, r"vacanc")
-show("https://shiplo.in/careers/chief-officer/", r".", 40)
 # --- глубокий сбор упоминаний каналов
-known = set(open("probe/known.txt").read().split())
+known = set(open("probe/known.txt").read().split()) | {"raymarinecrewing","vshipsoffshore","sidantey","seaseaworks","oilrigs","galaxymaritimeua","ismira_agency","gmail","yoacrew","vships","univis","thalpis","selectoffshore","tospeople","olivecrew","ojcrew","navis","staff"}
 cnt = collections.Counter(); where = collections.defaultdict(set)
 SKIP = {"joinchat","share","proxy","addstickers","iv","s","c","socks","contact","addlist","boost"}
 for c in bot.CHANNELS:
@@ -34,14 +30,14 @@ for c in bot.CHANNELS:
                 if mm and mm.group(1).lower() not in SKIP: cnt[mm.group(1).lower()] += 1; where[mm.group(1).lower()].add(c)
             b = m.select_one("div.tgme_widget_message_text")
             if b:
-                for mm in re.findall(r"@([A-Za-z]\w{3,31})", b.get_text(" ")):
+                for mm in re.findall(r"(?<![\w.])@([A-Za-z]\w{3,31})\b(?!\.\w)", b.get_text(" ")):
                     cnt[mm.lower()] += 1; where[mm.lower()].add(c)
         url = f"https://t.me/s/{c}?before={min(bot.num(m['data-post']) for m in msgs)}"
         time.sleep(0.6)
 cand = [(k, n) for k, n in cnt.most_common() if k not in known and not k.endswith("bot") and k != "".join(k)[:0]]
 print("CANDIDATES", len(cand))
 now = datetime.now(timezone.utc)
-for k, n in cand[:70]:
+for k, n in cand[:160]:
     try:
         r = bot.http_get(f"https://t.me/s/{k}", timeout=30); s = BeautifulSoup(r.text, "html.parser")
         msgs = s.select("div.tgme_widget_message[data-post]")
@@ -55,4 +51,4 @@ for k, n in cand[:70]:
                     good += 1; off += bool(bot.is_offshore(b.get_text(" ")))
         print(f"C {k:28} men={n:3} from={len(where[k]):2} posts={len(msgs):2} week={wk:2} wanted={good:2} off={off:2} | {title}")
     except Exception as e: print("C", k, "ERR", str(e)[:50])
-    time.sleep(0.8)
+    time.sleep(0.5)
