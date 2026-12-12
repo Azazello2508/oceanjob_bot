@@ -24,9 +24,15 @@
   h1 { margin: 0; font-size: 22px; letter-spacing: -.3px; }
   .sub { color: var(--muted); font-size: 14px; margin-top: 2px; }
   .search { margin-top: 10px; display: flex; gap: 8px; }
-  .search input { flex: 1; border: 1px solid var(--line); background: var(--card); color: var(--text);
+  .search input { flex: 1; min-width: 0; border: 1px solid var(--line); background: var(--card); color: var(--text);
     border-radius: 12px; padding: 10px 12px; font-size: 16px; }
-  .search select { border: 1px solid var(--line); background: var(--card); color: var(--text);
+  .sbtn { flex: none; width: 44px; border: 1px solid var(--line); background: var(--card); color: var(--text);
+    border-radius: 12px; font-size: 18px; position: relative; }
+  .sbtn.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .sbtn i { position: absolute; top: -5px; right: -5px; background: var(--new); color: #fff; font-style: normal; font-size: 11px;
+    font-weight: 700; border-radius: 9px; padding: 1px 5px; }
+  .fpanel select { width: 100%; height: 38px; }
+  .fpanel select, .search select { border: 1px solid var(--line); background: var(--card); color: var(--text);
     border-radius: 12px; padding: 0 10px; font-size: 14px; }
   .chips { display: flex; gap: 8px; overflow-x: auto; padding: 10px 0 4px; scrollbar-width: none; }
   .chip { flex: none; border: 1px solid var(--line); background: var(--card); color: var(--text);
@@ -41,7 +47,8 @@
     flex: none; background: var(--accent-soft); }
   .icon.off { background: var(--off-soft); }
   .title { font-weight: 650; font-size: 17px; line-height: 1.25; }
-  .vessel { color: var(--muted); font-size: 14px; margin-top: 1px; }
+  .vessel { color: var(--muted); font-size: 14px; margin-top: 1px; overflow-wrap: anywhere; }
+  .top > div:nth-child(2) { min-width: 0; flex: 1; }
   .time { margin-left: auto; color: var(--muted); font-size: 13px; flex: none; }
   .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
   .tag { font-size: 12.5px; font-weight: 600; padding: 3px 8px; border-radius: 7px; }
@@ -55,11 +62,11 @@
   .fact span { font-weight: 600; font-size: 15px; }
   .fact .money { color: var(--money); }
   .from { color: var(--muted); font-size: 13.5px; margin-top: 10px; }
-  .actions { display: flex; gap: 8px; margin-top: 12px; }
+  .actions { display: flex; gap: 6px; margin-top: 12px; }
   .btn { flex: 1; text-align: center; border-radius: 11px; padding: 10px 6px; font-weight: 600; font-size: 14.5px;
     background: var(--accent-soft); color: var(--accent); text-decoration: none; border: 0; }
   .btn.main { background: var(--accent); color: #fff; }
-  .btn.icon-only { flex: 0 0 46px; font-size: 17px; padding: 8px 0; }
+  .btn.icon-only { flex: 0 0 40px; font-size: 17px; padding: 8px 0; }
   .tabs { display: flex; gap: 2px; background: var(--line); border-radius: 12px; padding: 3px; margin-top: 10px; }
   .tab { flex: 1 1 0; min-width: 0; border: 0; background: transparent; color: var(--text); border-radius: 9px; padding: 5px 1px;
     font-size: 17px; line-height: 1.1; font-weight: 600; white-space: nowrap; }
@@ -101,6 +108,29 @@
   .qa .tap { color: var(--accent); font-size: 13px; margin-top: 4px; }
   .qa.open .tap { display: none; }
   .empty { text-align: center; color: var(--muted); padding: 40px 0; }
+  /* 12.12.2026: компактный вид, «новое с прошлого раза», фильтры, сводка, контакты */
+  .row { display: flex; align-items: center; gap: 10px; background: var(--card); border-radius: 13px; padding: 9px 11px;
+    margin-bottom: 6px; box-shadow: 0 1px 2px rgba(0,0,0,.05); cursor: pointer; }
+  .row .icon { width: 32px; height: 32px; font-size: 17px; border-radius: 9px; }
+  .row .mid { flex: 1; min-width: 0; }
+  .row .t1 { font-weight: 650; font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .row .t2 { color: var(--muted); font-size: 12.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .row .t2 .money { color: var(--money); font-weight: 600; }
+  .row .sc { font-weight: 700; font-size: 15px; flex: none; min-width: 26px; text-align: right; }
+  .fresh { box-shadow: inset 3px 0 0 var(--new), 0 1px 2px rgba(0,0,0,.05); }
+  .fresh-dot { color: var(--new); font-weight: 700; }
+  .tools { display: flex; gap: 8px; margin-top: 8px; }
+  .tools .chip { padding: 6px 11px; font-size: 13.5px; }
+  .fpanel { background: var(--card); border-radius: 14px; padding: 6px 12px 10px; margin-top: 8px; max-height: 46vh; overflow-y: auto; }
+  .fpanel h3 { font-size: 12px; text-transform: uppercase; letter-spacing: .3px; color: var(--muted); margin: 10px 0 6px; }
+  .fpanel .opts .opt { padding: 6px 11px; font-size: 13.5px; }
+  .summary { background: var(--card); border-radius: 14px; padding: 10px 12px; margin-bottom: 10px; font-size: 14px; }
+  .summary summary { cursor: pointer; font-weight: 600; list-style: none; }
+  .summary summary::-webkit-details-marker { display: none; }
+  .summary .src { color: var(--muted); font-size: 13px; margin-top: 6px; line-height: 1.5; }
+  .contacts { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .contacts .btn { flex: 0 1 auto; max-width: 100%; padding: 7px 10px; font-size: 13.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .collapse { text-align: center; color: var(--accent); font-size: 13.5px; margin-top: 10px; cursor: pointer; }
 </style>
 </head>
 <body>
@@ -111,7 +141,12 @@
   <div id="jobsbar">
   <div class="search">
     <input id="q" placeholder="Поиск: PSV, Bourbon, DP2…">
-    <select id="sort"><option value="fit">Подходит мне</option><option value="new">Сначала новые</option><option value="pay">Больше зарплата</option></select>
+    <button class="sbtn" id="t_filt" title="Фильтры и сортировка">⚙︎</button><button class="sbtn" id="t_view" title="Кратко / подробно"></button>
+  </div>
+  <div class="fpanel" id="fpanel" style="display:none">
+    <h3>Сортировка</h3><select id="sort"><option value="fit">Подходит мне</option><option value="new">Сначала новые</option><option value="pay">Больше зарплата</option></select>
+    <div id="fopts"></div>
+    <div class="actions"><button class="btn" id="t_reset">✕ Сбросить фильтры</button><button class="btn main" id="t_done">Готово</button></div>
   </div>
   <div class="chips" id="chips"></div>
   </div>
@@ -123,6 +158,32 @@ if (tg) { tg.ready(); tg.expand(); }
 let DATA = {jobs: []}, JOBS = [];
 const store = k => new Set(JSON.parse(localStorage.getItem(k) || "[]"));
 const saved = store("saved");
+const hidden = store("hidden");                       // 🙈 скрытые вакансии — на этом телефоне
+const keepHidden = () => localStorage.setItem("hidden", JSON.stringify([...hidden]));
+// «новое с последнего захода»: какие вакансии телефон уже видел (сохраняется при каждом открытии)
+const SEEN_BEFORE = store("seen_urls");
+let compact = localStorage.getItem("compact") !== "0";   // компактный вид по умолчанию
+let openRow = null;                                    // раскрытая строка в компактном виде
+// комбинируемые фильтры: внутри группы — «или», между группами — «и»
+const FGROUPS = [
+  ["rank", "Должность", [["co", "CO", j => /Chief Officer/.test(j.rank)], ["2o", "2/O", j => /2nd Officer/.test(j.rank)],
+    ["3o", "3/O", j => /3rd Officer/.test(j.rank)], ["dpo", "DPO / JDPO", j => /DPO|DP Trainee|DP Basic/.test(j.rank) || j.dp],
+    ["ab", "AB", j => /\bAB\b/.test(j.rank)]]],
+  ["ves", "Судно", [["ahts", "AHTS / AHT", j => /AHT/i.test(j.vessel + " " + j.text)], ["psv", "PSV / OSV", j => /PSV|OSV|MPSV|ERRV/i.test(j.vessel)],
+    ["dsv", "DSV / стройка", j => /DSV|CSV|ROV|IMR|Pipe|Cable|Heavy|Survey|Seismic/i.test(j.vessel)],
+    ["sov", "SOV / CTV / ветер", j => /SOV|W2W|CTV|WTIV/i.test(j.vessel)],
+    ["rig", "Буровые / Jack-up / FPSO", j => /Jack|Drill|FPSO|FSO|Shuttle|Flotel/i.test(j.vessel)],
+    ["merch", "Торговый флот", j => !j.off]]],
+  ["cond", "Условия", [["uk", "🇬🇧 UK permit", j => !!j.uk], ["entry", "🚪 Вход в оффшор", j => j.entry],
+    ["contract", "⏳ Указан контракт", j => !!j.contract], ["join", "📅 Указана посадка", j => !!j.joining]]],
+  ["pay", "Зарплата в месяц", [["p0", "Указана", j => j.usd > 0], ["p5", "от $5 000", j => j.usd >= 5000],
+    ["p8", "от $8 000", j => j.usd >= 8000], ["p10", "от $10 000", j => j.usd >= 10000]]],
+];
+const FSEL = JSON.parse(localStorage.getItem("fsel") || "{}");   // {группа: [ключи]}
+const fsave = () => localStorage.setItem("fsel", JSON.stringify(FSEL));
+const fcount = () => Object.values(FSEL).reduce((n, a) => n + a.length, 0);
+const fpass = j => FGROUPS.every(([g, , opts]) => {
+  const on = FSEL[g] || []; return !on.length || opts.some(([k, , fn]) => on.includes(k) && fn(j)); });
 // отклики: ссылка → {дата, должность, судно, компания, почта} — хранятся на телефоне
 const APPLIED = JSON.parse(localStorage.getItem("applied2") || "{}");
 const applied = { has: u => u in APPLIED };
@@ -134,19 +195,16 @@ const isAB = j => !!j.uk && (/\bAB\b/.test(j.rank) || /able[\s-]*(bodied|seam[ae
 const FILTERS = [
   ["mine", "🎯 Главное для меня", j => main(j)],
   ["today", "📅 Сегодня · все мои", j => j.mine && !j.old],
+  ["fresh", "✨ Новые с прошлого раза", j => j._fresh],
   ["all", "Все", () => true],
   ["top", "⭐ Лучшее для меня", j => j.score >= 70 && !j.blocked && !j.flag],
   ["dp", "🎓 JDPO / DP", j => j.dp],
   ["entry", "🚪 Вход в оффшор", j => j.entry],
   ["watch", "👀 Мои компании", j => j.watch],
   ["uk", "🇬🇧 UK permit", j => j.uk],
-  ["off", "🛢 Оффшор", j => j.off],
-  ["co", "Chief Officer", j => j.rank.includes("Chief Officer")],
-  ["2o", "2nd Officer", j => j.rank.includes("2nd Officer")],
   ["3o", "3rd Officer · оффшор", j => j.off && j.rank.includes("3rd Officer")],
-  ["ab", "AB · UK", j => isAB(j)],
-  ["pay", "💰 С зарплатой", j => j.usd],
-  ["saved", "⭐ Отложенные", j => saved.has(j.url)],
+  ["saved", "⭐ Интересные", j => saved.has(j.url)],
+  ["hidden", "🙈 Скрытые", j => hidden.has(j.url)],
   ["bad", "❌ Не подходят", j => j.blocked || j.flag],
 ];
 const VESSEL_ICON = [["PSV","🚢"],["AHTS","⚓"],["AHT","⚓"],["DSV","🤿"],["Jack-up","🏗"],["Tug","⛴"],["LNG","🔥"],
@@ -194,17 +252,64 @@ function card(j) {
     <div class="from">${esc([j.company, j.source].filter(Boolean).join(" · "))}</div>
     ${(j.also || []).length ? `<div class="from">также в: ${esc(j.also.join(", "))}</div>` : ""}
     <div class="actions"><button class="btn main" data-open="${esc(j.url)}">Открыть</button>
-      ${j.mail ? `<button class="btn" data-open="${esc(j.mail)}">📧 Написать</button>` : ""}
       <button class="btn icon-only ${applied.has(j.url) ? "on" : ""}" data-applied="${esc(j.url)}" title="Откликнулся">✅</button>
       ${DATA.bot && j.key ? `<button class="btn icon-only" data-check="${j.key}" title="Проверить компанию">🔍</button>` : ""}
-      <button class="btn icon-only" data-save="${esc(j.url)}" title="Отложить">${saved.has(j.url) ? "⭐" : "☆"}</button></div>
+      <button class="btn icon-only" data-save="${esc(j.url)}" title="Интересно">${saved.has(j.url) ? "⭐" : "☆"}</button>
+      <button class="btn icon-only" data-hide="${esc(j.url)}" title="${hidden.has(j.url) ? "Вернуть" : "Скрыть"}">${hidden.has(j.url) ? "↩️" : "🙈"}</button></div>
+    ${contacts(j)}
+    ${compact ? `<div class="collapse" data-row="${esc(j.url)}">свернуть ▲</div>` : ""}
   </div>`;
+}
+
+// контакты крюинга одной кнопкой: почта (Gmail с готовым письмом), Telegram, WhatsApp / телефон
+function contacts(j) {
+  const b = [j.email && `<button class="btn" data-open="${esc(j.mail || "mailto:" + j.email)}">✉️ ${esc(j.email)}</button>`,
+    j.tg && `<button class="btn" data-open="https://t.me/${esc(j.tg)}">💬 @${esc(j.tg)}</button>`,
+    j.phone && `<button class="btn" data-open="https://wa.me/${esc(j.phone.replace("+", ""))}">📞 ${esc(j.phone)}</button>`].filter(Boolean);
+  return b.length ? `<div class="contacts">${b.join("")}</div>` : "";
+}
+
+const age = j => j.old && j.first_seen ? "📌 с " + j.first_seen.slice(8, 10) + "." + j.first_seen.slice(5, 7) : hhmm(j.time);
+function row(j) {
+  if (openRow === j.url) return card(j).replace('class="card', `class="card${j._fresh ? " fresh" : ""}`);
+  const sc = j.flag ? "🚩" : j.blocked ? "❌" : j.score;
+  const scls = j.blocked || j.flag ? "s-lo" : j.score >= 70 ? "s-hi" : j.score >= 50 ? "s-mid" : "s-lo";
+  const bits = [j.vessel, j.salary && `<span class="money">${esc(j.salary)}</span>`, j.uk && "🇬🇧", j.entry && "🚪",
+    j.company || j.source].filter(Boolean).map(x => x.startsWith && x.startsWith("<span") ? x : esc(x));
+  return `<div class="row ${j._fresh ? "fresh" : ""} ${applied.has(j.url) ? "done" : ""}" data-row="${esc(j.url)}">
+    <div class="icon ${j.off ? "off" : ""}">${icon(j)}</div>
+    <div class="mid"><div class="t1">${j._fresh ? '<span class="fresh-dot">● </span>' : ""}${saved.has(j.url) ? "⭐ " : ""}${esc(j.rank)}</div>
+      <div class="t2">${age(j)} · ${bits.join(" · ")}</div></div>
+    <div class="sc score ${scls}"><b style="font-size:15px">${sc}</b></div></div>`;
+}
+
+// сводка дня: сколько сегодня по моим должностям и откуда
+function summary() {
+  const t = JOBS.filter(j => j.mine && !j.old && !hidden.has(j.url));
+  if (!t.length) return "";
+  const n = f => t.filter(f).length, src = {};
+  t.forEach(j => { src[j.source] = (src[j.source] || 0) + 1; });
+  const top = Object.entries(src).sort((a, b) => b[1] - a[1]).slice(0, 8).map(([k, v]) => `${esc(k)} ${v}`).join(" · ");
+  const fr = JOBS.filter(j => j._fresh && !hidden.has(j.url)).length;
+  return `<details class="summary"><summary>📋 Сегодня по моим должностям: <b>${t.length}</b>${fr ? ` · <span class="fresh-dot">✨ +${fr} с прошлого раза</span>` : ""} ▾</summary>
+    <div class="src">🛢 оффшор ${n(j => j.off)} · 🎓 DP ${n(j => j.dp)} · 🇬🇧 UK ${n(j => j.uk)} · 🪢 AB·UK ${n(isAB)} · 🚪 вход ${n(j => j.entry)}<br>Откуда: ${top}</div></details>`;
+}
+
+function drawFilters() {
+  document.getElementById("fopts").innerHTML = FGROUPS.map(([g, name, opts]) => `<h3>${name}</h3><div class="opts">` + opts.map(([k, label]) =>
+    `<button class="opt ${(FSEL[g] || []).includes(k) ? "on" : ""}" data-fg="${g}" data-fk="${k}">${label}</button>`).join("") + "</div>").join("");
+  const n = fcount();
+  document.getElementById("t_filt").innerHTML = "⚙︎" + (n ? `<i>${n}</i>` : "");
+  document.getElementById("t_filt").classList.toggle("on", n > 0);
+  document.getElementById("t_reset").style.visibility = n ? "" : "hidden";
+  document.getElementById("t_view").textContent = compact ? "▦" : "▤";
 }
 
 function drawJobs() {
   const q = document.getElementById("q").value.trim().toLowerCase();
   const f = tab === "ab" ? isAB : FILTERS.find(x => x[0] === active)[2];
-  let list = JOBS.filter(f).filter(j => !q || JSON.stringify(j).toLowerCase().includes(q));
+  const showHidden = tab !== "ab" && active === "hidden";
+  let list = JOBS.filter(j => f(j) && (showHidden || !hidden.has(j.url)) && fpass(j) && (!q || j._s.includes(q)));
   const how = document.getElementById("sort").value;
   const rank = j => (j.blocked || j.flag) ? -1 : j.score;
   // всегда сначала «главное» (оффшор/DP/UK), потом остальные мои должности; среди них сегодняшние, потом висящие с прошлых дней (📌)
@@ -214,12 +319,14 @@ function drawJobs() {
   else list = [...list].sort((a, b) => head(a, b) || (b.new - a.new) || b.time.localeCompare(a.time));
   document.getElementById("chips").style.display = tab === "ab" ? "none" : "";
   document.getElementById("chips").innerHTML = FILTERS.map(([k, name, fn]) => {
-    const n = JOBS.filter(fn).length;
+    const n = JOBS.filter(j => fn(j) && (k === "hidden" || !hidden.has(j.url))).length;
     return (n || k === active || k === "all") ? `<button class="chip ${k === active ? "on" : ""}" data-f="${k}">${name}<b>${n}</b></button>` : "";
   }).join("");
+  drawFilters();
+  const draw1 = compact ? row : card;
   const more = list.length > shown ? `<div class="empty">Показаны ${shown} из ${list.length}<br><button class="btn main" data-more="1">Показать ещё</button></div>` : "";
-  document.getElementById("list").innerHTML = list.slice(0, shown).map(card).join("") + more
-    || `<div class="empty">${tab === "ab" ? "Сегодня вакансий AB с UK Work Permit пока нет" : "Ничего не найдено"}</div>`;
+  document.getElementById("list").innerHTML = (tab === "jobs" ? summary() : "") + (list.slice(0, shown).map(draw1).join("") + more
+    || `<div class="empty">${tab === "ab" ? "Сегодня вакансий AB с UK Work Permit пока нет" : fcount() ? "Ничего не найдено — ослабьте фильтры (⚙︎ → Сбросить)" : "Ничего не найдено"}</div>`);
 }
 
 function drawStats() {
@@ -374,6 +481,17 @@ document.addEventListener("click", e => {
   const t = e.target.closest("[data-tab]"); if (t) { tab = t.dataset.tab; history.replaceState(null, "", "#" + tab); draw(); window.scrollTo(0, 0); }
   const c = e.target.closest("[data-f]"); if (c) { active = c.dataset.f; shown = 150; draw(); }
   if (e.target.closest("[data-more]")) { shown += 150; draw(); }
+  const fo = e.target.closest("[data-fg]");
+  if (fo) { const g = fo.dataset.fg, k = fo.dataset.fk, a = FSEL[g] || [];
+    FSEL[g] = a.includes(k) ? a.filter(x => x !== k) : [...a, k]; fsave(); shown = 150; draw(); return; }
+  if (e.target.id === "t_done") { document.getElementById("fpanel").style.display = "none"; window.scrollTo(0, 0); return; }
+  if (e.target.closest("#t_filt")) { const p = document.getElementById("fpanel"); p.style.display = p.style.display === "none" ? "" : "none"; return; }
+  if (e.target.id === "t_reset") { for (const g in FSEL) delete FSEL[g]; fsave(); draw(); return; }
+  if (e.target.id === "t_view") { compact = !compact; localStorage.setItem("compact", compact ? "1" : "0"); openRow = null; draw(); return; }
+  const h = e.target.closest("[data-hide]");
+  if (h) { const u = h.dataset.hide; hidden.has(u) ? hidden.delete(u) : hidden.add(u); keepHidden(); if (openRow === u) openRow = null; draw(); return; }
+  const rw = e.target.closest("[data-row]");
+  if (rw && !e.target.closest("button")) { openRow = openRow === rw.dataset.row ? null : rw.dataset.row; draw(); return; }
   const qa = e.target.closest("[data-qa]"); if (qa) qa.classList.toggle("open");
   const iv = e.target.closest("[data-iv]");
   if (iv) { IVCO = iv.dataset.iv; localStorage.setItem("iv_co", IVCO); tab = "interview"; history.replaceState(null, "", "#interview"); draw(); window.scrollTo(0, 0); }
@@ -415,14 +533,21 @@ document.addEventListener("click", e => {
     else alert("Откройте форму кнопкой «📝 Анкета» в чате бота (команда /profile)");
   }
 });
-document.getElementById("q").oninput = draw;
+let qt; document.getElementById("q").oninput = () => { clearTimeout(qt); qt = setTimeout(() => { shown = 150; draw(); }, 150); };
 document.getElementById("sort").onchange = draw;
 
 fetch("jobs.json?t=" + Date.now()).then(r => r.json()).then(d => {
   DATA = d; JOBS = d.jobs;
+  const first = !SEEN_BEFORE.size;
+  for (const j of JOBS) {   // один раз при загрузке — поиск и фильтры потом не тормозят
+    j._s = [j.rank, j.vessel, j.company, j.source, j.text, j.salary, j.joining, j.contract, j.place, j.uk, j.email, j.tg, (j.also || []).join(" ")].join(" ").toLowerCase();
+    j._fresh = !first && !SEEN_BEFORE.has(j.url);
+  }
+  localStorage.setItem("seen_urls", JSON.stringify(JOBS.map(j => j.url)));
+  const nf = JOBS.filter(j => j._fresh).length;
   if (!JOBS.some(j => "mine" in j)) active = "all";   // старые данные без пометки «мои должности»
   document.getElementById("h1").textContent = `⚓ Вакансии · ${d.date.slice(8, 10)}.${d.date.slice(5, 7)}`;
-  document.getElementById("sub").textContent = `🆕 ${JOBS.filter(j => j.new).length} новых · всего ${JOBS.length} · обновлено в ${d.updated.slice(11, 16)}`;
+  document.getElementById("sub").textContent = (nf ? `✨ +${nf} с прошлого раза · ` : "") + `всего ${JOBS.length} · обновлено в ${d.updated.slice(11, 16)}`;
   draw();
 }).catch(() => { document.getElementById("sub").textContent = "Не удалось загрузить список — попробуйте ещё раз"; });
 draw();
