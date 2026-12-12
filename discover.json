@@ -1855,6 +1855,14 @@
    "how": [
     "упоминание"
    ]
+  },
+  "psveth": {
+   "name": "PSVETH",
+   "n": 2,
+   "last": "2026-12-12",
+   "how": [
+    "поиск Telegram"
+   ]
   }
  },
  "upto": {
@@ -1922,14 +1930,14 @@
   "teamlscofficial": 227,
   "danicacrewing": 1786,
   "official_ssa": 20310,
-  "crewjoin": 4097,
+  "crewjoin": 4102,
   "vak261": 4089,
   "offshorejobatsea": 12644,
   "lng_seafarer_jobs_channel": 225,
   "marinemaneuseafarers": 14581,
   "mca_7_seas": 3542,
   "vacanciess_at_sea": 149772,
-  "rabota_v_more2": 136505,
+  "rabota_v_more2": 136506,
   "crewtrud": 15184,
   "sea111work": 349,
   "crew_aria": 14453,
@@ -2771,6 +2779,13 @@
    "posts": 0,
    "via": "user",
    "date": "2026-12-12"
+  },
+  "psveth": {
+   "jobs": 0,
+   "jdpo": 0,
+   "off": 0,
+   "posts": 0,
+   "date": "2026-12-12"
   }
  },
  "suggested": {
@@ -3026,7 +3041,7 @@
    "2026-12-09": 1,
    "2026-12-10": 20,
    "2026-12-11": 16,
-   "2026-12-12": 6
+   "2026-12-12": 7
   },
   "vak261": {
    "2026-12-09": 1,
@@ -3158,9 +3173,9 @@
  },
  "dir_day": "2026-12-12",
  "search_cnt": {
-  "2026-12-12": 9
+  "2026-12-12": 10
  },
- "search_i": 22,
+ "search_i": 23,
  "user_chans": [
   "vak261",
   "vacanciess_at_sea",
