@@ -619,8 +619,8 @@ SITES = {
     "findseajobs.com": {          # агрегатор; есть 3rd/2nd Officer/JDPO на PSV, SOV, CLV
         "pages": ["https://findseajobs.com/seajobs/"] + [f"https://findseajobs.com/seajobs/{n}/"
                                                           for n in (4, 5, 8, 73, 69, 80)]
-                 # подборки по метке (12.12.2026): ~30 свежих DPO/SDPO (AHTS, MPSV, DSV, CSOV), JDPO, оффшор
-                 + [f"https://findseajobs.com/tags/{t}/" for t in ("dpo", "sdpo", "jdpo", "offshore")],
+                 # подборки по метке (12.12.2026): ~30 свежих DPO/SDPO (AHTS, MPSV, DSV, CSOV, Accommodation)
+                 + [f"https://findseajobs.com/tags/{t}/" for t in ("dpo", "sdpo")],   # чаще не надо: сайт отвечает 202-заглушкой
         "pattern": r"/seajobs/(\d+)\.html",
         "base": "https://findseajobs.com",
         "clean": r"^[A-Z0-9] (?=[A-Z0-9])",   # перед названием стоит буква-значок компании
