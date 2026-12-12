@@ -30,6 +30,8 @@ USER_CHANNELS = [
     "merchantFleetJob", "passengerFleetJob", "stellamarine_public",
     # 12.12.2026: группы, где бот уже находил вакансии (оффшор, JDPO) при проверке под аккаунтом
     "offshoreoffer", "ukrcrewingsgroup", "sealander_crewing",
+    # группы, подключённые раньше через /addchannel как каналы — веб-страницы нет, с 09.12 не читались (12.12.2026)
+    "crewingservices", "UkrCrewingGroup",
 ]
 
 

@@ -81,6 +81,7 @@ real_get = bot.http_get
 for name, sample in SAMPLES.items():
     class _R:
         text = sample
+        status_code = 200
     bot.http_get = lambda url, **kw: _R()
     jobs = bot.get_site(name)
     titles = [j["title"] for j in jobs]

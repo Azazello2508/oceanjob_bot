@@ -23,6 +23,7 @@ import sitefinder
 import features
 import match
 import ocr
+import tguser
 
 TOKEN = os.environ["TELEGRAM_TOKEN"]
 CHAT_ID = os.environ["TELEGRAM_CHAT_ID"]
@@ -109,15 +110,17 @@ CHANNELS = [
     "JobForMariners", "seamenvacancy", "merchantNavyrealjob",
     "shipscreweu", "supermariner_ua", "SM_job_center", "offshorecv", "offshorevacancies",
     "help_seafarers", "OffshoreFleetJob", "ALPHACREW", "OnlyOffshore", "roster_marine",
-    "galaxymaritimeua", "oilrigs", "vshipsoffshore",
-    "OnlyYacht", "truemalina_offshore", "Crew_Radar", "Sea_format", "univis_crewing", "sidantey", "ismira_agency", "cruiseshipjobs", "marinejobz", "rekamore_su", "shipjobsindia", "ukrcrewing_official", "TSMexp", "marinecareerorg", "findseajobs", "morehod_ru", "offshoreatsea", "gm_seaman_cv", "cvcrewcom", "vesselsea", "cvsenderseaman",
+    "OnlyYacht", "truemalina_offshore", "Crew_Radar", "Sea_format", "univis_crewing", "cruiseshipjobs", "marinejobz", "rekamore_su", "ukrcrewing_official", "TSMexp", "marinecareerorg", "findseajobs", "morehod_ru", "offshoreatsea", "gm_seaman_cv", "cvcrewcom", "vesselsea", "cvsenderseaman",
     "oceancrewjobs", "crs_vacancies",
     # @cwyjh и @teamspirit — группы, у них нет открытой веб-страницы, читать нельзя
-    "pervoemorskoe", "ecrewing", "SeaSeaWorks",  # добавлены: проверены, публичные, с вакансиями
+    "pervoemorskoe", "ecrewing",  # добавлены: проверены, публичные, с вакансиями
     "SeaViewMaritime", "hotoffshorejobs", "alla_mariner_vacancies",  # каналы, на которые ссылается maritimeforum
     "marine_vacancy", "teamLSCofficial",  # NEXMAR (оффшор, бывает UK PSV) и LSC — зонд 09.12.2026
     "danicacrewing",  # Danica Crewing Specialists (6,6 тыс. подписчиков) — зонд 09.12.2026
     "ariesnav", "rabota_v_more4", "denmax_ua", "mariscrew_jobs",  # 12.12.2026: бот предлагал/проверял, 4–8 постов на CO/2O в неделю
+    "raymarinecrewing", "shiprecruitelegram",  # Ray Marine Crewing: на него ссылаются 8 подключённых каналов (64 раза), ~6 постов на CO/2O в неделю; SHIPRECRUIT — тоже ~6 — 12.12.2026
+    # Убраны 12.12.2026 — молчат больше месяца: galaxymaritimeua, oilrigs, vshipsoffshore, sidantey, ismira_agency,
+    # shipjobsindia, SeaSeaWorks (проверка всех каналов на серверах GitHub).
     # Убраны 09.12.2026 — веб-страницы t.me/s/ нет, читать нельзя:
     # группы: crewtrud, MarineOdessa, Official_SSA, Seamanwork, sea111work, RBGroupVacancies;
     # каналы с выключенным веб-просмотром: CREW_ARIA, Merchant_Fleet, Offshore_Vacancies, Yacht_Vacancies (jobatsea),
@@ -125,7 +128,9 @@ CHANNELS = [
 ]
 # Каналы, подключённые из чата командой /addchannel (их находит discover.py)
 CHANNELS += [c for c in discover.extra_channels() if c.lower() not in {x.lower() for x in CHANNELS}]
-CHANNELS = [c for c in CHANNELS if c.lower() not in discover.removed_channels()]   # убранные через /removechannel
+CHANNELS = [c for c in CHANNELS if c.lower() not in discover.removed_channels()]
+# группы без веб-страницы (в т.ч. подключённые через /addchannel) читаются только вторым аккаунтом (tguser)
+CHANNELS = [c for c in CHANNELS if c.lower() not in {u.lower() for u in tguser.USER_CHANNELS}]   # убранные через /removechannel
 
 # Страницы crewell: старшие офицеры (Chief Officer) и вахтенные (2nd Officer)
 CREWELL_URLS = [
@@ -462,16 +467,7 @@ SITES = {
         "base": "https://www.rigzone.com",
     },
     # --- площадки с UK Work Permit ---
-    "findajob.dwp.gov.uk": {      # государственный сайт вакансий Великобритании
-        "pages": [f"https://findajob.dwp.gov.uk/search?q={q}&w=United+Kingdom" for q in
-                  ["chief+officer+vessel", "chief+officer+offshore", "chief+mate+vessel", "first+officer+vessel",
-                   "second+officer+vessel", "third+officer+vessel", "dpo+vessel", "sdpo", "deck+officer+offshore",
-                   "able+seaman", "able+bodied+seaman+offshore"]],
-        "pattern": r"/details/(\d+)",
-        "base": "https://findajob.dwp.gov.uk",
-        "marine_only": True,      # там много не морских «Chief Officer» и «DPO» (Data Protection Officer)
-        "uk_note": "UK-площадка (Find a Job): нужно право работать в UK, проверь условия",
-    },
+    # findajob.dwp.gov.uk убран 12.12.2026: серверам GitHub отвечает 503 на все запросы (≈50 с впустую каждый запуск)
     "northstarshipping.co.uk": {  # North Star (Абердин): SOV, CSV, PSV
         "pages": ["https://careers.northstarshipping.co.uk/jobs"],
         "pattern": r"/jobs/(\d+)-",
@@ -509,6 +505,7 @@ SITES = {
         "pattern": r"/wsmjobs/job/(\w+)",
         "base": "https://careers-page.com",
         "company": "Wilhelmsen Ship Management",
+        "untemplate": True,   # 12.12.2026: названия вакансий перестали читаться (0 вакансий) — список в <template>
     },
     "gloap.net": {                # Gloap (Украина): агрегатор крюингов, ~30 свежих CO и 2/3 Officer на страницу, с зарплатой,
         # датой посадки и гражданством; в основном торговый флот, бывают буксиры/кабельные баржи — зонд 10.12.2026
@@ -523,6 +520,7 @@ SITES = {
         "pattern": r"/csm-baltija-sia/job/(\w+)",
         "base": "https://careers-page.com",
         "company": "CSM Baltija",
+        "untemplate": True,
     },
     "ariacrew.com": {             # CREW ARIA: сайт того же Telegram-канала (@CREW_ARIA без веб-просмотра) — ~35 свежих
         # вакансий на главной, много оффшора (2/O DPO, C/O SDPO, AHTS, PSV), с зарплатой; разделы сайта грузятся
@@ -533,11 +531,7 @@ SITES = {
         "clean": r"\s*\u200b.*$",
         "slug_fallback": r"/eng/([\w-]+)/",
     },
-    "tschudishipmanagement.com": {  # Tschudi: есть вакансии «UK Work Permit Required» (оффшорный ветер)
-        "pages": ["https://www.tschudishipmanagement.com/vacancies-at-sea"],
-        "pattern": r"/vacancies/([\w-]+)",
-        "base": "https://www.tschudishipmanagement.com",
-    },
+    # tschudishipmanagement.com убран 12.12.2026: списка вакансий на сайте больше нет, только вход в портал кандидатов
     "clyderecruit.com": {         # Clyde Marine Recruitment (UK): AB, Chief Officer, «with UK work permit»
         "pages": ["https://www.clyderecruit.com/jobs/", "https://www.clyderecruit.com/jobs/page/2/",
                   "https://www.clyderecruit.com/jobs/page/3/",
@@ -627,7 +621,9 @@ SITES = {
     # --- площадки, где встречаются JDPO / DP Trainee (добавлены 21.11.2026) ---
     "findseajobs.com": {          # агрегатор; есть 3rd/2nd Officer/JDPO на PSV, SOV, CLV
         "pages": ["https://findseajobs.com/seajobs/"] + [f"https://findseajobs.com/seajobs/{n}/"
-                                                          for n in (4, 5, 8, 73, 69, 80)],
+                                                          for n in (4, 5, 8, 73, 69, 80)]
+                 # подборки по метке (12.12.2026): ~30 свежих DPO/SDPO (AHTS, MPSV, DSV, CSOV, Accommodation)
+                 + [f"https://findseajobs.com/tags/{t}/" for t in ("dpo", "sdpo")],   # чаще не надо: сайт отвечает 202-заглушкой
         "pattern": r"/seajobs/(\d+)\.html",
         "base": "https://findseajobs.com",
         "clean": r"^[A-Z0-9] (?=[A-Z0-9])",   # перед названием стоит буква-значок компании
@@ -679,7 +675,7 @@ JUNK_TITLES = {"details & apply", "details", "apply", "view", "view & apply »",
                "read more", "more", "подробнее"}
 # На этих сайтах у вакансий номера идут по порядку: новая вакансия = номер больше прежних
 SEQUENTIAL = {"crewell", "gloap.net", "ariacrew.com", "ukrcrewing", "seajobs.ru", "seacareer.com", "maritime-union.com",
-              "crewlinker.com", "rigzone.com", "seafarerjobs.com", "findajob.dwp.gov.uk",
+              "crewlinker.com", "rigzone.com", "seafarerjobs.com",
               "northstarshipping.co.uk", "ainostri.ro", "findseajobs.com",
               "bourbonoffshore.com", "kuokmaritime.com", "spinnaker-global.com"}
 
@@ -716,9 +712,15 @@ def entry_in_text(title, text):
 def get_site(name):
     """Собирает вакансии с сайта из SITES: ищет ссылки по шаблону и фильтрует по словам."""
     site = SITES[name]
-    jobs, ids = [], set()
+    jobs, ids, bad = [], set(), 0
     for page in site["pages"]:
-        html = http_get(page, timeout=30).text
+        resp = http_get(page, timeout=30)
+        if resp.status_code >= 400:   # 403/503 раньше выглядели как «работает, 0 вакансий»
+            bad += 1
+            continue
+        html = resp.text
+        if site.get("untemplate"):   # careers-page.com: список внутри <template> — BeautifulSoup не отдаёт его текст
+            html = re.sub(r"</?template[^>]*>", "", html)
         if site.get("rss"):   # RSS-лента → обычные ссылки <a>; описание вакансии запоминаем как её полный текст
             html = "".join('<a href="%s">%s</a>' % rss_item(it) for it in re.findall(r"<item\b.*?</item>", html, re.S))
         anchors = BeautifulSoup(html, "html.parser").find_all("a", href=True)
@@ -760,6 +762,8 @@ def get_site(name):
                 continue
             ids.add(job_id)
             jobs.append({"id": job_id, "title": title, "url": url, "company": site.get("company", "")})
+    if bad == len(site["pages"]):
+        raise ValueError(f"сайт не открывается (ответ {resp.status_code})")
     return jobs
 
 
@@ -2182,16 +2186,20 @@ def main():
     sources += [(n, n, lambda n=n: get_site(n), f"{n}-") for n in SITES]
     sources += [("linkedin", "LinkedIn", get_linkedin, "linkedin-")]
     sources += [("agencies", "Сайты агентств", lambda: sitefinder.get_agencies(sys.modules[__name__]), "ag-")]
-    sources += [(f"tg:{c}", f"Telegram: @{c}", lambda c=c: get_channel(c), f"tg-{c}/")
-                for c in CHANNELS]
+    user_list = []
     try:
         import tguser
         if tguser.available():      # группы и закрытые каналы — под аккаунтом владельца
-            sources += [(f"tg:{c}", f"Telegram: @{c}", lambda c=c: get_user_channel(c), f"tg-{c}/")
-                        for c in tguser.USER_CHANNELS + discover.user_channels()
-                        if c not in CHANNELS and c.lower() not in discover.removed_channels()]
+            user_list = [c for c in tguser.USER_CHANNELS + discover.user_channels()
+                         if c.lower() not in discover.removed_channels()]
     except Exception as e:
         print(f"Telegram под аккаунтом недоступен: {e}")
+    user_low = {c.lower() for c in user_list}
+    # группа без веб-страницы (например, подключённая через /addchannel) читается только под аккаунтом
+    sources += [(f"tg:{c}", f"Telegram: @{c}", lambda c=c: get_channel(c), f"tg-{c}/")
+                for c in CHANNELS if c.lower() not in user_low]
+    sources += [(f"tg:{c}", f"Telegram: @{c}", lambda c=c: get_user_channel(c), f"tg-{c}/")
+                for c in dict.fromkeys(user_list)]
 
     # Проверка идёт каждые 15 минут; справочник крюингов — раз в ~40 минут («полная» проверка).
     # LinkedIn — каждую проверку, но всего по 3 запроса (по кругу), чтобы он не блокировал
