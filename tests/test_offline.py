@@ -587,3 +587,11 @@ assert bot.my_rank({"title": "AB - Jack Up", "info": {"rank": "AB"}, "uk": "UK W
 assert not bot.my_rank({"title": "AB - Jack Up", "info": {"rank": "AB"}, "offshore": True})
 assert not bot.my_rank({"title": "Mud Engineer", "info": {"rank": "AB"}, "uk": "UK"})
 print("AB только с UK ✅")
+assert bot.is_non_dp("Second Officer Non DP AHTSS") and bot.is_non_dp("Chief Officer (Non-DP)") and bot.is_non_dp("DP not required")
+assert not bot.is_non_dp("2nd Officer DPO AHTS DP2")
+assert not bot.is_dp_officer("Second Officer Non DP AHTSS") and bot.is_dp_officer("Second Officer DP2 PSV")
+_d = {"jobs": [{"title": "Mate - non DP tug supply", "info": {"rank": ""}}]}
+bot.classify(_d)
+assert _d["jobs"][0]["non_dp"] and _d["jobs"][0]["offshore"] and bot.my_rank(_d["jobs"][0])
+assert "non-DP" in bot.card_line(dict(_d["jobs"][0], url="u", source="s", time="2026-12-12T10:00:00+04:00", new=True, ev={}))
+print("Non-DP ✅")

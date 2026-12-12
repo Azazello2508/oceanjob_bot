@@ -175,7 +175,7 @@ const FGROUPS = [
     ["sov", "SOV / CTV / ветер", j => /SOV|W2W|CTV|WTIV/i.test(j.vessel)],
     ["rig", "Буровые / Jack-up / FPSO", j => /Jack|Drill|FPSO|FSO|Shuttle|Flotel/i.test(j.vessel)],
     ["merch", "Торговый флот", j => !j.off]]],
-  ["cond", "Условия", [["uk", "🇬🇧 UK permit", j => !!j.uk], ["entry", "🚪 Вход в оффшор", j => j.entry],
+  ["cond", "Условия", [["uk", "🇬🇧 UK permit", j => !!j.uk], ["entry", "🚪 Вход в оффшор", j => j.entry], ["nondp", "⚓ Non-DP", j => j.nondp],
     ["contract", "⏳ Указан контракт", j => !!j.contract], ["join", "📅 Указана посадка", j => !!j.joining]]],
   ["pay", "Зарплата в месяц", [["p0", "Указана", j => j.usd > 0], ["p5", "от $5 000", j => j.usd >= 5000],
     ["p8", "от $8 000", j => j.usd >= 8000], ["p10", "от $10 000", j => j.usd >= 10000]]],
@@ -190,15 +190,16 @@ const APPLIED = JSON.parse(localStorage.getItem("applied2") || "{}");
 const applied = { has: u => u in APPLIED };
 const keep = () => { localStorage.setItem("saved", JSON.stringify([...saved])); localStorage.setItem("applied2", JSON.stringify(APPLIED)); };
 // «главное»: мои должности в оффшоре / DP / UK / вход в оффшор / высокая оценка — то, что владелец ищет в первую очередь
-const main = j => j.mine && !j.blocked && !j.flag && (j.off || j.dp || j.uk || j.entry || j.score >= 70);
+const main = j => j.mine && !j.blocked && !j.flag && (j.off || j.dp || j.nondp || j.uk || j.entry || j.score >= 70);
 // матрос AB с UK Work Permit — отдельная вкладка «AB · UK» (просьба владельца 12.12.2026)
 const isAB = j => !!j.uk && (/\bAB\b/.test(j.rank) || /able[\s-]*(bodied|seam[ae]n|seafarer)|\bA\/B\b/i.test(j.text));
 // верхние чипы — 6 главных разделов; остальные подборки — в панели ⚙︎ («Подборка»), чтобы не загромождать (просьба владельца 12.12.2026)
 const FILTERS = [
   ["mine", "🎯 Для меня", j => main(j), 1],
   ["fresh", "✨ Новые", j => j._fresh, 1],
-  ["off", "🛢 Оффшор · DP", j => (j.off || j.dp || j.entry) && !j.blocked && !j.flag, 1],
+  ["off", "🛢 Оффшор · DP", j => (j.off || j.dp || j.nondp || j.entry) && !j.blocked && !j.flag, 1],
   ["uk", "🇬🇧 UK", j => j.uk, 1],
+  ["nondp", "⚓ Non-DP", j => j.nondp && !j.blocked, 1],   // оффшор без DP — отдельная кнопка рядом с UK (владелец 12.12.2026)
   ["my", "⭐ Мои", j => saved.has(j.url) || applied.has(j.url), 1],
   ["all", "📋 Все", () => true, 1],
   ["today", "📅 Сегодня · все мои должности", j => j.mine && !j.old],
@@ -237,7 +238,7 @@ function open(url) {
 function card(j) {
   const tags = [j.new && '<span class="tag t-new">🆕 Новая</span>', j.repeat && '<span class="tag t-new">🔁 Повтор</span>',
     j.jdpo && '<span class="tag t-dp">🎓 JDPO / DP</span>', !j.jdpo && j.dp && '<span class="tag t-dp">🎯 DP-судно</span>',
-    j.entry && '<span class="tag t-dp">🚪 Вход в оффшор</span>', j.uk && '<span class="tag t-uk">🇬🇧 UK permit</span>', j.off && '<span class="tag t-off">🛢 Оффшор</span>'].filter(Boolean).join("");
+    j.entry && '<span class="tag t-dp">🚪 Вход в оффшор</span>', j.nondp && '<span class="tag t-off">⚓ Non-DP</span>', j.uk && '<span class="tag t-uk">🇬🇧 UK permit</span>', j.off && '<span class="tag t-off">🛢 Оффшор</span>'].filter(Boolean).join("");
   const facts = [j.salary && `<div class="fact"><small>Зарплата</small><span class="money">${esc(j.salary)}</span></div>`,
     j.joining && `<div class="fact"><small>Посадка</small><span>${esc(j.joining)}</span></div>`,
     j.contract && `<div class="fact"><small>Контракт</small><span>${esc(j.contract)}</span></div>`,
@@ -279,7 +280,7 @@ function row(j) {
   if (openRow === j.url) return card(j).replace('class="card', `class="card${j._fresh ? " fresh" : ""}`);
   const sc = j.flag ? "🚩" : j.blocked ? "❌" : j.score;
   const scls = j.blocked || j.flag ? "s-lo" : j.score >= 70 ? "s-hi" : j.score >= 50 ? "s-mid" : "s-lo";
-  const bits = [j.vessel, j.salary && `<span class="money">${esc(j.salary)}</span>`, j.uk && "🇬🇧", j.entry && "🚪",
+  const bits = [j.vessel, j.salary && `<span class="money">${esc(j.salary)}</span>`, j.uk && "🇬🇧", j.entry && "🚪", j.nondp && "⚓non-DP",
     j.company || j.source].filter(Boolean).map(x => x.startsWith && x.startsWith("<span") ? x : esc(x));
   return `<div class="row ${j._fresh ? "fresh" : ""} ${applied.has(j.url) ? "done" : ""}" data-row="${esc(j.url)}">
     <div class="icon ${j.off ? "off" : ""}">${icon(j)}</div>

@@ -777,7 +777,8 @@ LINKEDIN_QUERIES = ['Junior DPO vessel', '"DP Trainee"', '"2nd Officer" offshore
                     'Deck Officer offshore wind', '"Deck Officer" offshore',
                     'Chief Officer AHTS', '2nd Officer AHTS anchor handling', 'Chief Officer DSV',
                     '2nd Officer CSOV', 'Deck Officer construction vessel subsea', 'Chief Officer ERRV',
-                    'Deck Officer drillship', 'Chief Officer seismic vessel', 'Officer well intervention vessel']
+                    'Deck Officer drillship', 'Chief Officer seismic vessel', 'Officer well intervention vessel',
+                    'Chief Officer non DP', 'Officer non-DP AHTS']
 LINKEDIN_PER_RUN = 3   # если вызвать fetch_linkedin() без списка запросов
 LINKEDIN_PAUSE = 12    # секунд между запросами
 LINKEDIN_CACHE = Path("linkedin_cache.json")   # пишет linkedin.py (задача linkedin.yml)
@@ -1355,8 +1356,19 @@ def title_key(title):
     return k if len(k) >= 32 else ""
 
 
+# Non-DP судно (просьба владельца 12.12.2026: «очень серьёзно шерсти non-DP»): оффшорные AHTS, буксиры, supply,
+# LCT, crew boat без системы DP — вход в оффшор без DP-сертификата. «Non DP» — это не DP-судно.
+NON_DP_RE = re.compile(r"non[\s\-–]*d\.?p\b|\bno[\s\-]+dp\b|\bdp\s+(?:is\s+)?not\s+(?:required|needed|necessary|mandatory)|"
+                       r"without\s+dp\b|\bnon[\s\-]*dynamic\s+position|без\s+(?:dp|дп)\b|не\s+(?:dp|дп)\b", re.I)
+
+
+def is_non_dp(text):
+    return bool(NON_DP_RE.search(text or ""))
+
+
 def is_dp_officer(text):
     """2-й/3-й помощник на DP-судне: вакансии, на которые можно пробовать подаваться с DP Induction."""
+    text = NON_DP_RE.sub(" ", text)   # «2nd Officer Non DP AHTS» — не DP-судно
     return bool(DP_OFFICER_RANK_RE.search(text) and DP_WORD_RE.search(text))
 
 
@@ -1747,6 +1759,9 @@ def classify(day):
         t = j["title"] + " " + " ".join(j.get("found") or []) + " " + (j.get("info") or {}).get("rank", "")
         j["junior_dp"] = is_junior_dp(t)
         j["dp_officer"] = not j["junior_dp"] and is_dp_officer(t)
+        j["non_dp"] = is_non_dp(t + " " + (j.get("full") or "")) and not j["junior_dp"]
+        if j["non_dp"]:
+            j["offshore"] = True   # «non-DP» пишут только про оффшорные суда (AHTS, supply, LCT, crew boat)
 
 
 def is_old(j):
@@ -1783,6 +1798,7 @@ def is_junk(j):
         and not re.search(r"officer|mate|dpo|помощник|штурман", j["title"], re.I)
 
 
+NON_DP_OFFICER_RE = re.compile(r"officer|\bmate\b|\boow\b|\bc/o\b|\b[23]/o\b|master|captain|помощник|штурман|старпом|капитан", re.I)
 MY_RANKS_RE = re.compile(r"Chief Officer|2nd Officer|JDPO|DP Trainee|SDPO|\bDPO\b|DP Basic")
 
 
@@ -1797,7 +1813,10 @@ def my_rank(j):
     return bool(MY_RANKS_RE.search(rank) or j.get("uk") or j.get("junior_dp") or j.get("dp_officer")
                 or (j.get("offshore") and THIRD_RE.search(rank + " " + j["title"]))   # 3rd Officer в оффшоре
                 or (j.get("offshore") and TRAINEE_RE.search(j["title"]) and not ENGINE_TRAINEE_RE.search(j["title"]))
-                or (j.get("ev") or {}).get("entry"))
+                or (j.get("ev") or {}).get("entry")
+                # non-DP оффшор (AHTS, tug, supply без DP) — любой палубный офицер, всегда в чат (владелец 12.12.2026)
+                or (j.get("non_dp") and bool(NON_DP_OFFICER_RE.search(rank + " " + j["title"]))
+                    and not ENGINE_TRAINEE_RE.search(j["title"])))
 
 
 def dup_key(j):
@@ -1852,7 +1871,8 @@ def card_line(j, why=False):
     mark = ("🚩 " if ev.get("flag") else "❌ " if ev.get("blocked")
             else f"⭐{ev['score']} " if ev.get("score", 0) >= 70 else "")
     mark += (("🆕 " if j["new"] and not old else "") + ("🔁 " if j.get("repeat") and not old else "")
-             + ("🇬🇧 " if j.get("uk") else "") + ("🚪 " if ev.get("entry") else ""))
+             + ("🇬🇧 " if j.get("uk") else "") + ("🚪 " if ev.get("entry") else "")
+             + ("⚓non-DP " if j.get("non_dp") else ""))
     rank = i.get("rank") or ", ".join(j.get("found") or []) or "Вакансия"
     bits = [f"<b>{e(rank)}</b>"] + ([e(i["vessel"])] if i.get("vessel") else [])
     if i.get("salary"):
@@ -2036,7 +2056,7 @@ def export_app(day, settings, n_hidden):
                      "time": j["time"], "new": bool(j["new"]), "repeat": bool(j.get("repeat")),
                      "also": [a.replace("Telegram: ", "") for a in j.get("also", [])][:8],
                      "off": bool(j["offshore"]), "dp": bool(j["junior_dp"] or j["dp_officer"]),
-                     "jdpo": bool(j["junior_dp"]), "score": j["ev"]["score"], "why": j["ev"]["reasons"],
+                     "jdpo": bool(j["junior_dp"]), "nondp": bool(j.get("non_dp")), "score": j["ev"]["score"], "why": j["ev"]["reasons"],
                      "blocked": j["ev"]["blocked"], "flag": j["ev"]["flag"], "watch": j["ev"]["watch"],
                      "entry": j["ev"].get("entry", False), "key": job_key(j["url"]),
                      "first_seen": j.get("first_seen", ""),
