@@ -25969,23 +25969,26 @@
 "job@l-stream.com.ua"
 ],
 "first": "2026-11-03",
-"last": "2026-12-11",
+"last": "2026-12-12",
 "links": {
 "crewell": "https://crewell.net/en/companies/9836/"
 },
 "name": "L-Stream Ltd ( LSM)",
 "off": 0,
 "offshore_hint": false,
-"phones": [],
+"phones": [
+"+380487223100"
+],
 "so": 0,
 "sources": [
 "@SM_job_center",
+"@crewjoin",
 "@cvsenderseaman",
 "@maritimeforum",
 "crewell.net"
 ],
 "telegram": [],
-"total": 39,
+"total": 41,
 "vessels": [
 "Bulk",
 "Chemical",
@@ -70275,7 +70278,7 @@
 "andreeyVstart": 1475,
 "balticcareer": 6740,
 "crewingua": 45445,
-"crewjoin": 4092,
+"crewjoin": 4097,
 "crewtrud": 15184,
 "crs_vacancies": 3620,
 "cruiseshipjobs": 20,
