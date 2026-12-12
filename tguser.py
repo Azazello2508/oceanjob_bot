@@ -28,6 +28,8 @@ USER_CHANNELS = [
     # каналы с выключенным веб-просмотром
     "CREW_ARIA", "Merchant_Fleet", "Offshore_Vacancies", "Yacht_Vacancies",
     "merchantFleetJob", "passengerFleetJob", "stellamarine_public",
+    # 12.12.2026: группы, где бот уже находил вакансии (оффшор, JDPO) при проверке под аккаунтом
+    "offshoreoffer", "ukrcrewingsgroup", "sealander_crewing",
 ]
 
 
