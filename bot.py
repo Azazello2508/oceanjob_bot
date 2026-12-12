@@ -114,6 +114,7 @@ CHANNELS = [
     "SeaViewMaritime", "hotoffshorejobs", "alla_mariner_vacancies",  # каналы, на которые ссылается maritimeforum
     "marine_vacancy", "teamLSCofficial",  # NEXMAR (оффшор, бывает UK PSV) и LSC — зонд 09.12.2026
     "danicacrewing",  # Danica Crewing Specialists (6,6 тыс. подписчиков) — зонд 09.12.2026
+    "ariesnav", "rabota_v_more4", "denmax_ua", "mariscrew_jobs",  # 12.12.2026: бот предлагал/проверял, 4–8 постов на CO/2O в неделю
     # Убраны 09.12.2026 — веб-страницы t.me/s/ нет, читать нельзя:
     # группы: crewtrud, MarineOdessa, Official_SSA, Seamanwork, sea111work, RBGroupVacancies;
     # каналы с выключенным веб-просмотром: CREW_ARIA, Merchant_Fleet, Offshore_Vacancies, Yacht_Vacancies (jobatsea),
