@@ -3601,6 +3601,62 @@
 "entry_seen": true,
 "junior_dp": false,
 "dp_officer": true
+},
+{
+"full": "2nd Officer Vacancy on General Cargo/Container Vessel Found 12 Dec — A vacancy for a 2nd Officer position has been collected from an external source for service on General cargo/Container vessels. Joining: 25.11.2026 Salary: EUR 3500 monthly Vessel: General cargo/Container",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-12",
+"uk": "",
+"title": "2nd Officer Vacancy on General Cargo/Container Vessel Found 12 Dec",
+"url": "https://maritime-union.com/job/266143",
+"source": "maritime-union.com",
+"found": [],
+"fp": null,
+"offshore": false,
+"info": {
+"rank": "2nd Officer",
+"vessel": "Container, General cargo"
+},
+"company": "",
+"place": "",
+"new": true,
+"repeat": false,
+"time": "2026-12-12T11:46:47.982536+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false
+},
+{
+"full": "ETO Vacancy on VLGC/VLCC/Oil Tanker Found 12 Dec — An electrician officer vacancy is available for a VLGC, VLCC, or oil tanker. The role requires a minimum of 24 months of rank experience. Rank Experience: 24 Months Vessel Type: VLGC/VLCC/Oil Tanker Salary: â¹.------ Application Deadline: 01,Aug 2024 The following qualifications are needed for this position. 24 months of rank experience.",
+"req": [
+{
+"kind": "exp",
+"need": 2,
+"text": "he role requires a minimum of 24 months of rank experience. Rank Experience: 24 Months V"
+}
+],
+"flags": [],
+"first_seen": "2026-12-12",
+"uk": "",
+"title": "ETO Vacancy on VLGC/VLCC/Oil Tanker Found 12 Dec",
+"url": "https://maritime-union.com/job/266148",
+"source": "maritime-union.com",
+"found": [],
+"fp": null,
+"offshore": false,
+"info": {
+"rank": "Chief Officer",
+"vessel": "VLCC"
+},
+"company": "",
+"place": "",
+"new": true,
+"repeat": false,
+"time": "2026-12-12T11:46:48.387334+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false
 }
 ],
 "msg_ids": [
