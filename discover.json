@@ -1921,6 +1921,14 @@
     "упоминание",
     "справочник"
    ]
+  },
+  "global_crew_service": {
+   "name": "Global_Crew_Service",
+   "n": 1,
+   "last": "2026-12-13",
+   "how": [
+    "упоминание"
+   ]
   }
  },
  "upto": {
@@ -1989,7 +1997,7 @@
   "danicacrewing": 1786,
   "official_ssa": 20310,
   "crewjoin": 4169,
-  "vak261": 4106,
+  "vak261": 4107,
   "offshorejobatsea": 12660,
   "lng_seafarer_jobs_channel": 225,
   "marinemaneuseafarers": 14581,
@@ -3364,9 +3372,9 @@
  },
  "dir_day": "2026-12-13",
  "search_cnt": {
-  "2026-12-13": 4
+  "2026-12-13": 5
  },
- "search_i": 29,
+ "search_i": 30,
  "user_chans": [
   "vak261",
   "vacanciess_at_sea",
