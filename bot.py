@@ -567,7 +567,9 @@ SITES = {
     },
     "faststream.com": {           # Faststream Recruitment (UK, Глазго/Абердин)
         "pages": ["https://www.faststream.com/jobs", "https://www.faststream.com/disciplines/cruise-jobs/cruise-deck-jobs",
-                  "https://www.faststream.com/jobs/oil-and-gas-jobs"],
+                  "https://www.faststream.com/jobs/oil-and-gas-jobs",
+                  # 12.12.2026: разделы из меню сайта — палубный экипаж (там AB с UK work permit) и «в море»
+                  "https://www.faststream.com/jobs/crewing-deck-jobs", "https://www.faststream.com/jobs/at-sea-1"],
         "pattern": r"/job/([\w-]+)/?$",
         "base": "https://www.faststream.com",
         "uk_note": "Faststream (UK): проверь условия по праву работать в UK",
