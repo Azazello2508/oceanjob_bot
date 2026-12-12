@@ -28,8 +28,8 @@
   },
   "artemraymarine": {
    "name": "ArtemRayMarine",
-   "n": 70,
-   "last": "2026-12-11",
+   "n": 76,
+   "last": "2026-12-12",
    "how": [
     "справочник",
     "упоминание"
@@ -53,7 +53,7 @@
   },
   "igorraymarine": {
    "name": "igorraymarine",
-   "n": 19,
+   "n": 24,
    "last": "2026-12-12",
    "how": [
     "справочник",
@@ -62,7 +62,7 @@
   },
   "maksraymarine": {
    "name": "MaksRaymarine",
-   "n": 23,
+   "n": 32,
    "last": "2026-12-12",
    "how": [
     "справочник",
@@ -88,8 +88,8 @@
   },
   "ukrainianseafarers": {
    "name": "Ukrainianseafarers",
-   "n": 32,
-   "last": "2026-12-11",
+   "n": 52,
+   "last": "2026-12-12",
    "how": [
     "упоминание"
    ]
@@ -1912,6 +1912,14 @@
    "how": [
     "поиск Telegram"
    ]
+  },
+  "hnc_elena": {
+   "name": "hnc_elena",
+   "n": 2,
+   "last": "2026-12-12",
+   "how": [
+    "упоминание"
+   ]
   }
  },
  "upto": {
@@ -1979,7 +1987,7 @@
   "teamlscofficial": 227,
   "danicacrewing": 1786,
   "official_ssa": 20310,
-  "crewjoin": 4155,
+  "crewjoin": 4157,
   "vak261": 4102,
   "offshorejobatsea": 12659,
   "lng_seafarer_jobs_channel": 225,
@@ -2004,7 +2012,10 @@
   "denmax_ua": 362,
   "mariscrew_jobs": 135,
   "offshoreoffer": 10275,
-  "sealander_crewing": 29371
+  "sealander_crewing": 29371,
+  "raymarinecrewing": 3238,
+  "shiprecruitelegram": 7181,
+  "crewingservices": 42010
  },
  "checked": {
   "univisltd": {
@@ -2887,6 +2898,14 @@
    "off": 0,
    "posts": 0,
    "date": "2026-12-12"
+  },
+  "hnc_elena": {
+   "jobs": 0,
+   "jdpo": 0,
+   "off": 0,
+   "posts": 0,
+   "via": "user",
+   "date": "2026-12-12"
   }
  },
  "suggested": {
@@ -3291,6 +3310,15 @@
   },
   "sealander_crewing": {
    "2026-12-12": 0
+  },
+  "raymarinecrewing": {
+   "2026-12-12": 6
+  },
+  "shiprecruitelegram": {
+   "2026-12-12": 5
+  },
+  "crewingservices": {
+   "2026-12-12": 3
   }
  },
  "removed": {},
@@ -3412,7 +3440,10 @@
   "denmax_ua": "2026-12-12",
   "mariscrew_jobs": "2026-12-12",
   "offshoreoffer": "2026-12-12",
-  "sealander_crewing": "2026-12-12"
+  "sealander_crewing": "2026-12-12",
+  "raymarinecrewing": "2026-12-12",
+  "shiprecruitelegram": "2026-12-12",
+  "crewingservices": "2026-12-12"
  },
  "off_day": "2026-12-12"
 }

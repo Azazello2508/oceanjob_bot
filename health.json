@@ -216,7 +216,7 @@
 "ok": "2026-12-12"
 },
 "tg:crewingservices": {
-"fail_since": "2026-12-09"
+"ok": "2026-12-12"
 },
 "tg:crewingua": {
 "ok": "2026-12-12"
@@ -350,6 +350,9 @@
 "tg:rabota_v_more_russia": {
 "ok": "2026-12-12"
 },
+"tg:raymarinecrewing": {
+"ok": "2026-12-12"
+},
 "tg:rekamore_su": {
 "ok": "2026-12-12"
 },
@@ -375,6 +378,9 @@
 "fail_since": "2026-12-08"
 },
 "tg:shipjobsindia": {
+"ok": "2026-12-12"
+},
+"tg:shiprecruitelegram": {
 "ok": "2026-12-12"
 },
 "tg:shipscreweu": {
