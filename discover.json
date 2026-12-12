@@ -1006,8 +1006,8 @@
   },
   "sailor_on_board": {
    "name": "sailor_on_board",
-   "n": 24,
-   "last": "2026-12-12",
+   "n": 36,
+   "last": "2026-12-13",
    "how": [
     "пересылка"
    ]
@@ -1924,7 +1924,7 @@
   }
  },
  "upto": {
-  "maritimeforum": 263661,
+  "maritimeforum": 263664,
   "seajobfinder": 43048,
   "onboard_su": 20984,
   "marinejobs": 44995,
@@ -1989,7 +1989,7 @@
   "danicacrewing": 1786,
   "official_ssa": 20310,
   "crewjoin": 4169,
-  "vak261": 4103,
+  "vak261": 4106,
   "offshorejobatsea": 12660,
   "lng_seafarer_jobs_channel": 225,
   "marinemaneuseafarers": 14581,
@@ -3003,7 +3003,7 @@
    "2026-12-10": 29,
    "2026-12-11": 21,
    "2026-12-12": 9,
-   "2026-12-13": 0
+   "2026-12-13": 1
   },
   "seamenjob": {
    "2026-12-08": 0,
@@ -3191,7 +3191,8 @@
    "2026-12-09": 1,
    "2026-12-10": 1,
    "2026-12-11": 2,
-   "2026-12-12": 1
+   "2026-12-12": 1,
+   "2026-12-13": 1
   },
   "offshorejobatsea": {
    "2026-12-09": 9,
@@ -3362,9 +3363,9 @@
  },
  "dir_day": "2026-12-13",
  "search_cnt": {
-  "2026-12-13": 1
+  "2026-12-13": 2
  },
- "search_i": 26,
+ "search_i": 27,
  "user_chans": [
   "vak261",
   "vacanciess_at_sea",
