@@ -2008,6 +2008,15 @@ def render(day):
     return parts
 
 
+PHONE_RE = re.compile(r"(?<![\w/=.])\+\d[\d\s().-]{7,16}\d")
+
+
+def phone_of(j):
+    """Телефон / WhatsApp из текста вакансии (только с «+» и кодом страны, чтобы не путать с номерами постов)."""
+    m = PHONE_RE.search((j.get("title") or "") + "\n" + (j.get("full") or ""))
+    return re.sub(r"[^\d+]", "", m.group(0).replace("(0)", "")) if m and 10 <= len(re.sub(r"\D", "", m.group(0))) <= 15 else ""
+
+
 def export_app(day, settings, n_hidden):
     """docs/jobs.json — данные для страницы-приложения (docs/app.html на GitHub Pages)."""
     from urllib.parse import urlencode
@@ -2032,7 +2041,9 @@ def export_app(day, settings, n_hidden):
                      "entry": j["ev"].get("entry", False), "key": job_key(j["url"]),
                      "first_seen": j.get("first_seen", ""),
                      # «мои должности» (как в чате, но и висящие с прошлых дней) — в приложении сверху
-                     "mine": my_rank(j) and not is_junk(j), "old": is_old(j)})
+                     "mine": my_rank(j) and not is_junk(j), "old": is_old(j),
+                     # контакты крюинга одной кнопкой в приложении (12.12.2026)
+                     "email": i.get("email", ""), "tg": i.get("tg", ""), "phone": phone_of(j)})
     stats = features.load_stats()
     now = datetime.now(LOCAL_TZ)
     try:
