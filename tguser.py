@@ -32,6 +32,8 @@ USER_CHANNELS = [
     "offshoreoffer", "ukrcrewingsgroup", "sealander_crewing",
     # группы, подключённые раньше через /addchannel как каналы — веб-страницы нет, с 09.12 не читались (12.12.2026)
     "crewingservices", "UkrCrewingGroup",
+    # официальный Telegram-канал crewell.net (ссылка на главной сайта) — легальная замена закрытым спискам crewell (12.12.2026)
+    "seavacancies",
 ]
 
 
