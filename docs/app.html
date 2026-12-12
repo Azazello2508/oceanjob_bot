@@ -39,6 +39,7 @@
     border-radius: 999px; padding: 7px 13px; font-size: 14px; font-weight: 500; }
   .chip.on { background: var(--accent); border-color: var(--accent); color: #fff; }
   .chip b { font-weight: 600; opacity: .7; margin-left: 3px; }
+  .opt b { font-weight: 600; opacity: .6; }
   main { padding: 4px 14px 30px; }
   .card { background: var(--card); border-radius: 16px; padding: 14px; margin-bottom: 10px;
     box-shadow: 0 1px 2px rgba(0,0,0,.06); }
@@ -192,21 +193,25 @@ const keep = () => { localStorage.setItem("saved", JSON.stringify([...saved])); 
 const main = j => j.mine && !j.blocked && !j.flag && (j.off || j.dp || j.uk || j.entry || j.score >= 70);
 // матрос AB с UK Work Permit — отдельная вкладка «AB · UK» (просьба владельца 12.12.2026)
 const isAB = j => !!j.uk && (/\bAB\b/.test(j.rank) || /able[\s-]*(bodied|seam[ae]n|seafarer)|\bA\/B\b/i.test(j.text));
+// верхние чипы — 6 главных разделов; остальные подборки — в панели ⚙︎ («Подборка»), чтобы не загромождать (просьба владельца 12.12.2026)
 const FILTERS = [
-  ["mine", "🎯 Главное для меня", j => main(j)],
-  ["today", "📅 Сегодня · все мои", j => j.mine && !j.old],
-  ["fresh", "✨ Новые с прошлого раза", j => j._fresh],
-  ["all", "Все", () => true],
-  ["top", "⭐ Лучшее для меня", j => j.score >= 70 && !j.blocked && !j.flag],
+  ["mine", "🎯 Для меня", j => main(j), 1],
+  ["fresh", "✨ Новые", j => j._fresh, 1],
+  ["off", "🛢 Оффшор · DP", j => (j.off || j.dp || j.entry) && !j.blocked && !j.flag, 1],
+  ["uk", "🇬🇧 UK", j => j.uk, 1],
+  ["my", "⭐ Мои", j => saved.has(j.url) || applied.has(j.url), 1],
+  ["all", "📋 Все", () => true, 1],
+  ["today", "📅 Сегодня · все мои должности", j => j.mine && !j.old],
+  ["top", "💯 Оценка 70+", j => j.score >= 70 && !j.blocked && !j.flag],
   ["dp", "🎓 JDPO / DP", j => j.dp],
   ["entry", "🚪 Вход в оффшор", j => j.entry],
-  ["watch", "👀 Мои компании", j => j.watch],
-  ["uk", "🇬🇧 UK permit", j => j.uk],
   ["3o", "3rd Officer · оффшор", j => j.off && j.rank.includes("3rd Officer")],
-  ["saved", "⭐ Интересные", j => saved.has(j.url)],
+  ["watch", "👀 Мои компании", j => j.watch],
   ["hidden", "🙈 Скрытые", j => hidden.has(j.url)],
   ["bad", "❌ Не подходят", j => j.blocked || j.flag],
 ];
+const isPanel = k => !FILTERS.find(x => x[0] === k)[3];
+const fcnt = (k, fn) => JOBS.filter(j => fn(j) && (k === "hidden" || !hidden.has(j.url))).length;
 const VESSEL_ICON = [["PSV","🚢"],["AHTS","⚓"],["AHT","⚓"],["DSV","🤿"],["Jack-up","🏗"],["Tug","⛴"],["LNG","🔥"],
   ["LPG","🔥"],["anker","🛢"],["Bulk","🪨"],["Container","📦"],["Cruise","🛳"],["Passenger","🛳"],["Dredger","🏗"]];
 let active = "mine", shown = 150, tab = (location.hash || "#jobs").slice(1).split("=")[0];
@@ -296,9 +301,10 @@ function summary() {
 }
 
 function drawFilters() {
-  document.getElementById("fopts").innerHTML = FGROUPS.map(([g, name, opts]) => `<h3>${name}</h3><div class="opts">` + opts.map(([k, label]) =>
+  document.getElementById("fopts").innerHTML = `<h3>Подборка</h3><div class="opts">` + FILTERS.filter(x => !x[3]).map(([k, name, fn]) => {
+    const n = fcnt(k, fn); return n || k === active ? `<button class="opt ${k === active ? "on" : ""}" data-f="${k === active ? "mine" : k}">${name} <b>${n}</b></button>` : ""; }).join("") + "</div>" + FGROUPS.map(([g, name, opts]) => `<h3>${name}</h3><div class="opts">` + opts.map(([k, label]) =>
     `<button class="opt ${(FSEL[g] || []).includes(k) ? "on" : ""}" data-fg="${g}" data-fk="${k}">${label}</button>`).join("") + "</div>").join("");
-  const n = fcount();
+  const n = fcount() + (isPanel(active) ? 1 : 0);
   document.getElementById("t_filt").innerHTML = "⚙︎" + (n ? `<i>${n}</i>` : "");
   document.getElementById("t_filt").classList.toggle("on", n > 0);
   document.getElementById("t_reset").style.visibility = n ? "" : "hidden";
@@ -318,10 +324,8 @@ function drawJobs() {
   else if (how === "fit") list = [...list].sort((a, b) => head(a, b) || rank(b) - rank(a) || b.time.localeCompare(a.time));
   else list = [...list].sort((a, b) => head(a, b) || (b.new - a.new) || b.time.localeCompare(a.time));
   document.getElementById("chips").style.display = tab === "ab" ? "none" : "";
-  document.getElementById("chips").innerHTML = FILTERS.map(([k, name, fn]) => {
-    const n = JOBS.filter(j => fn(j) && (k === "hidden" || !hidden.has(j.url))).length;
-    return (n || k === active || k === "all") ? `<button class="chip ${k === active ? "on" : ""}" data-f="${k}">${name}<b>${n}</b></button>` : "";
-  }).join("");
+  document.getElementById("chips").innerHTML = [...FILTERS.filter(x => !x[3] && x[0] === active), ...FILTERS.filter(x => x[3] && (x[0] !== "fresh" || x[0] === active || fcnt("fresh", x[2])))].map(([k, name, fn, top]) =>
+    `<button class="chip ${k === active ? "on" : ""}" data-f="${top ? k : "mine"}">${name}<b>${fcnt(k, fn)}</b>${top ? "" : " ✕"}</button>`).join("");
   drawFilters();
   const draw1 = compact ? row : card;
   const more = list.length > shown ? `<div class="empty">Показаны ${shown} из ${list.length}<br><button class="btn main" data-more="1">Показать ещё</button></div>` : "";
@@ -486,7 +490,7 @@ document.addEventListener("click", e => {
     FSEL[g] = a.includes(k) ? a.filter(x => x !== k) : [...a, k]; fsave(); shown = 150; draw(); return; }
   if (e.target.id === "t_done") { document.getElementById("fpanel").style.display = "none"; window.scrollTo(0, 0); return; }
   if (e.target.closest("#t_filt")) { const p = document.getElementById("fpanel"); p.style.display = p.style.display === "none" ? "" : "none"; return; }
-  if (e.target.id === "t_reset") { for (const g in FSEL) delete FSEL[g]; fsave(); draw(); return; }
+  if (e.target.id === "t_reset") { for (const g in FSEL) delete FSEL[g]; fsave(); if (isPanel(active)) active = "mine"; draw(); return; }
   if (e.target.id === "t_view") { compact = !compact; localStorage.setItem("compact", compact ? "1" : "0"); openRow = null; draw(); return; }
   const h = e.target.closest("[data-hide]");
   if (h) { const u = h.dataset.hide; hidden.has(u) ? hidden.delete(u) : hidden.add(u); keepHidden(); if (openRow === u) openRow = null; draw(); return; }
