@@ -6665,24 +6665,53 @@
 "junior_dp": false,
 "dp_officer": false,
 "non_dp": true
+},
+{
+"full": "Position publishing service was stopped for the night. Next 164 position(s) were not posted in main channel: 1. 2nd Officer on ROV Support vessel 2. 2nd Engineer on Container 3. 2nd Engineer on Container 4. ETO on General Cargo 5. 2nd Engineer on Container 6. 2nd Officer on Container 7. 4th Engineer on Oil Product Tanker 8. 3rd Officer on Oil Product Tanker 9. Able Seaman on Ro-Ro 10. Fitter on Ro-Ro and more 154 positions... If you dont want to miss any intresting position, join our bot @MarineCareerOfficialBot for free mailing service about new jobs in database. See you tomorrow.",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-12",
+"uk": "",
+"title": "Position publishing service was stopped for the night.",
+"url": "https://t.me/marinecareerorg/17792",
+"source": "Telegram: @marinecareerorg",
+"found": [
+"2nd officer",
+"2nd off"
+],
+"fp": "fp-4f87691cd54a8e2f",
+"offshore": true,
+"info": {
+"rank": "2nd Officer / 3rd Officer / AB",
+"vessel": "ROVSV / IMR, Product tanker"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-12T19:00:43+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false
 }
 ],
 "msg_ids": [
-12913,
-12914,
-12915,
-12916,
-12917,
-12918,
-12919,
-12920,
-12921
+12922,
+12923,
+12924,
+12925,
+12926,
+12927,
+12928,
+12929,
+12930
 ],
-"last_list": "2026-12-12T18:31:39.997934+00:00",
+"last_list": "2026-12-12T19:10:21.485693+00:00",
 "uk_prev": 22,
-"cleared_upto": 12912,
+"cleared_upto": 12921,
 "last_full": "2026-12-12T18:28:30.294993+00:00",
-"last_msg_id": 12921,
+"last_msg_id": 12930,
 "alert_ids": [
 12739,
 12775,
