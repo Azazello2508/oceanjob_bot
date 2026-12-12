@@ -1622,6 +1622,33 @@
 "entry_seen": true,
 "junior_dp": false,
 "dp_officer": false
+},
+{
+"full": "2nd Officer · General Cargo Vessel · $2 500 – 3 000 / month · Joining ASAP — ",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-12",
+"uk": "",
+"title": "2nd Officer · General Cargo Vessel · $2 500 – 3 000 / month · Joining ASAP",
+"url": "https://crewell.net/en/vacancies/470387/",
+"source": "crewell.net",
+"found": [],
+"fp": null,
+"offshore": false,
+"info": {
+"rank": "2nd Officer",
+"vessel": "General cargo",
+"joining": "ASAP",
+"salary": "$2 500 – 3 000"
+},
+"company": "",
+"place": "",
+"new": true,
+"repeat": false,
+"time": "2026-12-12T07:19:31.986119+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false
 }
 ],
 "msg_ids": [
@@ -1633,9 +1660,10 @@
 "last_list": "2026-12-12T07:03:23.024033+00:00",
 "uk_prev": 22,
 "cleared_upto": 12770,
-"last_full": "2026-12-12T06:39:03.356615+00:00",
-"last_msg_id": 12774,
+"last_full": "2026-12-12T07:19:30.685632+00:00",
+"last_msg_id": 12775,
 "alert_ids": [
-12739
+12739,
+12775
 ]
 }
