@@ -1,48 +1,31 @@
-import sys, os, re, time, json, traceback
-from datetime import datetime, timezone, timedelta
+import sys, os, re, time
 sys.path.insert(0, os.getcwd())
 import bot
 from bs4 import BeautifulSoup
-LOG = []
-orig = bot.http_get
-def rec(url, **kw):
-    try:
-        r = orig(url, **kw); LOG.append((url, r.status_code, len(r.text))); return r
-    except Exception as e:
-        LOG.append((url, "ERR " + str(e)[:60], 0)); raise
-bot.http_get = rec
-def run(label, fn):
-    LOG.clear(); t = time.time()
-    try:
-        jobs = fn(); err = ""
-    except Exception as e:
-        jobs = []; err = str(e)[:100]
-    pages = " ".join(f"{s}/{n//1000}k" for u, s, n in LOG[:12])
-    mine = sum(1 for j in jobs if bot.wanted(j.get("title", "")))
-    print(f"SRC {label:28} jobs={len(jobs):3} {('ERR '+err) if err else ''} pages=[{pages}] {time.time()-t:.0f}s")
-    for j in jobs[:3]: print("      ", j.get("title","")[:90])
-run("crewell", bot.get_crewell)
-run("ukrcrewing", bot.get_ukrcrewing)
-run("companies", bot.get_companies)
-for n in bot.SITES:
-    run(n, lambda n=n: bot.get_site(n)); time.sleep(1)
-now = datetime.now(timezone.utc)
-print("CHANNELS", len(bot.CHANNELS))
-for c in bot.CHANNELS:
-    try:
-        r = orig(f"https://t.me/s/{c}", timeout=30)
-        s = BeautifulSoup(r.text, "html.parser")
-        msgs = s.select("div.tgme_widget_message[data-post]")
-        times = [datetime.fromisoformat(t["datetime"]) for t in s.select("time[datetime]")]
-        last = max(times).strftime("%m-%d") if times else "-"
-        wk = good = 0
-        for m in msgs:
-            t = m.select_one("time[datetime]"); b = m.select_one("div.tgme_widget_message_text")
-            if not t: continue
-            if now - datetime.fromisoformat(t["datetime"]) <= timedelta(days=7):
-                wk += 1
-                if b and bot.wanted(b.get_text(" ")): good += 1
-        print(f"CH {c:28} {r.status_code} posts={len(msgs):2} last={last} week={wk:2} wanted={good:2}")
-    except Exception as e:
-        print(f"CH {c:28} ERR {str(e)[:60]}")
+for n in ["wilhelmsen-wsm","csm-baltija","seafarerjobs.com","tschudishipmanagement.com","scm-crew.com","spinnaker-global.com","jandenul.com","ipspowerfulpeople.com","balticcareer.eu"]:
+    site = bot.SITES[n]; u = site["pages"][0]
+    r = bot.http_get(u); s = BeautifulSoup(r.text, "html.parser")
+    A = s.find_all("a", href=True)
+    M = [(a.get_text(" ", strip=True)[:70], a["href"][:90]) for a in A if re.search(site["pattern"], a["href"])]
+    print(f"== {n} {r.status_code} {len(r.text)} anchors={len(A)} match={len(M)} title={s.title.get_text(strip=True)[:60] if s.title else ''}")
+    for m in M[:8]: print("    M", m)
+    if not M:
+        H = sorted(set(a["href"][:90] for a in A))
+        print("    HREFS", [h for h in H if not h.startswith("#")][:60])
+        print("    TEXT", re.sub(r"\s+"," ",s.get_text(" "))[:400])
     time.sleep(1)
+def show(u, pat, n=15):
+    try:
+        r = bot.http_get(u); s = BeautifulSoup(r.text, "html.parser")
+        M = list(dict.fromkeys((a.get_text(" ", strip=True)[:80], a["href"][:100]) for a in s.find_all("a", href=True) if re.search(pat, a["href"])))
+        print(f"== {u} {r.status_code} {len(r.text)} n={len(M)}")
+        for m in M[:n]: print("    ", m)
+    except Exception as e: print("==", u, "ERR", e)
+    time.sleep(1)
+show("https://findseajobs.com/tags/jdpo/", r"/seajobs/\d+\.html")
+show("https://findseajobs.com/tags/dpo/", r"/seajobs/\d+\.html")
+show("https://crewbase.pro/", r"job|vacanc")
+show("https://crewbase.pro/jobs", r"/jobs?/")
+show("https://www.tsmexp.com/vacancies.php", r"vacanc")
+show("https://careers.boskalis.com/vacancy/2497/2nd-mate-dpo-6", r"/vacancy/\d+")
+show("https://careers.boskalis.com/vacancies", r"/vacancy/\d+")
