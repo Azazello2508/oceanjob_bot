@@ -1898,7 +1898,14 @@ MERCHANT_GROUPS = [
 ]
 
 
-APP_URL = "https://azazello2508.github.io/oceanjob_bot/app.html"
+# ?v=<отпечаток app.html>: Telegram держит страницу приложения в кэше, и после изменения app.html владелец видел старую версию
+# (13.12.2026). Новый адрес при каждом изменении страницы — Telegram загружает её заново.
+try:
+    import hashlib as _hl
+    _APP_V = _hl.md5((Path(__file__).parent / "docs" / "app.html").read_bytes()).hexdigest()[:8]
+except Exception:
+    _APP_V = "0"
+APP_URL = "https://azazello2508.github.io/oceanjob_bot/app.html?v=" + _APP_V
 APP_DATA = Path("docs/jobs.json")   # данные для страницы-приложения (пишет сам бот)
 TOP_MAX = 8                         # сколько вакансий в «⭐ Главное»
 
