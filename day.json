@@ -2841,6 +2841,36 @@
 "junior_dp": false,
 "dp_officer": false,
 "non_dp": false
+},
+{
+"full": "CHIEF OFFICER · Bulk carrier 💵 $7,600 / month 📅 Joining 1 Jan 2027 · 4 months 🏢 Ukraina 🇺🇦 🔗 mau.com.ua/vacancies.php ↗ Open or share this berth 🔎 Your rank, vessel, region and wage: @crewjoin_bot",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-13",
+"uk": "",
+"title": "CHIEF OFFICER",
+"url": "https://t.me/crewjoin/4240",
+"source": "Telegram: @crewjoin",
+"found": [
+"chief officer"
+],
+"fp": "fp-c3746639cafce8ac",
+"offshore": false,
+"info": {
+"rank": "Chief Officer",
+"vessel": "Bulk carrier",
+"salary": "@crewjoinbot 4240",
+"joining": "1 Jan 2027 · 4 months"
+},
+"company": "",
+"place": "",
+"new": true,
+"repeat": false,
+"time": "2026-12-13T14:35:07+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false
 }
 ],
 "msg_ids": [
@@ -2853,7 +2883,7 @@
 "last_list": "2026-12-13T14:21:22.059108+00:00",
 "uk_prev": 3,
 "cleared_upto": 13019,
-"last_full": "2026-12-13T13:38:35.561173+00:00",
+"last_full": "2026-12-13T14:37:28.839801+00:00",
 "last_msg_id": 13024,
 "alert_ids": [
 12939,
