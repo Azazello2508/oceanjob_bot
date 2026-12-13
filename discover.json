@@ -1929,6 +1929,14 @@
    "how": [
     "упоминание"
    ]
+  },
+  "off23_vacancy": {
+   "name": "off23_vacancy",
+   "n": 2,
+   "last": "2026-12-13",
+   "how": [
+    "поиск Telegram"
+   ]
   }
  },
  "upto": {
@@ -2917,13 +2925,21 @@
    "posts": 0,
    "via": "user",
    "date": "2026-12-12"
+  },
+  "off23_vacancy": {
+   "jobs": 26,
+   "jdpo": 0,
+   "off": 2,
+   "posts": 60,
+   "date": "2026-12-13"
   }
  },
  "suggested": {
   "ariesnav": "2026-12-09",
   "ukrcrewingsgroup": "2026-12-09",
   "sealander_crewing": "2026-12-10",
-  "rabota_v_more4": "2026-12-10"
+  "rabota_v_more4": "2026-12-10",
+  "off23_vacancy": "2026-12-13"
  },
  "skip": {
   "lng_seafarer_jobs_channel": "2026-12-09"
@@ -3372,9 +3388,9 @@
  },
  "dir_day": "2026-12-13",
  "search_cnt": {
-  "2026-12-13": 5
+  "2026-12-13": 6
  },
- "search_i": 30,
+ "search_i": 31,
  "user_chans": [
   "vak261",
   "vacanciess_at_sea",
