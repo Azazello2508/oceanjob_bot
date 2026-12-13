@@ -807,19 +807,50 @@
 "junior_dp": false,
 "dp_officer": false,
 "non_dp": false
+},
+{
+"full": "CHIEF OFFICER · Offshore / supply 💵 Wage not stated 📅 Joining urgent 👥 Crew: straight away. 🏢 International Recruit Ltd ✉️ info@recruitltd.com 🔗 t.me/marinejobs/44285 ↗ Open or share this berth 🔎 Your rank, vessel, region and wage: @crewjoin_bot",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-13",
+"uk": "",
+"title": "CHIEF OFFICER",
+"url": "https://t.me/crewjoin/4179",
+"source": "Telegram: @crewjoin",
+"found": [
+"chief officer"
+],
+"fp": "fp-d0310bc4edcebdcf",
+"offshore": true,
+"info": {
+"rank": "Chief Officer",
+"salary": "not stated",
+"joining": "urgent",
+"email": "info@recruitltd.com",
+"company": "recruitltd.com"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-13T04:19:44+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false
 }
 ],
 "msg_ids": [
-12946,
-12947,
-12948,
-12949
+12950,
+12951,
+12952,
+12953
 ],
-"last_list": "2026-12-13T03:26:16.515398+00:00",
+"last_list": "2026-12-13T04:31:42.371346+00:00",
 "uk_prev": 3,
-"cleared_upto": 12945,
-"last_full": "2026-12-13T03:42:22.441242+00:00",
-"last_msg_id": 12949,
+"cleared_upto": 12949,
+"last_full": "2026-12-13T04:28:31.213022+00:00",
+"last_msg_id": 12953,
 "alert_ids": [
 12939,
 12940,

@@ -1985,6 +1985,14 @@
    "how": [
     "поиск Telegram"
    ]
+  },
+  "job_at_sea_offshore": {
+   "name": "job_at_sea_offshore",
+   "n": 2,
+   "last": "2026-12-13",
+   "how": [
+    "поиск Telegram"
+   ]
   }
  },
  "upto": {
@@ -2052,13 +2060,13 @@
   "teamlscofficial": 227,
   "danicacrewing": 1786,
   "official_ssa": 20310,
-  "crewjoin": 4175,
+  "crewjoin": 4180,
   "vak261": 4107,
   "offshorejobatsea": 12660,
   "lng_seafarer_jobs_channel": 225,
   "marinemaneuseafarers": 14581,
   "mca_7_seas": 3543,
-  "vacanciess_at_sea": 149894,
+  "vacanciess_at_sea": 149907,
   "rabota_v_more2": 136526,
   "crewtrud": 15189,
   "sea111work": 353,
@@ -3025,6 +3033,13 @@
    "off": 0,
    "posts": 0,
    "date": "2026-12-13"
+  },
+  "job_at_sea_offshore": {
+   "jobs": 0,
+   "jdpo": 0,
+   "off": 0,
+   "posts": 0,
+   "date": "2026-12-13"
   }
  },
  "suggested": {
@@ -3303,7 +3318,7 @@
    "2026-12-10": 20,
    "2026-12-11": 16,
    "2026-12-12": 18,
-   "2026-12-13": 1
+   "2026-12-13": 2
   },
   "vak261": {
    "2026-12-09": 1,
@@ -3335,7 +3350,8 @@
   "vacanciess_at_sea": {
    "2026-12-10": 6,
    "2026-12-11": 4,
-   "2026-12-12": 4
+   "2026-12-12": 4,
+   "2026-12-13": 0
   },
   "rabota_v_more2": {
    "2026-12-10": 7,
@@ -3481,9 +3497,9 @@
  },
  "dir_day": "2026-12-13",
  "search_cnt": {
-  "2026-12-13": 9
+  "2026-12-13": 10
  },
- "search_i": 34,
+ "search_i": 35,
  "user_chans": [
   "vak261",
   "vacanciess_at_sea",
