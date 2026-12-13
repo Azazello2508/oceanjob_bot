@@ -62,7 +62,7 @@
   },
   "maksraymarine": {
    "name": "MaksRaymarine",
-   "n": 36,
+   "n": 38,
    "last": "2026-12-13",
    "how": [
     "справочник",
@@ -88,7 +88,7 @@
   },
   "ukrainianseafarers": {
    "name": "Ukrainianseafarers",
-   "n": 67,
+   "n": 69,
    "last": "2026-12-13",
    "how": [
     "упоминание"
@@ -2012,6 +2012,14 @@
    "how": [
     "упоминание"
    ]
+  },
+  "gyroteam": {
+   "name": "Gyroteam",
+   "n": 2,
+   "last": "2026-12-13",
+   "how": [
+    "пересылка"
+   ]
   }
  },
  "upto": {
@@ -2035,7 +2043,7 @@
   "shipscreweu": 16806,
   "supermariner_ua": 4033,
   "sm_job_center": 2582,
-  "offshorecv": 1647,
+  "offshorecv": 1648,
   "offshorevacancies": 47901,
   "help_seafarers": 4950,
   "offshorefleetjob": 11137,
@@ -2046,7 +2054,7 @@
   "oilrigs": 778,
   "vshipsoffshore": 1070,
   "onlyyacht": 2395,
-  "truemalina_offshore": 895,
+  "truemalina_offshore": 896,
   "crew_radar": 4160,
   "sea_format": 12379,
   "univis_crewing": 5084,
@@ -2054,13 +2062,13 @@
   "ismira_agency": 440,
   "cruiseshipjobs": 20,
   "marinejobz": 194158,
-  "rekamore_su": 167570,
+  "rekamore_su": 167572,
   "shipjobsindia": 1,
   "ukrcrewing_official": 2421,
   "tsmexp": 894,
   "marinecareerorg": 17792,
   "findseajobs": 32586,
-  "morehod_ru": 31722,
+  "morehod_ru": 31729,
   "offshoreatsea": 26783,
   "gm_seaman_cv": 2849,
   "cvcrewcom": 12925,
@@ -2074,14 +2082,14 @@
   "seaviewmaritime": 602,
   "hotoffshorejobs": 1233,
   "alla_mariner_vacancies": 1340,
-  "rabota_v_more_russia": 18077,
+  "rabota_v_more_russia": 18079,
   "marine_vacancy": 5265,
   "teamlscofficial": 227,
   "danicacrewing": 1786,
   "official_ssa": 20310,
-  "crewjoin": 4228,
+  "crewjoin": 4234,
   "vak261": 4111,
-  "offshorejobatsea": 12663,
+  "offshorejobatsea": 12664,
   "lng_seafarer_jobs_channel": 225,
   "marinemaneuseafarers": 14633,
   "mca_7_seas": 3544,
@@ -2100,14 +2108,14 @@
   "merchant_fleet": 721,
   "navis_ncm": 5529,
   "ariesnav": 5302,
-  "rabota_v_more4": 14376,
+  "rabota_v_more4": 14377,
   "denmax_ua": 362,
   "mariscrew_jobs": 135,
   "offshoreoffer": 10275,
   "sealander_crewing": 29371,
-  "raymarinecrewing": 3253,
-  "shiprecruitelegram": 7189,
-  "crewingservices": 42022,
+  "raymarinecrewing": 3255,
+  "shiprecruitelegram": 7190,
+  "crewingservices": 42024,
   "ukrcrewingsgroup": 46204,
   "seavacancies": 25447
  },
@@ -3073,6 +3081,13 @@
    "off": 0,
    "posts": 37,
    "date": "2026-12-13"
+  },
+  "gyroteam": {
+   "jobs": 0,
+   "jdpo": 0,
+   "off": 0,
+   "posts": 1,
+   "date": "2026-12-13"
   }
  },
  "suggested": {
@@ -3457,7 +3472,7 @@
   "offshorecv": {
    "2026-12-10": 0,
    "2026-12-11": 1,
-   "2026-12-13": 0
+   "2026-12-13": 1
   },
   "univis_crewing": {
    "2026-12-10": 1,
@@ -3513,7 +3528,7 @@
   },
   "raymarinecrewing": {
    "2026-12-12": 6,
-   "2026-12-13": 4
+   "2026-12-13": 6
   },
   "shiprecruitelegram": {
    "2026-12-12": 5,
