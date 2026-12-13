@@ -176,7 +176,8 @@ def close():
         _CLIENT = None
 
 
-JOIN_PER_DAY = 1   # безопасный режим (просьба владельца 12.12.2026): не больше 1 вступления в сутки — не увеличивать
+JOIN_PER_DAY = 3   # владелец 13.12.2026: «пусть в 3 вступает» (было 1) — не больше 3 в сутки, не увеличивать без просьбы
+JOIN_GAP_H = 2     # и не чаще одного вступления в 2 часа — паузы, чтобы не выглядеть ботом
 _JOINED_NOW = []
 
 
@@ -186,9 +187,13 @@ def join(name):
     st = _load(SESSION_FILE) or {}
     joined = st.setdefault("joined", [])
     today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    from datetime import timedelta
+    now = datetime.now(timezone.utc)
     if (name in joined or st.get("join_day", {}).get(today, 0) >= JOIN_PER_DAY
-            or st.get("flood_until", "") > datetime.now(timezone.utc).isoformat()):
+            or st.get("flood_until", "") > now.isoformat()
+            or st.get("join_last", "") > (now - timedelta(hours=JOIN_GAP_H)).isoformat()):
         return
+    st["join_last"] = now.isoformat()
     st["join_day"] = {today: st.get("join_day", {}).get(today, 0) + 1}   # считаем и неудачную попытку
     _save(SESSION_FILE, st)
     try:
