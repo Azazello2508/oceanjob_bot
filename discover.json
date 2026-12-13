@@ -2045,6 +2045,22 @@
    "how": [
     "упоминание"
    ]
+  },
+  "crewconnecthub": {
+   "name": "crewconnecthub",
+   "n": 2,
+   "last": "2026-12-14",
+   "how": [
+    "поиск Telegram"
+   ]
+  },
+  "yasha_pirat_moryaki": {
+   "name": "yasha_pirat_moryaki",
+   "n": 2,
+   "last": "2026-12-14",
+   "how": [
+    "поиск Telegram"
+   ]
   }
  },
  "upto": {
@@ -2112,9 +2128,9 @@
   "teamlscofficial": 227,
   "danicacrewing": 1786,
   "official_ssa": 20310,
-  "crewjoin": 4279,
+  "crewjoin": 4285,
   "vak261": 4115,
-  "offshorejobatsea": 12672,
+  "offshorejobatsea": 12673,
   "lng_seafarer_jobs_channel": 225,
   "marinemaneuseafarers": 14633,
   "mca_7_seas": 3544,
@@ -3137,6 +3153,21 @@
    "posts": 0,
    "via": "user",
    "date": "2026-12-14"
+  },
+  "yasha_pirat_moryaki": {
+   "jobs": 0,
+   "jdpo": 0,
+   "off": 0,
+   "posts": 1,
+   "date": "2026-12-14"
+  },
+  "crewconnecthub": {
+   "jobs": 0,
+   "jdpo": 0,
+   "off": 0,
+   "posts": 6,
+   "via": "user",
+   "date": "2026-12-14"
   }
  },
  "suggested": {
@@ -3449,7 +3480,8 @@
    "2026-12-10": 48,
    "2026-12-11": 44,
    "2026-12-12": 12,
-   "2026-12-13": 5
+   "2026-12-13": 5,
+   "2026-12-14": 0
   },
   "lng_seafarer_jobs_channel": {
    "2026-12-09": 6,
@@ -3630,9 +3662,9 @@
  },
  "dir_day": "2026-12-14",
  "search_cnt": {
-  "2026-12-14": 2
+  "2026-12-14": 3
  },
- "search_i": 39,
+ "search_i": 40,
  "user_chans": [
   "vak261",
   "vacanciess_at_sea",
