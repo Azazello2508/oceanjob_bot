@@ -3058,7 +3058,7 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": false,
 "time": "2026-12-13T15:04:35+00:00",
 "also": [
@@ -3087,7 +3087,7 @@
 "info": {},
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": false,
 "time": "2026-12-13T15:02:25+00:00",
 "entry_seen": true,
@@ -3116,7 +3116,7 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": false,
 "time": "2026-12-13T15:05:19+00:00",
 "entry_seen": true,
@@ -3158,7 +3158,7 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": false,
 "time": "2026-12-13T15:06:32+00:00",
 "entry_seen": true,
@@ -3191,7 +3191,7 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": false,
 "time": "2026-12-13T15:19:01+00:00",
 "also": [
@@ -3202,21 +3202,94 @@
 "dp_officer": false,
 "non_dp": false,
 "alerted": true
+},
+{
+"full": "⚓ 2nd Officer 🚢 Vessel: MPSV DP2 📍 Area: Angola 📋 Requirements: • Minimum 12 months of experience on SUPPLY vessels with IMCA DP Logbook • DP Full Certificate • National CoC / CoE • All documents must be valid and verified 📩 Contacts: • crewing@marpocrew.com.ua • +380 50 072 68 78 👉 More maritime vacancies 🤖 Telegram Bot with Vacancies #SecondOfficer #2ndOfficer #SecondMate",
+"req": [
+{
+"kind": "dp",
+"need": "unlimited",
+"text": "essels with IMCA DP Logbook • DP Full Certificate • National CoC /"
+},
+{
+"kind": "exp",
+"need": 1,
+"text": "ola 📋 Requirements: • Minimum 12 months of experience on SUPPLY vessels with IMCA D"
+}
+],
+"flags": [],
+"first_seen": "2026-12-13",
+"uk": "",
+"title": "2nd Officer",
+"url": "https://t.me/alla_mariner_vacancies/1341",
+"source": "Telegram: @alla_mariner_vacancies",
+"found": [
+"2nd officer",
+"2nd off"
+],
+"fp": "fp-b457f9742c062011",
+"offshore": true,
+"info": {
+"rank": "2nd Officer",
+"vessel": "MPSV",
+"email": "crewing@marpocrew.com.ua",
+"company": "marpocrew.com.ua"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-13T15:33:21+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false
+},
+{
+"full": "SECOND OFFICER · Ferry / ro-ro passenger 💵 €8,494 / month 📅 Joining In Approx. 10 Days · 2 months 🔗 t.me/balticcareer/6273 ↗ Open or share this berth 🔎 Your rank, vessel, region and wage: @crewjoin_bot",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-13",
+"uk": "",
+"title": "SECOND OFFICER",
+"url": "https://t.me/crewjoin/4247",
+"source": "Telegram: @crewjoin",
+"found": [
+"second officer"
+],
+"fp": "fp-cc95a45a6c07e49f",
+"offshore": false,
+"info": {
+"rank": "2nd Officer",
+"vessel": "Ro-Ro, Passenger",
+"salary": "@crewjoinbot 4247",
+"joining": "In Approx. 10 Days · 2 months"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-13T15:45:34+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false
 }
 ],
 "msg_ids": [
-13025,
-13026,
-13027,
-13028,
-13029,
-13030
+13032,
+13033,
+13034,
+13035,
+13036,
+13037,
+13038
 ],
-"last_list": "2026-12-13T15:00:35.971875+00:00",
+"last_list": "2026-12-13T15:46:53.884820+00:00",
 "uk_prev": 3,
-"cleared_upto": 13024,
+"cleared_upto": 13031,
 "last_full": "2026-12-13T15:24:09.976922+00:00",
-"last_msg_id": 13031,
+"last_msg_id": 13038,
 "alert_ids": [
 12939,
 12940,
