@@ -2006,8 +2006,8 @@
  "upto": {
   "maritimeforum": 263664,
   "seajobfinder": 43048,
-  "onboard_su": 20984,
-  "marinejobs": 44995,
+  "onboard_su": 20986,
+  "marinejobs": 44996,
   "crewingua": 45450,
   "jobfor_seamen": 12963,
   "seamenjob": 107223,
@@ -2043,13 +2043,13 @@
   "ismira_agency": 440,
   "cruiseshipjobs": 20,
   "marinejobz": 194158,
-  "rekamore_su": 167554,
+  "rekamore_su": 167557,
   "shipjobsindia": 1,
   "ukrcrewing_official": 2421,
   "tsmexp": 894,
   "marinecareerorg": 17792,
   "findseajobs": 32586,
-  "morehod_ru": 31711,
+  "morehod_ru": 31715,
   "offshoreatsea": 26783,
   "gm_seaman_cv": 2849,
   "cvcrewcom": 12925,
@@ -2063,12 +2063,12 @@
   "seaviewmaritime": 602,
   "hotoffshorejobs": 1233,
   "alla_mariner_vacancies": 1340,
-  "rabota_v_more_russia": 18070,
+  "rabota_v_more_russia": 18077,
   "marine_vacancy": 5265,
   "teamlscofficial": 227,
   "danicacrewing": 1786,
   "official_ssa": 20310,
-  "crewjoin": 4185,
+  "crewjoin": 4191,
   "vak261": 4107,
   "offshorejobatsea": 12660,
   "lng_seafarer_jobs_channel": 225,
@@ -2089,13 +2089,13 @@
   "merchant_fleet": 721,
   "navis_ncm": 5528,
   "ariesnav": 5301,
-  "rabota_v_more4": 14368,
+  "rabota_v_more4": 14369,
   "denmax_ua": 362,
   "mariscrew_jobs": 135,
   "offshoreoffer": 10275,
   "sealander_crewing": 29371,
   "raymarinecrewing": 3238,
-  "shiprecruitelegram": 7181,
+  "shiprecruitelegram": 7182,
   "crewingservices": 42010,
   "ukrcrewingsgroup": 46204,
   "seavacancies": 25444
@@ -3080,7 +3080,8 @@
    "2026-12-09": 0,
    "2026-12-10": 0,
    "2026-12-11": 1,
-   "2026-12-12": 0
+   "2026-12-12": 0,
+   "2026-12-13": 0
   },
   "marinejobs": {
    "2026-12-08": 3,
@@ -3107,7 +3108,8 @@
    "2026-12-09": 18,
    "2026-12-10": 21,
    "2026-12-11": 16,
-   "2026-12-12": 1
+   "2026-12-12": 1,
+   "2026-12-13": 0
   },
   "alla_mariner_vacancies": {
    "2026-12-08": 1,
@@ -3143,7 +3145,8 @@
    "2026-12-09": 4,
    "2026-12-10": 5,
    "2026-12-11": 6,
-   "2026-12-12": 1
+   "2026-12-12": 1,
+   "2026-12-13": 0
   },
   "maritimeforum": {
    "2026-12-08": 0,
@@ -3205,7 +3208,8 @@
    "2026-12-09": 4,
    "2026-12-10": 5,
    "2026-12-11": 6,
-   "2026-12-12": 1
+   "2026-12-12": 1,
+   "2026-12-13": 0
   },
   "offshoreatsea": {
    "2026-12-09": 20,
@@ -3334,7 +3338,7 @@
    "2026-12-10": 20,
    "2026-12-11": 16,
    "2026-12-12": 18,
-   "2026-12-13": 2
+   "2026-12-13": 3
   },
   "vak261": {
    "2026-12-09": 1,
@@ -3462,7 +3466,8 @@
    "2026-12-13": 0
   },
   "rabota_v_more4": {
-   "2026-12-12": 10
+   "2026-12-12": 10,
+   "2026-12-13": 0
   },
   "denmax_ua": {
    "2026-12-12": 9
@@ -3480,7 +3485,8 @@
    "2026-12-12": 6
   },
   "shiprecruitelegram": {
-   "2026-12-12": 5
+   "2026-12-12": 5,
+   "2026-12-13": 0
   },
   "crewingservices": {
    "2026-12-12": 3
@@ -3513,9 +3519,9 @@
  },
  "dir_day": "2026-12-13",
  "search_cnt": {
-  "2026-12-13": 11
+  "2026-12-13": 12
  },
- "search_i": 36,
+ "search_i": 37,
  "user_chans": [
   "vak261",
   "vacanciess_at_sea",
