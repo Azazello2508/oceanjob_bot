@@ -2522,24 +2522,55 @@
 "junior_dp": false,
 "dp_officer": false,
 "non_dp": false
+},
+{
+"full": "SECOND OFFICER · General cargo 💵 Wage not stated 📅 Joining 1 Jan 2027 · 3 months 🔗 t.me/balticcareer/6262 ↗ Open or share this berth 🔎 Your rank, vessel, region and wage: @crewjoin_bot",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-13",
+"uk": "",
+"title": "SECOND OFFICER",
+"url": "https://t.me/crewjoin/4223",
+"source": "Telegram: @crewjoin",
+"found": [
+"second officer"
+],
+"fp": "fp-391c04952fd5df4f",
+"offshore": false,
+"info": {
+"rank": "2nd Officer",
+"vessel": "General cargo",
+"salary": "not stated",
+"joining": "1 Jan 2027 · 3 months"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-13T11:43:31+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false
 }
 ],
 "msg_ids": [
-12993,
-12994,
-12995,
-12996,
-12997
+12998,
+12999,
+13000,
+13001,
+13002
 ],
-"last_list": "2026-12-13T11:37:24.341260+00:00",
+"last_list": "2026-12-13T11:44:35.819812+00:00",
 "uk_prev": 3,
-"cleared_upto": 12992,
-"last_full": "2026-12-13T10:55:17.393969+00:00",
-"last_msg_id": 12997,
+"cleared_upto": 12997,
+"last_full": "2026-12-13T11:41:27.794768+00:00",
+"last_msg_id": 13003,
 "alert_ids": [
 12939,
 12940,
 12945,
-12978
+12978,
+13003
 ]
 }

@@ -28,7 +28,7 @@
   },
   "artemraymarine": {
    "name": "ArtemRayMarine",
-   "n": 78,
+   "n": 79,
    "last": "2026-12-13",
    "how": [
     "справочник",
@@ -88,7 +88,7 @@
   },
   "ukrainianseafarers": {
    "name": "Ukrainianseafarers",
-   "n": 63,
+   "n": 64,
    "last": "2026-12-13",
    "how": [
     "упоминание"
@@ -2004,10 +2004,18 @@
    "how": [
     "поиск Telegram"
    ]
+  },
+  "poland_ukraine_vzaimopomosc": {
+   "name": "Poland_Ukraine_Vzaimopomosc",
+   "n": 1,
+   "last": "2026-12-13",
+   "how": [
+    "упоминание"
+   ]
   }
  },
  "upto": {
-  "maritimeforum": 263723,
+  "maritimeforum": 263724,
   "seajobfinder": 43048,
   "onboard_su": 20986,
   "marinejobs": 44999,
@@ -2046,13 +2054,13 @@
   "ismira_agency": 440,
   "cruiseshipjobs": 20,
   "marinejobz": 194158,
-  "rekamore_su": 167569,
+  "rekamore_su": 167570,
   "shipjobsindia": 1,
   "ukrcrewing_official": 2421,
   "tsmexp": 894,
   "marinecareerorg": 17792,
   "findseajobs": 32586,
-  "morehod_ru": 31721,
+  "morehod_ru": 31722,
   "offshoreatsea": 26783,
   "gm_seaman_cv": 2849,
   "cvcrewcom": 12925,
@@ -2071,7 +2079,7 @@
   "teamlscofficial": 227,
   "danicacrewing": 1786,
   "official_ssa": 20310,
-  "crewjoin": 4218,
+  "crewjoin": 4223,
   "vak261": 4111,
   "offshorejobatsea": 12663,
   "lng_seafarer_jobs_channel": 225,
@@ -2092,14 +2100,14 @@
   "merchant_fleet": 721,
   "navis_ncm": 5529,
   "ariesnav": 5302,
-  "rabota_v_more4": 14369,
+  "rabota_v_more4": 14376,
   "denmax_ua": 362,
   "mariscrew_jobs": 135,
   "offshoreoffer": 10275,
   "sealander_crewing": 29371,
-  "raymarinecrewing": 3249,
-  "shiprecruitelegram": 7182,
-  "crewingservices": 42010,
+  "raymarinecrewing": 3250,
+  "shiprecruitelegram": 7189,
+  "crewingservices": 42022,
   "ukrcrewingsgroup": 46204,
   "seavacancies": 25447
  },
@@ -3119,7 +3127,7 @@
    "2026-12-10": 21,
    "2026-12-11": 16,
    "2026-12-12": 1,
-   "2026-12-13": 0
+   "2026-12-13": 1
   },
   "alla_mariner_vacancies": {
    "2026-12-08": 1,
@@ -3223,7 +3231,7 @@
    "2026-12-10": 5,
    "2026-12-11": 6,
    "2026-12-12": 1,
-   "2026-12-13": 0
+   "2026-12-13": 1
   },
   "offshoreatsea": {
    "2026-12-09": 20,
@@ -3354,7 +3362,7 @@
    "2026-12-10": 20,
    "2026-12-11": 16,
    "2026-12-12": 18,
-   "2026-12-13": 12
+   "2026-12-13": 14
   },
   "vak261": {
    "2026-12-09": 1,
@@ -3512,7 +3520,8 @@
    "2026-12-13": 0
   },
   "crewingservices": {
-   "2026-12-12": 3
+   "2026-12-12": 3,
+   "2026-12-13": 0
   },
   "ukrcrewingsgroup": {
    "2026-12-12": 0
