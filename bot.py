@@ -1026,7 +1026,7 @@ def fetch_linkedin(queries=None):
             where = (title + " " + company).lower()
             if job_id in ids or not title or LINKEDIN_SKIP_RE.search(where):
                 continue
-            tm = card.find("time")   # дата публикации на LinkedIn: старше 5 дней — не берём (владелец 12.12.2026)
+            tm = card.find("time")   # дата публикации на LinkedIn: старше MAX_AGE_DAYS (2 дня) — не берём (владелец 12.12.2026)
             if tm and re.fullmatch(r"\d{4}-\d\d-\d\d", tm.get("datetime") or "") and \
                     tm["datetime"] < (datetime.now(timezone.utc) - timedelta(days=MAX_AGE_DAYS)).strftime("%Y-%m-%d"):
                 continue
@@ -1917,7 +1917,7 @@ def classify(day):
             j["offshore"] = True   # «non-DP» пишут только про оффшорные суда (AHTS, supply, LCT, crew boat)
 
 
-MAX_AGE_DAYS = 5   # вакансии старше — нигде не показываем (владелец 12.12.2026: «максимум 5 дней»)
+MAX_AGE_DAYS = 2   # вакансии старше — нигде не показываем (12.12.2026 было 5; 13.12.2026 владелец: «больше 2 дней — убирать»)
 _MON = r"(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec|янв|фев|мар|апр|мая|май|июн|июл|авг|сен|окт|ноя|дек)[a-zа-я]*\.?"
 DATE_RE = re.compile(rf"\b(\d{{1,2}})[./](\d{{1,2}})[./](20\d\d)\b|\b(20\d\d)-(\d\d)-(\d\d)\b|\b(\d{{1,2}})(?:st|nd|rd|th)?\s+({_MON})\s+(20\d\d)\b", re.I)
 POSTED_RE = re.compile(r"(?:опубликован\w*|размещен\w*|дата публикации|posted(?:\s+on)?|published|date posted|date created)\s*:?\s*", re.I)
@@ -1938,9 +1938,9 @@ def parse_date(m):
 
 
 def stale(j, today=None):
-    """Вакансия устарела (больше MAX_AGE_DAYS): бот видит её дольше 5 дней (📌 висящие, компании из списка),
-    на странице дата публикации старше 5 дней («Опубликовано», «Posted», «3 weeks ago»)
-    или посадка уже прошла больше 5 дней назад («Joining: 25.11.2026»). У seajobs.ru дата после «Проверенная компания» —
+    """Вакансия устарела (больше MAX_AGE_DAYS): бот видит её дольше 2 дней (📌 висящие, компании из списка),
+    на странице дата публикации старше 2 дней («Опубликовано», «Posted», «3 weeks ago»)
+    или посадка уже прошла больше 2 дней назад («Joining: 25.11.2026»). У seajobs.ru дата после «Проверенная компания» —
     не посадка и не публикация (у всех их вакансий одна и та же), её не трогаем."""
     today = today or datetime.now(LOCAL_TZ).date()
     edge = today - timedelta(days=MAX_AGE_DAYS)
@@ -2246,7 +2246,7 @@ def export_app(day, settings, n_hidden):
     """docs/jobs.json — данные для страницы-приложения (docs/app.html на GitHub Pages)."""
     from urllib.parse import urlencode
     jobs = []
-    for j in merge_dups([x for x in day["jobs"] if not stale(x)]):   # старше 5 дней — нет; репосты — одной карточкой
+    for j in merge_dups([x for x in day["jobs"] if not stale(x)]):   # старше 2 дней — нет; репосты — одной карточкой
         i = features.tidy_info(j.get("info") or summarize(j["title"]))
         mail = mail_url(j, i)
         more = [m["source"] for m in j.get("_more") or [] if m["source"] != j["source"]]
