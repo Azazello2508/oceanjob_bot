@@ -2066,7 +2066,7 @@
  "upto": {
   "maritimeforum": 263738,
   "seajobfinder": 43054,
-  "onboard_su": 20986,
+  "onboard_su": 20988,
   "marinejobs": 45000,
   "crewingua": 45452,
   "jobfor_seamen": 12963,
@@ -2128,7 +2128,7 @@
   "teamlscofficial": 227,
   "danicacrewing": 1786,
   "official_ssa": 20310,
-  "crewjoin": 4285,
+  "crewjoin": 4291,
   "vak261": 4115,
   "offshorejobatsea": 12673,
   "lng_seafarer_jobs_channel": 225,
@@ -3194,7 +3194,8 @@
    "2026-12-10": 0,
    "2026-12-11": 1,
    "2026-12-12": 0,
-   "2026-12-13": 0
+   "2026-12-13": 0,
+   "2026-12-14": 0
   },
   "marinejobs": {
    "2026-12-08": 3,
@@ -3662,9 +3663,9 @@
  },
  "dir_day": "2026-12-14",
  "search_cnt": {
-  "2026-12-14": 3
+  "2026-12-14": 4
  },
- "search_i": 40,
+ "search_i": 41,
  "user_chans": [
   "vak261",
   "vacanciess_at_sea",
