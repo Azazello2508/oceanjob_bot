@@ -1993,6 +1993,14 @@
    "how": [
     "поиск Telegram"
    ]
+  },
+  "sea_vacancy_navigator": {
+   "name": "sea_vacancy_navigator",
+   "n": 2,
+   "last": "2026-12-13",
+   "how": [
+    "поиск Telegram"
+   ]
   }
  },
  "upto": {
@@ -2014,7 +2022,7 @@
   "seamenvacancy": 1429,
   "merchantnavyrealjob": 269,
   "shipscreweu": 16806,
-  "supermariner_ua": 4031,
+  "supermariner_ua": 4032,
   "sm_job_center": 2582,
   "offshorecv": 1646,
   "offshorevacancies": 47901,
@@ -2060,7 +2068,7 @@
   "teamlscofficial": 227,
   "danicacrewing": 1786,
   "official_ssa": 20310,
-  "crewjoin": 4180,
+  "crewjoin": 4185,
   "vak261": 4107,
   "offshorejobatsea": 12660,
   "lng_seafarer_jobs_channel": 225,
@@ -3040,6 +3048,13 @@
    "off": 0,
    "posts": 0,
    "date": "2026-12-13"
+  },
+  "sea_vacancy_navigator": {
+   "jobs": 0,
+   "jdpo": 0,
+   "off": 0,
+   "posts": 0,
+   "date": "2026-12-13"
   }
  },
  "suggested": {
@@ -3150,7 +3165,8 @@
    "2026-12-09": 0,
    "2026-12-10": 1,
    "2026-12-11": 0,
-   "2026-12-12": 1
+   "2026-12-12": 1,
+   "2026-12-13": 0
   },
   "marinecareerorg": {
    "2026-12-08": 1,
@@ -3497,9 +3513,9 @@
  },
  "dir_day": "2026-12-13",
  "search_cnt": {
-  "2026-12-13": 10
+  "2026-12-13": 11
  },
- "search_i": 35,
+ "search_i": 36,
  "user_chans": [
   "vak261",
   "vacanciess_at_sea",
