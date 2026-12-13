@@ -2023,10 +2023,11 @@
   },
   "valeriia_jew": {
    "name": "valeriia_jew",
-   "n": 3,
-   "last": "2026-12-13",
+   "n": 4,
+   "last": "2026-12-14",
    "how": [
-    "упоминание"
+    "упоминание",
+    "справочник"
    ]
   },
   "sailors_squad": {
@@ -2045,7 +2046,7 @@
   "marinejobs": 45000,
   "crewingua": 45452,
   "jobfor_seamen": 12963,
-  "seamenjob": 107227,
+  "seamenjob": 107228,
   "andreeyvstart": 1477,
   "job_for_seaman": 17216,
   "marineman_ltd": 48642,
@@ -2103,7 +2104,7 @@
   "teamlscofficial": 227,
   "danicacrewing": 1786,
   "official_ssa": 20310,
-  "crewjoin": 4268,
+  "crewjoin": 4274,
   "vak261": 4115,
   "offshorejobatsea": 12672,
   "lng_seafarer_jobs_channel": 225,
@@ -3231,7 +3232,8 @@
    "2026-12-10": 10,
    "2026-12-11": 10,
    "2026-12-12": 0,
-   "2026-12-13": 0
+   "2026-12-13": 0,
+   "2026-12-14": 0
   },
   "supermariner_ua": {
    "2026-12-08": 0,
@@ -3416,7 +3418,8 @@
    "2026-12-10": 20,
    "2026-12-11": 16,
    "2026-12-12": 18,
-   "2026-12-13": 22
+   "2026-12-13": 22,
+   "2026-12-14": 0
   },
   "vak261": {
    "2026-12-09": 1,
@@ -3606,11 +3609,11 @@
   "elena_danica_crewing": "2026-12-09",
   "sonia_olivecrew": "2026-12-09"
  },
- "dir_day": "2026-12-13",
+ "dir_day": "2026-12-14",
  "search_cnt": {
-  "2026-12-13": 12
+  "2026-12-14": 1
  },
- "search_i": 37,
+ "search_i": 38,
  "user_chans": [
   "vak261",
   "vacanciess_at_sea",
@@ -3713,5 +3716,5 @@
   "ukrcrewingsgroup": "2026-12-12",
   "seavacancies": "2026-12-12"
  },
- "off_day": "2026-12-13"
+ "off_day": "2026-12-14"
 }
