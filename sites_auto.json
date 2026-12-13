@@ -1,5 +1,5 @@
 {
-"pos": 40,
+"pos": 19,
 "sites": {
 "anthonyveder.com": {
 "added": "2026-12-11",
@@ -335,6 +335,28 @@
 "name": "SAFWAT BG LTD",
 "page": "https://safwat.bg/vacant-crew-positions"
 },
+"seabreeze.com.ua": {
+"added": "2026-12-13",
+"base": [
+"ag-691a8ee34737",
+"ag-d362e84061a1"
+],
+"fails": 0,
+"last_hit": "2026-12-13",
+"name": "Sea Breeze Sh. ltd.",
+"page": "https://seabreeze.com.ua/ru/"
+},
+"seacover.ch": {
+"added": "2026-12-13",
+"base": [
+"ag-f131fabf52d4",
+"ag-d028e9ee8e12"
+],
+"fails": 0,
+"last_hit": "2026-12-13",
+"name": "Seacover GmbH",
+"page": "https://seacover.ch/"
+},
 "seacover.com.ua": {
 "added": "2026-12-09",
 "base": [
@@ -345,6 +367,23 @@
 "last_hit": "2026-12-13",
 "name": "Seacover Ukraine",
 "page": "https://seacover.com.ua/"
+},
+"seadima.ru": {
+"added": "2026-12-13",
+"base": [
+"ag-f4dafbfc9134",
+"ag-8148c0698759",
+"ag-68b19df0d888",
+"ag-86f8bf195606",
+"ag-f4c306f7f84d",
+"ag-c221de9cf9eb",
+"ag-78c3f33696cf",
+"ag-46930db5eba8"
+],
+"fails": 0,
+"last_hit": "2026-12-13",
+"name": "MA SeadimA",
+"page": "https://seadima.ru/"
 },
 "selectoffshore.com": {
 "added": "2026-12-08",
@@ -1317,8 +1356,14 @@
 "sdcc-crewagency.com": "2026-12-09",
 "sdme.cn": "2026-12-13",
 "seaandland.com.ua": "2026-12-13",
+"seabreeze.com.ua": "2026-12-13",
+"seabrightco.com": "2026-12-13",
+"seacon.com": "2026-12-13",
+"seacormarine.com": "2026-12-13",
+"seacover.ch": "2026-12-13",
 "seacover.com.ua": "2026-12-09",
 "seacrew.co": "2026-12-09",
+"seadima.ru": "2026-12-13",
 "seaeng.ru": "2026-12-10",
 "seafactor.com": "2026-12-09",
 "seaformat.app": "2026-12-10",
