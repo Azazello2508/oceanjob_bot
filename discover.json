@@ -2037,6 +2037,14 @@
    "how": [
     "пересылка"
    ]
+  },
+  "gloapnet": {
+   "name": "gloapnet",
+   "n": 6,
+   "last": "2026-12-14",
+   "how": [
+    "упоминание"
+   ]
   }
  },
  "upto": {
@@ -2104,7 +2112,7 @@
   "teamlscofficial": 227,
   "danicacrewing": 1786,
   "official_ssa": 20310,
-  "crewjoin": 4274,
+  "crewjoin": 4279,
   "vak261": 4115,
   "offshorejobatsea": 12672,
   "lng_seafarer_jobs_channel": 225,
@@ -2134,7 +2142,8 @@
   "shiprecruitelegram": 7190,
   "crewingservices": 42029,
   "ukrcrewingsgroup": 46204,
-  "seavacancies": 25447
+  "seavacancies": 25447,
+  "off23_vacancy": 45989
  },
  "checked": {
   "univisltd": {
@@ -3120,6 +3129,14 @@
    "off": 0,
    "posts": 17,
    "date": "2026-12-13"
+  },
+  "gloapnet": {
+   "jobs": 0,
+   "jdpo": 0,
+   "off": 0,
+   "posts": 0,
+   "via": "user",
+   "date": "2026-12-14"
   }
  },
  "suggested": {
@@ -3418,7 +3435,7 @@
    "2026-12-11": 16,
    "2026-12-12": 18,
    "2026-12-13": 22,
-   "2026-12-14": 0
+   "2026-12-14": 1
   },
   "vak261": {
    "2026-12-09": 1,
@@ -3587,6 +3604,9 @@
   "seavacancies": {
    "2026-12-12": 0,
    "2026-12-13": 0
+  },
+  "off23_vacancy": {
+   "2026-12-14": 5
   }
  },
  "removed": {},
@@ -3610,9 +3630,9 @@
  },
  "dir_day": "2026-12-14",
  "search_cnt": {
-  "2026-12-14": 1
+  "2026-12-14": 2
  },
- "search_i": 38,
+ "search_i": 39,
  "user_chans": [
   "vak261",
   "vacanciess_at_sea",
@@ -3713,7 +3733,8 @@
   "shiprecruitelegram": "2026-12-12",
   "crewingservices": "2026-12-12",
   "ukrcrewingsgroup": "2026-12-12",
-  "seavacancies": "2026-12-12"
+  "seavacancies": "2026-12-12",
+  "off23_vacancy": "2026-12-14"
  },
  "off_day": "2026-12-14"
 }
