@@ -1,5 +1,5 @@
 {
-"pos": 39,
+"pos": 22,
 "sites": {
 "anthonyveder.com": {
 "added": "2026-12-11",
@@ -161,7 +161,7 @@
 "base": [
 "ag-7f19be894300"
 ],
-"fails": 1,
+"fails": 2,
 "last_hit": "2026-12-13",
 "name": "Golden Career Ship Management",
 "page": "https://app.goldencareerbd.com/apply"
@@ -236,6 +236,17 @@
 "last_hit": "2026-12-13",
 "name": "MNR Ltd",
 "page": "https://mnrltd.com/browse-jobs/"
+},
+"nauticalglobal.com": {
+"added": "2026-12-13",
+"base": [
+"ag-fb6547017d2a",
+"ag-dec0d2fd8aa6"
+],
+"fails": 0,
+"last_hit": "2026-12-13",
+"name": "Nautical Marine Management Services Pvt. Ltd.",
+"page": "https://nauticalglobal.com/career"
 },
 "oca-crewing.com": {
 "added": "2026-12-10",
@@ -1114,9 +1125,15 @@
 "nauta.com.ua": "2026-12-13",
 "nautaimarine.com": "2026-12-13",
 "nautica-crew.com": "2026-12-13",
+"nauticalglobal.com": "2026-12-13",
 "nauticfleet.com": "2026-12-10",
 "nautilus.mk.ua": "2026-12-09",
+"nautilusshipping.com": "2026-12-13",
+"navcrew.com": "2026-12-13",
+"navgatih.com": "2026-12-13",
+"navigaremanagement.com.ua": "2026-12-13",
 "navilands.com": "2026-12-10",
+"navimg.com.ua": "2026-12-13",
 "navis.eu": "2026-12-08",
 "navita-crewing.com": "2026-12-10",
 "nerey.net": "2026-12-09",
