@@ -1516,6 +1516,17 @@ def is_non_dp(text):
     return bool(NON_DP_RE.search(text or ""))
 
 
+# AHT / AHTS / буксир / supply, где DP нигде не упомянуто, владелец считает non-DP (14.12.2026: «2O - AHT»
+# ALPHA CREW искал в разделе non-DP). Если в тексте есть DP, DPO, DP2, dynamic positioning — это не non-DP.
+NON_DP_VESSEL_RE = re.compile(r"\btugs?\b|буксир|supply\s+(?:vessel|boat|ship)", re.I)
+ANY_DP_RE = re.compile(r"\b[sj]?dpo\b|\bdp\b|\bdp[ -]?[123]\b|dynamic(?:al(?:ly)?)?\s+position|\bдп\b", re.I)
+
+
+def is_quiet_non_dp(text, full=""):
+    both = (text or "") + " " + (full or "")
+    return bool((AHT_RE.search(text or "") or NON_DP_VESSEL_RE.search(text or "")) and not ANY_DP_RE.search(both))
+
+
 def is_dp_officer(text):
     """2-й/3-й помощник на DP-судне: вакансии, на которые можно пробовать подаваться с DP Induction."""
     text = NON_DP_RE.sub(" ", text)   # «2nd Officer Non DP AHTS» — не DP-судно
@@ -1924,6 +1935,9 @@ def classify(day):
         j["junior_dp"] = is_junior_dp(t)
         j["dp_officer"] = not j["junior_dp"] and is_dp_officer(t)
         j["non_dp"] = is_non_dp(t + " " + (j.get("full") or "")) and not j["junior_dp"]
+        if not j["non_dp"] and not j["junior_dp"] and is_quiet_non_dp(t + " " + (j.get("info") or {}).get("vessel", ""),
+                                                                         j.get("full") or ""):
+            j["non_dp"] = True   # AHT / буксир / supply без слова DP — non-DP (владелец 14.12.2026)
         if j["non_dp"]:
             j["offshore"] = True   # «non-DP» пишут только про оффшорные суда (AHTS, supply, LCT, crew boat)
 

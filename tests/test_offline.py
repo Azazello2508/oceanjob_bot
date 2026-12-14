@@ -618,3 +618,7 @@ _t = "✅ URGENT - 2O - AHT - 150-162 USD/d\nPosition: 2O\nVessel: AHT\nJoining:
 assert bot.wanted(_t) and bot.is_offshore(_t) and bot.summarize(_t)["rank"] == "2nd Officer", _t
 assert not bot.wanted("H2O tank cleaning") and bot.wanted("Cook, 2O, AB")
 print("2O = 2nd Officer (ALPHA CREW) ✅")
+assert bot.is_quiet_non_dp("2nd Officer AHT", "URGENT - 2O - AHT - 150-162 USD/d #AHT #OFFSHORE_FLEET")
+assert not bot.is_quiet_non_dp("2nd Officer / DPO AHTS", "") and not bot.is_quiet_non_dp("CO AHTS DP2", "")
+assert not bot.is_quiet_non_dp("Chief Officer PSV", "") and bot.is_quiet_non_dp("2nd Officer tug", "")
+print("AHT / буксир без DP — non-DP ✅")
