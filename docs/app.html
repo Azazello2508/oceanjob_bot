@@ -165,7 +165,7 @@
     <button class="sbtn" id="t_filt" title="Фильтры и сортировка">⚙︎</button><button class="sbtn" id="t_view" title="Кратко / подробно"></button>
   </div>
   <div class="fpanel" id="fpanel" style="display:none">
-    <h3>Сортировка</h3><select id="sort"><option value="fit">Подходит мне</option><option value="new">Сначала новые</option><option value="pay">Больше зарплата</option></select>
+    <h3>Сортировка</h3><select id="sort"><option value="new">Сначала новые</option><option value="fit">Подходит мне</option><option value="pay">Больше зарплата</option></select>
     <div id="fopts"></div>
     <div class="actions"><button class="btn" id="t_reset">✕ Сбросить фильтры</button><button class="btn main" id="t_done">Готово</button></div>
   </div>
@@ -360,7 +360,7 @@ function summary() {
   t.forEach(j => { src[j.source] = (src[j.source] || 0) + 1; });
   const top = Object.entries(src).sort((a, b) => b[1] - a[1]).slice(0, 8).map(([k, v]) => `${esc(k)} ${v}`).join(" · ");
   const fr = JOBS.filter(j => j._fresh && !hidden.has(j.url)).length;
-  return (fr && active !== "fresh" ? `<button class="secmore" data-f="fresh">✨ Новые с прошлого раза: ${fr} →</button>` : "");
+  return (fr && active !== "fresh" && !(active === "mine" && document.getElementById("sort").value === "new") ? `<button class="secmore" data-f="fresh">✨ Новые с прошлого раза: ${fr} →</button>` : "");
   return `<details class="summary"><summary>📋 Сегодня ${fleet === "off" ? "в оффшоре" : "в торговом"} по моим должностям: <b>${t.length}</b>${fr ? ` · <span class="fresh-dot">✨ +${fr} с прошлого раза</span>` : ""} ▾</summary>
     <div class="src">${SECTS.filter(x => !SFLEET[x[0]] || SFLEET[x[0]] === fleet).map(([k, , short]) => `${short} ${n(j => sect(j) === k)}`).join(" · ")}<br>Откуда: ${top}</div></details>`
     + (fr && active !== "fresh" ? `<button class="secmore" data-f="fresh">✨ Показать новые с прошлого раза (${fr}) →</button>` : "");
@@ -393,7 +393,7 @@ function drawJobs() {
   const head = (a, b) => (!!sect(b) - !!sect(a)) || (a.old - b.old);
   if (how === "pay") list = [...list].sort((a, b) => head(a, b) || (b.usd || 0) - (a.usd || 0));
   else if (how === "fit") list = [...list].sort((a, b) => head(a, b) || rank(b) - rank(a) || b.time.localeCompare(a.time));
-  else list = [...list].sort((a, b) => head(a, b) || (b.new - a.new) || b.time.localeCompare(a.time));
+  else list = [...list].sort((a, b) => (!!sect(b) - !!sect(a)) || (b._fresh - a._fresh) || (a.old - b.old) || b.time.localeCompare(a.time));
   document.getElementById("chips").innerHTML = tab === "ab" ? UKR.map(([k, name, fn]) =>
     `<button class="chip ${k === ukSel ? "on" : ""}" data-uk="${k}">${name}<b>${JOBS.filter(j => isUKR(j) && fn(j) && !hidden.has(j.url)).length}</b></button>`).join("") : [...FILTERS.filter(x => !x[3] && x[0] === active), ...FILTERS.filter(x => x[3] && (!x[0].startsWith("s_") || !SFLEET[x[0].slice(2)] || SFLEET[x[0].slice(2)] === fleet) && x[0] !== "s_merch")].map(([k, name, fn, top]) =>
     `<button class="chip ${k === active ? "on" : ""}" data-f="${top ? k : "mine"}">${k === "mine" ? mineName() : name}<b>${JOBS.filter(j => fn(j) && base(j) && rkf(j)).length}</b>${top ? "" : " ✕"}</button>`).join("");
@@ -410,6 +410,17 @@ function drawJobs() {
 
 // список по разделам: заголовок + пояснение; в «Всё моё» — по 5 в разделе и «ещё N →»
 function sections(list, draw1) {
+  // «Сначала новые» в «Весь оффшор / торговый»: ✨ новые с прошлого раза — отдельным блоком в самом верху
+  // (с меткой раздела UK / JDPO / DP / non-DP), ниже в разделах их уже нет — без повторов (владелец 14.12.2026)
+  let top = "";
+  if (active === "mine" && document.getElementById("sort").value === "new") {
+    const F = list.filter(j => j._fresh);
+    if (F.length) { top = `<div class="sec"><h2>✨ Новые с прошлого раза <b>${F.length}</b></h2><p>Появились, пока вас не было. Метка — раздел вакансии</p></div>` + F.map(draw1).join("");
+      list = list.filter(j => !j._fresh); }
+  }
+  return top + sectionsBody(list, draw1);
+}
+function sectionsBody(list, draw1) {
   const one = active.startsWith("s_") || SECTS.filter(([k]) => list.some(j => sect(j) === k)).length === 1;   // один раздел — показать весь
   return SECTS.map(([k, name, , hint]) => {
     let L = list.filter(j => sect(j) === k); if (!L.length) return "";
@@ -635,7 +646,9 @@ document.addEventListener("click", e => {
   }
 });
 let qt; document.getElementById("q").oninput = () => { clearTimeout(qt); qt = setTimeout(() => { shown = 150; draw(); }, 150); };
-document.getElementById("sort").onchange = draw;
+// выбранная сортировка запоминается; по умолчанию — «Сначала новые» (владелец 14.12.2026)
+document.getElementById("sort").value = ["new", "fit", "pay"].includes(localStorage.getItem("sort2")) ? localStorage.getItem("sort2") : "new";
+document.getElementById("sort").onchange = () => { localStorage.setItem("sort2", document.getElementById("sort").value); draw(); };
 
 fetch("jobs.json?t=" + Date.now()).then(r => r.json()).then(d => {
   DATA = d; JOBS = d.jobs;
