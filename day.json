@@ -777,17 +777,118 @@
 "junior_dp": false,
 "dp_officer": false,
 "non_dp": false
+},
+{
+"full": "⚓ Компания ООО \"Легаси Марин\" приглашает на работу: ❗️ Срочно ❗️ 🚢 На танкер: AFRAMAX ✅ Master - Капитан Зарплата: 14 255 USD ✅ Chief Officer - Старший помощник капитана Зарплата: 11 300 USD ✅ 2nd Engineer - 2 механик Зарплата: 11 300 USD ⚠️ Требование: Опыт работы с двигателем Wärtsilä 7RT-flex 58T-B ✅ Pumpman - Донкерман Зарплата: 3 500 USD ⚠️ Условия : Контракт 4 + 1 месяц Оформление по ТК РФ Срочный трудовой договор ⚠️ Требования: Возраст до 65 лет Опыт работы в заявленной должности на аналогичном типе судна Действующие рабочие документы: STCW, необходимые танкерные сертификаты Действующие медицинские документы ☎️ Телефон: +7 (981) 119-41-80 (Telegram/WhatsApp) +7 (911) 268-89-91 ✉️ Резюме направлять с корректной темой письма: Резюме_Должность_Дата готовности_Фамилия Имя crew.cv@legacymarine.ru 📢 Уважаемые соискатели, пожалуйста, сообщайте работодателю, что увидели вакансию на рекаморе.су ID:Wv5SjUfp17",
+"req": [
+{
+"kind": "age",
+"need": 65,
+"text": "удовой договор ⚠️ Требования: Возраст до 65 лет Опыт работы в заявленной"
+}
+],
+"flags": [],
+"first_seen": "2026-12-14",
+"uk": "",
+"title": "Компания ООО \"Легаси Марин\" приглашает на работу:",
+"url": "https://t.me/rekamore_su/167586",
+"source": "Telegram: @rekamore_su",
+"found": [
+"chief officer",
+"старший помощник"
+],
+"fp": "fp-50b9ede11f50944a",
+"offshore": false,
+"info": {
+"rank": "Chief Officer",
+"vessel": "Aframax",
+"salary": "14 255 USD",
+"contract": "4 + 1 месяц",
+"email": "crew.cv@legacymarine.ru",
+"company": "legacymarine.ru"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-14T04:12:03+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false
+},
+{
+"full": "Hiring Positions for Crude Oil Tanker Vessel (WW) https://oceancrew.org/vacancies/merchant/full-crew/need-candidates-for-crude-oil-tanker-vessel-worldwide-3_11-12-2026?code=311660 CLICK HERE TO APPLY 🔺 🔺 SEND YOUR RESUME 🔺 🔺 Master Chief Officer 2nd Officer 3rd Officer Chief Engineer 2nd Engineer 3rd Engineer Electrician ETO/ ETR Bosun AB OS Oiler Fitter Pumpman Motorman Chief Cook Cook Chief Steward Steward #apply #cv #jobs #jobalert #maritime #oceancrew #merchant Photo: Illustration, doesn’t coincide the vacancy",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-14",
+"uk": "",
+"title": "Hiring Positions for Crude Oil Tanker Vessel (WW)",
+"url": "https://t.me/oceancrewjobs/33259",
+"source": "Telegram: @oceancrewjobs",
+"found": [
+"chief officer",
+"2nd officer",
+"2nd off"
+],
+"fp": "fp-3be0aaf3a5fd8b94",
+"offshore": false,
+"info": {
+"rank": "Chief Officer / 2nd Officer / 3rd Officer",
+"vessel": "Crude oil tanker",
+"company": "https://oceancrew.org/vacancies/mer…"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-14T04:00:35+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false
+},
+{
+"full": "SECOND OFFICER · Bulk carrier, 3,850 dwt 💵 €4,000 / month 📅 Joining 15 Jan 2027 · 4 months 🏢 🇺🇦 ✉️ dandcrewing@gmail.com · 📞 +380686845597 🔗 t.me/marinejobs/44347 ↗ Open or share this berth 🔎 Your rank, vessel, region and wage: @crewjoin_bot",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-14",
+"uk": "",
+"title": "SECOND OFFICER",
+"url": "https://t.me/crewjoin/4320",
+"source": "Telegram: @crewjoin",
+"found": [
+"second officer"
+],
+"fp": "fp-0c5eb78522ebca98",
+"offshore": false,
+"info": {
+"rank": "2nd Officer",
+"vessel": "Bulk carrier",
+"salary": "@crewjoinbot 4320",
+"joining": "15 Jan 2027 · 4 months",
+"email": "dandcrewing@gmail.com"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-14T04:00:18+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false
 }
 ],
 "msg_ids": [
-13100,
-13101
+13102,
+13103
 ],
-"last_list": "2026-12-14T02:29:32.841094+00:00",
+"last_list": "2026-12-14T04:13:25.661801+00:00",
 "uk_prev": 3,
-"cleared_upto": 13099,
+"cleared_upto": 13101,
 "last_full": "2026-12-14T03:31:36.975617+00:00",
-"last_msg_id": 13101,
+"last_msg_id": 13103,
 "alert_ids": [
 13091,
 13094,
