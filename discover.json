@@ -2160,14 +2160,14 @@
   "teamlscofficial": 227,
   "danicacrewing": 1786,
   "official_ssa": 20310,
-  "crewjoin": 4313,
+  "crewjoin": 4317,
   "vak261": 4115,
   "offshorejobatsea": 12673,
   "lng_seafarer_jobs_channel": 225,
   "marinemaneuseafarers": 14633,
   "mca_7_seas": 3544,
-  "vacanciess_at_sea": 149950,
-  "rabota_v_more2": 136540,
+  "vacanciess_at_sea": 149959,
+  "rabota_v_more2": 136542,
   "crewtrud": 15189,
   "sea111work": 353,
   "crew_aria": 14453,
@@ -3568,13 +3568,15 @@
    "2026-12-10": 6,
    "2026-12-11": 4,
    "2026-12-12": 4,
-   "2026-12-13": 1
+   "2026-12-13": 1,
+   "2026-12-14": 0
   },
   "rabota_v_more2": {
    "2026-12-10": 7,
    "2026-12-11": 3,
    "2026-12-12": 2,
-   "2026-12-13": 0
+   "2026-12-13": 0,
+   "2026-12-14": 0
   },
   "cruiseshipjobs": {
    "2026-12-10": 0
@@ -3727,9 +3729,9 @@
  },
  "dir_day": "2026-12-14",
  "search_cnt": {
-  "2026-12-14": 8
+  "2026-12-14": 9
  },
- "search_i": 45,
+ "search_i": 46,
  "user_chans": [
   "vak261",
   "vacanciess_at_sea",
