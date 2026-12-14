@@ -25041,20 +25041,22 @@
 "jobs.pakar@gmail.com"
 ],
 "first": "2026-11-03",
-"last": "2026-11-03",
+"last": "2026-12-15",
 "links": {},
 "name": "",
-"off": 1,
+"off": 2,
 "offshore_hint": false,
 "phones": [],
 "so": 1,
 "sources": [
-"@Sea_format"
+"@Sea_format",
+"@offshorejobatsea"
 ],
 "telegram": [],
-"total": 1,
+"total": 2,
 "vessels": [
-"Offshore"
+"Offshore",
+"Tug"
 ],
 "website": ""
 },
@@ -54411,6 +54413,31 @@
 ],
 "website": ""
 },
+"rix.co.uk": {
+"address": "",
+"city": "",
+"co": 0,
+"country": "",
+"emails": [
+"kev.taylor@rix.co.uk"
+],
+"first": "2026-12-15",
+"last": "2026-12-15",
+"links": {},
+"name": "",
+"off": 1,
+"offshore_hint": false,
+"phones": [],
+"so": 0,
+"sources": [
+"@offshorejobatsea"
+],
+"telegram": [],
+"total": 1,
+"uk": 1,
+"vessels": [],
+"website": ""
+},
 "rixship.com": {
 "address": "Parnu mnt 107-49",
 "city": "Tallinn",
@@ -71384,10 +71411,10 @@
 "merchantNavyrealjob": 269,
 "morehod_ru": 31763,
 "oceancrewjobs": 33266,
-"off23_vacancy": 46052,
+"off23_vacancy": 46053,
 "offshoreatsea": 26794,
 "offshorecv": 1651,
-"offshorejobatsea": 12779,
+"offshorejobatsea": 12784,
 "offshoreoffer": 10282,
 "offshorevacancies": 47933,
 "oilrigs": 778,
@@ -71395,7 +71422,7 @@
 "onboard_su": 21000,
 "passengerFleetJob": 3303,
 "pervoemorskoe": 4579,
-"rabota_v_more2": 136577,
+"rabota_v_more2": 136580,
 "rabota_v_more4": 14379,
 "rabota_v_more_russia": 18123,
 "raymarinecrewing": 3272,

@@ -2163,6 +2163,14 @@
    "how": [
     "упоминание"
    ]
+  },
+  "thegalleyboss": {
+   "name": "TheGalleyBoss",
+   "n": 2,
+   "last": "2026-12-15",
+   "how": [
+    "упоминание"
+   ]
   }
  },
  "upto": {
@@ -2232,12 +2240,12 @@
   "official_ssa": 20329,
   "crewjoin": 4404,
   "vak261": 4138,
-  "offshorejobatsea": 12779,
+  "offshorejobatsea": 12784,
   "lng_seafarer_jobs_channel": 227,
   "marinemaneuseafarers": 14688,
   "mca_7_seas": 3548,
   "vacanciess_at_sea": 150086,
-  "rabota_v_more2": 136577,
+  "rabota_v_more2": 136580,
   "crewtrud": 15195,
   "sea111work": 353,
   "crew_aria": 14466,
@@ -2261,7 +2269,7 @@
   "crewingservices": 42080,
   "ukrcrewingsgroup": 46215,
   "seavacancies": 25456,
-  "off23_vacancy": 46052,
+  "off23_vacancy": 46053,
   "shipcrewing": 14784,
   "seamans_groupinfo": 25057
  },
@@ -3380,6 +3388,13 @@
    "posts": 0,
    "via": "user",
    "date": "2026-12-15"
+  },
+  "thegalleyboss": {
+   "jobs": 5,
+   "jdpo": 0,
+   "off": 5,
+   "posts": 60,
+   "date": "2026-12-15"
   }
  },
  "suggested": {
@@ -3387,7 +3402,8 @@
   "ukrcrewingsgroup": "2026-12-09",
   "sealander_crewing": "2026-12-10",
   "rabota_v_more4": "2026-12-10",
-  "aiverniq_marinejobs": "2026-12-14"
+  "aiverniq_marinejobs": "2026-12-14",
+  "thegalleyboss": "2026-12-15"
  },
  "skip": {
   "lng_seafarer_jobs_channel": "2026-12-09"
@@ -3740,7 +3756,7 @@
    "2026-12-12": 12,
    "2026-12-13": 5,
    "2026-12-14": 39,
-   "2026-12-15": 3
+   "2026-12-15": 4
   },
   "lng_seafarer_jobs_channel": {
    "2026-12-09": 6,
@@ -3929,7 +3945,7 @@
   },
   "off23_vacancy": {
    "2026-12-14": 30,
-   "2026-12-15": 4
+   "2026-12-15": 5
   },
   "shipcrewing": {
    "2026-12-14": 1,
@@ -3963,9 +3979,9 @@
  },
  "dir_day": "2026-12-15",
  "search_cnt": {
-  "2026-12-15": 4
+  "2026-12-15": 5
  },
- "search_i": 53,
+ "search_i": 54,
  "user_chans": [
   "vak261",
   "vacanciess_at_sea",
