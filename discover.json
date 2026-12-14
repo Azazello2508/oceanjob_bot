@@ -2219,12 +2219,12 @@
   "cvsenderseaman": 18754,
   "oceancrewjobs": 33266,
   "crs_vacancies": 3622,
-  "pervoemorskoe": 4578,
+  "pervoemorskoe": 4579,
   "ecrewing": 3313,
   "seaseaworks": 3934,
   "seaviewmaritime": 603,
   "hotoffshorejobs": 1243,
-  "alla_mariner_vacancies": 1363,
+  "alla_mariner_vacancies": 1364,
   "rabota_v_more_russia": 18123,
   "marine_vacancy": 5265,
   "teamlscofficial": 227,
@@ -2261,7 +2261,7 @@
   "crewingservices": 42080,
   "ukrcrewingsgroup": 46215,
   "seavacancies": 25456,
-  "off23_vacancy": 46049,
+  "off23_vacancy": 46052,
   "shipcrewing": 14784,
   "seamans_groupinfo": 25057
  },
@@ -3452,7 +3452,8 @@
    "2026-12-11": 4,
    "2026-12-12": 0,
    "2026-12-13": 1,
-   "2026-12-14": 9
+   "2026-12-14": 9,
+   "2026-12-15": 0
   },
   "crew_radar": {
    "2026-12-08": 0,
@@ -3542,7 +3543,8 @@
    "2026-12-09": 0,
    "2026-12-10": 0,
    "2026-12-11": 0,
-   "2026-12-14": 0
+   "2026-12-14": 0,
+   "2026-12-15": 0
   },
   "sm_job_center": {
    "2026-12-09": 3,
@@ -3927,7 +3929,7 @@
   },
   "off23_vacancy": {
    "2026-12-14": 30,
-   "2026-12-15": 2
+   "2026-12-15": 4
   },
   "shipcrewing": {
    "2026-12-14": 1,
@@ -3961,9 +3963,9 @@
  },
  "dir_day": "2026-12-15",
  "search_cnt": {
-  "2026-12-15": 3
+  "2026-12-15": 4
  },
- "search_i": 52,
+ "search_i": 53,
  "user_chans": [
   "vak261",
   "vacanciess_at_sea",
