@@ -960,7 +960,7 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": false,
 "time": "2026-12-14T20:45:36.664100+00:00",
 "entry_seen": true,
@@ -987,9 +987,36 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": false,
 "time": "2026-12-14T20:45:36.840162+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false
+},
+{
+"full": "Chief Officer · Oil/chemical tanker · Joining 30.12.2026 — ",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-15",
+"uk": "",
+"title": "Chief Officer · Oil/chemical tanker · Joining 30.12.2026",
+"url": "https://crewell.net/en/vacancies/470574/",
+"source": "crewell.net",
+"found": [],
+"fp": null,
+"offshore": false,
+"info": {
+"rank": "Chief Officer",
+"vessel": "Chemical tanker",
+"joining": "30.12.2026"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-14T21:03:34.519623+00:00",
 "entry_seen": true,
 "junior_dp": false,
 "dp_officer": false,
@@ -997,15 +1024,15 @@
 }
 ],
 "msg_ids": [
-13388,
-13389,
-13390,
-13391,
-13392
+13393,
+13394,
+13395,
+13396,
+13397
 ],
-"last_list": "2026-12-14T20:28:39.337693+00:00",
+"last_list": "2026-12-14T21:06:10.980881+00:00",
 "uk_prev": 20,
-"cleared_upto": 13387,
-"last_full": "2026-12-14T20:05:49.899608+00:00",
-"last_msg_id": 13392
+"cleared_upto": 13392,
+"last_full": "2026-12-14T21:03:33.583897+00:00",
+"last_msg_id": 13397
 }
