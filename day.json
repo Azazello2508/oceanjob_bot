@@ -1567,7 +1567,7 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": true,
 "time": "2026-12-14T06:03:02+00:00",
 "entry_seen": true,
@@ -1604,7 +1604,7 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": true,
 "time": "2026-12-14T05:55:05+00:00",
 "entry_seen": true,
@@ -1636,7 +1636,7 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": false,
 "time": "2026-12-14T06:10:58+00:00",
 "entry_seen": true,
@@ -1667,9 +1667,378 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": false,
 "time": "2026-12-14T05:55:51+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false
+},
+{
+"full": "Chief Officer · Crew boat · $350 / day · Joining 31.12.2026 — ",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-14",
+"uk": "",
+"title": "Chief Officer · Crew boat · $350 / day · Joining 31.12.2026",
+"url": "https://crewell.net/en/vacancies/470410/",
+"source": "crewell.net",
+"found": [],
+"fp": null,
+"offshore": true,
+"info": {
+"rank": "Chief Officer",
+"vessel": "Crew boat / FSV",
+"joining": "31.12.2026",
+"salary": "$350",
+"company": "Chief Officer · Crew boat · $350 /…"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-14T06:29:47.199954+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false
+},
+{
+"full": "2nd Officer · FSIV - Fast support intervention · $200 / day · Joining 31.12.2026 — ",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-14",
+"uk": "",
+"title": "2nd Officer · FSIV - Fast support intervention · $200 / day · Joining 31.12.2026",
+"url": "https://crewell.net/en/vacancies/470411/",
+"source": "crewell.net",
+"found": [],
+"fp": null,
+"offshore": false,
+"info": {
+"rank": "2nd Officer",
+"joining": "31.12.2026",
+"salary": "$200"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-14T06:29:47.393242+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false
+},
+{
+"full": "Chief Officer DPO for DP2 Fast Supply Intervention Vessel / Crew Boat Direct employer Posted 14 Dec Ryan Ship Management Pvt Ltd Â· Saudi Arabia — Contract Duration: 120 days Location: Saudi Arabia / ARAMCO Certificates & Qualifications: STCW II/2 COC and DP Unlimited certificate Experience: 24 months of experience as a Chief Officer DPO on DP2 FSIV vessel",
+"req": [
+{
+"kind": "dp",
+"need": "unlimited",
+"text": "ifications: STCW II/2 COC and DP Unlimited certificate Experience: 24 mo"
+},
+{
+"kind": "exp",
+"need": 2,
+"text": "mited certificate Experience: 24 months of experience as a Chief Officer DPO on DP2 FSI"
+}
+],
+"flags": [],
+"first_seen": "2026-12-14",
+"uk": "",
+"title": "Chief Officer DPO for DP2 Fast Supply Intervention Vessel / Crew Boat Direct employer Posted 14 Dec Ryan Ship Management Pvt Ltd Â· Saudi Arabia",
+"url": "https://maritime-union.com/job/266306",
+"source": "maritime-union.com",
+"found": [],
+"fp": null,
+"offshore": true,
+"info": {
+"rank": "Chief Officer / DPO",
+"vessel": "Crew boat / FSV",
+"company": "Chief Officer DPO for DP2 Fast Supp…"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-14T06:31:24.072788+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false
+},
+{
+"full": "Second Officer DPO for DP2 Fast Supply Intervention Vessel / Crew Boat Direct employer Posted 14 Dec Ryan Ship Management Pvt Ltd Â· Saudi Arabia — Contract Duration: 120 days Location: Saudi Arabia / ARAMCO Certificates & Qualifications: 2ND OFF COC and DP Unlimited certificate Experience: 12 months of experience as a Second Officer DPO on DP2 FSIV / AHTS / PSV vessels",
+"req": [
+{
+"kind": "dp",
+"need": "unlimited",
+"text": "alifications: 2ND OFF COC and DP Unlimited certificate Experience: 12 mo"
+},
+{
+"kind": "exp",
+"need": 1,
+"text": "mited certificate Experience: 12 months of experience as a Second Officer DPO on DP2 FS"
+}
+],
+"flags": [],
+"first_seen": "2026-12-14",
+"uk": "",
+"title": "Second Officer DPO for DP2 Fast Supply Intervention Vessel / Crew Boat Direct employer Posted 14 Dec Ryan Ship Management Pvt Ltd Â· Saudi Arabia",
+"url": "https://maritime-union.com/job/266307",
+"source": "maritime-union.com",
+"found": [],
+"fp": null,
+"offshore": true,
+"info": {
+"rank": "2nd Officer / DPO",
+"vessel": "Crew boat / FSV",
+"company": "Second Officer DPO for DP2 Fast Sup…"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-14T06:31:24.773054+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": true,
+"non_dp": false
+},
+{
+"full": "Chief Officer SDPO — DOE Posted: today at 08:26 C/O SDPO DOE Number hidden User prefers message CrewAria On CrewAria With 20.08.2024 (1) Reviews Profile verified Phone confirmed Email confirmed Documents and photos verified Description ​🚢 CREW REQUIRED – PSV DP2 Ogenus Offshore is recruiting experienced crew for a vessel delivery project from Norway to Turkey. 🔹 Vessel Type: PSV DP2 🔹 Project: Vessel delivery 🔹 Route: Norway – Turkey 🔹 Mobilization: Before Christmas 2026 🔹 Joining Location: Norway Open positions: Chief Officer Deck Officer 2nd Engineer ETO Cook Able Seaman (3 positions) Ordinary Seaman Requirements: Valid Medical Certificate Full set of valid maritime certificates and documents according to rank 📩 Interested candidates are invited to send their CV to: oreznikova@ogenusoffshore.com Conditions Fleet Offshore Vessel type PSV – Platform Supply/Support Vessel Crew on Board 🌍 Mix Experience in rank obligatory E-Mail oreznikova@ogenusoffshore.com Posted: today at 08:26 Reviews Comments Only authorized users can add comments CrewAria On CrewAria With 20.08.2024 (1) Profile verified Phone confirmed Email confirmed Documents and photos verified Register on our website and ge",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-14",
+"uk": "",
+"title": "Chief Officer SDPO",
+"url": "https://ariacrew.com/eng/chief-officer-sdpo/c-o-sdpo-5804",
+"source": "ariacrew.com",
+"found": [],
+"fp": null,
+"offshore": true,
+"info": {
+"rank": "Chief Officer / SDPO"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-14T06:31:55.736644+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false
+},
+{
+"full": "⚓️ Компания ООО \"БСК\" приглашает на работу: ❗ СРОЧНО ❗ 🚢 На сухогруз RSD 59 ✅ Капитан Зарплата: 352 000 рублей (на руки) + доплата за нахождение в опасном районе Район плавания: Черное море Посадка: ❗️ в Новороссийске ❗️ ✅ Старший помощник капитана Зарплата: 297 000 рублей (на руки) + доплата за нахождение в опасном районе Район плавания: Черное море Посадка: ❗️ в Новороссийске ❗️ ✅ Второй помощник капитана Зарплата: 231 000 рублей (на руки) + доплата за нахождение в опасном районе Район плавания: Черное море Посадка: ❗️ в Новороссийске ❗️ ✅ Третий помощник капитана Зарплата: 187 000 рублей (на руки) + доплата за нахождение в опасном районе Район плавания: Черное море Посадка: ❗️ в Новороссийске ❗️ ✅ Старший вахтенный матрос Зарплата: 165 000 рублей (на руки) + доплата за нахождение в опасном районе Район плавания: Черное море Посадка: ❗️ в Новороссийске ❗️ ✅ Вахтенный матрос Зарплата: 132 000 рублей (на руки) + доплата за нахождение в опасном районе Район плавания: Черное море Посадка: ❗️ в Новороссийске ❗️ ✅ Вахтенный матрос Зарплата: 132 000 рублей (на руки) Район плавания: Каспийское море Посадка: ❗️ в середине декабря в порту Астрахань ❗️ ✅ Повар Зарплата: 165 000 рублей (на р",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-14",
+"uk": "",
+"title": "Компания ООО \"БСК\" приглашает на работу:",
+"url": "https://t.me/rekamore_su/167626",
+"source": "Telegram: @rekamore_su",
+"found": [
+"старший помощник"
+],
+"fp": "fp-a02e47c73443f49a",
+"offshore": false,
+"info": {
+"rank": "Chief Officer",
+"vessel": "General cargo",
+"salary": "352 000 рублей (на руки) + доп…",
+"joining": "❗️",
+"company": "ООО \"БСК\""
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-14T06:12:53+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false
+},
+{
+"full": "URGENT VACANCIES – COURAGE Vessel Type: Chemical / Oil Products Tanker 1. Rank: 2nd Officer (2O) Nationality: Ukrainian USA Visa: N/A Joining: 14 December 2026 Contract: 6 ± 1 months 2. Rank: 3rd Officer (3O) Nationality: Ukrainian USA Visa: N/A Joining: 14 December 2026 Contract: 6 ± 1 months",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-14",
+"uk": "",
+"title": "URGENT VACANCIES – COURAGE",
+"url": "https://t.me/denmax_ua/366",
+"source": "Telegram: @denmax_ua",
+"found": [
+"2nd officer",
+"2nd off"
+],
+"fp": "fp-39bd6d234f4c6fb0",
+"offshore": false,
+"info": {
+"rank": "2nd Officer / 3rd Officer",
+"vessel": "Chemical tanker",
+"joining": "14 December 2026",
+"contract": "6 ± 1 months"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-14T06:21:16+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false
+},
+{
+"full": "URGENT VACANCY – TIELT-LPG Vessel Type: LPG / Ammonia Rank: Chief Officer (CO) Nationality: Ukrainian USA Visa: N/A Joining: To be confirmed Contract: 4 ± 1 months Requirements: Minimum 26 months of experience in rank as CO.",
+"req": [
+{
+"kind": "exp",
+"need": 2,
+"text": "months Requirements: Minimum 26 months of experience in rank as CO"
+}
+],
+"flags": [],
+"first_seen": "2026-12-14",
+"uk": "",
+"title": "URGENT VACANCY – TIELT-LPG",
+"url": "https://t.me/denmax_ua/367",
+"source": "Telegram: @denmax_ua",
+"found": [
+"chief officer"
+],
+"fp": "fp-9abd9b80107a361e",
+"offshore": false,
+"info": {
+"rank": "Chief Officer",
+"vessel": "LPG",
+"joining": "To be confirmed",
+"contract": "4 ± 1 months"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-14T06:24:13+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false
+},
+{
+"full": "🚢 Position: Chief Officer, Deck Officer, 2nd Engineer, ETO, Cook, Able Seaman (3 positions), Ordinary Seaman 💰 Salary: DOE ⚓ Vessel type: PSV DP2 – Platform Supply/Support Vessel 📄 Contract: Vessel delivery project 📅 Joining date: Mobilization before Christmas 2026; joining location Norway 🌍 Region: Norway – Turkey route ✅ Requirements: Valid Medical Certificate; full set of valid maritime certificates and documents according to rank; experience in rank obligatory 📩 Contacts: oreznikova@ogenusoffshore.com 📝 Notes: Fleet: Offshore. Crew on board: Mix. Ogenus Offshore is recruiting experienced crew for a vessel delivery project from Norway to Turkey. Position advertised: CHIEF-OFFICER-SDPO. Full vacancy details: PSV DP2 vessel delivery, route Norway – Turkey, mobilization before Christmas 2026, joining location Norway. Open positions: Chief Officer, Deck Officer, 2nd Engineer, ETO, Cook, Able Seaman (3 positions), Ordinary Seaman. Interested candidates are invited to send their CV to oreznikova@ogenusoffshore.com. 🔗 Source: https://ariacrew.com/eng/chief-officer-sdpo/c-o-sdpo-5804?open_modal=apply #ChiefOfficer #DeckOfficer #2ndEngineer #ETO #Cook #AbleSeaman",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-14",
+"uk": "",
+"title": "Position: Chief Officer, Deck Officer, 2nd Engineer, ETO, Cook, Able Seaman (3 positions), Ordinary Seaman",
+"url": "https://t.me/offshorejobatsea/12676",
+"source": "Telegram: @offshorejobatsea",
+"found": [
+"chief officer",
+"sdpo",
+"dpo"
+],
+"fp": "fp-1835abc563ba839e",
+"offshore": true,
+"info": {
+"rank": "Chief Officer / SDPO / AB",
+"vessel": "PSV",
+"salary": "DOE",
+"joining": "Mobilization before Christmas",
+"contract": "Vessel delivery project",
+"email": "oreznikova@ogenusoffshore.com",
+"company": "ogenusoffshore.com"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-14T06:27:32+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": true,
+"non_dp": false
+},
+{
+"full": "Position: CHIEF-OFFICER-SDPO Salary💵: DOE MORE INFORMATION Fleet: Offshore Vessel type🚢: PSV – Platform Supply/Support Vessel Crew on board: 🌎 Mix Experience in rank: obligatory 📋 Full vacancy details ​🚢 CREW REQUIRED – PSV DP2 Ogenus Offshore is recruiting experienced crew for a vessel delivery project from Norway to Turkey. 🔹 Vessel Type: PSV DP2 🔹 Project: Vessel delivery 🔹 Route: Norway – Turkey 🔹 Mobilization: Before Christmas 2026 🔹 Joining Location: Norway Open positions: Chief Officer Deck Officer 2nd Engineer ETO Cook Able Seaman (3 positions) Ordinary Seaman Requirements: Valid Medical Certificate Full set of valid maritime certificates and documents according to rank 📩 Interested candidates are invited to send their CV to: oreznikova@ogenusoffshore.com E-Mail*📧: oreznikova@ogenusoffshore.com",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-14",
+"uk": "",
+"title": "Position: CHIEF-OFFICER-SDPO",
+"url": "https://t.me/CREW_ARIA/14456",
+"source": "Telegram: @CREW_ARIA",
+"found": [
+"chief officer",
+"sdpo",
+"dpo"
+],
+"fp": "fp-ec1d4a27bed4ff33",
+"offshore": true,
+"info": {
+"rank": "Chief Officer / SDPO / AB",
+"vessel": "PSV",
+"salary": "💵: DOE",
+"joining": "Location: Norway",
+"email": "oreznikova@ogenusoffshore.com",
+"company": "ogenusoffshore.com"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-14T06:26:28+00:00",
+"also": [
+"Telegram: @Offshore_Vacancies"
+],
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false
+},
+{
+"full": "Good Day, Please see below urgent job opportunity: Position: Chief Officer DPO for DP2 Fast Supply Intervention Vessel / Crew Boat Location: Saudi Arabia / ARAMCO Contract Duration: 120 days Traveling: 31/12/2026 Experience: 24 months of experience as a Chief Officer DPO on DP2 FSIV vessel Interested candidates, please send your CV to: applications@ryanship.com or Telegram on: +91 8879 641 818 Thanks. Ryan Ship Management Pvt. Ltd. (RPSL-MUM-126)",
+"req": [
+{
+"kind": "exp",
+"need": 2,
+"text": "eling: 31/12/2026 Experience: 24 months of experience as a Chief Officer DPO on DP2 FSI"
+}
+],
+"flags": [],
+"first_seen": "2026-12-14",
+"uk": "",
+"title": "Good Day,",
+"url": "https://t.me/crewingservices/42034",
+"source": "Telegram: @crewingservices",
+"found": [
+"chief officer",
+"dpo"
+],
+"fp": "fp-1de4d17706e2f91d",
+"offshore": true,
+"info": {
+"rank": "Chief Officer / DPO",
+"vessel": "Crew boat / FSV",
+"contract": "120 days",
+"email": "applications@ryanship.com",
+"company": "ryanship.com"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-14T06:33:22+00:00",
+"also": [
+"Telegram: @vacanciess_at_sea",
+"Telegram: @shipcrewing"
+],
 "entry_seen": true,
 "junior_dp": false,
 "dp_officer": false,
@@ -1677,16 +2046,17 @@
 }
 ],
 "msg_ids": [
-13120,
-13121,
-13122,
-13123
+13130,
+13131,
+13132,
+13133,
+13134
 ],
-"last_list": "2026-12-14T05:52:37.881741+00:00",
+"last_list": "2026-12-14T06:33:50.853305+00:00",
 "uk_prev": 3,
-"cleared_upto": 13119,
+"cleared_upto": 13129,
 "last_full": "2026-12-14T06:08:50.241934+00:00",
-"last_msg_id": 13123,
+"last_msg_id": 13134,
 "alert_ids": [
 13091,
 13094,
