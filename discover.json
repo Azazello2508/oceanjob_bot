@@ -2107,18 +2107,20 @@
   },
   "shiprecruite": {
    "name": "shiprecruite",
-   "n": 1,
-   "last": "2026-12-14",
+   "n": 2,
+   "last": "2026-12-15",
    "how": [
-    "упоминание"
+    "упоминание",
+    "справочник"
    ]
   },
   "nikolay_fsw": {
    "name": "Nikolay_FSW",
-   "n": 1,
-   "last": "2026-12-14",
+   "n": 2,
+   "last": "2026-12-15",
    "how": [
-    "упоминание"
+    "упоминание",
+    "справочник"
    ]
   },
   "ncavis_ncm": {
@@ -2131,10 +2133,11 @@
   },
   "sea_dealer": {
    "name": "sea_dealer",
-   "n": 1,
-   "last": "2026-12-14",
+   "n": 2,
+   "last": "2026-12-15",
    "how": [
-    "упоминание"
+    "упоминание",
+    "справочник"
    ]
   },
   "aiverniq_marinejobs": {
@@ -2229,7 +2232,7 @@
   "official_ssa": 20329,
   "crewjoin": 4403,
   "vak261": 4130,
-  "offshorejobatsea": 12773,
+  "offshorejobatsea": 12779,
   "lng_seafarer_jobs_channel": 227,
   "marinemaneuseafarers": 14688,
   "mca_7_seas": 3548,
@@ -2254,11 +2257,11 @@
   "offshoreoffer": 10282,
   "sealander_crewing": 29395,
   "raymarinecrewing": 3272,
-  "shiprecruitelegram": 7204,
+  "shiprecruitelegram": 7206,
   "crewingservices": 42080,
   "ukrcrewingsgroup": 46215,
   "seavacancies": 25456,
-  "off23_vacancy": 46046,
+  "off23_vacancy": 46048,
   "shipcrewing": 14783,
   "seamans_groupinfo": 25057
  },
@@ -3345,6 +3348,30 @@
    "off": 0,
    "posts": 3,
    "date": "2026-12-14"
+  },
+  "shiprecruite": {
+   "jobs": 0,
+   "jdpo": 0,
+   "off": 0,
+   "posts": 0,
+   "via": "user",
+   "date": "2026-12-15"
+  },
+  "sea_dealer": {
+   "jobs": 0,
+   "jdpo": 0,
+   "off": 0,
+   "posts": 0,
+   "via": "user",
+   "date": "2026-12-15"
+  },
+  "nikolay_fsw": {
+   "jobs": 0,
+   "jdpo": 0,
+   "off": 0,
+   "posts": 0,
+   "via": "user",
+   "date": "2026-12-15"
   }
  },
  "suggested": {
@@ -3698,7 +3725,8 @@
    "2026-12-11": 44,
    "2026-12-12": 12,
    "2026-12-13": 5,
-   "2026-12-14": 39
+   "2026-12-14": 39,
+   "2026-12-15": 3
   },
   "lng_seafarer_jobs_channel": {
    "2026-12-09": 6,
@@ -3866,7 +3894,8 @@
   "shiprecruitelegram": {
    "2026-12-12": 5,
    "2026-12-13": 0,
-   "2026-12-14": 2
+   "2026-12-14": 2,
+   "2026-12-15": 1
   },
   "crewingservices": {
    "2026-12-12": 3,
@@ -3883,7 +3912,8 @@
    "2026-12-14": 1
   },
   "off23_vacancy": {
-   "2026-12-14": 30
+   "2026-12-14": 30,
+   "2026-12-15": 2
   },
   "shipcrewing": {
    "2026-12-14": 1
@@ -3914,11 +3944,11 @@
   "elena_danica_crewing": "2026-12-09",
   "sonia_olivecrew": "2026-12-09"
  },
- "dir_day": "2026-12-14",
+ "dir_day": "2026-12-15",
  "search_cnt": {
-  "2026-12-14": 12
+  "2026-12-15": 1
  },
- "search_i": 49,
+ "search_i": 50,
  "user_chans": [
   "vak261",
   "vacanciess_at_sea",
@@ -4026,5 +4056,5 @@
   "shipcrewing": "2026-12-14",
   "seamans_groupinfo": "2026-12-14"
  },
- "off_day": "2026-12-14"
+ "off_day": "2026-12-15"
 }
