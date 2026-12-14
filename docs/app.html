@@ -116,7 +116,8 @@
   .row .icon { width: 32px; height: 32px; font-size: 17px; border-radius: 9px; }
   .row .mid { flex: 1; min-width: 0; }
   .row .t1 { font-weight: 650; font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .row .t2 { color: var(--muted); font-size: 12.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .row .t2 { color: var(--muted); font-size: 12.5px; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow-wrap: anywhere; }
+  .row .t2 .ves { color: var(--text); font-weight: 600; }
   .row .t2 .money { color: var(--money); font-weight: 600; }
   .row .sc { font-weight: 700; font-size: 15px; flex: none; min-width: 26px; text-align: right; }
   .fresh { box-shadow: inset 3px 0 0 var(--new), 0 1px 2px rgba(0,0,0,.05); }
@@ -229,12 +230,17 @@ const SECTS = [
 ];
 // ОФФШОР и ТОРГОВЫЙ — два отдельных экрана (14.12.2026, владелец: «открываю — первыми торговые, всё вместе;
 // оффшор отдельно, торговый тоже должен быть, но отдельно»). Открывается всегда оффшор; вакансия — только на одном экране.
-const isOff = j => !!(j.off || j.dp || j.nondp || j.jdpo || j.entry);
+// танкер / газовоз / балкер в поле «судно» без оффшорного типа — торговый, даже если в посте «DP» или «Offshore»
+// (Crew_Radar: «2nd Officer DP Vessel Offshore — Oil/Chemical Tanker» показывался в оффшоре, 14.12.2026)
+const MERCH_V = /tanker|LNG|LPG|bulk|container|ro-?ro|car carrier|reefer|general cargo|cruise|passenger|ferry/i;
+const OFF_V = /AHT|PSV|OSV|MPSV|ERRV|SSV|DSV|SOV|W2W|CTV|WTIV|jack|drill|semi|MODU|FPSO|FSO|FPU|shuttle|cable|pipe|survey|seismic|tug|MUV|flotel|crew boat|supply|dredg|heavy|IMR|ROV|well/i;
+const isOff = j => j._off !== undefined ? j._off : (j._off = !!(j.off || j.dp || j.nondp || j.jdpo || j.entry)
+  && !(MERCH_V.test(j.vessel || "") && !OFF_V.test((j.vessel || "").replace(/shuttle tanker/i, "shuttle"))) || /shuttle tanker/i.test(j.vessel || ""));
 let fleet = "off";
 const flt = j => tab === "ab" || (fleet === "off") === isOff(j);
 const SFLEET = {uk: "", entry: "off", nondp: "off", off: "off", merch: "merch"};   // в каком экране показывать чип раздела
 const sect = j => j._sec !== undefined ? j._sec
-  : (j._sec = j.mine && !j.blocked && !j.flag ? SECTS.find(x => x[4](j))[0] : "");
+  : (j._sec = j.mine && !j.blocked && !j.flag ? (j.uk ? "uk" : isOff(j) ? SECTS.find(x => x[4](j))[0] : "merch") : "");
 const KIND = {uk: "UK", entry: "JDPO", nondp: "non-DP", merch: "торг."};
 const kind = j => { const k = sect(j); if (!k) return "";
   const t = k === "off" ? (j.dp ? "DP" : "оффшор") : KIND[k]; return ` <span class="kind k-${k === "off" && j.dp ? "dp" : k}">${t}</span>`; };
@@ -298,13 +304,13 @@ function card(j) {
   const why = (j.why || []).slice(0, 5).map(w => `<div>${esc(w)}</div>`).join("");
   return `<div class="card ${applied.has(j.url) ? "done" : ""} ${j.blocked || j.flag ? "blocked" : ""}">
     <div class="top"><div class="icon ${j.off ? "off" : ""}">${icon(j)}</div>
-      <div><div class="title">${esc(j.rank)}${kind(j)}</div><div class="vessel">${esc(sub)} · ${j.old && j.first_seen ? "📌 с " + j.first_seen.slice(8, 10) + "." + j.first_seen.slice(5, 7) : hhmm(j.time)}</div></div>
+      <div><div class="title">${esc(title(j))}${kind(j)}</div><div class="vessel">${esc(sub)} · ${j.old && j.first_seen ? "📌 с " + j.first_seen.slice(8, 10) + "." + j.first_seen.slice(5, 7) : hhmm(j.time)}</div></div>
       <div class="score ${scls}"><b>${sc}</b><small>подходит</small></div></div>
     ${why ? `<div class="why">${why}</div>` : ""}
     ${tags ? `<div class="tags">${tags}</div>` : ""}
     ${facts ? `<div class="facts">${facts}</div>` : ""}
     ${j.uk && j.uk.length > 3 ? `<div class="ukq">🇬🇧 ${esc(j.uk)}</div>` : ""}
-    <div class="from">${esc([j.company, j.source].filter(Boolean).join(" · "))}</div>
+    <div class="from">${esc([...new Set([firm(j), j.source])].filter(Boolean).join(" · "))}</div>
     ${(j.also || []).length ? `<div class="from">также в: ${esc(j.also.join(", "))}</div>` : ""}
     <div class="actions"><button class="btn main" data-open="${esc(j.url)}">Открыть</button>
       <button class="btn icon-only ${applied.has(j.url) ? "on" : ""}" data-applied="${esc(j.url)}" title="Откликнулся">✅</button>
@@ -325,15 +331,22 @@ function contacts(j) {
 }
 
 const age = j => j.old && j.first_seen ? "📌 с " + j.first_seen.slice(8, 10) + "." + j.first_seen.slice(5, 7) : hhmm(j.time);
+// понятное название: «Вакансия» / «Deck Officer» → заголовок объявления без « — Компания»
+const title = j => /^(Вакансия|Deck Officer)$/.test(j.rank) && j.text ? j.text.replace(/\s+—\s+[^—]*$/, "").slice(0, 60) : j.rank;
+// компания: без мусора (кусок заголовка, ссылка → домен)
+const firm = j => { let c = j.company || ""; if (/officer|mate|vacanc|^\d+\./i.test(c)) c = "";
+  c = c.replace(/^https?:\/\/(www\.)?([^\/]+).*$/, "$2"); return c || j.source; };
 function row(j) {
   if (openRow === j.url) return card(j).replace('class="card', `class="card${j._fresh ? " fresh" : ""}`);
   const sc = j.flag ? "🚩" : j.blocked ? "❌" : j.score;
   const scls = j.blocked || j.flag ? "s-lo" : j.score >= 70 ? "s-hi" : j.score >= 50 ? "s-mid" : "s-lo";
-  const bits = [j.vessel, j.salary && `<span class="money">${esc(j.salary)}</span>`, j.uk && sect(j) !== "uk" && "🇬🇧", j.entry && "🚪", j.nondp && sect(j) !== "nondp" && "⚓non-DP",
-    j.company || j.source].filter(Boolean).map(x => x.startsWith && x.startsWith("<span") ? x : esc(x));
+  // вторая строка: судно → зарплата → контракт/посадка → компания (самое нужное — первым)
+  const bits = [j.vessel && `<b class="ves">${esc(j.vessel)}</b>`, j.salary && `<span class="money">${esc(j.salary)}</span>`,
+    j.contract && "⏳ " + esc(j.contract), j.joining && "📅 " + esc(j.joining),
+    j.uk && sect(j) !== "uk" && "🇬🇧", j.entry && "🚪", j.nondp && sect(j) !== "nondp" && "⚓non-DP", esc(firm(j))].filter(Boolean);
   return `<div class="row ${j._fresh ? "fresh" : ""} ${applied.has(j.url) ? "done" : ""}" data-row="${esc(j.url)}">
     <div class="icon ${j.off ? "off" : ""}">${icon(j)}</div>
-    <div class="mid"><div class="t1">${j._fresh ? '<span class="fresh-dot">● </span>' : ""}${saved.has(j.url) ? "⭐ " : ""}${esc(j.rank)}${kind(j)}</div>
+    <div class="mid"><div class="t1">${j._fresh ? '<span class="fresh-dot">● </span>' : ""}${saved.has(j.url) ? "⭐ " : ""}${esc(title(j))}${kind(j)}</div>
       <div class="t2">${age(j)} · ${bits.join(" · ")}</div></div>
     <div class="sc score ${scls}"><b style="font-size:15px">${sc}</b></div></div>`;
 }
@@ -395,7 +408,8 @@ function drawJobs() {
 function sections(list, draw1) {
   const one = active.startsWith("s_") || SECTS.filter(([k]) => list.some(j => sect(j) === k)).length === 1;   // один раздел — показать весь
   return SECTS.map(([k, name, , hint]) => {
-    const L = list.filter(j => sect(j) === k); if (!L.length) return "";
+    let L = list.filter(j => sect(j) === k); if (!L.length) return "";
+    if (k === "off") L = [...L.filter(j => j.dp), ...L.filter(j => !j.dp)];   // DP — первыми, до обрезки по 5
     const lim = one ? shown : 5, cut = L.slice(0, lim);
     let body;
     if (k === "off") { const dp = cut.filter(j => j.dp), nd = cut.filter(j => !j.dp);
