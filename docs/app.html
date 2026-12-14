@@ -242,8 +242,9 @@ const SFLEET = {uk: "", entry: "off", nondp: "off", off: "off", merch: "merch"};
 const sect = j => j._sec !== undefined ? j._sec
   : (j._sec = j.mine && !j.blocked && !j.flag ? (j.uk ? "uk" : isOff(j) ? SECTS.find(x => x[4](j))[0] : "merch") : "");
 const KIND = {uk: "UK", entry: "JDPO", nondp: "non-DP", merch: "торг."};
+const isDP = j => j._dp !== undefined ? j._dp : (j._dp = !j.nondp && (j.dp || /DPO|\bDP ?[123]\b|\bDP[- ]?(vessel|ship)/i.test(j.rank + " " + j.vessel + " " + j.text)));
 const kind = j => { const k = sect(j); if (!k) return "";
-  const t = k === "off" ? (j.dp ? "DP" : "оффшор") : KIND[k]; return ` <span class="kind k-${k === "off" && j.dp ? "dp" : k}">${t}</span>`; };
+  const t = k === "off" ? (isDP(j) ? "DP" : "оффшор") : KIND[k]; return ` <span class="kind k-${k === "off" && isDP(j) ? "dp" : k}">${t}</span>`; };
 // строка «Должность» — работает во всех разделах (вакансия «CO / 2/O» попадает и в CO, и в 2/O)
 const RKS = [["all", "Все", () => true], ["co", "CO", j => /Chief (Officer|Mate)|C\/O\b|Ch\.? ?Mate/i.test(j.rank)],
   ["2o", "2/O", j => /2nd Officer|2nd Mate|Second (Officer|Mate)/i.test(j.rank)], ["3o", "3/O", j => /3rd Officer|3rd Mate|Third/i.test(j.rank)],
@@ -359,6 +360,7 @@ function summary() {
   t.forEach(j => { src[j.source] = (src[j.source] || 0) + 1; });
   const top = Object.entries(src).sort((a, b) => b[1] - a[1]).slice(0, 8).map(([k, v]) => `${esc(k)} ${v}`).join(" · ");
   const fr = JOBS.filter(j => j._fresh && !hidden.has(j.url)).length;
+  return (fr && active !== "fresh" ? `<button class="secmore" data-f="fresh">✨ Новые с прошлого раза: ${fr} →</button>` : "");
   return `<details class="summary"><summary>📋 Сегодня ${fleet === "off" ? "в оффшоре" : "в торговом"} по моим должностям: <b>${t.length}</b>${fr ? ` · <span class="fresh-dot">✨ +${fr} с прошлого раза</span>` : ""} ▾</summary>
     <div class="src">${SECTS.filter(x => !SFLEET[x[0]] || SFLEET[x[0]] === fleet).map(([k, , short]) => `${short} ${n(j => sect(j) === k)}`).join(" · ")}<br>Откуда: ${top}</div></details>`
     + (fr && active !== "fresh" ? `<button class="secmore" data-f="fresh">✨ Показать новые с прошлого раза (${fr}) →</button>` : "");
@@ -381,6 +383,7 @@ function drawJobs() {
   const showHidden = tab !== "ab" && active === "hidden";
   const base = j => flt(j) && (showHidden || !hidden.has(j.url)) && fpass(j) && (!q || j._s.includes(q));
   const fbase = j => (showHidden || !hidden.has(j.url)) && j.mine && !j.blocked && !j.flag;
+  document.getElementById("fleet").style.display = tab === "ab" ? "none" : "";
   document.getElementById("fleet").innerHTML = tab === "ab" ? "" : [["off", "🛢 Оффшор"], ["merch", "🚢 Торговый флот"]].map(([k, name]) =>
     `<button class="fl ${k === fleet ? "on" : ""}" data-fleet="${k}">${name}<b>${JOBS.filter(j => fbase(j) && (k === "off") === isOff(j)).length}</b></button>`).join("");
   let list = JOBS.filter(j => f(j) && base(j) && rkf(j));
@@ -394,14 +397,15 @@ function drawJobs() {
   document.getElementById("chips").innerHTML = tab === "ab" ? UKR.map(([k, name, fn]) =>
     `<button class="chip ${k === ukSel ? "on" : ""}" data-uk="${k}">${name}<b>${JOBS.filter(j => isUKR(j) && fn(j) && !hidden.has(j.url)).length}</b></button>`).join("") : [...FILTERS.filter(x => !x[3] && x[0] === active), ...FILTERS.filter(x => x[3] && (!x[0].startsWith("s_") || !SFLEET[x[0].slice(2)] || SFLEET[x[0].slice(2)] === fleet) && x[0] !== "s_merch")].map(([k, name, fn, top]) =>
     `<button class="chip ${k === active ? "on" : ""}" data-f="${top ? k : "mine"}">${k === "mine" ? mineName() : name}<b>${JOBS.filter(j => fn(j) && base(j) && rkf(j)).length}</b>${top ? "" : " ✕"}</button>`).join("");
-  document.getElementById("ranks").innerHTML = tab === "ab" ? "" : "<span>Должность:</span>" + RKS.map(([k, name, fn]) =>
+  document.getElementById("ranks").innerHTML = tab === "ab" ? "" : "<span>Должность:</span>" + RKS.map(([k, name, fn]) => [k, name, fn, JOBS.filter(j => f(j) && base(j) && fn(j)).length])
+    .filter(x => x[3] || x[0] === rk || x[0] === "all").map(([k, name, fn]) =>
     `<button class="rk ${k === rk ? "on" : ""}" data-rk="${k}">${name}<b>${JOBS.filter(j => f(j) && base(j) && fn(j)).length}</b></button>`).join("");
   drawFilters();
   const draw1 = compact ? row : card;
   const more = list.length > shown ? `<div class="empty">Показаны ${shown} из ${list.length}<br><button class="btn main" data-more="1">Показать ещё</button></div>` : "";
   const grouped = tab === "jobs" && (active === "mine" || active.startsWith("s_"));
   document.getElementById("list").innerHTML = (tab === "jobs" ? summary() : "") + ((grouped ? sections(list, draw1) : list.slice(0, shown).map(draw1).join("") + more)
-    || `<div class="empty">${tab === "ab" ? "Сегодня вакансий с UK Work Permit (AB, 2/O, 3/O, DPO) пока нет" : fcount() ? "Ничего не найдено — ослабьте фильтры (⚙︎ → Сбросить)" : fleet === "off" ? `Оффшорных вакансий по вашим должностям пока нет — бот проверяет каждые 15 минут` : "Ничего не найдено"}</div>`);
+    || `<div class="empty">${tab === "ab" ? "Сегодня вакансий с UK Work Permit на AB, 2/O, 3/O, DPO пока нет" + ((n => n ? `<br>Других вакансий с UK permit: ${n} — во вкладке ⚓ Вакансии, чип 🇬🇧 UK` : "")(JOBS.filter(j => j.uk && !hidden.has(j.url)).length)) : fcount() ? "Ничего не найдено — ослабьте фильтры (⚙︎ → Сбросить)" : fleet === "off" ? `Оффшорных вакансий по вашим должностям пока нет — бот проверяет каждые 15 минут` : "Ничего не найдено"}</div>`);
 }
 
 // список по разделам: заголовок + пояснение; в «Всё моё» — по 5 в разделе и «ещё N →»
@@ -409,10 +413,10 @@ function sections(list, draw1) {
   const one = active.startsWith("s_") || SECTS.filter(([k]) => list.some(j => sect(j) === k)).length === 1;   // один раздел — показать весь
   return SECTS.map(([k, name, , hint]) => {
     let L = list.filter(j => sect(j) === k); if (!L.length) return "";
-    if (k === "off") L = [...L.filter(j => j.dp), ...L.filter(j => !j.dp)];   // DP — первыми, до обрезки по 5
-    const lim = one ? shown : 5, cut = L.slice(0, lim);
+    if (k === "off") L = [...L.filter(isDP), ...L.filter(j => !isDP(j))];   // DP — первыми, до обрезки по 5
+    const lim = one || L.length <= 10 ? shown : 5, cut = L.slice(0, lim);
     let body;
-    if (k === "off") { const dp = cut.filter(j => j.dp), nd = cut.filter(j => !j.dp);
+    if (k === "off") { const dp = cut.filter(isDP), nd = cut.filter(j => !isDP(j));
       body = (dp.length ? `<div class="sub2">С DP (DP-судно / DPO)</div>` + dp.map(draw1).join("") : "")
         + (nd.length ? `<div class="sub2">DP не указан</div>` + nd.map(draw1).join("") : ""); }
     else body = cut.map(draw1).join("");
