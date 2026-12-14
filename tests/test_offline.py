@@ -614,3 +614,7 @@ _w = set("one two three four five six seven eight nine ten eleven twelve thirtee
 assert bot.seen_before({"title": "Chief Officer AHTS", "url": "a"}, "fp1", "", _w, "2026-12-10") == "2026-12-10"
 assert bot.seen_before({"title": "Chief Officer AHTS #repost", "url": "b"}, "fp2", "", _w, "2026-12-12") == "2026-12-10"
 print("Повтор на другой день — не новая ✅")
+_t = "✅ URGENT - 2O - AHT - 150-162 USD/d\nPosition: 2O\nVessel: AHT\nJoining: beg of Jan\n#SECOND_OFFICER #AHT #OFFSHORE_FLEET"
+assert bot.wanted(_t) and bot.is_offshore(_t) and bot.summarize(_t)["rank"] == "2nd Officer", _t
+assert not bot.wanted("H2O tank cleaning") and bot.wanted("Cook, 2O, AB")
+print("2O = 2nd Officer (ALPHA CREW) ✅")
