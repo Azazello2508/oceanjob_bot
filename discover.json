@@ -2061,6 +2061,38 @@
    "how": [
     "поиск Telegram"
    ]
+  },
+  "polarisgeo": {
+   "name": "polarisgeo",
+   "n": 2,
+   "last": "2026-12-14",
+   "how": [
+    "поиск Telegram"
+   ]
+  },
+  "offshorecrewing": {
+   "name": "offshorecrewing",
+   "n": 2,
+   "last": "2026-12-14",
+   "how": [
+    "поиск Telegram"
+   ]
+  },
+  "shipcrewing": {
+   "name": "shipcrewing",
+   "n": 2,
+   "last": "2026-12-14",
+   "how": [
+    "поиск Telegram"
+   ]
+  },
+  "executiveoffshorecrewing": {
+   "name": "executiveoffshorecrewing",
+   "n": 2,
+   "last": "2026-12-14",
+   "how": [
+    "поиск Telegram"
+   ]
   }
  },
  "upto": {
@@ -2117,7 +2149,7 @@
   "cvsenderseaman": 18667,
   "oceancrewjobs": 33258,
   "crs_vacancies": 3620,
-  "pervoemorskoe": 4570,
+  "pervoemorskoe": 4572,
   "ecrewing": 3312,
   "seaseaworks": 3934,
   "seaviewmaritime": 602,
@@ -2128,7 +2160,7 @@
   "teamlscofficial": 227,
   "danicacrewing": 1786,
   "official_ssa": 20310,
-  "crewjoin": 4295,
+  "crewjoin": 4301,
   "vak261": 4115,
   "offshorejobatsea": 12673,
   "lng_seafarer_jobs_channel": 225,
@@ -3168,13 +3200,44 @@
    "posts": 6,
    "via": "user",
    "date": "2026-12-14"
+  },
+  "shipcrewing": {
+   "jobs": 14,
+   "jdpo": 0,
+   "off": 3,
+   "posts": 75,
+   "via": "user",
+   "date": "2026-12-14"
+  },
+  "polarisgeo": {
+   "jobs": 0,
+   "jdpo": 0,
+   "off": 0,
+   "posts": 0,
+   "date": "2026-12-14"
+  },
+  "offshorecrewing": {
+   "jobs": 0,
+   "jdpo": 0,
+   "off": 0,
+   "posts": 0,
+   "date": "2026-12-14"
+  },
+  "executiveoffshorecrewing": {
+   "jobs": 0,
+   "jdpo": 0,
+   "off": 0,
+   "posts": 0,
+   "via": "user",
+   "date": "2026-12-14"
   }
  },
  "suggested": {
   "ariesnav": "2026-12-09",
   "ukrcrewingsgroup": "2026-12-09",
   "sealander_crewing": "2026-12-10",
-  "rabota_v_more4": "2026-12-10"
+  "rabota_v_more4": "2026-12-10",
+  "shipcrewing": "2026-12-14"
  },
  "skip": {
   "lng_seafarer_jobs_channel": "2026-12-09"
@@ -3313,7 +3376,8 @@
   "pervoemorskoe": {
    "2026-12-09": 0,
    "2026-12-10": 0,
-   "2026-12-11": 0
+   "2026-12-11": 0,
+   "2026-12-14": 0
   },
   "sm_job_center": {
    "2026-12-09": 3,
@@ -3467,7 +3531,7 @@
    "2026-12-11": 16,
    "2026-12-12": 18,
    "2026-12-13": 22,
-   "2026-12-14": 3
+   "2026-12-14": 4
   },
   "vak261": {
    "2026-12-09": 1,
@@ -3663,9 +3727,9 @@
  },
  "dir_day": "2026-12-14",
  "search_cnt": {
-  "2026-12-14": 5
+  "2026-12-14": 6
  },
- "search_i": 42,
+ "search_i": 43,
  "user_chans": [
   "vak261",
   "vacanciess_at_sea",
