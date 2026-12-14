@@ -63,6 +63,8 @@ THIRD_RE = re.compile(r"\b(?:third|3rd)[\s-]*(?:officer|mate|off)\b|\b3/o\b|\b3/
 
 # «CO for C-CSOV», «MST, CO, 3O»: Chief Officer сокращением CO (только заглавными, чтобы не путать с CO2 и «Co.»)
 CO_RE = re.compile(r"(?<![\w/&.-])CO(?![\w/&.-])")
+# «URGENT - 2O - AHT», «Position: 2O»: 2nd Officer сокращением 2O (ALPHA CREW, 14.12.2026 — такие посты терялись)
+SO_RE = re.compile(r"(?<![\w/&.-])2O(?![\w&.-])", re.I)
 # Слабый признак UK: просто слово UK / British в названии («AB UK», «Crew Vacancies (UK)»)
 UK_WORD_RE = re.compile(r"\b(?:uk|u\.k\.|british)\b", re.I)
 UK_AB_CI_RE = re.compile(r"\bABs?\b", re.I)
@@ -84,7 +86,7 @@ def wanted(text, uk_site=False):
     uk_site=True — площадка, где UK-разрешение подразумевается (см. uk_note в SITES)."""
     if any(k in text.lower() for k in KEYWORDS):
         return True
-    if CO_RE.search(text):
+    if CO_RE.search(text) or SO_RE.search(text):
         return True
     if THIRD_RE.search(text) and is_offshore(text):
         return True   # 3rd Officer в оффшоре — всегда
@@ -1740,6 +1742,8 @@ def summarize(text, found=None, contact=None):
     ranks = [name for name, ws in RANKS if any(w in low for w in ws)]
     if CO_RE.search(text) and "Chief Officer" not in ranks:
         ranks.insert(0, "Chief Officer")
+    if SO_RE.search(text) and "2nd Officer" not in ranks:
+        ranks.insert(1 if "Chief Officer" in ranks else 0, "2nd Officer")
     if "DPO" in ranks and ({"SDPO", "JDPO", "DP Trainee"} & set(ranks)):
         ranks.remove("DPO")
     if re.search(r"(?i:\bable[\s-]*bodied\b|\bable[\s-]+seam[ae]n\b|\bA/B\b|\bAB[\s-]+seaman\b)|\bABs?\b(?!\s*[&.])",
