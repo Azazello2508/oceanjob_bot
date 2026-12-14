@@ -126,6 +126,10 @@
   .fpanel { background: var(--card); border-radius: 14px; padding: 6px 12px 10px; margin-top: 8px; max-height: 46vh; overflow-y: auto; }
   .fpanel h3 { font-size: 12px; text-transform: uppercase; letter-spacing: .3px; color: var(--muted); margin: 10px 0 6px; }
   .fpanel .opts .opt { padding: 6px 11px; font-size: 13.5px; }
+  .fleet { display: flex; gap: 6px; margin-top: 10px; background: var(--line); padding: 3px; border-radius: 12px; }
+  .fl { flex: 1; border: 0; background: transparent; color: var(--text); border-radius: 10px; padding: 8px 4px; font-size: 15px; font-weight: 650; }
+  .fl.on { background: var(--card); box-shadow: 0 1px 2px rgba(0,0,0,.12); }
+  .fl b { font-weight: 600; opacity: .55; margin-left: 3px; }
   .ranks { display: flex; gap: 5px; overflow-x: auto; padding: 4px 0 2px; scrollbar-width: none; align-items: center; }
   .ranks span { color: var(--muted); font-size: 12px; flex: none; }
   .rk { flex: none; border: 1px solid var(--line); background: transparent; color: var(--text); border-radius: 8px; padding: 4px 9px; font-size: 13px; }
@@ -164,6 +168,7 @@
     <div id="fopts"></div>
     <div class="actions"><button class="btn" id="t_reset">✕ Сбросить фильтры</button><button class="btn main" id="t_done">Готово</button></div>
   </div>
+  <div class="fleet" id="fleet"></div>
   <div class="chips" id="chips"></div>
   <div class="ranks" id="ranks"></div>
   </div>
@@ -222,6 +227,12 @@ const SECTS = [
   ["off", "🛢 Оффшор", "Оффшор", "Оффшорные суда: сначала DP, ниже — где DP не указан", j => j.dp || j.off],
   ["merch", "🚢 Торговый флот", "Торговый", "Танкеры, балкеры, контейнеровозы и т.п.", () => true],
 ];
+// ОФФШОР и ТОРГОВЫЙ — два отдельных экрана (14.12.2026, владелец: «открываю — первыми торговые, всё вместе;
+// оффшор отдельно, торговый тоже должен быть, но отдельно»). Открывается всегда оффшор; вакансия — только на одном экране.
+const isOff = j => !!(j.off || j.dp || j.nondp || j.jdpo || j.entry);
+let fleet = "off";
+const flt = j => tab === "ab" || (fleet === "off") === isOff(j);
+const SFLEET = {uk: "", entry: "off", nondp: "off", off: "off", merch: "merch"};   // в каком экране показывать чип раздела
 const sect = j => j._sec !== undefined ? j._sec
   : (j._sec = j.mine && !j.blocked && !j.flag ? SECTS.find(x => x[4](j))[0] : "");
 const KIND = {uk: "UK", entry: "JDPO", nondp: "non-DP", merch: "торг."};
@@ -235,7 +246,7 @@ let rk = localStorage.getItem("rk") || "all";
 const rkf = j => tab === "ab" || (RKS.find(x => x[0] === rk) || RKS[0])[2](j);
 // верхние чипы — 6 главных разделов; остальные подборки — в панели ⚙︎ («Подборка»), чтобы не загромождать (просьба владельца 12.12.2026)
 const FILTERS = [
-  ["mine", "🎯 Всё моё", j => !!sect(j), 1],
+  ["mine", "🎯 Всё моё", j => !!sect(j), 1],   // подпись меняется по экрану (mineName)
   ...SECTS.map(([k, , short, , ]) => ["s_" + k, (short === "UK" ? "🇬🇧 " : short === "Non-DP" ? "⚓ " : short === "Оффшор" ? "🛢 " : short === "Торговый" ? "🚢 " : "🎓 ") + short, j => sect(j) === k, 1]),
   ["fresh", "✨ Новые с прошлого раза", j => j._fresh],
   ["my", "⭐ Интересные и отклики", j => saved.has(j.url) || applied.has(j.url)],
@@ -249,7 +260,8 @@ const FILTERS = [
   ["bad", "❌ Не подходят", j => j.blocked || j.flag],
 ];
 const isPanel = k => !FILTERS.find(x => x[0] === k)[3];
-const fcnt = (k, fn) => JOBS.filter(j => fn(j) && (k === "hidden" || !hidden.has(j.url))).length;
+const fcnt = (k, fn) => JOBS.filter(j => fn(j) && flt(j) && (k === "hidden" || !hidden.has(j.url))).length;
+const mineName = () => fleet === "off" ? "🎯 Весь оффшор" : "🎯 Весь торговый";
 const VESSEL_ICON = [["PSV","🚢"],["AHTS","⚓"],["AHT","⚓"],["DSV","🤿"],["Jack-up","🏗"],["Tug","⛴"],["LNG","🔥"],
   ["LPG","🔥"],["anker","🛢"],["Bulk","🪨"],["Container","📦"],["Cruise","🛳"],["Passenger","🛳"],["Dredger","🏗"]];
 let active = "mine", shown = 150, tab = (location.hash || "#jobs").slice(1).split("=")[0];
@@ -328,14 +340,14 @@ function row(j) {
 
 // сводка дня: сколько сегодня по моим должностям и откуда
 function summary() {
-  const t = JOBS.filter(j => j.mine && !j.old && !hidden.has(j.url));
+  const t = JOBS.filter(j => j.mine && !j.old && !hidden.has(j.url) && flt(j));
   if (!t.length) return "";
   const n = f => t.filter(f).length, src = {};
   t.forEach(j => { src[j.source] = (src[j.source] || 0) + 1; });
   const top = Object.entries(src).sort((a, b) => b[1] - a[1]).slice(0, 8).map(([k, v]) => `${esc(k)} ${v}`).join(" · ");
   const fr = JOBS.filter(j => j._fresh && !hidden.has(j.url)).length;
-  return `<details class="summary"><summary>📋 Сегодня по моим должностям: <b>${t.length}</b>${fr ? ` · <span class="fresh-dot">✨ +${fr} с прошлого раза</span>` : ""} ▾</summary>
-    <div class="src">${SECTS.map(([k, , short]) => `${short} ${n(j => sect(j) === k)}`).join(" · ")}<br>Откуда: ${top}</div></details>`
+  return `<details class="summary"><summary>📋 Сегодня ${fleet === "off" ? "в оффшоре" : "в торговом"} по моим должностям: <b>${t.length}</b>${fr ? ` · <span class="fresh-dot">✨ +${fr} с прошлого раза</span>` : ""} ▾</summary>
+    <div class="src">${SECTS.filter(x => !SFLEET[x[0]] || SFLEET[x[0]] === fleet).map(([k, , short]) => `${short} ${n(j => sect(j) === k)}`).join(" · ")}<br>Откуда: ${top}</div></details>`
     + (fr && active !== "fresh" ? `<button class="secmore" data-f="fresh">✨ Показать новые с прошлого раза (${fr}) →</button>` : "");
 }
 
@@ -354,7 +366,10 @@ function drawJobs() {
   const q = document.getElementById("q").value.trim().toLowerCase();
   const f = tab === "ab" ? (j => isUKR(j) && UKR.find(x => x[0] === ukSel)[2](j)) : FILTERS.find(x => x[0] === active)[2];
   const showHidden = tab !== "ab" && active === "hidden";
-  const base = j => (showHidden || !hidden.has(j.url)) && fpass(j) && (!q || j._s.includes(q));
+  const base = j => flt(j) && (showHidden || !hidden.has(j.url)) && fpass(j) && (!q || j._s.includes(q));
+  const fbase = j => (showHidden || !hidden.has(j.url)) && j.mine && !j.blocked && !j.flag;
+  document.getElementById("fleet").innerHTML = tab === "ab" ? "" : [["off", "🛢 Оффшор"], ["merch", "🚢 Торговый флот"]].map(([k, name]) =>
+    `<button class="fl ${k === fleet ? "on" : ""}" data-fleet="${k}">${name}<b>${JOBS.filter(j => fbase(j) && (k === "off") === isOff(j)).length}</b></button>`).join("");
   let list = JOBS.filter(j => f(j) && base(j) && rkf(j));
   const how = document.getElementById("sort").value;
   const rank = j => (j.blocked || j.flag) ? -1 : j.score;
@@ -364,8 +379,8 @@ function drawJobs() {
   else if (how === "fit") list = [...list].sort((a, b) => head(a, b) || rank(b) - rank(a) || b.time.localeCompare(a.time));
   else list = [...list].sort((a, b) => head(a, b) || (b.new - a.new) || b.time.localeCompare(a.time));
   document.getElementById("chips").innerHTML = tab === "ab" ? UKR.map(([k, name, fn]) =>
-    `<button class="chip ${k === ukSel ? "on" : ""}" data-uk="${k}">${name}<b>${JOBS.filter(j => isUKR(j) && fn(j) && !hidden.has(j.url)).length}</b></button>`).join("") : [...FILTERS.filter(x => !x[3] && x[0] === active), ...FILTERS.filter(x => x[3])].map(([k, name, fn, top]) =>
-    `<button class="chip ${k === active ? "on" : ""}" data-f="${top ? k : "mine"}">${name}<b>${JOBS.filter(j => fn(j) && base(j) && rkf(j)).length}</b>${top ? "" : " ✕"}</button>`).join("");
+    `<button class="chip ${k === ukSel ? "on" : ""}" data-uk="${k}">${name}<b>${JOBS.filter(j => isUKR(j) && fn(j) && !hidden.has(j.url)).length}</b></button>`).join("") : [...FILTERS.filter(x => !x[3] && x[0] === active), ...FILTERS.filter(x => x[3] && (!x[0].startsWith("s_") || !SFLEET[x[0].slice(2)] || SFLEET[x[0].slice(2)] === fleet) && x[0] !== "s_merch")].map(([k, name, fn, top]) =>
+    `<button class="chip ${k === active ? "on" : ""}" data-f="${top ? k : "mine"}">${k === "mine" ? mineName() : name}<b>${JOBS.filter(j => fn(j) && base(j) && rkf(j)).length}</b>${top ? "" : " ✕"}</button>`).join("");
   document.getElementById("ranks").innerHTML = tab === "ab" ? "" : "<span>Должность:</span>" + RKS.map(([k, name, fn]) =>
     `<button class="rk ${k === rk ? "on" : ""}" data-rk="${k}">${name}<b>${JOBS.filter(j => f(j) && base(j) && fn(j)).length}</b></button>`).join("");
   drawFilters();
@@ -373,12 +388,12 @@ function drawJobs() {
   const more = list.length > shown ? `<div class="empty">Показаны ${shown} из ${list.length}<br><button class="btn main" data-more="1">Показать ещё</button></div>` : "";
   const grouped = tab === "jobs" && (active === "mine" || active.startsWith("s_"));
   document.getElementById("list").innerHTML = (tab === "jobs" ? summary() : "") + ((grouped ? sections(list, draw1) : list.slice(0, shown).map(draw1).join("") + more)
-    || `<div class="empty">${tab === "ab" ? "Сегодня вакансий с UK Work Permit (AB, 2/O, 3/O, DPO) пока нет" : fcount() ? "Ничего не найдено — ослабьте фильтры (⚙︎ → Сбросить)" : "Ничего не найдено"}</div>`);
+    || `<div class="empty">${tab === "ab" ? "Сегодня вакансий с UK Work Permit (AB, 2/O, 3/O, DPO) пока нет" : fcount() ? "Ничего не найдено — ослабьте фильтры (⚙︎ → Сбросить)" : fleet === "off" ? `Оффшорных вакансий по вашим должностям пока нет — бот проверяет каждые 15 минут` : "Ничего не найдено"}</div>`);
 }
 
 // список по разделам: заголовок + пояснение; в «Всё моё» — по 5 в разделе и «ещё N →»
 function sections(list, draw1) {
-  const one = active.startsWith("s_");
+  const one = active.startsWith("s_") || SECTS.filter(([k]) => list.some(j => sect(j) === k)).length === 1;   // один раздел — показать весь
   return SECTS.map(([k, name, , hint]) => {
     const L = list.filter(j => sect(j) === k); if (!L.length) return "";
     const lim = one ? shown : 5, cut = L.slice(0, lim);
@@ -545,6 +560,8 @@ document.addEventListener("click", e => {
   const t = e.target.closest("[data-tab]"); if (t) { tab = t.dataset.tab; history.replaceState(null, "", "#" + tab); draw(); window.scrollTo(0, 0); }
   const u = e.target.closest("[data-uk]"); if (u) { ukSel = u.dataset.uk; shown = 150; draw(); return; }
   const r = e.target.closest("[data-rk]"); if (r) { rk = r.dataset.rk; localStorage.setItem("rk", rk); shown = 150; draw(); return; }
+  const fl = e.target.closest("[data-fleet]");
+  if (fl) { fleet = fl.dataset.fleet; active = "mine"; shown = 150; openRow = null; draw(); window.scrollTo(0, 0); return; }
   const c = e.target.closest("[data-f]"); if (c) { active = c.dataset.f; shown = 150; draw(); window.scrollTo(0, 0); }
   if (e.target.closest("[data-more]")) { shown += 150; draw(); }
   const fo = e.target.closest("[data-fg]");
