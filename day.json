@@ -1369,7 +1369,7 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": true,
 "time": "2026-12-14T05:12:08+00:00",
 "entry_seen": true,
@@ -1400,13 +1400,17 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": true,
 "time": "2026-12-14T05:26:10+00:00",
 "entry_seen": true,
 "junior_dp": false,
 "dp_officer": false,
-"non_dp": false
+"non_dp": false,
+"also": [
+"Telegram: @rekamore_su",
+"Telegram: @morehod_ru"
+]
 },
 {
 "full": "‼️‼️РАССМОТРИМ В СТАРТ, СРОЧНАЯ ПОСАДКА В ТЕЧЕНИИ НЕДЕЛИ🚨🚨 🛢 ТИП СУДНА:Crude Oil Tanker 100.000-150.000 DWT 👨‍✈️MASTER – 14.000-14.500$ 👨‍✈️ Chief Engineer—14.000-14.500$ 👨‍✈️ Chief Officer- 11.000-11.500$ 🛢 ТИП СУДНА:Crude Oil Tanker 50.000 DWT 👨‍✈️ Chief Officer- 11.000-11.500$ Дата посадки: В течении недели и до конца декабря 📌 Постоянный набор 📌 Рассматриваем кандидатов на старт Требуется соответствующий опыт работы на Oil / Crude Oil Tankers 📲 По вопросам трудоустройства: +79171938738 Krivonosoffi@yandex.ru",
@@ -1431,7 +1435,7 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": true,
 "time": "2026-12-14T05:18:26+00:00",
 "also": [
@@ -1441,20 +1445,109 @@
 "junior_dp": false,
 "dp_officer": false,
 "non_dp": false
+},
+{
+"full": "Chief Officer on the ship Crude Oil Tanker Duration: 4 months Landing date: 15.12.2026 10 500 - 11 500 $ per month — *** › *** › *** Position *** on vessel *** *** *** *** Salary *** *** Citizenship *** Contract duration *** Joining date *** Main engine *** DWT *** Year built *** *** Company *** Company *** *** Vessel Vessel type *** Year built *** DWT *** Sign in or register to open this vacancy",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-14",
+"uk": "",
+"title": "Chief Officer on the ship Crude Oil Tanker Duration: 4 months Landing date: 15.12.2026 10 500 - 11 500 $ per month",
+"url": "https://gloap.net/en/vacancy/item/437747/",
+"source": "gloap.net",
+"found": [],
+"fp": null,
+"offshore": false,
+"info": {
+"rank": "Chief Officer",
+"vessel": "Crude oil tanker",
+"contract": "4 months Landing date: 15",
+"salary": "15.12.2026 10 500 - 11 500 $"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-14T05:50:43.806292+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false
+},
+{
+"full": "🚢 Chemical Tanker Crew Required ⚓ Vessel type: Chemical Tanker — 50,000 DWT Cargo system: FRAMO Joining port: Egypt 🇪🇬 💰 Salary from: Master — $12,000 Chief Officer — $10,000 Chief Engineer — $11,500 📧 Email: crew@success-services.ru 📞 Phones: +79379018999 | +79379028999 #MaritimeJobs #ChemicalTanker #Seafarers ⚠️ Photo for illustrative purposes only",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-14",
+"uk": "",
+"title": "Chemical Tanker Crew Required",
+"url": "https://t.me/marinejobs/45002",
+"source": "Telegram: @marinejobs",
+"found": [
+"chief officer"
+],
+"fp": "fp-7ea96b6a368d4f8c",
+"offshore": false,
+"info": {
+"rank": "Chief Officer",
+"vessel": "Chemical tanker",
+"salary": "from",
+"joining": "port",
+"email": "crew@success-services.ru",
+"company": "success-services.ru"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-14T05:34:39+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false
+},
+{
+"full": "CHIEF OFFICER · General cargo 💵 Wage not stated 📅 Joining ASAP · 3 months 🔗 t.me/balticcareer/6311 ↗ Open or share this berth 🔎 Your rank, vessel, region and wage: @crewjoin_bot",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-14",
+"uk": "",
+"title": "CHIEF OFFICER",
+"url": "https://t.me/crewjoin/4332",
+"source": "Telegram: @crewjoin",
+"found": [
+"chief officer"
+],
+"fp": "fp-0cbcbe782fdc9fac",
+"offshore": false,
+"info": {
+"rank": "Chief Officer",
+"vessel": "General cargo",
+"salary": "not stated",
+"joining": "ASAP · 3 months"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-14T05:51:05+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false
 }
 ],
 "msg_ids": [
-13112,
-13113,
-13114,
-13115,
-13116
+13120,
+13121,
+13122,
+13123
 ],
-"last_list": "2026-12-14T05:12:26.343221+00:00",
+"last_list": "2026-12-14T05:52:37.881741+00:00",
 "uk_prev": 3,
-"cleared_upto": 13111,
+"cleared_upto": 13119,
 "last_full": "2026-12-14T05:28:37.392052+00:00",
-"last_msg_id": 13119,
+"last_msg_id": 13123,
 "alert_ids": [
 13091,
 13094,
