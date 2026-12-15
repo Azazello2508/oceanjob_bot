@@ -849,7 +849,7 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": false,
 "time": "2026-12-15T20:45:24.890733+00:00",
 "entry_seen": true,
@@ -876,7 +876,7 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": false,
 "time": "2026-12-15T20:45:25.060938+00:00",
 "entry_seen": true,
@@ -903,7 +903,7 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": false,
 "time": "2026-12-15T20:45:25.231429+00:00",
 "entry_seen": true,
@@ -933,7 +933,7 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": false,
 "time": "2026-12-15T20:32:09+00:00",
 "entry_seen": true,
@@ -962,9 +962,67 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": false,
 "time": "2026-12-15T20:32:16+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false
+},
+{
+"full": "CHIEF OFFICER · Offshore / supply 💵 Wage not stated 📅 Joining 15 Dec · 2 months 🏢 lowland.com 🇨🇾 🔗 lowland.com/careers-lowland ↗ Open or share this berth 🔎 Your rank, vessel, region and wage: @crewjoin_bot",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-16",
+"uk": "",
+"title": "CHIEF OFFICER",
+"url": "https://t.me/crewjoin/4503",
+"source": "Telegram: @crewjoin",
+"found": [
+"chief officer"
+],
+"fp": "fp-67cb0fbb36bc2b95",
+"offshore": true,
+"info": {
+"rank": "Chief Officer",
+"salary": "not stated",
+"joining": "15 Dec · 2 months"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-15T20:49:47+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false
+},
+{
+"full": "SECOND OFFICER · Offshore / supply 💵 Wage not stated 📅 Joining 15 Dec · 2 months 🏢 lowland.com 🇨🇾 🔗 lowland.com/careers-lowland ↗ Open or share this berth 🔎 Your rank, vessel, region and wage: @crewjoin_bot",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-16",
+"uk": "",
+"title": "SECOND OFFICER",
+"url": "https://t.me/crewjoin/4504",
+"source": "Telegram: @crewjoin",
+"found": [
+"second officer"
+],
+"fp": "fp-dfe24df952bdd4e4",
+"offshore": true,
+"info": {
+"rank": "2nd Officer",
+"salary": "not stated",
+"joining": "15 Dec · 2 months"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-15T20:59:51+00:00",
 "entry_seen": true,
 "junior_dp": false,
 "dp_officer": false,
@@ -972,13 +1030,14 @@
 }
 ],
 "msg_ids": [
-13792,
-13793,
-13794
+13795,
+13796,
+13797,
+13798
 ],
-"last_list": "2026-12-15T20:28:19.528026+00:00",
+"last_list": "2026-12-15T21:05:51.924285+00:00",
 "uk_prev": 26,
-"cleared_upto": 13791,
-"last_full": "2026-12-15T20:06:30.001665+00:00",
-"last_msg_id": 13794
+"cleared_upto": 13794,
+"last_full": "2026-12-15T21:03:13.128113+00:00",
+"last_msg_id": 13798
 }
