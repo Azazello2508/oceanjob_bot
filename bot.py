@@ -55,6 +55,7 @@ KEYWORDS_VERSION = 8
 UK_RANK_RE = re.compile(
     r"(?i:\b(?:third|3rd)[\s-]+(?:officer|mate)\b|\b3/o\b|\b3off\b|\b3rd[\s-]+off\b|\b3/off\b"
     r"|\bable[\s-]*bodied\b|\bable[\s-]+seaman\b|\bable[\s-]+seamen\b|\bAB[\s-]+seaman\b|\bA/B\b"
+    r"|\bable[\s-]*(?:body|seafarers?)\b|\bA\.B\.(?!\w)|\bматрос\w*(?!\s*(?:2|II|второго))|\bmatros\b"
     r"|\boow\b|\bmates?\b|\bdeckhands?\b|\b3o\b|\b3[\s-]+off\b)"
     r"|\bABs?\b(?!\s*[&.])")
 
@@ -66,7 +67,7 @@ CO_RE = re.compile(r"(?<![\w/&.-])CO(?![\w/&.-])")
 # «URGENT - 2O - AHT», «Position: 2O»: 2nd Officer сокращением 2O (ALPHA CREW, 14.12.2026 — такие посты терялись)
 SO_RE = re.compile(r"(?<![\w/&.-])2O(?![\w&.-])", re.I)
 # Слабый признак UK: просто слово UK / British в названии («AB UK», «Crew Vacancies (UK)»)
-UK_WORD_RE = re.compile(r"\b(?:uk|u\.k\.|british)\b", re.I)
+UK_WORD_RE = re.compile(r"\b(?:uk|u\.k\.|british|united kingdom)\b", re.I)
 UK_AB_CI_RE = re.compile(r"\bABs?\b", re.I)
 # Не палубные должности: в общих правилах («crew», «UK») такие вакансии не берём
 NON_DECK_RE = re.compile(r"engineer|\beto\b|\bcook\b|steward|catering|chef|motorman|oiler|wiper|electrician|"
@@ -401,7 +402,9 @@ SITES = {
                   "https://www.seacareer.com/deck-officer-jobs/",
                   "https://www.seacareer.com/junior-deck-officer-jobs/",
                   "https://www.seacareer.com/offshore-jobs/",
-                  "https://www.seacareer.com/master-mate-jobs/", "https://www.seacareer.com/master-sdpo-jobs/"],
+                  "https://www.seacareer.com/master-mate-jobs/", "https://www.seacareer.com/master-sdpo-jobs/",
+                  "https://www.seacareer.com/deck-rating-jobs/"],   # AB — только с UK permit в тексте (ab_uk)
+        "ab_uk": ("deck-rating",),
         "pattern": r"/i(\d+)/[\w-]+/?$",
         "base": "https://www.seacareer.com",
     },
@@ -438,7 +441,10 @@ SITES = {
                   "https://maritime-union.com/jobs/survey", "https://maritime-union.com/jobs/dsv",
                   "https://maritime-union.com/jobs/osv", "https://maritime-union.com/jobs/errv",
                   "https://maritime-union.com/jobs/seismic-vessel", "https://maritime-union.com/jobs/construction-vessel",
-                  "https://maritime-union.com/jobs/deck-officers", "https://maritime-union.com/jobs/supply-vessel"],
+                  "https://maritime-union.com/jobs/deck-officers", "https://maritime-union.com/jobs/supply-vessel",
+                  # AB (матросы, 15.12.2026): берём только вакансии с UK permit / визовой поддержкой в тексте — ab_uk
+                  "https://maritime-union.com/jobs/ab", "https://maritime-union.com/jobs/deck-ratings"],
+        "ab_uk": ("/jobs/ab", "/jobs/deck-ratings"),
         "pattern": r"/job/(\d+)",
         "base": "https://maritime-union.com",
     },
@@ -701,6 +707,26 @@ def rss_item(item):
     return html.escape(link, quote=True), tag("title")
 
 
+SEEN_NOW = set()      # seen.json текущего запуска (заполняет main) — чтобы не открывать одну вакансию AB дважды
+AB_CHECKED = set()    # «ab|<id>»: вакансии AB, которые уже открывали (main кладёт их в seen.json)
+AB_BUDGET = 12        # сколько новых вакансий AB открывать за запуск
+
+
+def ab_uk_inside(site, page, job_id, title, url):
+    """Раздел «AB / Deck Ratings» (ключ SITES ab_uk — части адресов таких разделов): в названии часто только
+    «Able Seaman» или «Offshore Crew Vacancies», а UK permit — внутри. Новую вакансию раздела открываем один раз
+    и берём, только если в тексте есть и AB/матрос, и UK permit / визовая поддержка
+    (владелец 15.12.2026: «AB с UK пермитом — тщательнее»; «без permit — это ошибка»)."""
+    global AB_BUDGET
+    mark = f"ab|{job_id}"
+    if (not any(p in page for p in site.get("ab_uk", ())) or mark in SEEN_NOW or mark in AB_CHECKED
+            or AB_BUDGET <= 0):
+        return False
+    AB_BUDGET -= 1
+    AB_CHECKED.add(mark)
+    return bool(deep_uk_check(url)) and bool(UK_RANK_RE.search(title + " " + PAGE_TEXT.get(url, "")))
+
+
 def entry_in_text(title, text):
     """Вакансия палубного офицера, у которой «вход в оффшор» виден только в описании:
     DP Trainee / JDPO / DP Induction или «без оффшорного опыта», cross-over, программа стажёров.
@@ -759,9 +785,12 @@ def get_site(name):
                                                  uk_site=bool(site.get("uk_note")))
                     or (site.get("offshore") and THIRD_RE.search(where))):   # 3rd Officer на оффшорном сайте
                 entry = entry_in_text(title, PAGE_TEXT.get(url, ""))   # 3rd Officer и т.п. — но вход в оффшор
-                if not entry:
+                if entry:
+                    title += f" (в описании: {entry})"
+                elif ab_uk_inside(site, page, job_id, title, url):
+                    title += " (в описании: UK permit)"
+                else:
                     continue
-                title += f" (в описании: {entry})"
             if site.get("marine_only") and not any(w in where for w in MARINE_WORDS):
                 continue
             ids.add(job_id)
@@ -974,6 +1003,9 @@ def get_sitemap(name):
             continue
         title = re.sub(r"\s+", " ", re.sub(r"[-_]+", " ", m.group(1))).strip()
         title = re.sub(r"\b2o\b", "2/O", re.sub(r"\bco\b", "C/O", title))
+        # «ablebody seafarer ab offshore psv united kingdom» — AB на британском судне (нужно право работать в UK):
+        # «UK» в названии → вакансия попадает в блок UK (владелец 15.12.2026: AB с UK permit — тщательнее)
+        title = re.sub(r"\bunited kingdom\b", "UK", re.sub(r"\bablebody\b", "Able body", title))
         if wanted(title):
             jid = re.sub(r"\W+", "-", url.split("//", 1)[-1])[-80:]
             jobs.append({"id": f"{name}-{jid}", "title": title[:1].upper() + title[1:], "url": url,
@@ -1597,9 +1629,11 @@ def is_offshore(text):
 _UK = r"(?:uk|u\.k\.|united kingdom|british|британск\w*|великобритани\w*)"
 _EU = r"(?:[\s/&,-]*(?:or|and|и|/)?[\s/&,-]*(?:eu|eea|ес)\b)?"
 UK_PERMIT_RE = re.compile(
-    rf"\b{_UK}{_EU}[\s\-/]*(?:work[\s-]*|рабоч\w+\s*)?(?:permit|visa|passport|sponsor\w*|right[\s-]*to[\s-]*work|"
+    rf"\b{_UK}{_EU}[\s\-/]*(?:(?:work|seafarers?|seam[ae]n|employment)[\s-]*|рабоч\w+\s*)?(?:permit|visa|passport|sponsor\w*|right[\s-]*to[\s-]*work|"
     rf"resident\w*|national\w*|citizen\w*|settled|разрешени\w*|виз\w*|паспорт\w*)"
     rf"|right[\s-]*to[\s-]*work\s*(?:in|for)?\s*(?:the\s*)?{_UK}"
+    rf"|\b{_UK}[\s\-/]*w\.?\s?/?\s?p\.?(?![a-z])"   # «UK WP», «UKWP», «UK W/P», «UK-WP» (AB, 15.12.2026)
+    rf"|(?:right|eligib\w*|permission|permitted|authori[sz]ed|entitled|allowed)\s+to\s+(?:live\s+and\s+)?work\s+(?:in|for)\s+(?:the\s+)?{_UK}"
     rf"|(?:permit|visa|виза|разрешение)\s*(?:for|in|to|в|на)?\s*(?:the\s*)?{_UK}\b"
     r"|skilled worker visa|indefinite leave to remain|settled status|\bilr\b"
     r"|certificate of sponsorship|licen[cs]ed sponsor|sponsor licen[cs]e",
@@ -1608,13 +1642,22 @@ UK_PERMIT_RE = re.compile(
 
 # Отрицание рядом: вакансия БЕЗ UK permit владельцу не нужна («именно с work permit, не без», 12.12.2026)
 UK_NO_RE = re.compile(r"\b(?:no|not|without|cannot|can't|unable to|nor)\b[\w\s-]{0,18}$|(?:^|\s)(?:не|без|нет)\s[\w\s-]{0,18}$", re.I)
-UK_NO_AFTER_RE = re.compile(r"[\s,.-]*(?:is\s+|are\s+|will\s+)?(?:not\s+(?:provided|available|offered|sponsored)|n/a\b|не\s+(?:предоставл|оформля|дают))", re.I)
+UK_NO_AFTER_RE = re.compile(r"[\s,.-]*(?:is\s+|are\s+|will\s+)?(?:not\s+(?:provided|available|offered|sponsored|required|needed|necessary)|n/a\b|не\s+(?:предоставл|оформля|дают|нужн|требу))", re.I)
+# Визовая поддержка без слова UK рядом («visa sponsorship available», «CoS provided»), но вакансия в UK —
+# слово UK / United Kingdom есть в тексте (AB с UK permit, владелец 15.12.2026: «тщательнее»)
+UK_SPONSOR_RE = re.compile(r"visa\s+sponsor\w*|sponsorship\s+(?:is\s+)?(?:available|provided|offered|possible)|"
+                           r"sponsor\w*\s+(?:your\s+|the\s+|a\s+)?(?:work\s+)?visa|"
+                           r"(?-i:\bCoS\b)|certificate\s+of\s+sponsorship|tier[\s-]*2\b|skilled\s+worker|визов\w+\s+поддерж\w*|спонсор\w*\s+виз\w*", re.I)
+UK_ANY_RE = re.compile(r"\b(?:uk|u\.k\.|united kingdom|british|great britain|scotland|england|wales)\b|великобритан|британ|шотланд", re.I)
 
 
 def uk_permit(text):
     """Если в тексте есть упоминание UK Work Permit / визы / права на работу в UK —
     возвращает короткую цитату вокруг него (чтобы видеть, требуют это или помогают оформить)."""
-    m = UK_PERMIT_RE.search(text or "")
+    text = text or ""
+    m = UK_PERMIT_RE.search(text)
+    if not m and UK_ANY_RE.search(text):
+        m = UK_SPONSOR_RE.search(text)
     if not m or UK_NO_RE.search(text[max(0, m.start() - 30):m.start()]) or UK_NO_AFTER_RE.match(text[m.end():m.end() + 30]):
         return ""   # «no UK visa sponsorship», «without UK work permit», «UK visa not provided» — это не про permit
     a, b = max(0, m.start() - 45), min(len(text), m.end() + 45)
@@ -1757,7 +1800,8 @@ def summarize(text, found=None, contact=None):
         ranks.insert(1 if "Chief Officer" in ranks else 0, "2nd Officer")
     if "DPO" in ranks and ({"SDPO", "JDPO", "DP Trainee"} & set(ranks)):
         ranks.remove("DPO")
-    if re.search(r"(?i:\bable[\s-]*bodied\b|\bable[\s-]+seam[ae]n\b|\bA/B\b|\bAB[\s-]+seaman\b)|\bABs?\b(?!\s*[&.])",
+    if re.search(r"(?i:\bable[\s-]*bodied\b|\bable[\s-]+seam[ae]n\b|\bable[\s-]*(?:body|seafarers?)\b|\bA/B\b|\bAB[\s-]+seaman\b"
+                 r"|\bматрос\w*(?!\s*(?:2|II|второго)))|\bABs?\b(?!\s*[&.])|\bA\.B\.(?!\w)",
                  text):
         ranks.append("AB")
     if "Deck Officer" in ranks and len(ranks) > 1:
@@ -2376,6 +2420,7 @@ def send_stats(stats, week):
 
 def main():
     seen = load_seen() or set()
+    SEEN_NOW.update(seen)
     force_now = Path("force.txt").exists()   # «обнови сейчас»: файл кладут вручную
     if force_now:
         Path("force.txt").unlink()
@@ -2540,6 +2585,7 @@ def main():
                 sent += 1
         seen.update(j["id"] for j in jobs)
         seen.update(j["fp"] for j in jobs if j.get("fp"))
+        seen.update(AB_CHECKED)
         # Запоминаем самый новый пост и то, что сегодня канал уже прочитан целиком
         top = max([LAST_POST.get(key, 0)] + [num(j["id"]) for j in jobs]
                   + [int(x.rsplit("|", 1)[1]) for x in hw_old])

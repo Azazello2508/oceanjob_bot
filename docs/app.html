@@ -214,7 +214,7 @@ const keep = () => { localStorage.setItem("saved", JSON.stringify([...saved])); 
 // «главное»: мои должности в оффшоре / DP / UK / вход в оффшор / высокая оценка — то, что владелец ищет в первую очередь
 const main = j => j.mine && !j.blocked && !j.flag && (j.off || j.dp || j.nondp || j.uk || j.entry || j.score >= 70);
 // матрос AB с UK Work Permit — отдельная вкладка «AB · UK» (просьба владельца 12.12.2026)
-const isAB = j => !!j.uk && (/\bAB\b/.test(j.rank) || /able[\s-]*(bodied|seam[ae]n|seafarer)|\bA\/B\b/i.test(j.text));
+const isAB = j => !!j.uk && (/\bAB\b/.test(j.rank) || /able[\s-]*(bodied|body|seam[ae]n|seafarer)|\bA\/B\b|\bA\.B\.|матрос(?!\s*(2|II|второго))/i.test(j.text));
 // вкладка «🇬🇧 UK permit» (12.12.2026, просьба владельца): AB, 2/O, 3/O (Mate, OOW), DPO / JDPO — только с UK Work Permit
 const UKR = [["all", "Все", () => true], ["ab", "🪢 AB", isAB], ["2o", "2/O", j => /2nd Officer/.test(j.rank)],
   ["3o", "3/O · Mate · OOW", j => /3rd Officer|\bMate\b|OOW/i.test(j.rank) && !/Chief/i.test(j.rank)],

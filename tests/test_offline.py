@@ -622,3 +622,13 @@ assert bot.is_quiet_non_dp("2nd Officer AHT", "URGENT - 2O - AHT - 150-162 USD/d
 assert not bot.is_quiet_non_dp("2nd Officer / DPO AHTS", "") and not bot.is_quiet_non_dp("CO AHTS DP2", "")
 assert not bot.is_quiet_non_dp("Chief Officer PSV", "") and bot.is_quiet_non_dp("2nd Officer tug", "")
 print("AHT / буксир без DP — non-DP ✅")
+
+# AB с UK permit — разные написания (владелец 15.12.2026: «тщательнее»)
+for _t in ["AB required, UK WP", "AB UKWP holders", "Able Seaman - UK W/P", "AB - right to live and work in the UK",
+           "Able Seaman. Must be eligible to work in the UK", "AB Seaman, UK vessel, visa sponsorship available",
+           "Able Seafarer, CoS provided, UK", "Требуется матрос с UK визой", "AB - UK seafarer visa provided"]:
+    assert bot.uk_permit(_t) and bot.wanted(_t), _t
+for _t in ["AB, UK work permit not required", "AB, no UK visa sponsorship", "AB for Norway, visa sponsorship available",
+           "Матрос, английский язык, визовая поддержка", "AB, cos we need crew fast, UK"]:
+    assert not bot.uk_permit(_t), _t
+print("AB с UK permit — написания ✅")
