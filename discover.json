@@ -2377,9 +2377,9 @@
   "teamlscofficial": 228,
   "danicacrewing": 1794,
   "official_ssa": 20356,
-  "crewjoin": 4509,
+  "crewjoin": 4514,
   "vak261": 4152,
-  "offshorejobatsea": 12906,
+  "offshorejobatsea": 12907,
   "lng_seafarer_jobs_channel": 227,
   "marinemaneuseafarers": 14688,
   "mca_7_seas": 3548,
@@ -2408,10 +2408,10 @@
   "crewingservices": 42132,
   "ukrcrewingsgroup": 46221,
   "seavacancies": 25466,
-  "off23_vacancy": 46138,
+  "off23_vacancy": 46143,
   "shipcrewing": 14794,
   "seamans_groupinfo": 25079,
-  "jobspelaut": 15081
+  "jobspelaut": 15084
  },
  "checked": {
   "univisltd": {
@@ -4020,7 +4020,7 @@
    "2026-12-13": 22,
    "2026-12-14": 19,
    "2026-12-15": 15,
-   "2026-12-16": 2
+   "2026-12-16": 3
   },
   "vak261": {
    "2026-12-09": 1,
@@ -4256,7 +4256,7 @@
   "off23_vacancy": {
    "2026-12-14": 30,
    "2026-12-15": 39,
-   "2026-12-16": 3
+   "2026-12-16": 5
   },
   "shipcrewing": {
    "2026-12-14": 1,
@@ -4270,7 +4270,8 @@
    "2026-12-15": 2
   },
   "jobspelaut": {
-   "2026-12-15": 5
+   "2026-12-15": 5,
+   "2026-12-16": 3
   }
  },
  "removed": {},
@@ -4294,9 +4295,9 @@
  },
  "dir_day": "2026-12-16",
  "search_cnt": {
-  "2026-12-16": 3
+  "2026-12-16": 4
  },
- "search_i": 64,
+ "search_i": 65,
  "user_chans": [
   "vak261",
   "vacanciess_at_sea",
