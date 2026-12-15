@@ -2113,7 +2113,7 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": false,
 "time": "2026-12-15T05:05:03+00:00",
 "also": [
@@ -2147,7 +2147,7 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": true,
 "time": "2026-12-15T05:10:05+00:00",
 "entry_seen": true,
@@ -2178,7 +2178,7 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": true,
 "time": "2026-12-15T05:10:17+00:00",
 "also": [
@@ -2212,7 +2212,7 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": true,
 "time": "2026-12-15T05:25:09+00:00",
 "entry_seen": true,
@@ -2243,9 +2243,277 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": false,
 "time": "2026-12-15T05:21:05+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false
+},
+{
+"full": "Chief Officer · Crew boat · $270 / day · Joining 31.12.2026 — ",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-15",
+"uk": "",
+"title": "Chief Officer · Crew boat · $270 / day · Joining 31.12.2026",
+"url": "https://crewell.net/en/vacancies/470588/",
+"source": "crewell.net",
+"found": [],
+"fp": null,
+"offshore": true,
+"info": {
+"rank": "Chief Officer",
+"vessel": "Crew boat / FSV",
+"joining": "31.12.2026",
+"salary": "$270",
+"company": "Chief Officer · Crew boat · $270 /…"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-15T05:44:10.544353+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false
+},
+{
+"full": "Master DPO for DP2 AHTS vessel — Contract duration: 60 Days +/- 30 Days Traveling: 30/12/2026 Certificates & Qualifications: STCW II/2 COC and DP Unlimited certificate Experience: 15 months of experience as a Master DPO on DP2 AHTS vessel",
+"req": [
+{
+"kind": "dp",
+"need": "unlimited",
+"text": "ifications: STCW II/2 COC and DP Unlimited certificate Experience: 15 mo"
+},
+{
+"kind": "exp",
+"need": 1,
+"text": "mited certificate Experience: 15 months of experience as a Master DPO on DP2 AHTS vesse"
+}
+],
+"flags": [],
+"first_seen": "2026-12-15",
+"uk": "",
+"title": "Master DPO for DP2 AHTS vessel",
+"url": "https://www.seacareer.com/i37055/master-dpo-for-dp2-ahts-vessel/",
+"source": "seacareer.com",
+"found": [],
+"fp": null,
+"offshore": true,
+"info": {
+"rank": "DPO",
+"vessel": "AHTS"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-15T05:44:36.088620+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false
+},
+{
+"full": "Chief Officer for NON DP Crew Boat — Posted by: Ryan Ship Management Category: Chief Officer / SDPO Jobs Vessel type: Other Salary: USD 270 per day Location: Saudi Arabia / ARAMCO Updated: December 15, 2026",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-15",
+"uk": "",
+"title": "Chief Officer for NON DP Crew Boat",
+"url": "https://www.seacareer.com/i37054/chief-officer-for-non-dp-crew-boat/",
+"source": "seacareer.com",
+"found": [],
+"fp": null,
+"offshore": true,
+"info": {
+"rank": "Chief Officer",
+"vessel": "Crew boat / FSV",
+"company": "Chief Officer for NON DP Crew Boat"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-15T05:44:36.273952+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": true
+},
+{
+"full": "Chief Officer for NON DP Crew Boat Direct employer Posted 15 Dec Ryan Ship Management Pvt Ltd Â· Saudi Arabia — Contract Duration: 120 days Location: Saudi Arabia / ARAMCO Certificates & Qualifications: STCW II/2 COC Experience: 12 months of experience as a Chief Officer on Crew Boat",
+"req": [
+{
+"kind": "exp",
+"need": 1,
+"text": "ns: STCW II/2 COC Experience: 12 months of experience as a Chief Officer on Crew Boat"
+}
+],
+"flags": [],
+"first_seen": "2026-12-15",
+"uk": "",
+"title": "Chief Officer for NON DP Crew Boat Direct employer Posted 15 Dec Ryan Ship Management Pvt Ltd Â· Saudi Arabia",
+"url": "https://maritime-union.com/job/266383",
+"source": "maritime-union.com",
+"found": [],
+"fp": null,
+"offshore": true,
+"info": {
+"rank": "Chief Officer",
+"vessel": "Crew boat / FSV",
+"company": "Chief Officer for NON DP Crew Boat…"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-15T05:46:00.204159+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": true
+},
+{
+"full": "Master DPO for DP2 AHTS vessel Direct employer Posted 15 Dec Ryan Ship Management Pvt Ltd Â· Namibia — Contract Duration: 60 Days +/- 30 Days Location: Namibia Certificates & Qualifications: STCW II/2 COC and DP Unlimited certificate Experience: 15 months of experience as a Master DPO on DP2 AHTS vessel",
+"req": [
+{
+"kind": "dp",
+"need": "unlimited",
+"text": "ifications: STCW II/2 COC and DP Unlimited certificate Experience: 15 mo"
+},
+{
+"kind": "exp",
+"need": 1,
+"text": "mited certificate Experience: 15 months of experience as a Master DPO on DP2 AHTS vesse"
+}
+],
+"flags": [],
+"first_seen": "2026-12-15",
+"uk": "",
+"title": "Master DPO for DP2 AHTS vessel Direct employer Posted 15 Dec Ryan Ship Management Pvt Ltd Â· Namibia",
+"url": "https://maritime-union.com/job/266384",
+"source": "maritime-union.com",
+"found": [],
+"fp": null,
+"offshore": true,
+"info": {
+"rank": "DPO",
+"vessel": "AHTS",
+"company": "Master DPO for DP2 AHTS vessel Dire…"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-15T05:46:00.865304+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false
+},
+{
+"full": "Chief Officer on the ship Bulk Carrier Duration: 6 months Landing date: 07.01.2027 DWT: 45 500 Year of construction: 2 014 7 500 $ per month — *** › *** › *** Position *** on vessel *** *** *** *** Salary *** *** Citizenship *** Contract duration *** Joining date *** Main engine *** DWT *** Year built *** *** Company *** Company *** *** Vessel Vessel type *** Year built *** DWT *** Sign in or register to open this vacancy",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-15",
+"uk": "",
+"title": "Chief Officer on the ship Bulk Carrier Duration: 6 months Landing date: 07.01.2027 DWT: 45 500 Year of construction: 2 014 7 500 $ per month",
+"url": "https://gloap.net/en/vacancy/item/438133/",
+"source": "gloap.net",
+"found": [],
+"fp": null,
+"offshore": false,
+"info": {
+"rank": "Chief Officer",
+"vessel": "Bulk carrier",
+"contract": "6 months Landing date: 07",
+"salary": "2 014 7 500 $"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-15T05:46:28.321386+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false
+},
+{
+"full": "⚓️ В судоходную компанию на постоянной основе требуются: 🚢 На танкерный флот: ✅ Капитан Зарплата: от 380 000 рублей ✅ Старший помощник капитана Зарплата: от 330 000 рублей ✅ Вахтенный помощник капитана Зарплата: от 220 000 рублей ✅ Квалифицированный матрос (боцман) Зарплата: 160 000 рублей ✅ Вахтенный матрос Зарплата: 140 000 рублей ✅ Повар Зарплата: 160 000 рублей ✅ Старший механик Зарплата: 340 000 рублей ✅ Второй механик Зарплата: 280 000 рублей ✅ Третий механик Зарплата: 220 000 рублей ✅ Электромеханик Зарплата: 280 000 рублей ✅ Мотористы Зарплата: от 150 000 рублей + доплата за сварку ✅ Донкерман Зарплата: 150 000 рублей ⚠ Требования: Полный пакет документов для работы в море Наличие танкерных документов в соответствии с должностью ⚠ Условия: Зарплата указана чистыми (на руки) Контракт: 4 месяца Оформление по ТК РФ ✉ Почта для анкет (желательно в теме письма указать Должность_Фамилия): Hr-flot@yandex.ru 📢 Уважаемые соискатели, пожалуйста, сообщайте работодателю, что увидели вакансию на рекаморе.су",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-08",
+"uk": "",
+"title": "В судоходную компанию на постоянной основе требуются:",
+"url": "https://t.me/rekamore_su/167716",
+"source": "Telegram: @rekamore_su",
+"found": [
+"старший помощник"
+],
+"fp": "fp-b7e9ebdcaea866e8",
+"offshore": false,
+"info": {
+"rank": "Chief Officer",
+"vessel": "Tanker",
+"salary": "от 380 000 рублей",
+"contract": "4 месяца",
+"email": "Hr-flot@yandex.ru"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": true,
+"time": "2026-12-15T05:44:02+00:00",
+"also": [
+"Telegram: @morehod_ru",
+"Telegram: @rabota_v_more_russia"
+],
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false
+},
+{
+"full": "Good Day, Please see below urgent job opportunity: Position: Master DPO for DP2 AHTS vessel Location: Namibia Contract Duration: 60 Days +/- 30 Days Traveling: 30/12/2026 Experience: 15 months of experience as a Master DPO on DP2 AHTS vessel Interested candidates, please send your CV to: applications@ryanship.com or Telegram on: +91 8879 641 807 Thanks. Ryan Ship Management Pvt. Ltd. (RPSL-MUM-126)",
+"req": [
+{
+"kind": "exp",
+"need": 1,
+"text": "eling: 30/12/2026 Experience: 15 months of experience as a Master DPO on DP2 AHTS vesse"
+}
+],
+"flags": [],
+"first_seen": "2026-12-15",
+"uk": "",
+"title": "Good Day,",
+"url": "https://t.me/crewingservices/42092",
+"source": "Telegram: @crewingservices",
+"found": [
+"dpo"
+],
+"fp": "fp-63e008e2180d709f",
+"offshore": true,
+"info": {
+"rank": "DPO",
+"vessel": "AHTS",
+"contract": "60 Days +/- 30 Days",
+"email": "applications@ryanship.com",
+"company": "ryanship.com"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-15T05:48:35+00:00",
+"also": [
+"Telegram: @vacanciess_at_sea",
+"Telegram: @shipcrewing"
+],
 "entry_seen": true,
 "junior_dp": false,
 "dp_officer": false,
@@ -2253,18 +2521,18 @@
 }
 ],
 "msg_ids": [
-13457,
-13458,
-13459,
-13460,
-13461,
-13462
+13463,
+13464,
+13465,
+13466,
+13467,
+13468
 ],
-"last_list": "2026-12-15T04:54:45.136621+00:00",
+"last_list": "2026-12-15T05:48:57.120789+00:00",
 "uk_prev": 20,
-"cleared_upto": 13456,
+"cleared_upto": 13462,
 "last_full": "2026-12-15T05:10:53.997884+00:00",
-"last_msg_id": 13462,
+"last_msg_id": 13468,
 "alert_ids": [
 13413,
 13420
