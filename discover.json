@@ -2315,7 +2315,7 @@
  "upto": {
   "maritimeforum": 264159,
   "seajobfinder": 43099,
-  "onboard_su": 21012,
+  "onboard_su": 21013,
   "marinejobs": 45122,
   "crewingua": 45503,
   "jobfor_seamen": 12990,
@@ -2377,14 +2377,14 @@
   "teamlscofficial": 228,
   "danicacrewing": 1794,
   "official_ssa": 20356,
-  "crewjoin": 4514,
+  "crewjoin": 4520,
   "vak261": 4152,
   "offshorejobatsea": 12907,
   "lng_seafarer_jobs_channel": 227,
   "marinemaneuseafarers": 14688,
   "mca_7_seas": 3548,
   "vacanciess_at_sea": 150228,
-  "rabota_v_more2": 136634,
+  "rabota_v_more2": 136638,
   "crewtrud": 15198,
   "sea111work": 354,
   "crew_aria": 14484,
@@ -2398,17 +2398,17 @@
   "merchant_fleet": 737,
   "navis_ncm": 5536,
   "ariesnav": 5322,
-  "rabota_v_more4": 14388,
+  "rabota_v_more4": 14389,
   "denmax_ua": 369,
   "mariscrew_jobs": 138,
   "offshoreoffer": 10282,
   "sealander_crewing": 29423,
   "raymarinecrewing": 3287,
-  "shiprecruitelegram": 7222,
+  "shiprecruitelegram": 7223,
   "crewingservices": 42132,
   "ukrcrewingsgroup": 46221,
   "seavacancies": 25466,
-  "off23_vacancy": 46143,
+  "off23_vacancy": 46147,
   "shipcrewing": 14794,
   "seamans_groupinfo": 25079,
   "jobspelaut": 15084
@@ -3666,7 +3666,8 @@
    "2026-12-12": 0,
    "2026-12-13": 0,
    "2026-12-14": 1,
-   "2026-12-15": 4
+   "2026-12-15": 4,
+   "2026-12-16": 0
   },
   "marinejobs": {
    "2026-12-08": 3,
@@ -4076,7 +4077,8 @@
    "2026-12-12": 2,
    "2026-12-13": 0,
    "2026-12-14": 9,
-   "2026-12-15": 9
+   "2026-12-15": 9,
+   "2026-12-16": 0
   },
   "cruiseshipjobs": {
    "2026-12-10": 0,
@@ -4203,7 +4205,8 @@
    "2026-12-12": 10,
    "2026-12-13": 0,
    "2026-12-14": 0,
-   "2026-12-15": 2
+   "2026-12-15": 2,
+   "2026-12-16": 0
   },
   "denmax_ua": {
    "2026-12-12": 9,
@@ -4234,7 +4237,8 @@
    "2026-12-12": 5,
    "2026-12-13": 0,
    "2026-12-14": 2,
-   "2026-12-15": 6
+   "2026-12-15": 6,
+   "2026-12-16": 0
   },
   "crewingservices": {
    "2026-12-12": 3,
@@ -4256,7 +4260,7 @@
   "off23_vacancy": {
    "2026-12-14": 30,
    "2026-12-15": 39,
-   "2026-12-16": 5
+   "2026-12-16": 7
   },
   "shipcrewing": {
    "2026-12-14": 1,
@@ -4295,9 +4299,9 @@
  },
  "dir_day": "2026-12-16",
  "search_cnt": {
-  "2026-12-16": 4
+  "2026-12-16": 5
  },
- "search_i": 65,
+ "search_i": 66,
  "user_chans": [
   "vak261",
   "vacanciess_at_sea",
