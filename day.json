@@ -1106,6 +1106,61 @@
 "junior_dp": false,
 "dp_officer": false,
 "non_dp": false
+},
+{
+"full": "Chief Officer · Oil/chemical tanker · $12 006 / month · Joining 24.12.2026 — ",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-16",
+"uk": "",
+"title": "Chief Officer · Oil/chemical tanker · $12 006 / month · Joining 24.12.2026",
+"url": "https://crewell.net/en/vacancies/470818/",
+"source": "crewell.net",
+"found": [],
+"fp": null,
+"offshore": false,
+"info": {
+"rank": "Chief Officer",
+"vessel": "Chemical tanker",
+"joining": "24.12.2026",
+"salary": "$12 006"
+},
+"company": "",
+"place": "",
+"new": true,
+"repeat": false,
+"time": "2026-12-15T21:52:12.442255+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false
+},
+{
+"full": "C/O / CHEMICAL TANKER / 12006 USD at Amergo Group — Location: Description: C/O CHEMICAL TANKER Contract 3m Joining Dec 2026 Salary 12006 USD Good English Experience in rank cv@amergogroup.com Apply to this job",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-16",
+"uk": "",
+"title": "C/O / CHEMICAL TANKER / 12006 USD at Amergo Group",
+"url": "http://jobatsea.online/job/627883/co-chemical-tanker-12006-usd-at-amergo-group/",
+"source": "jobatsea.online",
+"found": [],
+"fp": null,
+"offshore": false,
+"info": {
+"rank": "Chief Officer",
+"vessel": "Chemical tanker",
+"salary": "12006 USD"
+},
+"company": "",
+"place": "",
+"new": true,
+"repeat": false,
+"time": "2026-12-15T21:52:48.710617+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false
 }
 ],
 "msg_ids": [
@@ -1118,6 +1173,6 @@
 "last_list": "2026-12-15T21:43:44.850035+00:00",
 "uk_prev": 26,
 "cleared_upto": 13798,
-"last_full": "2026-12-15T21:03:13.128113+00:00",
+"last_full": "2026-12-15T21:52:10.890445+00:00",
 "last_msg_id": 13803
 }

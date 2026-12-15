@@ -2302,6 +2302,14 @@
    "how": [
     "упоминание"
    ]
+  },
+  "seventh_wave_llc": {
+   "name": "Seventh_Wave_LLC",
+   "n": 2,
+   "last": "2026-12-16",
+   "how": [
+    "поиск Telegram"
+   ]
   }
  },
  "upto": {
@@ -2356,7 +2364,7 @@
   "cvcrewcom": 12925,
   "vesselsea": 3215,
   "cvsenderseaman": 18814,
-  "oceancrewjobs": 33287,
+  "oceancrewjobs": 33288,
   "crs_vacancies": 3622,
   "pervoemorskoe": 4579,
   "ecrewing": 3319,
@@ -2369,9 +2377,9 @@
   "teamlscofficial": 228,
   "danicacrewing": 1794,
   "official_ssa": 20356,
-  "crewjoin": 4504,
+  "crewjoin": 4509,
   "vak261": 4152,
-  "offshorejobatsea": 12904,
+  "offshorejobatsea": 12906,
   "lng_seafarer_jobs_channel": 227,
   "marinemaneuseafarers": 14688,
   "mca_7_seas": 3548,
@@ -2400,7 +2408,7 @@
   "crewingservices": 42132,
   "ukrcrewingsgroup": 46221,
   "seavacancies": 25466,
-  "off23_vacancy": 46134,
+  "off23_vacancy": 46138,
   "shipcrewing": 14794,
   "seamans_groupinfo": 25079,
   "jobspelaut": 15081
@@ -3617,6 +3625,14 @@
    "posts": 0,
    "via": "user",
    "date": "2026-12-16"
+  },
+  "seventh_wave_llc": {
+   "jobs": 0,
+   "jdpo": 0,
+   "off": 0,
+   "posts": 0,
+   "via": "user",
+   "date": "2026-12-16"
   }
  },
  "suggested": {
@@ -3718,7 +3734,8 @@
    "2026-12-12": 4,
    "2026-12-13": 16,
    "2026-12-14": 5,
-   "2026-12-15": 11
+   "2026-12-15": 11,
+   "2026-12-16": 0
   },
   "hotoffshorejobs": {
    "2026-12-08": 2,
@@ -4277,9 +4294,9 @@
  },
  "dir_day": "2026-12-16",
  "search_cnt": {
-  "2026-12-16": 2
+  "2026-12-16": 3
  },
- "search_i": 63,
+ "search_i": 64,
  "user_chans": [
   "vak261",
   "vacanciess_at_sea",
