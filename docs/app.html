@@ -696,7 +696,7 @@ fetch("jobs.json?t=" + Date.now()).then(r => r.json()).then(d => {
   const nf = JOBS.filter(j => j._fresh).length;
   if (!JOBS.some(j => "mine" in j)) active = "all";   // старые данные без пометки «мои должности»
   document.getElementById("h1").textContent = `⚓ Вакансии · ${d.date.slice(8, 10)}.${d.date.slice(5, 7)}`;
-  document.getElementById("sub").textContent = (nf ? `✨ +${nf} с прошлого раза · ` : "") + `всего ${JOBS.length} · обновлено в ${d.updated.slice(11, 16)}`;
+  document.getElementById("sub").textContent = (nf ? `✨ +${nf} с прошлого раза · ` : "") + `всего ${JOBS.filter(j => j.mine && !j.blocked && !j.flag && !hidden.has(j.url)).length} · обновлено в ${d.updated.slice(11, 16)}`;
   draw();
 }).catch(() => { document.getElementById("sub").textContent = "Не удалось загрузить список — попробуйте ещё раз"; });
 draw();
