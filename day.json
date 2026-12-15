@@ -1653,21 +1653,87 @@
 "junior_dp": false,
 "dp_officer": false,
 "non_dp": false
+},
+{
+"full": "Chief Officer · VLCC · Joining 20.12.2026 — ",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-15",
+"uk": "",
+"title": "Chief Officer · VLCC · Joining 20.12.2026",
+"url": "https://crewell.net/en/vacancies/470578/",
+"source": "crewell.net",
+"found": [],
+"fp": null,
+"offshore": false,
+"info": {
+"rank": "Chief Officer",
+"vessel": "VLCC",
+"joining": "20.12.2026"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-15T04:09:50.372711+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false
+},
+{
+"full": "⚓ Компания ООО \"Легаси Марин\" приглашает на работу: ❗️ Срочно ❗️ 🚢 На танкер: AFRAMAX ✅ Master - Капитан Зарплата: 14 255 USD ✅ Chief Officer - Старший помощник капитана Зарплата: 11 300 USD ✅ 2nd Engineer - 2 механик Зарплата: 11 300 USD ✅ 3rd Engineer - 3 механик Зарплата: 5 070 USD ✅ Pumpman - Донкерман Зарплата: 3 500 USD ✅ Fitter - Старший моторист (токарь/сварщик) Зарплата: 3 300 USD 🚢 На бункеровщик, 6976 DWT ✅ AB - Квалифицированный матрос Зарплата: 200 000 руб. на руки ✅ Fitter - Старший моторист (токарь/сварщик) Зарплата: 220 000 руб. на руки ⚠️ Условия: Контракт 4 + 1 месяц Оформление по ТК РФ Срочный трудовой договор ⚠️ Требования: Возраст до 65 лет Опыт работы в заявленной должности на аналогичном типе судна Действующие рабочие документы: STCW, необходимые танкерные сертификаты Действующие медицинские документы ☎️ Телефон: +7 (981) 119-41-80 (Telegram/WhatsApp) +7 (911) 268-89-91 ✉️ Резюме направлять с корректной темой письма: Резюме_Должность_Дата готовности_Фамилия Имя crew.cv@legacymarine.ru 📢 Уважаемые соискатели, пожалуйста, сообщайте работодателю, что увидели вакансию на рекаморе.су ID:Wv5SjUfp17",
+"req": [
+{
+"kind": "age",
+"need": 65,
+"text": "удовой договор ⚠️ Требования: Возраст до 65 лет Опыт работы в заявленной"
+}
+],
+"flags": [],
+"first_seen": "2026-12-14",
+"uk": "",
+"title": "Компания ООО \"Легаси Марин\" приглашает на работу:",
+"url": "https://t.me/rekamore_su/167687",
+"source": "Telegram: @rekamore_su",
+"found": [
+"chief officer",
+"старший помощник"
+],
+"fp": "fp-3578067ea9ee397f",
+"offshore": false,
+"info": {
+"rank": "Chief Officer / AB",
+"vessel": "Aframax",
+"salary": "14 255 USD",
+"contract": "4 + 1 месяц",
+"email": "crew.cv@legacymarine.ru",
+"company": "legacymarine.ru"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": true,
+"time": "2026-12-15T04:12:04+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false
 }
 ],
 "msg_ids": [
-13445,
-13446,
-13447,
-13448,
-13449,
-13450
+13451,
+13452,
+13453,
+13454,
+13455,
+13456
 ],
-"last_list": "2026-12-15T03:13:30.237208+00:00",
+"last_list": "2026-12-15T04:14:06.283678+00:00",
 "uk_prev": 20,
-"cleared_upto": 13444,
+"cleared_upto": 13450,
 "last_full": "2026-12-15T03:49:48.416950+00:00",
-"last_msg_id": 13450,
+"last_msg_id": 13456,
 "alert_ids": [
 13413,
 13420
