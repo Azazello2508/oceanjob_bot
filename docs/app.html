@@ -142,6 +142,8 @@
   .sec p { margin: 2px 0 0; color: var(--muted); font-size: 12.5px; }
   .sub2 { margin: 10px 4px 6px; font-size: 13px; font-weight: 650; color: var(--muted); }
   .secmore { display: block; width: 100%; border: 0; background: transparent; color: var(--accent); font-weight: 600; font-size: 14px; padding: 4px 0 6px; text-align: left; }
+  .pos { font-size: 11.5px; font-weight: 700; padding: 1px 6px; border-radius: 5px; margin-right: 5px; vertical-align: 1px; white-space: nowrap; color: #fff; }
+  .p-co { background: #2563eb; } .p-2o { background: #059669; } .p-3o { background: #7c3aed; } .p-dpo { background: #d97706; } .p-ab { background: #64748b; } .p-uk { background: #b91c1c; }
   .kind { font-size: 11px; font-weight: 700; padding: 1px 5px; border-radius: 5px; margin-left: 4px; vertical-align: 1px; }
   .k-uk { background: var(--uk-soft); color: var(--uk); } .k-entry, .k-dp { background: var(--dp-soft); color: var(--dp); }
   .k-nondp, .k-off { background: var(--off-soft); color: var(--off); } .k-merch { background: var(--bg); color: var(--muted); border: 1px solid var(--line); }
@@ -162,7 +164,7 @@
   <div id="jobsbar">
   <div class="search">
     <input id="q" placeholder="Поиск: PSV, Bourbon, DP2…">
-    <button class="sbtn" id="t_filt" title="Фильтры и сортировка">⚙︎</button><button class="sbtn" id="t_view" title="Кратко / подробно"></button>
+    <button class="sbtn" id="t_filt" style="display:none" title="Фильтры и сортировка">⚙︎</button><button class="sbtn" id="t_view" title="Кратко / подробно"></button>
   </div>
   <div class="fpanel" id="fpanel" style="display:none">
     <h3>Сортировка</h3><select id="sort"><option value="new">Сначала новые</option><option value="fit">Подходит мне</option><option value="pay">Больше зарплата</option></select>
@@ -198,7 +200,7 @@ const FGROUPS = [
   ["pay", "Зарплата в месяц", [["p0", "Указана", j => j.usd > 0], ["p5", "от $5 000", j => j.usd >= 5000],
     ["p8", "от $8 000", j => j.usd >= 8000], ["p10", "от $10 000", j => j.usd >= 10000]]],
 ];
-const FSEL = JSON.parse(localStorage.getItem("fsel") || "{}");   // {группа: [ключи]}
+const FSEL = {};   // фильтры ⚙︎ убраны (владелец 15.12.2026: «не надо дополнительных фильтров»)   // {группа: [ключи]}
 for (const g in FSEL) { const G = FGROUPS.find(x => x[0] === g);   // убрать выбор из групп, которых больше нет
   FSEL[g] = G ? FSEL[g].filter(k => G[2].some(o => o[0] === k)) : []; if (!FSEL[g].length) delete FSEL[g]; }
 const fsave = () => localStorage.setItem("fsel", JSON.stringify(FSEL));
@@ -250,6 +252,19 @@ const RKS = [["all", "Все", () => true], ["co", "CO", j => /Chief (Officer|Ma
   ["2o", "2/O", j => /2nd Officer|2nd Mate|Second (Officer|Mate)/i.test(j.rank)], ["3o", "3/O", j => /3rd Officer|3rd Mate|Third/i.test(j.rank)],
   ["dpo", "DPO / JDPO", j => /DPO|DP Trainee|DP Basic|DP Operator/i.test(j.rank) || j.jdpo], ["ab", "AB", j => /\bAB\b/.test(j.rank)]];
 let rk = localStorage.getItem("rk") || "all";
+// ОДНА КОЛОНКА (15.12.2026, владелец: «просто в одну колонку, новые наверх; чтобы было понятно, где старпом,
+// где второй помощник, где UK permit, где junior/DPO; без дополнительных фильтров»): у строки — цветные плашки должности,
+// сверху один ряд чипов по должностям, без разделов и без «новых с прошлого раза».
+const isJ = j => j.jdpo || /junior|JDPO|trainee|DP Basic|induction/i.test(j._t || (j._t = title(j)));
+const POS = [["co", "Старпом", j => /Chief (Officer|Mate)|C\/O\b|Ch\.? ?Mate|\bCO\b/i.test(j._t || (j._t = title(j)))],
+  ["2o", "2-й пом.", j => /2nd Officer|2nd Mate|Second (Officer|Mate)|2\/O\b|\b2O\b/i.test(j._t || (j._t = title(j)))],
+  ["3o", "3-й пом.", j => /3rd Officer|3rd Mate|Third (Officer|Mate)|3\/O\b/i.test(j._t || (j._t = title(j)))],
+  ["dpo", "JDPO / DPO", j => isJ(j) || /DPO|DP Operator|DP Trainee/i.test(j._t || (j._t = title(j)))],
+  ["ab", "AB", j => /\bAB\b|Able Seaman/i.test(j._t || (j._t = title(j)))],
+  ["uk", "🇬🇧 UK", j => !!j.uk]];
+const POSNAME = {co: "Старпом", "2o": "2-й пом.", "3o": "3-й пом.", ab: "AB", uk: "🇬🇧 UK permit"};
+const badges = j => POS.filter(x => x[2](j)).map(([k]) => `<span class="pos p-${k}">${k === "dpo" ? (isJ(j) ? "JDPO" : "DPO") : POSNAME[k]}</span>`).join("");
+let pos = "all";
 const rkf = j => tab === "ab" || (RKS.find(x => x[0] === rk) || RKS[0])[2](j);
 // верхние чипы — 6 главных разделов; остальные подборки — в панели ⚙︎ («Подборка»), чтобы не загромождать (просьба владельца 12.12.2026)
 const FILTERS = [
@@ -305,7 +320,7 @@ function card(j) {
   const why = (j.why || []).slice(0, 5).map(w => `<div>${esc(w)}</div>`).join("");
   return `<div class="card ${applied.has(j.url) ? "done" : ""} ${j.blocked || j.flag ? "blocked" : ""}">
     <div class="top"><div class="icon ${j.off ? "off" : ""}">${icon(j)}</div>
-      <div><div class="title">${esc(title(j))}${kind(j)}</div><div class="vessel">${esc(sub)} · ${j.old && j.first_seen ? "📌 с " + j.first_seen.slice(8, 10) + "." + j.first_seen.slice(5, 7) : hhmm(j.time)}</div></div>
+      <div><div class="title">${badges(j)}${esc(title(j))}</div><div class="vessel">${esc(sub)} · ${j.old && j.first_seen ? "📌 с " + j.first_seen.slice(8, 10) + "." + j.first_seen.slice(5, 7) : hhmm(j.time)}</div></div>
       <div class="score ${scls}"><b>${sc}</b><small>подходит</small></div></div>
     ${why ? `<div class="why">${why}</div>` : ""}
     ${tags ? `<div class="tags">${tags}</div>` : ""}
@@ -344,10 +359,10 @@ function row(j) {
   // вторая строка: судно → зарплата → контракт/посадка → компания (самое нужное — первым)
   const bits = [j.vessel && `<b class="ves">${esc(j.vessel)}</b>`, j.salary && `<span class="money">${esc(j.salary)}</span>`,
     j.contract && "⏳ " + esc(j.contract), j.joining && "📅 " + esc(j.joining),
-    j.uk && sect(j) !== "uk" && "🇬🇧", j.entry && "🚪", j.nondp && sect(j) !== "nondp" && "⚓non-DP", esc(firm(j))].filter(Boolean);
+    isOff(j) && (j.nondp ? "⚓non-DP" : isDP(j) ? "DP" : ""), j.entry && "🚪", esc(firm(j))].filter(Boolean);
   return `<div class="row ${j._fresh ? "fresh" : ""} ${applied.has(j.url) ? "done" : ""}" data-row="${esc(j.url)}">
     <div class="icon ${j.off ? "off" : ""}">${icon(j)}</div>
-    <div class="mid"><div class="t1">${j._fresh ? '<span class="fresh-dot">● </span>' : ""}${saved.has(j.url) ? "⭐ " : ""}${esc(title(j))}${kind(j)}</div>
+    <div class="mid"><div class="t1">${j._fresh ? '<span class="fresh-dot">● </span>' : ""}${saved.has(j.url) ? "⭐ " : ""}${badges(j)}${esc(title(j))}</div>
       <div class="t2">${age(j)} · ${bits.join(" · ")}</div></div>
     <div class="sc score ${scls}"><b style="font-size:15px">${sc}</b></div></div>`;
 }
@@ -386,6 +401,8 @@ function drawJobs() {
   document.getElementById("fleet").style.display = tab === "ab" ? "none" : "";
   document.getElementById("fleet").innerHTML = tab === "ab" ? "" : [["off", "🛢 Оффшор"], ["merch", "🚢 Торговый флот"]].map(([k, name]) =>
     `<button class="fl ${k === fleet ? "on" : ""}" data-fleet="${k}">${name}<b>${JOBS.filter(j => fbase(j) && (k === "off") === isOff(j)).length}</b></button>`).join("");
+  if (tab === "jobs") return drawFlat(base);
+  document.getElementById("chips").style.flexWrap = "";
   let list = JOBS.filter(j => f(j) && base(j) && rkf(j));
   const how = document.getElementById("sort").value;
   const rank = j => (j.blocked || j.flag) ? -1 : j.score;
@@ -406,6 +423,23 @@ function drawJobs() {
   const grouped = tab === "jobs" && (active === "mine" || active.startsWith("s_"));
   document.getElementById("list").innerHTML = (tab === "jobs" ? summary() : "") + ((grouped ? sections(list, draw1) : list.slice(0, shown).map(draw1).join("") + more)
     || `<div class="empty">${tab === "ab" ? "Сегодня вакансий с UK Work Permit на AB, 2/O, 3/O, DPO пока нет" + ((n => n ? `<br>Других вакансий с UK permit: ${n} — во вкладке ⚓ Вакансии, чип 🇬🇧 UK` : "")(JOBS.filter(j => j.uk && !hidden.has(j.url)).length)) : fcount() ? "Ничего не найдено — ослабьте фильтры (⚙︎ → Сбросить)" : fleet === "off" ? `Оффшорных вакансий по вашим должностям пока нет — бот проверяет каждые 15 минут` : "Ничего не найдено"}</div>`);
+}
+
+function drawFlat(base) {
+  const mine = j => base(j) && !!sect(j);
+  const P = POS.map(([k, name, fn]) => [k, name, fn, JOBS.filter(j => mine(j) && fn(j)).length]);
+  if (pos !== "all" && !P.find(x => x[0] === pos && x[3])) pos = "all";
+  const pf = pos === "all" ? () => true : POS.find(x => x[0] === pos)[2];
+  const list = JOBS.filter(j => mine(j) && pf(j)).sort((a, b) => (a.old - b.old) || b.time.localeCompare(a.time));
+  document.getElementById("chips").innerHTML = [["all", "Все", 0, JOBS.filter(mine).length], ...P.filter(x => x[3])].map(([k, name, , n]) =>
+    `<button class="chip ${k === pos ? "on" : ""}" style="padding:6px 10px" data-pos="${k}">${name}<b>${n}</b></button>`).join("");
+  document.getElementById("chips").style.flexWrap = "wrap";
+  document.getElementById("ranks").innerHTML = "";
+  drawFilters();
+  const draw1 = compact ? row : card;
+  const more = list.length > shown ? `<div class="empty">Показаны ${shown} из ${list.length}<br><button class="btn main" data-more="1">Показать ещё</button></div>` : "";
+  document.getElementById("list").innerHTML = list.slice(0, shown).map(draw1).join("") + more
+    || `<div class="empty">${fleet === "off" ? "Оффшорных вакансий по вашим должностям пока нет — бот проверяет каждые 15 минут" : "Ничего не найдено"}</div>`;
 }
 
 // список по разделам: заголовок + пояснение; в «Всё моё» — по 5 в разделе и «ещё N →»
@@ -588,9 +622,10 @@ function draw() {
 document.addEventListener("click", e => {
   const t = e.target.closest("[data-tab]"); if (t) { tab = t.dataset.tab; history.replaceState(null, "", "#" + tab); draw(); window.scrollTo(0, 0); }
   const u = e.target.closest("[data-uk]"); if (u) { ukSel = u.dataset.uk; shown = 150; draw(); return; }
+  const ps = e.target.closest("[data-pos]"); if (ps) { pos = ps.dataset.pos; shown = 150; draw(); window.scrollTo(0, 0); return; }
   const r = e.target.closest("[data-rk]"); if (r) { rk = r.dataset.rk; localStorage.setItem("rk", rk); shown = 150; draw(); return; }
   const fl = e.target.closest("[data-fleet]");
-  if (fl) { fleet = fl.dataset.fleet; active = "mine"; shown = 150; openRow = null; draw(); window.scrollTo(0, 0); return; }
+  if (fl) { fleet = fl.dataset.fleet; active = "mine"; pos = "all"; shown = 150; openRow = null; draw(); window.scrollTo(0, 0); return; }
   const c = e.target.closest("[data-f]"); if (c) { active = c.dataset.f; shown = 150; draw(); window.scrollTo(0, 0); }
   if (e.target.closest("[data-more]")) { shown += 150; draw(); }
   const fo = e.target.closest("[data-fg]");
@@ -655,7 +690,7 @@ fetch("jobs.json?t=" + Date.now()).then(r => r.json()).then(d => {
   const first = !SEEN_BEFORE.size;
   for (const j of JOBS) {   // один раз при загрузке — поиск и фильтры потом не тормозят
     j._s = [j.rank, j.vessel, j.company, j.source, j.text, j.salary, j.joining, j.contract, j.place, j.uk, j.email, j.tg, (j.also || []).join(" ")].join(" ").toLowerCase();
-    j._fresh = !first && !SEEN_BEFORE.has(j.url);
+    j._fresh = false;   // «новые с прошлого раза» убраны (владелец 15.12.2026)
   }
   localStorage.setItem("seen_urls", JSON.stringify(JOBS.map(j => j.url)));
   const nf = JOBS.filter(j => j._fresh).length;
