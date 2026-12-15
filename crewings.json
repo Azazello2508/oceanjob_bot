@@ -30620,6 +30620,33 @@
 "vessels": [],
 "website": "mestex-shipmanagement.com"
 },
+"metindonesia.com": {
+"address": "",
+"city": "",
+"co": 0,
+"country": "",
+"emails": [
+"recruitment@metindonesia.com"
+],
+"first": "2026-12-15",
+"last": "2026-12-15",
+"links": {},
+"name": "",
+"off": 0,
+"offshore_hint": false,
+"phones": [],
+"so": 0,
+"sources": [
+"@seamans_groupinfo"
+],
+"telegram": [],
+"total": 1,
+"vessels": [
+"Chemical",
+"Tanker"
+],
+"website": ""
+},
 "metroocean.com": {
 "address": "JL Usaha No. 4 Tanjung Priok Jakarta Utara - Jakarta 14320, Indonesia",
 "city": "Jakarta",
@@ -51712,7 +51739,7 @@
 "partner-dv.com": {
 "address": "г. Владивосток, ул. Кирова, д. 23, офис 208.",
 "city": "Владивосток",
-"co": 53,
+"co": 55,
 "country": "Russia",
 "emails": [
 "everest_sea_nhk@mail.ru",
@@ -51720,7 +51747,7 @@
 "wazup@partner-dv.com"
 ],
 "first": "2026-11-03",
-"last": "2026-12-14",
+"last": "2026-12-15",
 "links": {
 "crewell": "https://crewell.net/en/companies/284191/"
 },
@@ -51728,7 +51755,7 @@
 "off": 0,
 "offshore_hint": false,
 "phones": [],
-"so": 18,
+"so": 20,
 "sources": [
 "@cvsenderseaman",
 "@morehod_ru",
@@ -51740,7 +51767,7 @@
 "crewell.net"
 ],
 "telegram": [],
-"total": 274,
+"total": 276,
 "vessels": [
 "Bulk",
 "Chemical",
@@ -71419,7 +71446,7 @@
 "offshorevacancies": 47933,
 "oilrigs": 778,
 "olive_crew": 3057,
-"onboard_su": 21000,
+"onboard_su": 21002,
 "passengerFleetJob": 3303,
 "pervoemorskoe": 4579,
 "rabota_v_more2": 136580,
@@ -71431,13 +71458,13 @@
 "sea111work": 353,
 "seajobfinder": 43093,
 "sealander_crewing": 29395,
-"seamans_groupinfo": 25057,
+"seamans_groupinfo": 25062,
 "seamenjob": 107262,
 "seamenvacancy": 1429,
 "seavacancies": 25456,
 "shipcrewing": 14784,
 "shipjobsindia": 420,
-"shiprecruitelegram": 7206,
+"shiprecruitelegram": 7207,
 "shipscreweu": 16820,
 "sidantey": 399,
 "stellamarine_public": 427,

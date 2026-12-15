@@ -2176,7 +2176,7 @@
  "upto": {
   "maritimeforum": 263938,
   "seajobfinder": 43093,
-  "onboard_su": 21000,
+  "onboard_su": 21002,
   "marinejobs": 45061,
   "crewingua": 45478,
   "jobfor_seamen": 12979,
@@ -2265,13 +2265,13 @@
   "offshoreoffer": 10282,
   "sealander_crewing": 29395,
   "raymarinecrewing": 3272,
-  "shiprecruitelegram": 7206,
+  "shiprecruitelegram": 7207,
   "crewingservices": 42080,
   "ukrcrewingsgroup": 46215,
   "seavacancies": 25456,
   "off23_vacancy": 46053,
   "shipcrewing": 14784,
-  "seamans_groupinfo": 25057
+  "seamans_groupinfo": 25062
  },
  "checked": {
   "univisltd": {
@@ -3425,7 +3425,8 @@
    "2026-12-11": 1,
    "2026-12-12": 0,
    "2026-12-13": 0,
-   "2026-12-14": 1
+   "2026-12-14": 1,
+   "2026-12-15": 1
   },
   "marinejobs": {
    "2026-12-08": 3,
@@ -3927,7 +3928,7 @@
    "2026-12-12": 5,
    "2026-12-13": 0,
    "2026-12-14": 2,
-   "2026-12-15": 1
+   "2026-12-15": 2
   },
   "crewingservices": {
    "2026-12-12": 3,
@@ -3955,7 +3956,8 @@
    "2026-12-14": 2
   },
   "seamans_groupinfo": {
-   "2026-12-14": 0
+   "2026-12-14": 0,
+   "2026-12-15": 0
   }
  },
  "removed": {},
@@ -3979,9 +3981,9 @@
  },
  "dir_day": "2026-12-15",
  "search_cnt": {
-  "2026-12-15": 5
+  "2026-12-15": 6
  },
- "search_i": 54,
+ "search_i": 55,
  "user_chans": [
   "vak261",
   "vacanciess_at_sea",
