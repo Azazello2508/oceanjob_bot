@@ -2363,20 +2363,124 @@
 "junior_dp": false,
 "dp_officer": false,
 "non_dp": false
+},
+{
+"full": "⚓ Компания ООО \"Легаси Марин\" приглашает на работу: ❗️ Срочно ❗️ 🚢 На танкер: AFRAMAX ✅ Master - Капитан Зарплата: 14 255 USD ✅ Chief Officer - Старший помощник капитана Зарплата: 11 300 USD ✅ 2nd Engineer - 2 механик Зарплата: 11 300 USD ✅ 3rd Engineer - 3 механик Зарплата: 5 070 USD ✅ Pumpman - Донкерман Зарплата: 3 500 USD ✅ Fitter - Старший моторист (токарь/сварщик) Зарплата: 3 300 USD 🚢 На бункеровщик, 6976 DWT ✅ AB - Квалифицированный матрос Зарплата: 200 000 руб. на руки ✅ Fitter - Старший моторист (токарь/сварщик) Зарплата: 220 000 руб. на руки ⚠️ Условия: Контракт 4 + 1 месяц Оформление по ТК РФ Срочный трудовой договор ⚠️ Требования: Возраст до 65 лет Опыт работы в заявленной должности на аналогичном типе судна Действующие рабочие документы: STCW, необходимые танкерные сертификаты Действующие медицинские документы ☎️ Телефон: +7 (981) 119-41-80 (Telegram/WhatsApp) +7 (911) 268-89-91 ✉️ Резюме направлять с корректной темой письма: Резюме_Должность_Дата готовности_Фамилия Имя crew.cv@legacymarine.ru 📢 Уважаемые соискатели, пожалуйста, сообщайте работодателю, что увидели вакансию на рекаморе.су ID:Wv5SjUfp17",
+"req": [
+{
+"kind": "age",
+"need": 65,
+"text": "удовой договор ⚠️ Требования: Возраст до 65 лет Опыт работы в заявленной"
+}
+],
+"flags": [],
+"first_seen": "2026-12-14",
+"uk": "",
+"title": "Компания ООО \"Легаси Марин\" приглашает на работу:",
+"url": "https://t.me/rekamore_su/167794",
+"source": "Telegram: @rekamore_su",
+"found": [
+"chief officer",
+"старший помощник"
+],
+"fp": "fp-3578067ea9ee397f",
+"offshore": false,
+"info": {
+"rank": "Chief Officer / AB",
+"vessel": "Aframax",
+"salary": "14 255 USD",
+"contract": "4 + 1 месяц",
+"email": "crew.cv@legacymarine.ru",
+"company": "legacymarine.ru"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": true,
+"time": "2026-12-16T04:12:02+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false
+},
+{
+"full": "⚓️ Компания \"Polluks Star\" приглашает на работу: 🚢 На сухогрузы (5000-11000 двт): ✅ Капитан (4800 двт, флаг Антигуа) Зарплата: 7300 евро ❗ Посадка: 20 декабря ❗ ✅ Старший помощник капитана (4900 двт, флаг Антигуа) Зарплата: 5600 евро Посадка: 10 января ✅ Квалифицированный матрос (6000 двт, флаг Антигуа) Зарплата: 2000 евро Каюта совмещенная Посадка: 10 января ⚠️ Условия: Район работы: Балтика Экипажи РФ Контракт: 4 месяца ☎️ Телефон: 8 (814) 233-00-08 8 (911) 406-00-08 (МАХ) 📩 Почта: info@polluks-star.com 📢 Уважаемые соискатели, пожалуйста, сообщайте работодателю, что увидели вакансию на рекаморе.су ID:K1wT0nq87p",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-14",
+"uk": "",
+"title": "Компания \"Polluks Star\" приглашает на работу:",
+"url": "https://t.me/rekamore_su/167795",
+"source": "Telegram: @rekamore_su",
+"found": [
+"старший помощник"
+],
+"fp": "fp-3d1dc76c93f0e0d5",
+"offshore": false,
+"info": {
+"rank": "Chief Officer / AB",
+"vessel": "General cargo",
+"salary": "7300 евро",
+"joining": "20 декабря",
+"contract": "4 месяца",
+"email": "info@polluks-star.com",
+"company": "polluks-star.com"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": true,
+"time": "2026-12-16T04:14:03+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false
+},
+{
+"full": "CHIEF OFFICER 💵 Wage not stated 📅 Joining 1 Nov 2027 🏢 wijnnebarends.com 🇳🇱 ✉️ crew@wijnnebarends.com · 📞 +310596637777 🔗 wijnnebarends.com/your-career/internships ↗ Open or share this berth 🔎 Your rank, vessel, region and wage: @crewjoin_bot",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-16",
+"uk": "",
+"title": "CHIEF OFFICER",
+"url": "https://t.me/crewjoin/4546",
+"source": "Telegram: @crewjoin",
+"found": [
+"chief officer"
+],
+"fp": "fp-5361ffefd5c75f71",
+"offshore": false,
+"info": {
+"rank": "Chief Officer",
+"salary": "not stated",
+"joining": "1 Nov 2027",
+"email": "crew@wijnnebarends.com",
+"company": "wijnnebarends.com"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-16T04:02:49+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false
 }
 ],
 "msg_ids": [
-13845,
-13846,
-13847,
-13848,
-13849
+13850,
+13851,
+13852,
+13853,
+13854,
+13855
 ],
-"last_list": "2026-12-16T03:40:47.870414+00:00",
+"last_list": "2026-12-16T04:18:41.764808+00:00",
 "uk_prev": 26,
-"cleared_upto": 13844,
-"last_full": "2026-12-16T03:18:28.387160+00:00",
-"last_msg_id": 13849,
+"cleared_upto": 13849,
+"last_full": "2026-12-16T04:15:43.200000+00:00",
+"last_msg_id": 13855,
 "alert_ids": [
 13844
 ]

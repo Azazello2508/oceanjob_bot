@@ -17673,7 +17673,7 @@
 "sidorenkotv@eastmining.ru"
 ],
 "first": "2026-11-03",
-"last": "2026-12-15",
+"last": "2026-12-16",
 "links": {},
 "name": "ООО “Угольный морской порт Шахтерск”",
 "off": 0,
@@ -17689,7 +17689,7 @@
 "@rekamore_su"
 ],
 "telegram": [],
-"total": 37,
+"total": 38,
 "vessels": [
 "General cargo",
 "Tug"
@@ -23282,7 +23282,7 @@
 "crew@i-muromets.ru"
 ],
 "first": "2026-11-03",
-"last": "2026-12-15",
+"last": "2026-12-16",
 "links": {
 "crewell": "https://crewell.net/en/companies/302158/"
 },
@@ -23303,7 +23303,7 @@
 "crewell.net"
 ],
 "telegram": [],
-"total": 53,
+"total": 54,
 "vessels": [
 "Chemical",
 "Tanker"
@@ -27195,14 +27195,14 @@
 "legacymarine.ru": {
 "address": "",
 "city": "",
-"co": 63,
+"co": 64,
 "country": "",
 "emails": [
 "crew.cv@legacymarine.ru",
 "crew2@legacymarine.ru"
 ],
 "first": "2026-11-03",
-"last": "2026-12-15",
+"last": "2026-12-16",
 "links": {},
 "name": "ООО \"Легаси Марин\"",
 "off": 0,
@@ -27222,7 +27222,7 @@
 "@vesselsea"
 ],
 "telegram": [],
-"total": 73,
+"total": 74,
 "vessels": [
 "Tanker"
 ],
@@ -28339,21 +28339,24 @@
 "office@mandarinmarine.lv"
 ],
 "first": "2026-11-03",
-"last": "2026-11-19",
+"last": "2026-12-16",
 "links": {
 "crewell": "https://crewell.net/en/companies/220576/"
 },
 "name": "Mandarin Marine",
 "off": 0,
 "offshore_hint": false,
-"phones": [],
+"phones": [
+"+37163480440"
+],
 "so": 0,
 "sources": [
+"@crewjoin",
 "@maritimeforum",
 "crewell.net"
 ],
 "telegram": [],
-"total": 3,
+"total": 4,
 "vessels": [
 "General cargo"
 ],
@@ -31574,7 +31577,7 @@
 "mntp_staff@mail.ru"
 ],
 "first": "2026-11-03",
-"last": "2026-12-15",
+"last": "2026-12-16",
 "links": {},
 "name": "",
 "off": 0,
@@ -31587,7 +31590,7 @@
 "@rekamore_su"
 ],
 "telegram": [],
-"total": 34,
+"total": 35,
 "vessels": [
 "Bulk"
 ],
@@ -46946,7 +46949,7 @@
 "ok_flot@mail.ru"
 ],
 "first": "2026-11-03",
-"last": "2026-12-15",
+"last": "2026-12-16",
 "links": {},
 "name": "ООО \"СК ТРАНСФЛОТ\"",
 "off": 0,
@@ -46959,7 +46962,7 @@
 "@rekamore_su"
 ],
 "telegram": [],
-"total": 45,
+"total": 46,
 "vessels": [],
 "website": ""
 },
@@ -53224,13 +53227,13 @@
 "polluks-star.com": {
 "address": "11 Varkausa str.",
 "city": "Petrozavodsk",
-"co": 31,
+"co": 32,
 "country": "Russia",
 "emails": [
 "info@polluks-star.com"
 ],
 "first": "2026-11-03",
-"last": "2026-12-15",
+"last": "2026-12-16",
 "links": {
 "crewell": "https://crewell.net/en/companies/161823/"
 },
@@ -53250,7 +53253,7 @@
 "crewell.net"
 ],
 "telegram": [],
-"total": 69,
+"total": 70,
 "vessels": [
 "General cargo"
 ],
@@ -56205,7 +56208,7 @@
 "hr@sakhpasflot.ru"
 ],
 "first": "2026-11-19",
-"last": "2026-12-15",
+"last": "2026-12-16",
 "links": {},
 "name": "АО “СахПасФлот”",
 "off": 0,
@@ -56222,7 +56225,7 @@
 "@seamenjob"
 ],
 "telegram": [],
-"total": 41,
+"total": 42,
 "vessels": [
 "Passenger"
 ],
@@ -56640,7 +56643,7 @@
 "vacancy@scf-group.ru"
 ],
 "first": "2026-11-03",
-"last": "2026-12-15",
+"last": "2026-12-16",
 "links": {
 "crewell": "https://crewell.net/en/companies/264003/"
 },
@@ -56660,7 +56663,7 @@
 "crewell.net"
 ],
 "telegram": [],
-"total": 61,
+"total": 63,
 "vessels": [
 "LPG/LNG",
 "Tanker"
@@ -67574,6 +67577,32 @@
 "vessels": [],
 "website": "whitesea.co"
 },
+"wijnnebarends.com": {
+"address": "",
+"city": "",
+"co": 1,
+"country": "",
+"emails": [
+"crew@wijnnebarends.com"
+],
+"first": "2026-12-16",
+"last": "2026-12-16",
+"links": {},
+"name": "",
+"off": 0,
+"offshore_hint": false,
+"phones": [
+"+310596637777"
+],
+"so": 0,
+"sources": [
+"@crewjoin"
+],
+"telegram": [],
+"total": 1,
+"vessels": [],
+"website": ""
+},
 "wilhelmsen.com": {
 "address": "Rodła 8",
 "city": "Szczecin",
@@ -72049,7 +72078,7 @@
 "balticcareer": 6844,
 "crewingservices": 42132,
 "crewingua": 45503,
-"crewjoin": 4541,
+"crewjoin": 4547,
 "crewtrud": 15198,
 "crs_vacancies": 3622,
 "cruiseshipjobs": 22,
@@ -72080,7 +72109,7 @@
 "merchantNavyrealjob": 269,
 "morehod_ru": 31800,
 "oceancrewjobs": 33288,
-"off23_vacancy": 46149,
+"off23_vacancy": 46150,
 "offshoreatsea": 26826,
 "offshorecv": 1652,
 "offshorejobatsea": 12907,
@@ -72091,17 +72120,17 @@
 "onboard_su": 21013,
 "passengerFleetJob": 3303,
 "pervoemorskoe": 4580,
-"rabota_v_more2": 136638,
+"rabota_v_more2": 136641,
 "rabota_v_more4": 14389,
 "rabota_v_more_russia": 18157,
 "raymarinecrewing": 3287,
-"rekamore_su": 167788,
+"rekamore_su": 167796,
 "roster_marine": 1762,
 "sea111work": 354,
 "seajobfinder": 43099,
 "sealander_crewing": 29423,
 "seamans_groupinfo": 25098,
-"seamenjob": 107305,
+"seamenjob": 107306,
 "seamenvacancy": 1441,
 "seavacancies": 25466,
 "shipcrewing": 14801,
