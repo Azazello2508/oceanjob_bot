@@ -632,3 +632,31 @@ for _t in ["AB, UK work permit not required", "AB, no UK visa sponsorship", "AB 
            "Матрос, английский язык, визовая поддержка", "AB, cos we need crew fast, UK"]:
     assert not bot.uk_permit(_t), _t
 print("AB с UK permit — написания ✅")
+
+# Поиск в интернете (Tavily) — только страницы одной вакансии, лимит запросов
+assert bot.web_take("Chief Officer DP2 - PSV - North Sea", "Offshore vessel, rotation 4/4", "https://example.com/job/123")
+assert bot.web_take("AB - UK work permit", "Able seaman for offshore vessel", "https://agency.co.uk/vacancy/ab-uk")
+assert not bot.web_take("1,234 Chief Officer jobs in United Kingdom", "vessel", "https://example.com/jobs/chief-officer")
+assert not bot.web_take("Chief Officer Jobs - Apply Now", "vessel", "https://example.com/c")
+assert not bot.web_take("Chief Officer DP2", "vessel", "https://example.com/")
+assert not bot.web_take("Chief Officer - Bank compliance", "finance team", "https://bank.com/job/1")
+_res = {"results": [
+    {"title": "2nd Officer DPO - CSOV", "url": "https://x.com.au/job/7", "content": "Offshore wind vessel", "published_date": ""},
+    {"title": "Chief Officer DP2 AHTS", "url": "https://old.example/job/1", "content": "offshore vessel", "published_date": "2020-01-01"},
+    {"title": "Chief Officer jobs (120)", "url": "https://list.example/jobs", "content": "vessel"}]}
+class _TR:
+    status_code = 200
+    def json(self): return _res
+_calls = []
+real_post = bot.SESSION.post
+bot.SESSION.post = lambda url, **kw: (_calls.append(kw["json"]["query"]), _TR())[1]
+bot.WEB_CACHE = Path(tempfile.mkdtemp()) / "web.json"
+os.environ["TAVILY_API_KEY"] = "test"
+_wj = bot.get_websearch()
+assert [j["title"] for j in _wj] == ["2nd Officer DPO - CSOV"] and _wj[0]["id"].startswith("web-"), _wj
+assert len(_calls) == bot.WEB_BATCH
+bot.get_websearch()                 # через минуту — из кэша, без новых запросов
+assert len(_calls) == bot.WEB_BATCH
+bot.SESSION.post = real_post
+del os.environ["TAVILY_API_KEY"]
+print("Поиск в интернете (Tavily) ✅")

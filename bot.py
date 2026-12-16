@@ -980,6 +980,111 @@ def get_jobapi():
     return [{k: v for k, v in j.items() if k != "desc"} for j in cache.get("jobs", [])]
 
 
+# Поиск в интернете через Tavily (16.12.2026, владелец: «чтобы бот сам искал в интернете»). Бесплатно 1000 поисков
+# в месяц без карты (app.tavily.com), ключ — секрет TAVILY_API_KEY. Нет ключа — источника нет.
+# Лимит: раз в 3 часа по 4 запроса по кругу, не больше 30 в день и 950 в месяц (кэш — websearch_cache.json).
+# Берём только страницы одной вакансии (не «1 234 Chief Officer jobs»), опубликованные за последние 2 дня.
+WEB_QUERIES = [
+    "chief officer DP2 offshore vacancy", "2nd officer DPO offshore vacancy", "junior DPO vacancy vessel",
+    "AB UK work permit vacancy vessel", "chief officer AHTS vacancy", "3rd officer offshore vessel vacancy",
+    "DP trainee deck officer vacancy", "2nd officer UK work permit vessel", "chief officer non DP vacancy",
+    "second officer PSV vacancy", "able seaman UK visa sponsorship offshore", "DPO UK work permit vacancy",
+    "chief mate offshore vessel job", "2nd officer non-DP AHTS vacancy", "trainee DPO offshore job",
+    "3rd officer UK work permit vessel", "deck officer CSOV offshore wind vacancy", "SDPO chief officer vacancy",
+    "2nd officer ERRV vacancy UK", "chief officer construction vessel subsea vacancy", "старпом оффшор вакансия",
+    "второй помощник DP вакансия", "chief officer survey vessel vacancy", "2nd mate DP2 vessel crew vacancy",
+]
+WEB_CACHE = Path("websearch_cache.json")
+WEB_EVERY, WEB_BATCH, WEB_DAY_MAX, WEB_MONTH_MAX = timedelta(hours=3), 4, 30, 950
+WEB_SKIP_HOSTS = ["linkedin.com", "facebook.com", "instagram.com", "x.com", "twitter.com", "youtube.com",
+                  "tiktok.com", "reddit.com", "t.me", "crewell.net", "indeed.com", "glassdoor.com", "glassdoor.co.uk"]
+# страницы-подборки поисковиков вакансий, а не одна вакансия
+WEB_LIST_RE = re.compile(r"\b\d[\d,.]*\+?\s+(?:\w+\s+){0,4}(?:jobs|vacancies|вакансий|вакансии)\b|\bjobs? (?:in|near|at) \w|"
+                         r"\bjobs?\s*[-|(]|vacancies\s*[-|(]|\bjob search\b|\bhiring now\b|\bsalary\b|\bsalaries\b|"
+                         r"\bhow to become\b|\bjob description\b|\bcareer guide\b|^jobs?\b|\bjobs$|\bвакансии$", re.I)
+
+
+def web_hosts_skip():
+    hs = {re.sub(r"^www\.", "", h) for h in re.findall(r"https?://([^/\"' ]+)", repr(SITES))}
+    return (WEB_SKIP_HOSTS + sorted(hs))[:150]
+
+
+def web_take(title, content, url):
+    """Одна ли это вакансия на нужную владельцу должность (по заголовку и куску текста из поиска)."""
+    title = re.sub(r"\s+", " ", title or "").strip()
+    if not title or not url or WEB_LIST_RE.search(title):
+        return False
+    path = re.sub(r"^https?://[^/]+", "", url).rstrip("/")
+    if not path or re.search(r"[?&](?:q|keywords?|search|what)=", url, re.I):
+        return False      # главная страница сайта или выдача поиска
+    text = f"{title} {content}"
+    if not LINKEDIN_MARINE_RE.search(text) and not re.search(r"судн|оффшор|флот", text, re.I):
+        return False
+    return wanted(title) or wanted(text) and bool(re.search(r"officer|mate|\bdpo\b|seaman|\bab\b|deck|помощник|старпом|матрос",
+                                                           title, re.I))
+
+
+def fetch_websearch(queries, key):
+    jobs, errors, since = [], [], (datetime.now(timezone.utc) - timedelta(days=MAX_AGE_DAYS)).strftime("%Y-%m-%d")
+    skip = web_hosts_skip()
+    for q in queries:
+        try:
+            r = SESSION.post("https://api.tavily.com/search", timeout=40, headers={"Authorization": f"Bearer {key}"},
+                             json={"query": q, "search_depth": "basic", "max_results": 20, "start_date": since,
+                                   "include_published_date": True, "exclude_domains": skip})
+            if r.status_code >= 400:
+                raise ValueError(f"ответ {r.status_code}: {r.text[:80]}")
+            for x in r.json().get("results", []):
+                url, title, content = x.get("url", ""), x.get("title", ""), x.get("content", "") or ""
+                pub = (x.get("published_date") or "")[:10]
+                if pub and pub < since:
+                    continue
+                if web_take(title, content, url):
+                    jid = "web-" + hashlib.md5(url.encode()).hexdigest()[:12]
+                    host = re.sub(r"^(?:https?://)?(?:www\.)?([^/]+).*", r"\1", url)
+                    jobs.append({"id": jid, "title": re.sub(r"\s+", " ", title).strip()[:160], "url": url,
+                                 "company": host, "desc": re.sub(r"\s+", " ", content).strip()[:600], "q": q})
+        except Exception as e:
+            errors.append(f"«{q}»: {str(e)[:100]}")
+    return jobs, errors
+
+
+def get_websearch():
+    """Вакансии из поиска в интернете (Tavily) — из кэша; новые запросы раз в 3 часа в пределах бесплатного лимита."""
+    key = os.environ.get("TAVILY_API_KEY", "")
+    try:
+        cache = json.loads(WEB_CACHE.read_text())
+    except Exception:
+        cache = {}
+    now = datetime.now(timezone.utc)
+    today, month = now.strftime("%Y-%m-%d"), now.strftime("%Y-%m")
+    if cache.get("day") != today:
+        cache["day"], cache["used"] = today, 0
+    if cache.get("month") != month:
+        cache["month"], cache["month_used"] = month, 0
+    due = not cache.get("ok") or now - datetime.fromisoformat(cache["ok"]) >= WEB_EVERY
+    n = min(WEB_BATCH, WEB_DAY_MAX - cache["used"], WEB_MONTH_MAX - cache["month_used"])
+    if key and due and n > 0:
+        i = cache.get("i", 0) % len(WEB_QUERIES)
+        queries = [WEB_QUERIES[(i + k) % len(WEB_QUERIES)] for k in range(n)]
+        found, errors = fetch_websearch(queries, key)
+        cache["i"] = (i + n) % len(WEB_QUERIES)
+        cache["used"] += n
+        cache["month_used"] += n
+        cache["ok"] = now.isoformat()
+        old = {j["id"]: j for j in cache.get("jobs", [])}
+        for j in found:
+            old.setdefault(j["id"], {**j, "found": today})
+        cutoff = (now - timedelta(days=MAX_AGE_DAYS)).strftime("%Y-%m-%d")
+        cache["jobs"] = [j for j in old.values() if j.get("found", today) >= cutoff]
+        WEB_CACHE.write_text(json.dumps(cache, ensure_ascii=False, indent=1))
+        if errors and not found and len(errors) == len(queries):
+            raise RuntimeError("; ".join(errors[:2]))
+    for j in cache.get("jobs", []):
+        PAGE_TEXT.setdefault(j["url"], j.get("desc", ""))
+    return [{k: v for k, v in j.items() if k not in ("desc", "q", "found")} for j in cache.get("jobs", [])]
+
+
 # Карты сайта (sitemap.xml), которые сайты сами публикуют для поисковиков, и robots.txt их разрешает
 # (12.12.2026, владелец: «найди легальный способ»). Название вакансии берём из адреса, свежесть — из <lastmod>.
 # OSM Thome: список вакансий на сайте грузится скриптом, а в sitemap — все вакансии (offshore AHTS/FSV/SOV, 2/O, C/O).
@@ -2460,6 +2565,8 @@ def main():
     sources += [("linkedin", "LinkedIn", get_linkedin, "linkedin-")]
     if any(jobapi_keys().values()):      # API Adzuna / Reed — только если владелец завёл ключи
         sources += [("jobapi", "Adzuna / Reed (UK)", get_jobapi, "api-")]
+    if os.environ.get("TAVILY_API_KEY"):   # поиск в интернете — только если владелец завёл ключ Tavily
+        sources += [("websearch", "Поиск в интернете", get_websearch, "web-")]
     sources += [("agencies", "Сайты агентств", lambda: sitefinder.get_agencies(sys.modules[__name__]), "ag-")]
     user_list = []
     try:
