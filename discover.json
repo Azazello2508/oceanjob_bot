@@ -2326,6 +2326,14 @@
    "how": [
     "поиск Telegram"
    ]
+  },
+  "jobpelautgls": {
+   "name": "jobpelautgls",
+   "n": 2,
+   "last": "2026-12-16",
+   "how": [
+    "пересылка"
+   ]
   }
  },
  "upto": {
@@ -2393,7 +2401,7 @@
   "teamlscofficial": 228,
   "danicacrewing": 1794,
   "official_ssa": 20356,
-  "crewjoin": 4537,
+  "crewjoin": 4541,
   "vak261": 4152,
   "offshorejobatsea": 12907,
   "lng_seafarer_jobs_channel": 227,
@@ -2425,9 +2433,9 @@
   "ukrcrewingsgroup": 46221,
   "seavacancies": 25466,
   "off23_vacancy": 46149,
-  "shipcrewing": 14794,
-  "seamans_groupinfo": 25093,
-  "jobspelaut": 15086
+  "shipcrewing": 14801,
+  "seamans_groupinfo": 25098,
+  "jobspelaut": 15089
  },
  "checked": {
   "univisltd": {
@@ -3663,6 +3671,13 @@
    "off": 0,
    "posts": 0,
    "date": "2026-12-16"
+  },
+  "jobpelautgls": {
+   "jobs": 5,
+   "jdpo": 0,
+   "off": 0,
+   "posts": 5,
+   "date": "2026-12-16"
   }
  },
  "suggested": {
@@ -3672,7 +3687,8 @@
   "rabota_v_more4": "2026-12-10",
   "aiverniq_marinejobs": "2026-12-14",
   "thegalleyboss": "2026-12-15",
-  "vesselwork1": "2026-12-15"
+  "vesselwork1": "2026-12-15",
+  "jobpelautgls": "2026-12-16"
  },
  "skip": {
   "lng_seafarer_jobs_channel": "2026-12-09"
@@ -4052,7 +4068,7 @@
    "2026-12-13": 22,
    "2026-12-14": 19,
    "2026-12-15": 15,
-   "2026-12-16": 6
+   "2026-12-16": 9
   },
   "vak261": {
    "2026-12-09": 1,
@@ -4295,7 +4311,8 @@
   },
   "shipcrewing": {
    "2026-12-14": 1,
-   "2026-12-15": 2
+   "2026-12-15": 2,
+   "2026-12-16": 1
   },
   "help_seafarers": {
    "2026-12-14": 2
@@ -4303,11 +4320,11 @@
   "seamans_groupinfo": {
    "2026-12-14": 0,
    "2026-12-15": 2,
-   "2026-12-16": 2
+   "2026-12-16": 3
   },
   "jobspelaut": {
    "2026-12-15": 5,
-   "2026-12-16": 5
+   "2026-12-16": 8
   }
  },
  "removed": {},
@@ -4331,9 +4348,9 @@
  },
  "dir_day": "2026-12-16",
  "search_cnt": {
-  "2026-12-16": 8
+  "2026-12-16": 9
  },
- "search_i": 69,
+ "search_i": 70,
  "user_chans": [
   "vak261",
   "vacanciess_at_sea",
