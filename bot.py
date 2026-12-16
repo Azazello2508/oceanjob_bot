@@ -985,8 +985,8 @@ def get_jobapi():
 # Лимит: раз в 3 часа по 4 запроса по кругу, не больше 30 в день и 950 в месяц (кэш — websearch_cache.json).
 # Берём только страницы одной вакансии (не «1 234 Chief Officer jobs»), опубликованные за последние 2 дня.
 WEB_QUERIES = [
-    "chief officer DP2 offshore vacancy", "2nd officer DPO offshore vacancy", "junior DPO vacancy vessel",
-    "AB UK work permit vacancy vessel", "chief officer AHTS vacancy", "3rd officer offshore vessel vacancy",
+    "chief officer DPO offshore vessel seafarer job", "2nd officer DPO offshore vacancy", "junior DPO offshore seafarer job",
+    "able seaman AB UK work permit seafarer job", "chief officer AHTS vacancy", "third officer DPO offshore seafarer job",
     "DP trainee deck officer vacancy", "2nd officer UK work permit vessel", "chief officer non DP vacancy",
     "second officer PSV vacancy", "able seaman UK visa sponsorship offshore", "DPO UK work permit vacancy",
     "chief mate offshore vessel job", "2nd officer non-DP AHTS vacancy", "trainee DPO offshore job",
@@ -1020,8 +1020,7 @@ def web_take(title, content, url):
     text = f"{title} {content}"
     if not LINKEDIN_MARINE_RE.search(text) and not re.search(r"судн|оффшор|флот", text, re.I):
         return False
-    return wanted(title) or wanted(text) and bool(re.search(r"officer|mate|\bdpo\b|seaman|\bab\b|deck|помощник|старпом|матрос",
-                                                           title, re.I))
+    return wanted(title)      # должность — в заголовке (иначе проходили «HSE Officer» на оффшорной стройке)
 
 
 def fetch_websearch(queries, key):

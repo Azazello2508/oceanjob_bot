@@ -660,3 +660,5 @@ assert len(_calls) == bot.WEB_BATCH
 bot.SESSION.post = real_post
 del os.environ["TAVILY_API_KEY"]
 print("Поиск в интернете (Tavily) ✅")
+assert not bot.web_take("HSE OFFICER at NMDC – The United Arab Emirates", "offshore construction vessel", "https://ae.jooble.org/jdp/1")
+assert bot.web_take("Chief Officer for Non DP Crew Boat – Saudi Arabia - Jooble", "", "https://uk.jooble.org/jdp/7")
