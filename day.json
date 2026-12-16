@@ -2921,7 +2921,7 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": false,
 "time": "2026-12-16T05:44:03+00:00",
 "entry_seen": true,
@@ -2949,7 +2949,7 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": false,
 "time": "2026-12-16T05:46:47+00:00",
 "entry_seen": true,
@@ -2976,9 +2976,402 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": false,
 "time": "2026-12-16T05:43:18+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false
+},
+{
+"full": "2nd Officer · Crew boat · $150 / day · Joining 31.12.2026 — ",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-16",
+"uk": "",
+"title": "2nd Officer · Crew boat · $150 / day · Joining 31.12.2026",
+"url": "https://crewell.net/en/vacancies/470824/",
+"source": "crewell.net",
+"found": [],
+"fp": null,
+"offshore": true,
+"info": {
+"rank": "2nd Officer",
+"vessel": "Crew boat / FSV",
+"joining": "31.12.2026",
+"salary": "$150",
+"company": "2nd Officer · Crew boat · $150 / da…"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-16T06:11:18.383354+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false
+},
+{
+"full": "Chief Officer · PSV DP2 · $300 / day · Joining 30.12.2026 — ",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-16",
+"uk": "",
+"title": "Chief Officer · PSV DP2 · $300 / day · Joining 30.12.2026",
+"url": "https://crewell.net/en/vacancies/470825/",
+"source": "crewell.net",
+"found": [],
+"fp": null,
+"offshore": true,
+"info": {
+"rank": "Chief Officer",
+"vessel": "PSV",
+"joining": "30.12.2026",
+"salary": "$300"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-16T06:11:18.527088+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false
+},
+{
+"full": "Second Officer for Non DP Crew Boat — Posted by: Ryan Ship Management Category: Junior Deck Officer Jobs Vessel type: Other Salary: USD 150 per day Location: Saudi Arabia / ARAMCO Updated: December 16, 2026",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-16",
+"uk": "",
+"title": "Second Officer for Non DP Crew Boat",
+"url": "https://www.seacareer.com/i37063/second-officer-for-non-dp-crew-boat/",
+"source": "seacareer.com",
+"found": [],
+"fp": null,
+"offshore": true,
+"info": {
+"rank": "2nd Officer",
+"vessel": "Crew boat / FSV",
+"company": "Second Officer for Non DP Crew Boat"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-16T06:11:36.569407+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": true
+},
+{
+"full": "Chief Officer DPO for DP2 PSV vessel — Posted by: Ryan Ship Management Category: Chief Officer / SDPO Jobs Vessel type: PSV Salary: USD 300 per day Location: Namibia Updated: December 16, 2026",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-16",
+"uk": "",
+"title": "Chief Officer DPO for DP2 PSV vessel",
+"url": "https://www.seacareer.com/i37064/chief-officer-dpo-for-dp2-psv-vessel/",
+"source": "seacareer.com",
+"found": [],
+"fp": null,
+"offshore": true,
+"info": {
+"rank": "Chief Officer / DPO",
+"vessel": "PSV"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-16T06:11:36.774631+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false
+},
+{
+"full": "Second Officer for NON DP Crew Boat Direct employer Posted 16 Dec Ryan Ship Management Pvt Ltd Â· Saudi Arabia — Contract Duration: 120 days Location: Saudi Arabia / ARAMCO Certificates & Qualifications: STCW II/1 COC Experience: 12 months of experience as a Second Officer on Offshore vessels",
+"req": [
+{
+"kind": "exp",
+"need": 1,
+"text": "ns: STCW II/1 COC Experience: 12 months of experience as a Second Officer on Offshore v"
+}
+],
+"flags": [],
+"first_seen": "2026-12-16",
+"uk": "",
+"title": "Second Officer for NON DP Crew Boat Direct employer Posted 16 Dec Ryan Ship Management Pvt Ltd Â· Saudi Arabia",
+"url": "https://maritime-union.com/job/266457",
+"source": "maritime-union.com",
+"found": [],
+"fp": null,
+"offshore": true,
+"info": {
+"rank": "2nd Officer",
+"vessel": "Crew boat / FSV",
+"company": "Second Officer for NON DP Crew Boat…"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-16T06:11:54.600247+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": true
+},
+{
+"full": "Chief Officer DPO for DP2 PSV vessel Direct employer Posted 16 Dec Ryan Ship Management Pvt Ltd Â· Namibia — Contract Duration: 60 Days +/- 30 Days Location: Namibia Certificates & Qualifications: STCW II/2 COC and DP Unlimited certificate Experience: 15 months of experience as a Chief Officer DPO on DP2 PSV vessel",
+"req": [
+{
+"kind": "dp",
+"need": "unlimited",
+"text": "ifications: STCW II/2 COC and DP Unlimited certificate Experience: 15 mo"
+},
+{
+"kind": "exp",
+"need": 1,
+"text": "mited certificate Experience: 15 months of experience as a Chief Officer DPO on DP2 PSV"
+}
+],
+"flags": [],
+"first_seen": "2026-12-16",
+"uk": "",
+"title": "Chief Officer DPO for DP2 PSV vessel Direct employer Posted 16 Dec Ryan Ship Management Pvt Ltd Â· Namibia",
+"url": "https://maritime-union.com/job/266458",
+"source": "maritime-union.com",
+"found": [],
+"fp": null,
+"offshore": true,
+"info": {
+"rank": "Chief Officer / DPO",
+"vessel": "PSV",
+"company": "Chief Officer DPO for DP2 PSV vesse…"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-16T06:11:55.079913+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false
+},
+{
+"full": "⚓️ ООО «Балтийская Морская Компания» ведет набор специалистов в компанию \"RIX SHIPMANAGEMENT LTD\" (CYPRUS): 🚢 На костер ✅ Капитан Зарплата: 7 600 евро ✅ Старший помощник капитана Зарплата: 6 000 евро ✅ Второй помощник капитана Зарплата: 3 700 евро ✅ Старший механик (опыт синглом) Зарплата: 7 500 евро ✅ Моторист / электрик (документы моториста обязательны, со знанием электрики) Зарплата: 1 800 - 2 000 евро ✅ Повар Зарплата: 2 000 евро ⚠️ Требование: Наличие Шенген визы обязательно! ⚠️ Прочее: Контракт: 4 месяца (+/- 1 месяц) 🌐 Сайт: www.balticss.com ☎️ Телефон: 8 (911) 475-27-89 8 (958) 856-42-03 8 (958) 856-42-02 ✉️ Почта: CREW@BALTICSS.COM 📢 Уважаемые соискатели, пожалуйста, сообщайте работодателю, что увидели вакансию на рекаморе.су ID:tWfy0hrO3T",
+"req": [
+{
+"kind": "visa",
+"need": "Schengen",
+"text": "0 евро ⚠️ Требование: Наличие Шенген визы обязательно! ⚠️ Прочее"
+}
+],
+"flags": [],
+"first_seen": "2026-12-08",
+"uk": "",
+"title": "ООО «Балтийская Морская Компания» ведет набор специалистов в компанию \"RIX SHIPMANAGEMENT LTD\" (CYPRUS):",
+"url": "https://t.me/rekamore_su/167829",
+"source": "Telegram: @rekamore_su",
+"found": [
+"старший помощник"
+],
+"fp": "fp-13c81967d96df0a7",
+"offshore": false,
+"info": {
+"rank": "Chief Officer",
+"salary": "7 600 евро",
+"contract": "4 месяца (+/- 1 месяц)",
+"email": "CREW@BALTICSS.COM",
+"company": "balticss.com"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": true,
+"time": "2026-12-16T05:55:05+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false
+},
+{
+"full": "*Dear All Seafarers ‼️ * 🚨 *URGENT* 🛳️ MT. AEQUORA FORTUNE (CRUDE OIL TANKER) GRT 81.345 Flag Barbados need: - 2O 3900$ - 4000$ - 3E 3900$ - 4000$ 🌎 *Warzone Area Baltic Sea & Red Sea* ✈️ *Join December at Suez* 📌 *Note: Have Same Experience, Good English, & Valid Doc min18 months* 📩 Please send your best CV ✨ in here 👇🏻 𝐒𝐲𝐢𝐟𝐚 https://wa.me/6285780599638",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-16",
+"uk": "",
+"title": "Dear All Seafarers",
+"url": "https://t.me/jobspelaut/15092",
+"source": "Telegram: @jobspelaut",
+"found": [],
+"fp": "fp-0b8c03e60d274d15",
+"offshore": false,
+"info": {
+"rank": "2nd Officer",
+"vessel": "Crude oil tanker",
+"salary": "3900$"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-16T06:01:06+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false
+},
+{
+"full": "Good Day, Please see below urgent job opportunity: Position: Chief Officer DPO for DP2 PSV vessel Location: Namibia Contract Duration: 60 Days +/- 30 Days Traveling: 30/12/2026 Experience: 15 months of experience as a Chief Officer DPO on DP2 PSV vessel Interested candidates, please send your CV to: applications@ryanship.com or Telegram on: +91 8879 641 807 Thanks. Ryan Ship Management Pvt. Ltd. (RPSL-MUM-126)",
+"req": [
+{
+"kind": "exp",
+"need": 1,
+"text": "eling: 30/12/2026 Experience: 15 months of experience as a Chief Officer DPO on DP2 PSV"
+}
+],
+"flags": [],
+"first_seen": "2026-12-16",
+"uk": "",
+"title": "Good Day,",
+"url": "https://t.me/crewingservices/42143",
+"source": "Telegram: @crewingservices",
+"found": [
+"chief officer",
+"dpo"
+],
+"fp": "fp-65c80fd593c0ec1d",
+"offshore": true,
+"info": {
+"rank": "Chief Officer / DPO",
+"vessel": "PSV",
+"contract": "60 Days +/- 30 Days",
+"email": "applications@ryanship.com",
+"company": "ryanship.com"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-16T05:59:35+00:00",
+"also": [
+"Telegram: @vacanciess_at_sea",
+"Telegram: @shipcrewing"
+],
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false
+},
+{
+"full": "Good Day, Please see below urgent job opportunity: Position: Second Officer for NON DP Crew Boat Location: Saudi Arabia / ARAMCO Contract Duration: 120 days Traveling: 31/12/2026 Experience: 12 months of experience as a Second Officer on Offshore vessels Interested candidates, please send your CV to: applications@ryanship.com or Telegram on: +91 8879 641 818 Thanks. Ryan Ship Management Pvt. Ltd. (RPSL-MUM-126)",
+"req": [
+{
+"kind": "exp",
+"need": 1,
+"text": "eling: 31/12/2026 Experience: 12 months of experience as a Second Officer on Offshore v"
+}
+],
+"flags": [],
+"first_seen": "2026-12-16",
+"uk": "",
+"title": "Good Day,",
+"url": "https://t.me/crewingservices/42144",
+"source": "Telegram: @crewingservices",
+"found": [
+"second officer"
+],
+"fp": "fp-08de4c9cd0d2f5ca",
+"offshore": true,
+"info": {
+"rank": "2nd Officer",
+"vessel": "Crew boat / FSV",
+"contract": "120 days",
+"email": "applications@ryanship.com",
+"company": "ryanship.com"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-16T06:12:38+00:00",
+"also": [
+"Telegram: @vacanciess_at_sea",
+"Telegram: @shipcrewing"
+],
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": true
+},
+{
+"full": "🗺️ New Watch Officers vacancies Follow the links and apply directly to employers ⇩ ↗️ 2nd Officer on Oil tanker · $5,000-5,200/month · 4 months · joining 22 Dec ↗️ 2nd Officer on Crude oil tanker · $5,000-5,200/month · 4 months · joining 22 Dec ↗️ 2nd Officer on General Cargo Vessel · €3,726/month · 4±1 months · joining 11 Jan ↗️ 2nd Officer on Oil/chemical tanker · $4,500-5,000/month · 4 months · joining 20 Dec ↗️ 3rd Officer on VLCC · $4,700-5,200/month · 4±1 months · joining 23 Dec ↗️ 2nd Officer on Container Ship · $3,806-4,132/month · 4 months · joining 14 Jan ↗️ 2nd Officer on Bulk carrier · $3,900/month · 5 months · joining 20 Jan View all Watch Officers vacancies >>",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-16",
+"uk": "",
+"title": "🗺️ New Watch Officers vacancies",
+"url": "https://t.me/seavacancies/25467",
+"source": "Telegram: @seavacancies",
+"found": [
+"2nd officer",
+"2nd off"
+],
+"fp": "fp-150d822c2bf4d9e9",
+"offshore": false,
+"info": {
+"rank": "2nd Officer / 3rd Officer",
+"vessel": "VLCC, Chemical tanker",
+"joining": "22 Dec",
+"salary": "$5,000-5,200"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-16T06:03:02+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false
+},
+{
+"full": "‼️‼️РАССМОТРИМ В СТАРТ, СРОЧНАЯ ПОСАДКА В ТЕЧЕНИИ НЕДЕЛИ🚨🚨 🛢 ТИП СУДНА:Crude Oil Tanker 100.000-150.000 DWT 👨‍✈️MASTER – 14.000-14.500$ 👨‍✈️ Chief Engineer—14.000-14.500$ 👨‍✈️ Chief Officer- 11.000-11.500$ 🛢 ТИП СУДНА:Crude Oil Tanker 50.000 DWT 👨‍✈️ Chief Officer- 11.000-11.500$ Дата посадки: В течении недели и до конца декабря 📌 Постоянный набор 📌 Рассматриваем кандидатов на старт Требуется соответствующий опыт работы на Oil / Crude Oil Tankers 📲 По вопросам трудоустройства: +79171938738 Krivonosoffi@yandex.ru",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-10",
+"uk": "",
+"title": "‼️‼️РАССМОТРИМ В СТАРТ,  СРОЧНАЯ ПОСАДКА В ТЕЧЕНИИ НЕДЕЛИ🚨🚨",
+"url": "https://t.me/vacanciess_at_sea/150242",
+"source": "Telegram: @vacanciess_at_sea",
+"found": [
+"chief officer"
+],
+"fp": "fp-57a6ce548c2fe965",
+"offshore": false,
+"info": {
+"rank": "Chief Officer",
+"vessel": "Crude oil tanker",
+"joining": "В ТЕЧЕНИИ НЕДЕЛИ🚨🚨",
+"salary": "14.000-14.500$",
+"email": "Krivonosoffi@yandex.ru"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": true,
+"time": "2026-12-16T06:03:53+00:00",
+"also": [
+"Telegram: @rabota_v_more2"
+],
 "entry_seen": true,
 "junior_dp": false,
 "dp_officer": false,
@@ -2986,18 +3379,18 @@
 }
 ],
 "msg_ids": [
-13862,
-13863,
-13864,
-13865,
-13866,
-13867
+13869,
+13870,
+13871,
+13872,
+13873,
+13874
 ],
-"last_list": "2026-12-16T05:36:17.385616+00:00",
+"last_list": "2026-12-16T06:14:25.327429+00:00",
 "uk_prev": 26,
-"cleared_upto": 13861,
-"last_full": "2026-12-16T05:12:55.945058+00:00",
-"last_msg_id": 13867,
+"cleared_upto": 13868,
+"last_full": "2026-12-16T06:11:17.316385+00:00",
+"last_msg_id": 13874,
 "alert_ids": [
 13844
 ]
