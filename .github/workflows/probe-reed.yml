@@ -1,0 +1,25 @@
+name: probe-reed
+on: push
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -q -r requirements.txt
+      - env:
+          REED_API_KEY: ${{ secrets.REED_API_KEY }}
+          TELEGRAM_TOKEN: x
+        run: |
+          python - <<'PY'
+          import os, requests, bot
+          k = os.environ.get("REED_API_KEY", "")
+          print("key set:", bool(k), "len:", len(k))
+          r = requests.get("https://www.reed.co.uk/api/1.0/search", auth=(k, ""), params={"keywords": "chief officer vessel", "resultsToTake": 5}, timeout=30)
+          print("status:", r.status_code)
+          if r.ok: print("total:", r.json().get("totalResults"))
+          jobs, errors = bot.fetch_jobapi()
+          print("bot jobs:", len(jobs), "errors:", errors[:3])
+          for j in jobs[:15]: print("-", j["title"], "|", j["company"])
+          PY
