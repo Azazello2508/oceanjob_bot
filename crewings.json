@@ -12099,7 +12099,7 @@
 "+74232795919",
 "+78617308398"
 ],
-"so": 30,
+"so": 31,
 "sources": [
 "@BSMCSCUKRAINE",
 "@CREW_ARIA",
@@ -12115,7 +12115,7 @@
 "@marinejobs"
 ],
 "telegram": [],
-"total": 1158,
+"total": 1159,
 "vessels": [
 "Bulk",
 "Chemical",
@@ -36740,7 +36740,7 @@
 "country": "",
 "emails": [],
 "first": "2026-11-11",
-"last": "2026-12-07",
+"last": "2026-12-16",
 "links": {},
 "name": "Education Marine",
 "off": 0,
@@ -36751,7 +36751,7 @@
 "@maritimeforum"
 ],
 "telegram": [],
-"total": 4,
+"total": 5,
 "vessels": [],
 "website": ""
 },
@@ -43931,6 +43931,32 @@
 ],
 "website": ""
 },
+"name:u s army puts autonomous shipping": {
+"address": "",
+"city": "",
+"co": 0,
+"country": "",
+"emails": [],
+"first": "2026-12-16",
+"last": "2026-12-16",
+"links": {},
+"name": "U.S. Army Puts Autonomous Shipping",
+"off": 1,
+"offshore_hint": false,
+"phones": [],
+"so": 0,
+"sources": [
+"@seamenjob"
+],
+"telegram": [],
+"total": 1,
+"vessels": [
+"LPG/LNG",
+"Offshore",
+"Tanker"
+],
+"website": ""
+},
 "name:u s maritime": {
 "address": "",
 "city": "",
@@ -50106,24 +50132,28 @@
 "co": 0,
 "country": "Russia",
 "emails": [
-"info@novocrewing.com"
+"info@novocrewing.com",
+"novocrewing@gmail.com"
 ],
 "first": "2026-11-03",
-"last": "2026-11-19",
+"last": "2026-12-16",
 "links": {
 "crewell": "https://crewell.net/en/companies/254366/"
 },
 "name": "\"NOVO CREWING & CO.\" LLC",
 "off": 0,
 "offshore_hint": false,
-"phones": [],
+"phones": [
+"+79773013375"
+],
 "so": 1,
 "sources": [
+"@crewingservices",
 "@maritimeforum",
 "crewell.net"
 ],
 "telegram": [],
-"total": 2,
+"total": 3,
 "vessels": [
 "Tanker"
 ],
@@ -50750,19 +50780,19 @@
 "oceanicstarshipping.com": {
 "address": "Oceanic Star Shipping Pvt. Ltd. Real Tech Park, Office No. 602 / 603, Sector - 3",
 "city": "Navi Mumbai",
-"co": 6,
+"co": 7,
 "country": "India",
 "emails": [
 "crewing2@oceanicstarshipping.com",
 "info@oceanicstarshipping.com"
 ],
 "first": "2026-11-03",
-"last": "2026-12-04",
+"last": "2026-12-16",
 "links": {
 "crewell": "https://crewell.net/en/companies/206654/"
 },
 "name": "Oceanic Star Shipping Pvt Ltd",
-"off": 20,
+"off": 21,
 "offshore_hint": false,
 "phones": [
 "+919082882546"
@@ -50770,6 +50800,7 @@
 "so": 4,
 "sources": [
 "@alla_mariner_vacancies",
+"@crewjoin",
 "@cvsenderseaman",
 "@marinejobs",
 "@maritimeforum",
@@ -50778,7 +50809,7 @@
 "crewell.net"
 ],
 "telegram": [],
-"total": 26,
+"total": 27,
 "vessels": [
 "Chemical",
 "Offshore",
@@ -51408,18 +51439,19 @@
 "oreznikova@ogenusoffshore.com"
 ],
 "first": "2026-11-03",
-"last": "2026-12-15",
+"last": "2026-12-16",
 "links": {
 "crewell": "https://crewell.net/en/companies/232790/"
 },
 "name": "Ogenus Offshore Management UK Ltd.",
-"off": 42,
+"off": 44,
 "offshore_hint": false,
 "phones": [],
 "so": 5,
 "sources": [
 "@MaritimeUkraine",
 "@OnlyOffshore",
+"@crewjoin",
 "@cvsenderseaman",
 "@galaxymaritimeua",
 "@help_seafarers",
@@ -51428,11 +51460,10 @@
 "@offshoreatsea",
 "@offshorecv",
 "@offshorejobatsea",
-"@seajobfinder",
-"@seamenjob"
+"@seajobfinder"
 ],
 "telegram": [],
-"total": 42,
+"total": 44,
 "vessels": [
 "Offshore"
 ],
@@ -51485,12 +51516,12 @@
 "elbek.juraev@selectoffshore.com"
 ],
 "first": "2026-11-03",
-"last": "2026-12-15",
+"last": "2026-12-16",
 "links": {
 "crewell": "https://crewell.net/en/companies/296784/"
 },
 "name": "OJ Crew Poland",
-"off": 307,
+"off": 308,
 "offshore_hint": false,
 "phones": [],
 "so": 51,
@@ -51509,7 +51540,7 @@
 "@hotoffshorejobs"
 ],
 "telegram": [],
-"total": 453,
+"total": 454,
 "uk": 18,
 "vessels": [
 "Bulk",
@@ -72127,6 +72158,7 @@
 "tschudi ship management": "tschudishipmanagement.com",
 "tsd shipmanagement": "tsd-sm.com",
 "tug crewing": "sagaagency.com",
+"u s army puts autonomous shipping": "name:u s army puts autonomous shipping",
 "u s maritime": "name:u s maritime",
 "uab baltnautic shipping": "baltnautic.lt",
 "uab baltnautic shipping offline lithuania member since: aug 2020 no active vacancies view profile": "name:uab baltnautic shipping offline lithuania member since: aug 2020 no active vacancies view profile",
@@ -72659,21 +72691,21 @@
 "Offshore_Vacancies": 1111,
 "OnlyOffshore": 39645,
 "OnlyYacht": 2410,
-"SM_job_center": 2592,
+"SM_job_center": 2593,
 "SeaSeaWorks": 3934,
 "SeaViewMaritime": 604,
 "Sea_format": 12382,
 "Seamanwork": 37422,
 "TSMexp": 896,
 "Yacht_Vacancies": 290,
-"alla_mariner_vacancies": 1400,
+"alla_mariner_vacancies": 1403,
 "allcrewing": 3857,
 "andreeyVstart": 1484,
 "ariesnav": 5334,
 "balticcareer": 6892,
-"crewingservices": 42192,
+"crewingservices": 42194,
 "crewingua": 45531,
-"crewjoin": 4627,
+"crewjoin": 4632,
 "crewtrud": 15202,
 "crs_vacancies": 3622,
 "cruiseshipjobs": 24,
@@ -72693,7 +72725,7 @@
 "jobspelaut": 15098,
 "lng_seafarer_jobs_channel": 228,
 "marine_vacancy": 5265,
-"marinecareerorg": 17795,
+"marinecareerorg": 17796,
 "marinejobs": 45169,
 "marinejobz": 194158,
 "marineman_ltd": 48668,
@@ -72702,7 +72734,7 @@
 "marinemanindonesia": 9005,
 "marinemanwetfleet": 7957,
 "mariscrew_jobs": 138,
-"maritimeforum": 264399,
+"maritimeforum": 264410,
 "merchantFleetJob": 80421,
 "merchantNavyrealjob": 269,
 "morehod_ru": 31836,
@@ -72728,7 +72760,7 @@
 "seajobfinder": 43128,
 "sealander_crewing": 29434,
 "seamans_groupinfo": 25114,
-"seamenjob": 107351,
+"seamenjob": 107352,
 "seamenvacancy": 1441,
 "seavacancies": 25473,
 "shipcrewing": 14811,
@@ -72737,7 +72769,7 @@
 "shipscreweu": 16830,
 "sidantey": 399,
 "stellamarine_public": 435,
-"supermariner_ua": 4046,
+"supermariner_ua": 4047,
 "teamLSCofficial": 228,
 "truemalina_offshore": 908,
 "ukrcrewing_official": 2424,
