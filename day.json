@@ -2087,9 +2087,38 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": false,
 "time": "2026-12-16T01:51:51+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false
+},
+{
+"full": "❗ ❗ ❗ PT ASIA MARINE TEMAS (TEMAS TBK) ❗ ❗ ❗ NEED CANDIDATES FOR CONTAINER VESSEL WITH POSITION : - MASTER - CHIEF OFFICER - CHIEF ENGINEER - SECOND ENGINEER EST JOIN ASAP FREE OF CHARGE Please send you best CV to Karir.temas.id 085790512511 (Arga)",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-16",
+"uk": "",
+"title": "PT ASIA MARINE TEMAS (TEMAS TBK)",
+"url": "https://t.me/jobspelaut/15086",
+"source": "Telegram: @jobspelaut",
+"found": [
+"chief officer"
+],
+"fp": "fp-3405febd34e93541",
+"offshore": false,
+"info": {
+"rank": "Chief Officer",
+"vessel": "Container",
+"company": "PT ASIA MARINE TEMAS (TEMAS TBK)"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": true,
+"time": "2026-12-16T02:12:15+00:00",
 "entry_seen": true,
 "junior_dp": false,
 "dp_officer": false,
@@ -2097,15 +2126,15 @@
 }
 ],
 "msg_ids": [
-13829,
-13830,
-13831,
-13832,
-13833
+13834,
+13835,
+13836,
+13837,
+13838
 ],
-"last_list": "2026-12-16T01:39:37.956499+00:00",
+"last_list": "2026-12-16T02:17:55.848392+00:00",
 "uk_prev": 26,
-"cleared_upto": 13828,
+"cleared_upto": 13833,
 "last_full": "2026-12-16T01:36:57.593837+00:00",
-"last_msg_id": 13833
+"last_msg_id": 13838
 }
