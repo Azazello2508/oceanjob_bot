@@ -984,15 +984,15 @@ def get_jobapi():
 # в месяц без карты (app.tavily.com), ключ — секрет TAVILY_API_KEY. Нет ключа — источника нет.
 # Лимит: раз в 3 часа по 4 запроса по кругу, не больше 30 в день и 950 в месяц (кэш — websearch_cache.json).
 # Берём только страницы одной вакансии (не «1 234 Chief Officer jobs»), опубликованные за последние 2 дня.
-WEB_QUERIES = [
-    "chief officer DPO offshore vessel seafarer job", "2nd officer DPO offshore vacancy", "junior DPO offshore seafarer job",
-    "able seaman AB UK work permit seafarer job", "chief officer AHTS vacancy", "third officer DPO offshore seafarer job",
-    "DP trainee deck officer vacancy", "2nd officer UK work permit vessel", "chief officer non DP vacancy",
+WEB_QUERIES = [   # без оффшорного Chief Officer / Chief Mate (16.12.2026, владелец: «чифа в оффшор можно не искать»)
+    "2nd officer DPO offshore vacancy", "junior DPO offshore seafarer job", "able seaman AB UK work permit seafarer job",
+    "third officer DPO offshore seafarer job", "DP trainee deck officer vacancy", "2nd officer UK work permit vessel",
     "second officer PSV vacancy", "able seaman UK visa sponsorship offshore", "DPO UK work permit vacancy",
-    "chief mate offshore vessel job", "2nd officer non-DP AHTS vacancy", "trainee DPO offshore job",
-    "3rd officer UK work permit vessel", "deck officer CSOV offshore wind vacancy", "SDPO chief officer vacancy",
-    "2nd officer ERRV vacancy UK", "chief officer construction vessel subsea vacancy", "старпом оффшор вакансия",
-    "второй помощник DP вакансия", "chief officer survey vessel vacancy", "2nd mate DP2 vessel crew vacancy",
+    "2nd officer non-DP AHTS vacancy", "trainee DPO offshore job", "3rd officer UK work permit vessel",
+    "2nd officer CSOV offshore wind vacancy", "2nd officer ERRV vacancy UK", "второй помощник DP вакансия",
+    "2nd mate DP2 vessel crew vacancy", "3rd officer AHTS vacancy", "second officer DSV construction vessel vacancy",
+    "junior DPO trainee vacancy North Sea", "AB UK visa sponsorship vessel crew", "3rd mate offshore supply vessel job",
+    "2nd officer survey vessel vacancy", "DP induction trainee DPO vacancy", "третий помощник оффшор вакансия",
 ]
 WEB_CACHE = Path("websearch_cache.json")
 WEB_EVERY, WEB_BATCH, WEB_DAY_MAX, WEB_MONTH_MAX = timedelta(hours=3), 4, 30, 950
