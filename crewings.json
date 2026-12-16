@@ -12179,13 +12179,13 @@
 "bss.kherson1@gmail.com": {
 "address": "",
 "city": "",
-"co": 5,
+"co": 6,
 "country": "",
 "emails": [
 "bss.kherson1@gmail.com"
 ],
 "first": "2026-11-03",
-"last": "2026-12-09",
+"last": "2026-12-16",
 "links": {},
 "name": "",
 "off": 0,
@@ -12196,6 +12196,7 @@
 "so": 3,
 "sources": [
 "@crewingua",
+"@crewjoin",
 "@jobfor_seamen",
 "@marine_vacancy",
 "@marinejobs",
@@ -12203,7 +12204,7 @@
 "@shipscreweu"
 ],
 "telegram": [],
-"total": 33,
+"total": 34,
 "vessels": [
 "Bulk",
 "Chemical",
@@ -13747,7 +13748,7 @@
 "prosenjit@columbiaaurus.com"
 ],
 "first": "2026-11-03",
-"last": "2026-12-11",
+"last": "2026-12-16",
 "links": {},
 "name": "Columbia Aurus Ship Management",
 "off": 96,
@@ -13762,17 +13763,17 @@
 "@MaritimeUkraine",
 "@Offshore_Vacancies",
 "@OnlyOffshore",
+"@crewjoin",
 "@cvsenderseaman",
 "@galaxymaritimeua",
 "@marine_vacancy",
 "@marinejobs",
 "@maritimeforum",
 "@offshoreatsea",
-"@offshorejobatsea",
-"@seajobfinder"
+"@offshorejobatsea"
 ],
 "telegram": [],
-"total": 126,
+"total": 127,
 "vessels": [
 "Dredger",
 "General cargo",
@@ -27820,12 +27821,12 @@
 "diana.obulkhova@lowland.com"
 ],
 "first": "2026-11-03",
-"last": "2026-12-09",
+"last": "2026-12-16",
 "links": {
 "crewell": "https://crewell.net/en/companies/60385/"
 },
 "name": "LOWLAND INTERNATIONAL",
-"off": 49,
+"off": 50,
 "offshore_hint": false,
 "phones": [
 "+78124565902"
@@ -27836,17 +27837,17 @@
 "@OnlyOffshore",
 "@Sea_format",
 "@alla_mariner_vacancies",
+"@crewjoin",
 "@cvcrewcom",
 "@cvsenderseaman",
 "@galaxymaritimeua",
 "@gm_seaman_cv",
 "@help_seafarers",
 "@job_for_seaman",
-"@marinejobs",
-"@maritimeforum"
+"@marinejobs"
 ],
 "telegram": [],
-"total": 53,
+"total": 54,
 "uk": 1,
 "vessels": [
 "Bulk",
@@ -67490,30 +67491,34 @@
 "country": "",
 "emails": [
 "hralaminoverseas@gmail.com",
+"mhdzulam25@gmail.com",
 "rakeshseafacemarine@gmail.com"
 ],
 "first": "2026-11-03",
-"last": "2026-12-15",
+"last": "2026-12-16",
 "links": {},
 "name": "SERVICES PVT. LTD",
 "off": 0,
 "offshore_hint": false,
 "phones": [
+"+6282316506175",
 "+628388045098",
 "+919540945427"
 ],
 "so": 2,
 "sources": [
+"@jobspelaut",
 "@marinejobs",
 "@merchantNavyrealjob",
 "@oilrigs",
 "@shipcrewing"
 ],
 "telegram": [],
-"total": 11,
+"total": 12,
 "vessels": [
 "Bulk",
 "Container",
+"LPG/LNG",
 "Tanker",
 "Tug"
 ],
@@ -72042,7 +72047,7 @@
 "balticcareer": 6844,
 "crewingservices": 42132,
 "crewingua": 45503,
-"crewjoin": 4526,
+"crewjoin": 4531,
 "crewtrud": 15198,
 "crs_vacancies": 3622,
 "cruiseshipjobs": 22,
@@ -72059,7 +72064,7 @@
 "ismira_agency": 440,
 "job_for_seaman": 17243,
 "jobfor_seamen": 12990,
-"jobspelaut": 15084,
+"jobspelaut": 15085,
 "lng_seafarer_jobs_channel": 227,
 "marine_vacancy": 5265,
 "marinecareerorg": 17795,
@@ -72093,7 +72098,7 @@
 "sea111work": 354,
 "seajobfinder": 43099,
 "sealander_crewing": 29423,
-"seamans_groupinfo": 25079,
+"seamans_groupinfo": 25093,
 "seamenjob": 107305,
 "seamenvacancy": 1441,
 "seavacancies": 25466,

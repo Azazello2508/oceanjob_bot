@@ -2318,6 +2318,14 @@
    "how": [
     "поиск Telegram"
    ]
+  },
+  "vsmriga": {
+   "name": "vsmriga",
+   "n": 2,
+   "last": "2026-12-16",
+   "how": [
+    "поиск Telegram"
+   ]
   }
  },
  "upto": {
@@ -2385,7 +2393,7 @@
   "teamlscofficial": 228,
   "danicacrewing": 1794,
   "official_ssa": 20356,
-  "crewjoin": 4526,
+  "crewjoin": 4531,
   "vak261": 4152,
   "offshorejobatsea": 12907,
   "lng_seafarer_jobs_channel": 227,
@@ -2418,8 +2426,8 @@
   "seavacancies": 25466,
   "off23_vacancy": 46149,
   "shipcrewing": 14794,
-  "seamans_groupinfo": 25079,
-  "jobspelaut": 15084
+  "seamans_groupinfo": 25093,
+  "jobspelaut": 15085
  },
  "checked": {
   "univisltd": {
@@ -3648,6 +3656,13 @@
    "off": 0,
    "posts": 0,
    "date": "2026-12-16"
+  },
+  "vsmriga": {
+   "jobs": 0,
+   "jdpo": 0,
+   "off": 0,
+   "posts": 0,
+   "date": "2026-12-16"
   }
  },
  "suggested": {
@@ -4037,7 +4052,7 @@
    "2026-12-13": 22,
    "2026-12-14": 19,
    "2026-12-15": 15,
-   "2026-12-16": 4
+   "2026-12-16": 5
   },
   "vak261": {
    "2026-12-09": 1,
@@ -4287,11 +4302,12 @@
   },
   "seamans_groupinfo": {
    "2026-12-14": 0,
-   "2026-12-15": 2
+   "2026-12-15": 2,
+   "2026-12-16": 2
   },
   "jobspelaut": {
    "2026-12-15": 5,
-   "2026-12-16": 3
+   "2026-12-16": 4
   }
  },
  "removed": {},
@@ -4315,9 +4331,9 @@
  },
  "dir_day": "2026-12-16",
  "search_cnt": {
-  "2026-12-16": 6
+  "2026-12-16": 7
  },
- "search_i": 67,
+ "search_i": 68,
  "user_chans": [
   "vak261",
   "vacanciess_at_sea",
