@@ -15575,6 +15575,30 @@
 ],
 "website": ""
 },
+"crewvisas.com": {
+"address": "",
+"city": "",
+"co": 0,
+"country": "",
+"emails": [
+"dace.kumpina@crewvisas.com"
+],
+"first": "2026-12-17",
+"last": "2026-12-17",
+"links": {},
+"name": "",
+"off": 1,
+"offshore_hint": false,
+"phones": [],
+"so": 0,
+"sources": [
+"@help_seafarers"
+],
+"telegram": [],
+"total": 1,
+"vessels": [],
+"website": ""
+},
 "crossworldmarine.com": {
 "address": "FONTANSKAYA DOROGA 16/8",
 "city": "ODESSA",
@@ -17659,15 +17683,17 @@
 "last": "2026-12-17",
 "links": {},
 "name": "",
-"off": 1,
+"off": 4,
 "offshore_hint": false,
 "phones": [],
 "so": 0,
 "sources": [
-"@hotoffshorejobs"
+"@MaritimeUkraine",
+"@hotoffshorejobs",
+"@seajobfinder"
 ],
 "telegram": [],
-"total": 1,
+"total": 4,
 "vessels": [
 "Offshore"
 ],
@@ -25492,7 +25518,7 @@
 "jesseena.com": {
 "address": "33 - Shroff Bhuvan, 3rd Floor, 159 - P D'Mello Road, Carnac Bunder",
 "city": "Mumbai",
-"co": 9,
+"co": 10,
 "country": "India",
 "emails": [
 "jobsmum@jesseena.com",
@@ -25500,17 +25526,18 @@
 "seafarercok@jesseena.com"
 ],
 "first": "2026-11-03",
-"last": "2026-12-09",
+"last": "2026-12-17",
 "links": {
 "crewell": "https://crewell.net/en/companies/79751/"
 },
 "name": "Jesseena Marine Services Pvt. Ltd",
-"off": 34,
+"off": 37,
 "offshore_hint": false,
 "phones": [],
 "so": 2,
 "sources": [
 "@OnlyOffshore",
+"@crewjoin",
 "@cvsenderseaman",
 "@findseajobs",
 "@marine_vacancy",
@@ -25522,7 +25549,7 @@
 "crewell.net"
 ],
 "telegram": [],
-"total": 34,
+"total": 37,
 "vessels": [
 "Offshore",
 "Tug"
@@ -51470,7 +51497,7 @@
 "crewell": "https://crewell.net/en/companies/232790/"
 },
 "name": "Ogenus Offshore Management UK Ltd.",
-"off": 47,
+"off": 50,
 "offshore_hint": false,
 "phones": [],
 "so": 5,
@@ -51489,7 +51516,7 @@
 "@seajobfinder"
 ],
 "telegram": [],
-"total": 47,
+"total": 50,
 "vessels": [
 "Offshore"
 ],
@@ -72709,7 +72736,7 @@
 "JobForMariners": 1228,
 "MCA_7_SEAS": 3558,
 "MarineOdessa": 6381,
-"MaritimeUkraine": 345421,
+"MaritimeUkraine": 345524,
 "Merchant_Fleet": 743,
 "Navis_NCM": 5539,
 "Official_SSA": 20374,
@@ -72731,7 +72758,7 @@
 "balticcareer": 6892,
 "crewingservices": 42194,
 "crewingua": 45531,
-"crewjoin": 4635,
+"crewjoin": 4641,
 "crewtrud": 15202,
 "crs_vacancies": 3622,
 "cruiseshipjobs": 24,
@@ -72743,7 +72770,7 @@
 "findseajobs": 32590,
 "galaxymaritimeua": 1250,
 "gm_seaman_cv": 2869,
-"help_seafarers": 4963,
+"help_seafarers": 4964,
 "hotoffshorejobs": 1257,
 "ismira_agency": 440,
 "job_for_seaman": 17258,
@@ -72764,7 +72791,7 @@
 "merchantFleetJob": 80421,
 "merchantNavyrealjob": 269,
 "morehod_ru": 31836,
-"oceancrewjobs": 33310,
+"oceancrewjobs": 33315,
 "off23_vacancy": 46224,
 "offshoreatsea": 26855,
 "offshorecv": 1656,
@@ -72783,13 +72810,13 @@
 "rekamore_su": 167902,
 "roster_marine": 1762,
 "sea111work": 358,
-"seajobfinder": 43128,
+"seajobfinder": 43129,
 "sealander_crewing": 29434,
 "seamans_groupinfo": 25114,
 "seamenjob": 107352,
 "seamenvacancy": 1441,
 "seavacancies": 25473,
-"shipcrewing": 14811,
+"shipcrewing": 14812,
 "shipjobsindia": 420,
 "shiprecruitelegram": 7239,
 "shipscreweu": 16830,

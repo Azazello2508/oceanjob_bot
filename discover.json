@@ -2166,8 +2166,8 @@
   },
   "dm_elexusdtool": {
    "name": "DM_ELEXUSDTOOL",
-   "n": 5,
-   "last": "2026-12-16",
+   "n": 6,
+   "last": "2026-12-17",
    "how": [
     "упоминание"
    ]
@@ -2534,11 +2534,35 @@
    "how": [
     "поиск Telegram"
    ]
+  },
+  "offshoejobsoilgas": {
+   "name": "offshoejobsoilgas",
+   "n": 2,
+   "last": "2026-12-17",
+   "how": [
+    "поиск Telegram"
+   ]
+  },
+  "oilandgasjobsoffshore": {
+   "name": "oilandgasjobsoffshore",
+   "n": 2,
+   "last": "2026-12-17",
+   "how": [
+    "поиск Telegram"
+   ]
+  },
+  "gss_training": {
+   "name": "GSS_training",
+   "n": 2,
+   "last": "2026-12-17",
+   "how": [
+    "поиск Telegram"
+   ]
   }
  },
  "upto": {
   "maritimeforum": 264410,
-  "seajobfinder": 43128,
+  "seajobfinder": 43129,
   "onboard_su": 21021,
   "marinejobs": 45169,
   "crewingua": 45531,
@@ -2559,7 +2583,7 @@
   "sm_job_center": 2593,
   "offshorecv": 1656,
   "offshorevacancies": 48011,
-  "help_seafarers": 4963,
+  "help_seafarers": 4964,
   "offshorefleetjob": 11150,
   "alphacrew": 3632,
   "onlyoffshore": 39645,
@@ -2588,7 +2612,7 @@
   "cvcrewcom": 12926,
   "vesselsea": 3218,
   "cvsenderseaman": 18860,
-  "oceancrewjobs": 33310,
+  "oceancrewjobs": 33315,
   "crs_vacancies": 3622,
   "pervoemorskoe": 4580,
   "ecrewing": 3327,
@@ -2601,7 +2625,7 @@
   "teamlscofficial": 228,
   "danicacrewing": 1794,
   "official_ssa": 20374,
-  "crewjoin": 4635,
+  "crewjoin": 4641,
   "vak261": 4164,
   "offshorejobatsea": 13011,
   "lng_seafarer_jobs_channel": 228,
@@ -2615,7 +2639,7 @@
   "offshore_vacancies": 1111,
   "marineodessa": 6381,
   "seamanwork": 37422,
-  "maritimeukraine": 345421,
+  "maritimeukraine": 345524,
   "merchantfleetjob": 80421,
   "passengerfleetjob": 3303,
   "stellamarine_public": 435,
@@ -2633,7 +2657,7 @@
   "ukrcrewingsgroup": 46241,
   "seavacancies": 25473,
   "off23_vacancy": 46224,
-  "shipcrewing": 14811,
+  "shipcrewing": 14812,
   "seamans_groupinfo": 25114,
   "jobspelaut": 15098,
   "marinemanwetfleet": 7957,
@@ -4015,6 +4039,43 @@
    "posts": 0,
    "via": "user",
    "date": "2026-12-17"
+  },
+  "oilandgasjobsoffshore": {
+   "jobs": 0,
+   "jdpo": 0,
+   "off": 0,
+   "posts": 8,
+   "via": "user",
+   "date": "2026-12-17"
+  },
+  "offshoejobsoilgas": {
+   "jobs": 0,
+   "jdpo": 0,
+   "off": 0,
+   "posts": 0,
+   "date": "2026-12-17"
+  },
+  "it_jobs_latvia": {
+   "jobs": 0,
+   "jdpo": 0,
+   "off": 0,
+   "posts": 19,
+   "via": "user",
+   "date": "2026-12-17"
+  },
+  "gss_training": {
+   "jobs": 0,
+   "jdpo": 0,
+   "off": 0,
+   "posts": 0,
+   "date": "2026-12-17"
+  },
+  "evotym_riga": {
+   "jobs": 0,
+   "jdpo": 0,
+   "off": 0,
+   "posts": 2,
+   "date": "2026-12-17"
   }
  },
  "suggested": {
@@ -4040,7 +4101,8 @@
    "2026-12-13": 3,
    "2026-12-14": 12,
    "2026-12-15": 4,
-   "2026-12-16": 9
+   "2026-12-16": 9,
+   "2026-12-17": 0
   },
   "onboard_su": {
    "2026-12-08": 0,
@@ -4126,7 +4188,7 @@
    "2026-12-14": 5,
    "2026-12-15": 11,
    "2026-12-16": 15,
-   "2026-12-17": 0
+   "2026-12-17": 4
   },
   "hotoffshorejobs": {
    "2026-12-08": 2,
@@ -4440,7 +4502,7 @@
    "2026-12-14": 19,
    "2026-12-15": 15,
    "2026-12-16": 31,
-   "2026-12-17": 1
+   "2026-12-17": 2
   },
   "vak261": {
    "2026-12-09": 1,
@@ -4593,7 +4655,8 @@
    "2026-12-13": 6,
    "2026-12-14": 33,
    "2026-12-15": 9,
-   "2026-12-16": 14
+   "2026-12-16": 14,
+   "2026-12-17": 0
   },
   "merchantfleetjob": {
    "2026-12-11": 14,
@@ -4708,11 +4771,13 @@
   "shipcrewing": {
    "2026-12-14": 1,
    "2026-12-15": 2,
-   "2026-12-16": 3
+   "2026-12-16": 3,
+   "2026-12-17": 0
   },
   "help_seafarers": {
    "2026-12-14": 2,
-   "2026-12-16": 1
+   "2026-12-16": 1,
+   "2026-12-17": 0
   },
   "seamans_groupinfo": {
    "2026-12-14": 0,
@@ -4754,9 +4819,9 @@
  },
  "dir_day": "2026-12-17",
  "search_cnt": {
-  "2026-12-17": 1
+  "2026-12-17": 2
  },
- "search_i": 74,
+ "search_i": 75,
  "user_chans": [
   "vak261",
   "vacanciess_at_sea",
