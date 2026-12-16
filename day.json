@@ -1030,19 +1030,104 @@
 "junior_dp": false,
 "dp_officer": false,
 "non_dp": false
+},
+{
+"full": "Chief Officer — Vessel Type: Landing Craft We are seeking an experienced Chief Officer for this permanent contract starting last week of January 2027, onboard our client's Landing Craft which will undertake PAX and cargo services. Similar experience strongly desired. Due to double taxation this position is suited to UK Nationals. Full details regarding the tax will be provided. Requirements - UK Chief Mate 3000 Min and Seafarer medical",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-17",
+"uk": "…o double taxation this position is suited to UK Nationals. Full details regarding the tax will be prov…",
+"title": "Chief Officer",
+"url": "https://www.seacareer.com/i37071/chief-officer/",
+"source": "seacareer.com",
+"found": [],
+"fp": null,
+"offshore": false,
+"info": {
+"rank": "Chief Officer"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-16T20:30:43.091685+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false
+},
+{
+"full": "Need Candidates for AHTS Vessel https://oceancrew.org/vacancies/offshore/full-crew/full-set-crew-for-ahts-vessel_15-12-2026?code=311660 🔴 TO SEND YOUR RESUME - FOLLOW THE LINK ↑ Master Chief Engineer Chief Office Second Office Second Officer / DPO Able Seaman Oiler Cook Messboy #apply #cv #jobs #jobalert #maritime #oceancrew #offshore Photo: Illustration, doesn’t coincide the vacancy",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-15",
+"uk": "",
+"title": "Need Candidates for AHTS Vessel",
+"url": "https://t.me/oceancrewjobs/33311",
+"source": "Telegram: @oceancrewjobs",
+"found": [
+"second officer",
+"dpo"
+],
+"fp": "fp-e42b1a665f0d65f0",
+"offshore": true,
+"info": {
+"rank": "2nd Officer / DPO / AB",
+"vessel": "AHTS",
+"company": "https://oceancrew.org/vacancies/off…"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": true,
+"time": "2026-12-16T20:18:16+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": true,
+"non_dp": false
+},
+{
+"full": "Need Candidates for General Cargo Vessel https://oceancrew.org/vacancies/merchant/full-crew/need-candidates-for-general-cargo-vessel-3_14-12-2026?code=311660 🔴 TO SEND YOUR RESUME - FOLLOW THE LINK ↑ Master Chief Officer 2nd Officer 3rd Officer Chief Engineer 1st Engineer 2nd Engineer 3rd Engineer 4th Engineer ETO Electrician Bosun AB AB Cook OS Motorman Oiler Cook #apply #cv #jobs #jobalert #maritime #oceancrew #merchant Photo: Illustration, doesn’t coincide the vacancy",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-17",
+"uk": "",
+"title": "Need Candidates for General Cargo Vessel",
+"url": "https://t.me/oceancrewjobs/33313",
+"source": "Telegram: @oceancrewjobs",
+"found": [
+"chief officer",
+"2nd officer",
+"2nd off"
+],
+"fp": "fp-01acf5db0870bf07",
+"offshore": false,
+"info": {
+"rank": "Chief Officer / 2nd Officer / 3rd Officer",
+"vessel": "General cargo",
+"company": "https://oceancrew.org/vacancies/mer…"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-16T20:19:49+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false
 }
 ],
 "msg_ids": [
-14129,
-14130,
-14131,
-14132,
-14133
+14134,
+14135,
+14136,
+14137,
+14138
 ],
-"last_list": "2026-12-16T20:14:12.394931+00:00",
+"last_list": "2026-12-16T20:33:51.182305+00:00",
 "uk_prev": 29,
-"cleared_upto": 14128,
-"force": true,
+"cleared_upto": 14133,
 "last_full": "2026-12-16T20:10:33.889607+00:00",
-"last_msg_id": 14133
+"last_msg_id": 14138
 }
