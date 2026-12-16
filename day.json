@@ -1754,7 +1754,7 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": false,
 "time": "2026-12-16T00:04:43.304994+00:00",
 "entry_seen": true,
@@ -1782,7 +1782,7 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": false,
 "time": "2026-12-16T00:04:43.446090+00:00",
 "entry_seen": true,
@@ -1811,7 +1811,7 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": false,
 "time": "2026-12-15T23:53:17+00:00",
 "entry_seen": true,
@@ -1848,7 +1848,7 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": true,
 "time": "2026-12-15T23:49:44+00:00",
 "also": [
@@ -1858,18 +1858,45 @@
 "junior_dp": false,
 "dp_officer": false,
 "non_dp": false
+},
+{
+"full": "Chief Officer on the ship Oil/Ch. Tanker Duration: 4 months Landing date: 21.12.2026 DWT: 49 999 — *** › *** › *** Position *** on vessel *** *** *** *** Salary *** *** Citizenship *** Contract duration *** Joining date *** Main engine *** DWT *** Year built *** *** Company *** Company *** *** Vessel Vessel type *** Year built *** DWT *** Sign in or register to open this vacancy",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-16",
+"uk": "",
+"title": "Chief Officer on the ship Oil/Ch. Tanker Duration: 4 months Landing date: 21.12.2026 DWT: 49 999",
+"url": "https://gloap.net/en/vacancy/item/438636/",
+"source": "gloap.net",
+"found": [],
+"fp": null,
+"offshore": false,
+"info": {
+"rank": "Chief Officer",
+"vessel": "Tanker",
+"contract": "4 months Landing date: 21"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-16T00:23:13.856166+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false
 }
 ],
 "msg_ids": [
-13814,
-13815,
-13816,
-13817,
-13818
+13819,
+13820,
+13821,
+13822,
+13823
 ],
-"last_list": "2026-12-15T23:47:44.405224+00:00",
+"last_list": "2026-12-16T00:25:05.442376+00:00",
 "uk_prev": 26,
-"cleared_upto": 13813,
+"cleared_upto": 13818,
 "last_full": "2026-12-15T23:45:08.835517+00:00",
-"last_msg_id": 13818
+"last_msg_id": 13823
 }
