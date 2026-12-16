@@ -11,6 +11,7 @@ jobs:
       - env:
           REED_API_KEY: ${{ secrets.REED_API_KEY }}
           TELEGRAM_TOKEN: x
+          TELEGRAM_CHAT_ID: "1"
         run: |
           python - <<'PY'
           import os, requests, bot
