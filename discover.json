@@ -2566,6 +2566,14 @@
    "how": [
     "поиск Telegram"
    ]
+  },
+  "fpso_jobs": {
+   "name": "fpso_jobs",
+   "n": 2,
+   "last": "2026-12-17",
+   "how": [
+    "поиск Telegram"
+   ]
   }
  },
  "upto": {
@@ -2633,7 +2641,7 @@
   "teamlscofficial": 228,
   "danicacrewing": 1794,
   "official_ssa": 20374,
-  "crewjoin": 4647,
+  "crewjoin": 4652,
   "vak261": 4164,
   "offshorejobatsea": 13011,
   "lng_seafarer_jobs_channel": 228,
@@ -2664,7 +2672,7 @@
   "crewingservices": 42194,
   "ukrcrewingsgroup": 46241,
   "seavacancies": 25473,
-  "off23_vacancy": 46228,
+  "off23_vacancy": 46230,
   "shipcrewing": 14812,
   "seamans_groupinfo": 25114,
   "jobspelaut": 15098,
@@ -4107,6 +4115,13 @@
    "posts": 0,
    "via": "user",
    "date": "2026-12-17"
+  },
+  "fpso_jobs": {
+   "jobs": 0,
+   "jdpo": 0,
+   "off": 0,
+   "posts": 0,
+   "date": "2026-12-17"
   }
  },
  "suggested": {
@@ -4533,7 +4548,7 @@
    "2026-12-14": 19,
    "2026-12-15": 15,
    "2026-12-16": 31,
-   "2026-12-17": 4
+   "2026-12-17": 5
   },
   "vak261": {
    "2026-12-09": 1,
@@ -4798,7 +4813,7 @@
    "2026-12-14": 30,
    "2026-12-15": 39,
    "2026-12-16": 44,
-   "2026-12-17": 2
+   "2026-12-17": 3
   },
   "shipcrewing": {
    "2026-12-14": 1,
@@ -4851,9 +4866,9 @@
  },
  "dir_day": "2026-12-17",
  "search_cnt": {
-  "2026-12-17": 3
+  "2026-12-17": 4
  },
- "search_i": 76,
+ "search_i": 77,
  "user_chans": [
   "vak261",
   "vacanciess_at_sea",
