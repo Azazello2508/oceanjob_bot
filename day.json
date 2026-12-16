@@ -2123,18 +2123,78 @@
 "junior_dp": false,
 "dp_officer": false,
 "non_dp": false
+},
+{
+"full": "CHIEF OFFICER · LNG carrier 💵 Wage not stated 📅 Joining 1 Nov 2027 · 3 months 🏢 starnav.eu 🇧🇬 🔗 starnav.eu ↗ Open or share this berth 🔎 Your rank, vessel, region and wage: @crewjoin_bot",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-16",
+"uk": "",
+"title": "CHIEF OFFICER",
+"url": "https://t.me/crewjoin/4538",
+"source": "Telegram: @crewjoin",
+"found": [
+"chief officer"
+],
+"fp": "fp-fa3e8172642f1cf0",
+"offshore": false,
+"info": {
+"rank": "Chief Officer",
+"vessel": "LNG",
+"salary": "not stated",
+"joining": "1 Nov 2027 · 3 months"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-16T02:42:19+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false
+},
+{
+"full": "CHIEF OFFICER · LPG carrier 💵 Wage not stated 📅 Joining 1 Nov 2027 · 3 months 🏢 starnav.eu 🇧🇬 🔗 starnav.eu ↗ Open or share this berth 🔎 Your rank, vessel, region and wage: @crewjoin_bot",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-16",
+"uk": "",
+"title": "CHIEF OFFICER",
+"url": "https://t.me/crewjoin/4539",
+"source": "Telegram: @crewjoin",
+"found": [
+"chief officer"
+],
+"fp": "fp-cb4725a6dcb9f873",
+"offshore": false,
+"info": {
+"rank": "Chief Officer",
+"vessel": "LPG",
+"salary": "not stated",
+"joining": "1 Nov 2027 · 3 months"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-16T02:52:23+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false
 }
 ],
 "msg_ids": [
-13834,
-13835,
-13836,
-13837,
-13838
+13839,
+13840,
+13841,
+13842,
+13843
 ],
-"last_list": "2026-12-16T02:17:55.848392+00:00",
+"last_list": "2026-12-16T02:55:18.104356+00:00",
 "uk_prev": 26,
-"cleared_upto": 13833,
+"cleared_upto": 13838,
 "last_full": "2026-12-16T02:34:01.015095+00:00",
-"last_msg_id": 13838
+"last_msg_id": 13843
 }
