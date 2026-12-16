@@ -2334,16 +2334,40 @@
    "how": [
     "пересылка"
    ]
+  },
+  "oilfeilddrillingjobs": {
+   "name": "OilFeildDrillingJobs",
+   "n": 2,
+   "last": "2026-12-16",
+   "how": [
+    "поиск Telegram"
+   ]
+  },
+  "crewjoborg": {
+   "name": "crewjoborg",
+   "n": 2,
+   "last": "2026-12-16",
+   "how": [
+    "поиск Telegram"
+   ]
+  },
+  "crewjobsorg": {
+   "name": "crewjobsorg",
+   "n": 2,
+   "last": "2026-12-16",
+   "how": [
+    "поиск Telegram"
+   ]
   }
  },
  "upto": {
   "maritimeforum": 264159,
   "seajobfinder": 43099,
   "onboard_su": 21013,
-  "marinejobs": 45122,
+  "marinejobs": 45123,
   "crewingua": 45503,
   "jobfor_seamen": 12990,
-  "seamenjob": 107306,
+  "seamenjob": 107308,
   "andreeyvstart": 1483,
   "job_for_seaman": 17243,
   "marineman_ltd": 48659,
@@ -2355,8 +2379,8 @@
   "seamenvacancy": 1441,
   "merchantnavyrealjob": 269,
   "shipscreweu": 16823,
-  "supermariner_ua": 4043,
-  "sm_job_center": 2589,
+  "supermariner_ua": 4044,
+  "sm_job_center": 2590,
   "offshorecv": 1652,
   "offshorevacancies": 47968,
   "help_seafarers": 4958,
@@ -2376,7 +2400,7 @@
   "ismira_agency": 440,
   "cruiseshipjobs": 22,
   "marinejobz": 194158,
-  "rekamore_su": 167796,
+  "rekamore_su": 167817,
   "shipjobsindia": 1,
   "ukrcrewing_official": 2423,
   "tsmexp": 896,
@@ -2396,18 +2420,18 @@
   "seaviewmaritime": 604,
   "hotoffshorejobs": 1253,
   "alla_mariner_vacancies": 1379,
-  "rabota_v_more_russia": 18157,
+  "rabota_v_more_russia": 18159,
   "marine_vacancy": 5265,
   "teamlscofficial": 228,
   "danicacrewing": 1794,
   "official_ssa": 20356,
-  "crewjoin": 4547,
+  "crewjoin": 4553,
   "vak261": 4152,
-  "offshorejobatsea": 12907,
+  "offshorejobatsea": 12908,
   "lng_seafarer_jobs_channel": 227,
   "marinemaneuseafarers": 14688,
   "mca_7_seas": 3548,
-  "vacanciess_at_sea": 150228,
+  "vacanciess_at_sea": 150239,
   "rabota_v_more2": 136641,
   "crewtrud": 15198,
   "sea111work": 354,
@@ -2435,7 +2459,7 @@
   "off23_vacancy": 46150,
   "shipcrewing": 14801,
   "seamans_groupinfo": 25098,
-  "jobspelaut": 15089
+  "jobspelaut": 15090
  },
  "checked": {
   "univisltd": {
@@ -3678,6 +3702,28 @@
    "off": 0,
    "posts": 5,
    "date": "2026-12-16"
+  },
+  "oilfeilddrillingjobs": {
+   "jobs": 0,
+   "jdpo": 0,
+   "off": 0,
+   "posts": 0,
+   "date": "2026-12-16"
+  },
+  "crewjobsorg": {
+   "jobs": 0,
+   "jdpo": 0,
+   "off": 0,
+   "posts": 5,
+   "via": "user",
+   "date": "2026-12-16"
+  },
+  "crewjoborg": {
+   "jobs": 0,
+   "jdpo": 0,
+   "off": 0,
+   "posts": 0,
+   "date": "2026-12-16"
   }
  },
  "suggested": {
@@ -3723,7 +3769,8 @@
    "2026-12-12": 3,
    "2026-12-13": 1,
    "2026-12-14": 19,
-   "2026-12-15": 22
+   "2026-12-15": 22,
+   "2026-12-16": 0
   },
   "offshorevacancies": {
    "2026-12-08": 0,
@@ -3751,7 +3798,7 @@
    "2026-12-13": 2,
    "2026-12-14": 23,
    "2026-12-15": 23,
-   "2026-12-16": 2
+   "2026-12-16": 9
   },
   "alla_mariner_vacancies": {
    "2026-12-08": 1,
@@ -3803,7 +3850,8 @@
    "2026-12-12": 1,
    "2026-12-13": 1,
    "2026-12-14": 10,
-   "2026-12-15": 8
+   "2026-12-15": 8,
+   "2026-12-16": 0
   },
   "maritimeforum": {
    "2026-12-08": 0,
@@ -3835,7 +3883,8 @@
    "2026-12-12": 1,
    "2026-12-13": 1,
    "2026-12-14": 1,
-   "2026-12-15": 0
+   "2026-12-15": 0,
+   "2026-12-16": 0
   },
   "marinecareerorg": {
    "2026-12-08": 1,
@@ -3873,7 +3922,8 @@
    "2026-12-10": 1,
    "2026-12-11": 3,
    "2026-12-14": 2,
-   "2026-12-15": 3
+   "2026-12-15": 3,
+   "2026-12-16": 1
   },
   "truemalina_offshore": {
    "2026-12-09": 0,
@@ -4070,7 +4120,7 @@
    "2026-12-13": 22,
    "2026-12-14": 19,
    "2026-12-15": 15,
-   "2026-12-16": 10
+   "2026-12-16": 11
   },
   "vak261": {
    "2026-12-09": 1,
@@ -4090,7 +4140,7 @@
    "2026-12-13": 5,
    "2026-12-14": 39,
    "2026-12-15": 49,
-   "2026-12-16": 1
+   "2026-12-16": 2
   },
   "lng_seafarer_jobs_channel": {
    "2026-12-09": 6,
@@ -4350,9 +4400,9 @@
  },
  "dir_day": "2026-12-16",
  "search_cnt": {
-  "2026-12-16": 10
+  "2026-12-16": 11
  },
- "search_i": 71,
+ "search_i": 72,
  "user_chans": [
   "vak261",
   "vacanciess_at_sea",
