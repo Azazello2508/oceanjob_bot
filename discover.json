@@ -2310,6 +2310,14 @@
    "how": [
     "поиск Telegram"
    ]
+  },
+  "teamsenatortelegram": {
+   "name": "TeamSenatorTelegram",
+   "n": 2,
+   "last": "2026-12-16",
+   "how": [
+    "поиск Telegram"
+   ]
   }
  },
  "upto": {
@@ -2366,7 +2374,7 @@
   "cvsenderseaman": 18814,
   "oceancrewjobs": 33288,
   "crs_vacancies": 3622,
-  "pervoemorskoe": 4579,
+  "pervoemorskoe": 4580,
   "ecrewing": 3319,
   "seaseaworks": 3934,
   "seaviewmaritime": 604,
@@ -2377,7 +2385,7 @@
   "teamlscofficial": 228,
   "danicacrewing": 1794,
   "official_ssa": 20356,
-  "crewjoin": 4520,
+  "crewjoin": 4526,
   "vak261": 4152,
   "offshorejobatsea": 12907,
   "lng_seafarer_jobs_channel": 227,
@@ -2408,7 +2416,7 @@
   "crewingservices": 42132,
   "ukrcrewingsgroup": 46221,
   "seavacancies": 25466,
-  "off23_vacancy": 46147,
+  "off23_vacancy": 46149,
   "shipcrewing": 14794,
   "seamans_groupinfo": 25079,
   "jobspelaut": 15084
@@ -3633,6 +3641,13 @@
    "posts": 0,
    "via": "user",
    "date": "2026-12-16"
+  },
+  "teamsenatortelegram": {
+   "jobs": 0,
+   "jdpo": 0,
+   "off": 0,
+   "posts": 0,
+   "date": "2026-12-16"
   }
  },
  "suggested": {
@@ -3817,7 +3832,8 @@
    "2026-12-10": 0,
    "2026-12-11": 0,
    "2026-12-14": 0,
-   "2026-12-15": 0
+   "2026-12-15": 0,
+   "2026-12-16": 0
   },
   "sm_job_center": {
    "2026-12-09": 3,
@@ -4021,7 +4037,7 @@
    "2026-12-13": 22,
    "2026-12-14": 19,
    "2026-12-15": 15,
-   "2026-12-16": 3
+   "2026-12-16": 4
   },
   "vak261": {
    "2026-12-09": 1,
@@ -4260,7 +4276,7 @@
   "off23_vacancy": {
    "2026-12-14": 30,
    "2026-12-15": 39,
-   "2026-12-16": 7
+   "2026-12-16": 8
   },
   "shipcrewing": {
    "2026-12-14": 1,
@@ -4299,9 +4315,9 @@
  },
  "dir_day": "2026-12-16",
  "search_cnt": {
-  "2026-12-16": 5
+  "2026-12-16": 6
  },
- "search_i": 66,
+ "search_i": 67,
  "user_chans": [
   "vak261",
   "vacanciess_at_sea",
