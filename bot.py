@@ -109,7 +109,11 @@ def wanted(text, uk_site=False):
 CHANNELS = [
     "maritimeforum", "seajobfinder", "onboard_su", "marinejobs",
     "crewingua", "jobfor_seamen", "seamenjob", "andreeyVstart", "job_for_seaman",
-    "marineman_ltd", "balticcareer", "BSMCSCUKRAINE", "olive_crew", "allcrewing",
+    "marineman_ltd",
+    # Marine MAN по флотам/странам (16.12.2026, владелец: «глубже ищи»): 2–3 поста на CO/2O в неделю, торговый флот;
+    # молчащие бот отключит сам через 14 дней
+    "marinemanwetfleet", "marinemanindia", "marinemanindonesia",
+    "balticcareer", "BSMCSCUKRAINE", "olive_crew", "allcrewing",
     "JobForMariners", "seamenvacancy", "merchantNavyrealjob",
     "shipscreweu", "supermariner_ua", "SM_job_center", "offshorecv", "offshorevacancies",
     "help_seafarers", "OffshoreFleetJob", "ALPHACREW", "OnlyOffshore", "roster_marine",
