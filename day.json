@@ -2766,7 +2766,7 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": false,
 "time": "2026-12-16T05:02:48+00:00",
 "also": [
@@ -2800,28 +2800,119 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": true,
 "time": "2026-12-16T05:10:04+00:00",
 "entry_seen": true,
 "junior_dp": false,
 "dp_officer": false,
 "non_dp": true
+},
+{
+"full": "⚙️ Один трос — и минус двигатель Свежий IMCA Safety Flash , и случай до боли знакомый каждому, кто работал на саплаере. OSV подходит забрать плавучий шланг. Швартовный трос от буя к шлангу лопается и тут же уходит в винт. Итог: редуктор повреждён, один двигатель встал. Хорошо, что обошлось без людей и разлива. Если разобрать, всё сложилось из мелочей: • проводник без поплавка ушёл под воду, с мостика его просто не видно; • трос весь в ракушке и износе, и никто не помнит, когда его последний раз осматривали; • тулбокс-толк перед операцией никто не проводил. Каждая мелочь по отдельности ерунда. Вместе — ремонт редуктора и off-hire. Что я бы взял себе: 1. Перед операцией со шлангом смотреть сам трос, а не только шланг. 2. Нет поплавка на проводнике — считать, что трос под кормой, пока не доказано обратное. 3. Связь на корме проверять до начала работ, а не когда уже ничего не слышно. 4. Stop Work — это нормально. Лучше пять минут постоять, чем неделю ждать водолазов. А у вас бывал трос в винте? Пишите в комментариях 👇 👉 True Malina | Offshore #IMCA #SafetyFlash #offshore #PSV #моряки #безопасность 🖼 С картинки: Плавучий шланг: схема швартовки По мотивам IMCA Safety Flash 21/26 - трос н",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-16",
+"uk": "",
+"title": "Один трос — и минус двигатель",
+"url": "https://t.me/truemalina_offshore/906",
+"source": "Telegram: @truemalina_offshore",
+"found": [
+"старпом"
+],
+"fp": "fp-58d8bb92169d80f6",
+"offshore": true,
+"info": {
+"rank": "Chief Officer",
+"vessel": "PSV, OSV"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-16T05:20:44+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false
+},
+{
+"full": "⚓ Chief Officer 🚢 Vessel: Jack-Up 💰 Salary: $400-$500/day 📩 Contacts: • cv@alphacrew.com 👉 More maritime vacancies 🤖 Telegram Bot with Vacancies #ChiefOfficer #ChiefMate",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-16",
+"uk": "",
+"title": "Chief Officer",
+"url": "https://t.me/alla_mariner_vacancies/1380",
+"source": "Telegram: @alla_mariner_vacancies",
+"found": [
+"chief officer"
+],
+"fp": "fp-829cab018546f434",
+"offshore": true,
+"info": {
+"rank": "Chief Officer",
+"vessel": "Jack-up / liftboat",
+"salary": "$400-$500/day",
+"email": "cv@alphacrew.com",
+"company": "alphacrew.com"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-16T05:30:01+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false
+},
+{
+"full": "CHIEF OFFICER · Chemical tanker, 21,000 dwt 💵 $9,000–9,500 / month 📅 Joining ASAP · 4 months 🏢 raymarinecrewing.com ✉️ crew@raymarinecrewing.com 🔗 t.me/marinejobs/44484 · t.me/marinejobs/44841 ↗ Open or share this berth 🔎 Your rank, vessel, region and wage: @crewjoin_bot",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-16",
+"uk": "",
+"title": "CHIEF OFFICER",
+"url": "https://t.me/crewjoin/4554",
+"source": "Telegram: @crewjoin",
+"found": [
+"chief officer"
+],
+"fp": "fp-a108950d77a341c8",
+"offshore": false,
+"info": {
+"rank": "Chief Officer",
+"vessel": "Chemical tanker",
+"salary": "@crewjoinbot 4554",
+"joining": "ASAP · 4 months",
+"email": "crew@raymarinecrewing.com",
+"company": "raymarinecrewing.com"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-16T05:23:49+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false
 }
 ],
 "msg_ids": [
-13856,
-13857,
-13858,
-13859,
-13860,
-13861
+13862,
+13863,
+13864,
+13865,
+13866,
+13867
 ],
-"last_list": "2026-12-16T04:56:49.494704+00:00",
+"last_list": "2026-12-16T05:36:17.385616+00:00",
 "uk_prev": 26,
-"cleared_upto": 13855,
+"cleared_upto": 13861,
 "last_full": "2026-12-16T05:12:55.945058+00:00",
-"last_msg_id": 13861,
+"last_msg_id": 13867,
 "alert_ids": [
 13844
 ]
