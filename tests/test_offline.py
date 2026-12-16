@@ -662,3 +662,13 @@ del os.environ["TAVILY_API_KEY"]
 print("Поиск в интернете (Tavily) ✅")
 assert not bot.web_take("HSE OFFICER at NMDC – The United Arab Emirates", "offshore construction vessel", "https://ae.jooble.org/jdp/1")
 assert bot.web_take("Chief Officer for Non DP Crew Boat – Saudi Arabia - Jooble", "", "https://uk.jooble.org/jdp/7")
+
+# Оффшорный Chief Officer не нужен, торговый — нужен (владелец 16.12.2026)
+_oc = lambda t, off=True, v="": {"title": t, "offshore": off, "info": {"rank": bot.summarize(t).get("rank", ""), "vessel": v}}
+assert bot.offshore_chief(_oc("Chief Officer DP2 - PSV - North Sea")) and not bot.my_rank(_oc("Chief Officer DP2 - PSV - North Sea"))
+assert bot.offshore_chief(_oc("URGENT - CO - AHTS - 200 USD/d"))
+assert not bot.offshore_chief(_oc("Chief Officer - Bulk Carrier", off=False)) and bot.my_rank(_oc("Chief Officer - Bulk Carrier", off=False))
+assert not bot.offshore_chief(_oc("Chief Officer / 2nd Officer DPO - PSV"))
+assert not bot.offshore_chief(_oc("Chief Officer DP vessel", v="Oil/Chemical Tanker"))
+assert not bot.offshore_chief(_oc("2nd Officer DPO - AHTS")) and bot.my_rank({**_oc("2nd Officer DPO - AHTS"), "dp_officer": True})
+print("Оффшорный старпом — не нужен, торговый — нужен ✅")
