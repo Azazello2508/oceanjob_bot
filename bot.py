@@ -1484,7 +1484,8 @@ def send_alerts(day):
     classify(day)
     cands = []
     for j in day["jobs"]:
-        if not j["new"] or j.get("alerted") or features.hidden_reason(j, settings, today) or is_old(j) or stale(j):
+        if not j["new"] or j.get("alerted") or features.hidden_reason(j, settings, today) or is_old(j) or stale(j) \
+                or offshore_chief(j):
             continue   # 📌 повтор вакансии прошлых дней и устаревшие — без звука
         ev = j["ev"] = match.evaluate(j, prof, mkt, today)
         # со звуком: высокая оценка, компания из списка или главная должность из анкеты (JDPO)
@@ -2184,6 +2185,27 @@ NON_DP_OFFICER_RE = re.compile(r"officer|\bmate\b|\boow\b|\bc/o\b|\b[23]/o\b|mas
 MY_RANKS_RE = re.compile(r"Chief Officer|2nd Officer|JDPO|DP Trainee|SDPO|\bDPO\b|DP Basic")
 
 
+# Оффшорный Chief Officer владельцу не нужен (16.12.2026: «для оффшора убери, для торгового флота оставь»).
+CHIEF_RE = re.compile(r"chief (?:officer|mate)|\bC/O\b|\bCh\.? ?Mate|(?<![\w/&.-])CO(?![\w/&.-])|старпом|старш\w+ помощн", re.I)
+OTHER_RANK_RE = re.compile(r"2nd|second|3rd|third|\b[23]/?O\b|junior|JDPO|trainee|\bAB\b|able sea|второй|третий|матрос", re.I)
+MERCH_VESSEL_RE = re.compile(r"tanker|LNG|LPG|bulk|container|ro-?ro|car carrier|reefer|general cargo|cruise|passenger|ferry", re.I)
+OFF_VESSEL_RE = re.compile(r"AHT|PSV|OSV|MPSV|ERRV|SSV|DSV|SOV|W2W|CTV|WTIV|jack|drill|semi|MODU|FPSO|FSO|FPU|shuttle|cable|pipe|"
+                           r"survey|seismic|tug|MUV|flotel|crew boat|supply|dredg|heavy|IMR|ROV|well", re.I)
+
+
+def offshore_chief(j):
+    """Chief Officer / Chief Mate на оффшорном судне (только эта должность). Торговый флот — как раньше.
+    Оффшор — как в приложении (isOff): танкер/балкер в поле «судно» без оффшорного типа — торговый."""
+    i = j.get("info") or {}
+    rank = i.get("rank") or summarize(j["title"]).get("rank", "")
+    if not CHIEF_RE.search(rank) or OTHER_RANK_RE.search(rank + " " + j["title"]) or j.get("junior_dp"):
+        return False   # «CO / 2/O», «Chief Officer or 2nd Officer» — 2/O владельцу нужен
+    if not (j.get("offshore") or j.get("non_dp")):
+        return False
+    v = i.get("vessel", "")
+    return not (MERCH_VESSEL_RE.search(v) and not OFF_VESSEL_RE.search(v.replace("shuttle tanker", "shuttle")))
+
+
 def my_rank(j):
     """Вакансия на должность владельца: Chief Officer, 2nd Officer, JDPO / DP (или UK, или «вход в оффшор»).
     3rd Officer / AB / кадеты без UK и без DP — в чат не идут (остаются в приложении)."""
@@ -2191,6 +2213,8 @@ def my_rank(j):
     rank = i.get("rank") or summarize(j["title"]).get("rank", "")
     if not MY_RANKS_RE.search(rank) and NON_DECK_RE.search(j["title"]):
         return False   # «Mud Engineer», «Crane Operator» с UK — не палубная должность
+    if offshore_chief(j):
+        return False   # оффшорный старпом — не нужен (16.12.2026); в приложении — только в «Все вакансии»
     # AB (матрос) — только с UK Work Permit (просьба владельца 11.12.2026): j["uk"]
     return bool(MY_RANKS_RE.search(rank) or j.get("uk") or j.get("junior_dp") or j.get("dp_officer")
                 or (j.get("offshore") and THIRD_RE.search(rank + " " + j["title"]))   # 3rd Officer в оффшоре
