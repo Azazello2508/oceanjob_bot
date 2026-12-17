@@ -2,32 +2,17 @@ import re, sys, os
 sys.path.insert(0, os.getcwd())
 import bot
 def get(u):
-    try:
-        r = bot.http_get(u, timeout=30)
-        return r.status_code, r.text
-    except Exception as e:
-        return 'ERR', str(e)[:200]
-URLS = sys.argv[1:] if len(sys.argv) > 1 else []
-PAT = re.compile(r'href="([^"]+)"[^>]*>(.*?)</a>', re.S)
-for u in open('probe/urls.txt').read().split():
-    s, t = get(u)
-    print('\n=====', u, s, len(t))
-    if s != 200: print(t[:300]); continue
-    if u.endswith('.xml') or 'robots' in u:
-        print(t[:2500]); continue
-    seen=set(); n=0
-    for h, a in PAT.findall(t):
-        a = re.sub(r'<[^>]+>|\s+', ' ', a).strip()
-        if not a or h in seen: continue
-        seen.add(h)
-        if bot.wanted(a) or re.search(r'offer|job|vacanc|officer|mate|dpo', h+a, re.I):
-            print(' ', h[:120], '|', a[:100], '| W' if bot.wanted(a) else ''); n+=1
-            if n>60: break
-    if n==0: print(re.sub(r'\s+',' ',re.sub(r'<[^>]+>',' ',t))[:1500])
-for ch in ['aiverniq_marinejobs','thegalleyboss','jobpelautgls','vesselwork1']:
-    s,t = get(f'https://t.me/s/{ch}')
-    posts = re.findall(r'tgme_widget_message_text[^>]*>(.*?)</div>', t, re.S)
-    w=[re.sub(r'<[^>]+>',' ',p)[:90] for p in posts if bot.wanted(re.sub(r'<[^>]+>',' ',p))]
-    dates = re.findall(r'datetime="([^"]+)"', t)
-    print('\n== TG', ch, s, len(posts), 'wanted', len(w), dates[:1], dates[-1:])
-    for x in w: print('  ', re.sub(r'\s+',' ',x))
+    r = bot.http_get(u, timeout=30); return r.status_code, r.text
+s,t = get('https://www.deckilo.com/en/jobs')
+print('JOBS', s, len(t))
+for h in sorted(set(re.findall(r'href="(/en/jobs/[^"#?]+)"', t))): print('  ', h)
+s,t = get('https://www.deckilo.com/en/jobs/second-officer-dpo')
+print('2ODPO', s, len(t))
+i = t.find('/en/offer/'); print(t[i-1500:i+2500])
+s,t = get('https://www.deckilo.com/sitemaps/offers-0.xml'); print('SM0', s, len(t)); print(t[:1200])
+for u in ['https://www.crewval.com/job-board/category/Marine%20Deck','https://www.crewval.com/job-board/category/Deck','https://www.crewval.com/job-board/category/Marine%20Operations','https://www.crewval.com/offshore-wind-jobs','https://www.crewval.com/job-board?page=2']:
+    s,t = get(u); hs = re.findall(r'href="(/job-board/[a-z0-9-]+-[0-9a-f]{6})"[^>]*>(.*?)</a>', t, re.S)
+    print('\nCV', u, s, len(t), len(hs))
+    for h,a in hs: a=re.sub(r'<[^>]+>',' ',a); a=re.sub(r'\s+',' ',a).strip(); print('  ', h, '|', a[:90], '| W' if bot.wanted(a+' '+h.replace('-',' ')) else '')
+s,t = get('https://www.crewval.com/job-board/2nd-officer-2o-bulkcarrier-worldwide-cc1575'); print('CVJOB', s); print(re.sub(r'\s+',' ',re.sub(r'<[^>]+>',' ',t))[:2000])
+s,t = get('https://ukrcrewing.com.ua/sitemap-vacancy.xml'); print('UKR', s, len(t)); print(t[:1500])
