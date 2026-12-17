@@ -9,6 +9,7 @@
 "ok": "2026-12-17"
 },
 "atlasnextwave.com": {
+"fail_since": "2026-12-17",
 "ok": "2026-12-17"
 },
 "balticcareer.eu": {
@@ -30,7 +31,6 @@
 "ok": "2026-12-17"
 },
 "crewell": {
-"fail_since": "2026-12-17",
 "ok": "2026-12-17"
 },
 "crewlinker.com": {
@@ -78,6 +78,9 @@
 "jobatsea.online": {
 "ok": "2026-12-17"
 },
+"jobs.tospeople.com": {
+"ok": "2026-12-17"
+},
 "kuokmaritime.com": {
 "ok": "2026-12-17"
 },
@@ -88,7 +91,6 @@
 "ok": "2026-12-09"
 },
 "maritime-union.com": {
-"fail_since": "2026-12-17",
 "ok": "2026-12-17"
 },
 "martide.com": {
@@ -110,6 +112,7 @@
 "ok": "2026-12-09"
 },
 "portalmorski.pl": {
+"fail_since": "2026-12-17",
 "ok": "2026-12-17"
 },
 "rigzone.com": {
