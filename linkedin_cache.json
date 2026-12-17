@@ -1,6 +1,14 @@
 {
- "ok": "2026-12-17T10:43:03.916857+00:00",
+ "ok": "2026-12-17T12:20:53.929362+00:00",
  "jobs": [
+  {
+   "id": "linkedin-4501682622",
+   "title": "Second Officer · SINCLUS · West Bengal, India",
+   "url": "https://www.linkedin.com/jobs/view/4501682622",
+   "company": "SINCLUS",
+   "place": "West Bengal, India",
+   "found_at": "2026-12-17T12:20:53.929362+00:00"
+  },
   {
    "id": "linkedin-4494387989",
    "title": "Chief Officer/SDPO · Helix Energy Solutions Group · Us, Île-de-France, France",
@@ -135,12 +143,19 @@
    "title": "Chief Officer/SDPO",
    "place": "Us, Île-de-France, France",
    "link": "https://www.linkedin.com/company/helix-energy-solutions-group"
+  },
+  {
+   "id": "4501682622",
+   "company": "SINCLUS",
+   "title": "Second Officer",
+   "place": "West Bengal, India",
+   "link": "https://in.linkedin.com/company/sinclus"
   }
  ],
  "last": {
-  "time": "2026-12-17T10:43:03.916857+00:00",
-  "answered": 18,
+  "time": "2026-12-17T12:20:53.929362+00:00",
+  "answered": 10,
   "total": 29
  },
- "start": 25
+ "start": 35
 }
