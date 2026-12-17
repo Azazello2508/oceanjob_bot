@@ -194,6 +194,43 @@ TR_TEXT_RE = re.compile(_tr(r"\bsakarya\b|\btpao\b|\bkaradeniz\b|turk(?:ish|iye)
                             r"|aran\w*yor|\bzabit|\bkaptan\b|\bkpt\b|\bdenizci|\bgemi\b|\bbayrak|t\.\s*c\.\s*vatanda|\bturk\s+coc"), re.I)
 
 
+# Западная Африка и Каспий (17.12.2026, владелец: «выдели для них ячейку», «только оффшорные»): по месту работы
+# в тексте — j["region"] = "waf" / "casp" в docs/jobs.json, в приложении свои экраны «🌍 Африка» и «🌊 Каспий»
+# (только оффшорные вакансии; торговые этих регионов — не «мои»: my_rank()).
+WAF_RE = re.compile(
+    r"\b(?:nigeria|lagos|port\s*harcourt|onne|escravos|bonga|agbami|angola|luanda|soyo|cabinda|lobito|ghana|takoradi|jubilee\s+field"
+    r"|equatorial\s+guinea|malabo|guinea[\s-]bissau|conakry|senegal|dakar|sangomar|mauritania|nouakchott|ivory\s+coast"
+    r"|c[oô]te\s+d.?ivoire|abidjan|cameroon|douala|kribi|gabon|port[\s-]gentil|libreville|congo|pointe[\s-]noire"
+    r"|namibia|walvis\s+bay|west(?:ern)?\s+africa|w\.\s?africa|waf|gulf\s+of\s+guinea"
+    r"|нигери|ангол|гана\b|габон|сенегал|камерун|конго|намиби|(?:западн\w+|зап\.)\s+африк)\w*", re.I)
+# Каспий — только не российский (Астрахань/Махачкала — не нужен): Азербайджан, Казахстан, Туркменистан
+CASP_RE = re.compile(
+    r"\b(?:caspian|baku|azerbaijan\b|kazakhstan|aktau|atyrau|kashagan|tengiz|turkmen|kuryk|shah\s+deniz|absheron|sangachal"
+    r"|каспи|баку\b|азербайджан(?:е|\b)|казахстан|актау|атырау|туркмен|курык|кашаган|bakı|xəzər|ақтау)\w*", re.I)
+CASP_RU_RE = re.compile(r"астрахан|махачкал|дербент|оля\b|флаг\s+рф|российск\w+\s+(?:флаг|компани)|рубл", re.I)
+# «Граждане Украины, Грузии, Азербайджана», «Nationality: Ukrainian, Azerbaijani», «Nigerian nationals» — не место работы
+REGION_NATION_RE = re.compile(r"(?:граждан\w*|рассматрива\w*|national\w*|citizen\w*|candidates|crew\s+from|паспорт\w*)[^.\n]{0,70}$", re.I)
+
+
+def _region_hit(rx, text):
+    for m in rx.finditer(text):
+        if REGION_NATION_RE.search(text[max(0, m.start() - 90):m.start()]):
+            continue
+        if re.match(r"(?i)nigerian?\s+(?:national|citizen|crew|seafarer)|angolan\s+national|ghanaian\s+national|azerbaijani|kazakh\b", m.group(0) + text[m.end():m.end() + 12]):
+            continue
+        return True
+    return False
+
+
+def job_region(j):
+    """«waf» — Западная Африка, «casp» — Каспий (не российский), иначе «» — по месту работы в тексте вакансии."""
+    text = " ".join([j.get("title") or "", (j.get("full") or "")[:800], j.get("place") or ""])
+    text = re.sub(r"\s—\s[^—\n]*(?:LLC|Ltd|Agency|Limited)\b", " ", text)   # «— Caspian Marine Agency LLC» — имя агентства
+    if _region_hit(CASP_RE, text) and not CASP_RU_RE.search(text):
+        return "casp"
+    if _region_hit(WAF_RE, text):
+        return "waf"
+    return ""
 # оффшорная вакансия с работой в Турции («Crew for Tug Boat (Turkey)», «PSV in Türkiye», «Filyos») — тоже на экран «Турция»
 TR_PLACE_RE = re.compile(_tr(r"\bturk(?:ey|iye)\b|\bistanbul\b|\bizmir\b|\bmersin\b|\btuzla\b|\bfilyos\b|\bzonguldak\b"), re.I)
 TR_NATION_RE = re.compile(r"(?:nationalit\w*|citizenship|гражданств\w*|preferred\s+citizenship|port\s+of\s+join\w*|joining)\s*(?:in|:)?[^\n|]*", re.I)
@@ -533,8 +570,10 @@ SITES = {
     "oceancrew.org": {
         "pages": [f"https://oceancrew.org/vacancies/offshore/{r}"
                   for r in ["chief-officer", "sdpo", "2nd-officer", "dpo", "3rd-officer", "cadets",
-                            "full-crew", "ab", "deck-hands"]],   # full-crew: наборы экипажа, там пометки (UK)
-        "pattern": r"/vacancies/offshore/(?:chief-officer|sdpo|2nd-officer|dpo|3rd-officer|cadets|full-crew|ab|deck-hands)/([\w-]+_\d{2}-\d{2}-\d{4})",
+                            "full-crew", "ab", "deck-hands"]]
+                 # буровые суда (17.12.2026: там наборы экипажа на drillship в Западной Африке — Ivory Coast и т.п.)
+                 + [f"https://oceancrew.org/vacancies/drilling/{r}" for r in ["full-crew", "sdpo", "dpo", "2nd-officer", "3rd-officer"]],
+        "pattern": r"/vacancies/(?:offshore|drilling)/(?:chief-officer|sdpo|2nd-officer|dpo|3rd-officer|cadets|full-crew|ab|deck-hands)/([\w-]+_\d{2}-\d{2}-\d{4})",
         "base": "https://oceancrew.org",
     },
     "maritime-union.com": {
@@ -962,7 +1001,10 @@ LINKEDIN_QUERIES = ['Junior DPO vessel', '"DP Trainee"', '"2nd Officer" offshore
                     'Deck Officer drillship', 'Chief Officer seismic vessel', 'Officer well intervention vessel',
                     'Chief Officer non DP', 'Officer non-DP AHTS',
                     # турецкий оффшор (17.12.2026, просьба владельца): Sakarya / Чёрное море
-                    'Deck Officer offshore Turkey', 'DPO Black Sea vessel']
+                    'Deck Officer offshore Turkey', 'DPO Black Sea vessel',
+                    # Западная Африка и Каспий (17.12.2026, просьба владельца; только оффшор)
+                    'DPO West Africa vessel', '2nd Officer Nigeria offshore', 'Officer Angola offshore vessel',
+                    'DPO Caspian', 'Deck Officer Azerbaijan offshore', 'Officer Kazakhstan vessel Caspian']
 LINKEDIN_PER_RUN = 3   # если вызвать fetch_linkedin() без списка запросов
 LINKEDIN_PAUSE = 12    # секунд между запросами
 LINKEDIN_CACHE = Path("linkedin_cache.json")   # пишет linkedin.py (задача linkedin.yml)
@@ -1136,6 +1178,10 @@ WEB_QUERIES = [   # без оффшорного Chief Officer / Chief Mate (16.1
     # турецкий оффшор (17.12.2026): месторождение Sakarya, Чёрное море; турецкие названия должностей
     "2nd officer DPO offshore vessel Turkey vacancy", "DPO Black Sea offshore vessel vacancy",
     "ikinci zabit offshore gemi iş ilanı", "DP operatör gemi iş ilanı", "vardiya zabiti açık deniz destek gemisi ilan",
+    # Западная Африка и Каспий (17.12.2026): только оффшор
+    "2nd officer DPO West Africa vessel vacancy", "DPO Nigeria offshore vessel vacancy", "2nd officer Angola offshore vacancy",
+    "junior DPO Ghana offshore vacancy", "2nd officer DPO Caspian vessel vacancy", "DPO Azerbaijan offshore vessel vacancy",
+    "deck officer Kazakhstan Caspian offshore vacancy", "второй помощник Каспий оффшор вакансия",
 ]
 WEB_CACHE = Path("websearch_cache.json")
 WEB_EVERY, WEB_BATCH, WEB_DAY_MAX, WEB_MONTH_MAX = timedelta(hours=3), 4, 30, 950
@@ -2256,6 +2302,7 @@ _MON = r"(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec|янв|фев|мар
 DATE_RE = re.compile(rf"\b(\d{{1,2}})[./](\d{{1,2}})[./](20\d\d)\b|\b(20\d\d)-(\d\d)-(\d\d)\b|\b(\d{{1,2}})(?:st|nd|rd|th)?\s+({_MON})\s+(20\d\d)\b", re.I)
 POSTED_RE = re.compile(r"(?:опубликован\w*|размещен\w*|дата публикации|posted(?:\s+on)?|published|date posted|date created)\s*:?\s*", re.I)
 AGO_RE = re.compile(r"\b(\d+)\s+(days?|weeks?|months?|years?|дн\w*|недел\w*|месяц\w*|мес\.?|год\w*|лет)\s+(?:ago|назад)", re.I)
+URL_DATE_RE = re.compile(r"_(\d{2})-(\d{2})-(20\d\d)/?(?:[?#].*)?$")
 JOIN_CTX_RE = re.compile(r"(?:joining|join date|date of joining|embarkation|embark|landing date|посадк\w*)\s*(?:date)?\s*:?\s*(?:from\s+)?$", re.I)
 
 
@@ -2281,6 +2328,13 @@ def stale(j, today=None):
     fs = j.get("first_seen") or ""
     if fs and fs < edge.isoformat():
         return True
+    m = URL_DATE_RE.search(j.get("url") or "")   # oceancrew.org: дата публикации в адресе «…_09-12-2026»
+    if m:
+        try:
+            if date(int(m.group(3)), int(m.group(2)), int(m.group(1))) < edge:
+                return True
+        except ValueError:
+            pass
     text = (j.get("full") or j.get("title") or "")
     for m in AGO_RE.finditer(text):
         n, u = int(m.group(1)), m.group(2).lower()
@@ -2371,6 +2425,8 @@ def my_rank(j):
         return False   # «Mud Engineer», «Crane Operator» с UK — не палубная должность
     if offshore_chief(j):
         return False   # оффшорный старпом — не нужен (16.12.2026); в приложении — только в «Все вакансии»
+    if job_region(j) and not (j.get("offshore") or j.get("non_dp")):
+        return False   # Западная Африка / Каспий — только оффшор, торговый флот там не нужен (владелец 17.12.2026)
     if is_turkish(j) and not (j.get("offshore") or j.get("non_dp")):
         return False   # турецкий торговый флот — не нужен, только турецкий оффшор (владелец 17.12.2026)
     # AB (матрос) — только с UK Work Permit (просьба владельца 11.12.2026): j["uk"]
@@ -2627,6 +2683,7 @@ def export_app(day, settings, n_hidden):
                      # «мои должности» (как в чате, но и висящие с прошлых дней) — в приложении сверху
                      "mine": my_rank(j) and not is_junk(j), "old": is_old(j),
                      "tr": is_turkish(j),   # экран «🇹🇷 Турция» (17.12.2026)
+                     "region": job_region(j),   # экраны «🌍 Африка» / «🌊 Каспий» (17.12.2026)
                      # контакты крюинга одной кнопкой в приложении (12.12.2026)
                      "email": i.get("email", ""), "tg": i.get("tg", ""), "phone": phone_of(j)})
     stats = features.load_stats()

@@ -65,7 +65,14 @@ SEARCH_QUERIES = ["crewing", "offshore vacancies", "DPO vacancy", "seaman jobs",
                   "denizcilik iş ilanları", "offshore iş ilanları", "açık deniz gemi personeli", "DP operatör",
                   "Turkey offshore jobs", "Turkish crewing", "crewing Istanbul", "Black Sea offshore jobs",
                   "Karadeniz offshore", "uzakyol vardiya zabiti", "ikinci kaptan iş ilanı", "römorkör personel ilanı",
-                  "Tuzla gemi adamı", "Türk denizciler iş"]
+                  "Tuzla gemi adamı", "Türk denizciler iş",
+                  # 17.12.2026: Западная Африка и Каспий — только оффшор (владелец: «выдели для них ячейку»)
+                  "Angola offshore jobs", "Ghana offshore jobs", "Gulf of Guinea vessel jobs", "Port Harcourt marine jobs",
+                  "Lagos offshore vessel crew", "Equatorial Guinea offshore", "Senegal offshore jobs", "Cameroon offshore jobs",
+                  "Caspian offshore jobs", "Caspian vessel crew", "Baku offshore vacancy", "Baku crewing",
+                  "Aktau offshore jobs", "Kazakhstan offshore vacancy", "Turkmenistan offshore jobs",
+                  "Каспий оффшор вакансии", "вакансии Актау моряки", "вакансии Баку моряки", "dənizçi vakansiya",
+                  "gəmi vakansiya", "Xəzər dənizçi"]
 SEARCH_PER_DAY = 12
 DEAD_DAYS = 30         # канал без подходящих вакансий столько дней — в /channels «молчащие»
 AUTO_OFF_DAYS = 14     # столько дней читаю канал и ни одной подходящей вакансии — отключаю сам

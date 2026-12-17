@@ -798,3 +798,21 @@ assert bot.is_offshore("İKİNCİ KPT, römorkör") and bot.is_offshore("3. Zabi
 assert bot.is_turkish({"title": "Crew Positions for Tug Boat (Turkey)", "offshore": True})
 assert not bot.is_turkish({"title": "2/O bulk, Turkey"}) and not bot.is_turkish({"title": "2/O PSV, joining in Turkey", "offshore": True})
 print("Турецкие должности и экран «Турция» ✅")
+
+# Западная Африка и Каспий (17.12.2026): регион по месту работы; гражданство и российский Каспий — не регион
+assert bot.job_region({"title": "2nd Officer DPO, PSV DP2, Nigeria, 28/28"}) == "waf"
+assert bot.job_region({"title": "FULL CREW | PSV, joining Abidjan"}) == "waf"
+assert bot.job_region({"title": "Junior DPO, MPSV, offshore Angola (Luanda)"}) == "waf"
+assert bot.job_region({"title": "Oow navigational watch non dp pipe laying barge azerbaijan"}) == "casp"
+assert bot.job_region({"title": "2/O AHTS, Aktau, Kazakhstan"}) == "casp"
+assert bot.job_region({"title": "Старпом на буксир, Каспийское море, посадка в п. Астрахань"}) == ""
+assert bot.job_region({"title": "2/O bulk carrier. Граждане Украины, Грузии, Азербайджана."}) == ""
+assert bot.job_region({"title": "2nd Officer, Chemical Tanker. Nationality: Ukrainian, Georgian, Azerbaijani"}) == ""
+assert bot.job_region({"title": "CHF OFFICER for PSV — Caspian Marine Agency LLC"}) == ""
+assert bot.job_region({"title": "2/O PSV North Sea, Nigerian nationals only"}) == ""
+assert not bot.my_rank({"title": "2nd Officer, bulk carrier, Lagos", "offshore": False})
+assert bot.my_rank({"title": "2nd Officer DPO, PSV, Lagos", "offshore": True})
+print("Западная Африка и Каспий ✅")
+assert bot.stale({"title": "DPO", "url": "https://oceancrew.org/vacancies/drilling/dpo/dpo-for-drillship_04-11-2026"})
+assert not bot.stale({"title": "DPO", "url": "https://oceancrew.org/vacancies/drilling/dpo/dpo-for-drillship_" + datetime.now(bot.LOCAL_TZ).strftime("%d-%m-%Y")})
+print("Дата в адресе oceancrew ✅")
