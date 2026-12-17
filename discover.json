@@ -352,10 +352,11 @@
   },
   "rb_ru": {
    "name": "rb_ru",
-   "n": 5,
-   "last": "2026-12-17",
+   "n": 6,
+   "last": "2026-12-18",
    "how": [
-    "упоминание"
+    "упоминание",
+    "справочник"
    ]
   },
   "retailrus": {
@@ -2579,34 +2580,38 @@
   },
   "soon_engineer": {
    "name": "soon_engineer",
-   "n": 1,
-   "last": "2026-12-17",
+   "n": 2,
+   "last": "2026-12-18",
    "how": [
-    "упоминание"
+    "упоминание",
+    "справочник"
    ]
   },
   "soon_enoineer": {
    "name": "soon_enoineer",
-   "n": 1,
-   "last": "2026-12-17",
+   "n": 2,
+   "last": "2026-12-18",
    "how": [
-    "упоминание"
+    "упоминание",
+    "справочник"
    ]
   },
   "crewingability": {
    "name": "crewingability",
-   "n": 2,
-   "last": "2026-12-17",
+   "n": 3,
+   "last": "2026-12-18",
    "how": [
-    "упоминание"
+    "упоминание",
+    "справочник"
    ]
   },
   "crewaria": {
    "name": "CrewAria",
-   "n": 1,
-   "last": "2026-12-17",
+   "n": 2,
+   "last": "2026-12-18",
    "how": [
-    "упоминание"
+    "упоминание",
+    "справочник"
    ]
   },
   "zee_pennyy": {
@@ -2619,10 +2624,11 @@
   },
   "green_eyes_21_03": {
    "name": "green_eyes_21_03",
-   "n": 1,
-   "last": "2026-12-17",
+   "n": 2,
+   "last": "2026-12-18",
    "how": [
-    "упоминание"
+    "упоминание",
+    "справочник"
    ]
   },
   "farfarfar23456": {
@@ -2635,18 +2641,20 @@
   },
   "seafarers_employment_news": {
    "name": "seafarers_employment_news",
-   "n": 1,
-   "last": "2026-12-17",
+   "n": 2,
+   "last": "2026-12-18",
    "how": [
-    "упоминание"
+    "упоминание",
+    "справочник"
    ]
   },
   "crewing_marvel": {
    "name": "Crewing_Marvel",
-   "n": 1,
-   "last": "2026-12-17",
+   "n": 2,
+   "last": "2026-12-18",
    "how": [
-    "упоминание"
+    "упоминание",
+    "справочник"
    ]
   },
   "allseacrew": {
@@ -2660,7 +2668,7 @@
  },
  "upto": {
   "maritimeforum": 264702,
-  "seajobfinder": 43163,
+  "seajobfinder": 43164,
   "onboard_su": 21032,
   "marinejobs": 45245,
   "crewingua": 45557,
@@ -2684,7 +2692,7 @@
   "help_seafarers": 4966,
   "offshorefleetjob": 11150,
   "alphacrew": 3637,
-  "onlyoffshore": 39678,
+  "onlyoffshore": 39679,
   "roster_marine": 1763,
   "galaxymaritimeua": 1250,
   "oilrigs": 778,
@@ -2717,7 +2725,7 @@
   "seaseaworks": 3934,
   "seaviewmaritime": 604,
   "hotoffshorejobs": 1259,
-  "alla_mariner_vacancies": 1420,
+  "alla_mariner_vacancies": 1426,
   "rabota_v_more_russia": 18221,
   "marine_vacancy": 5606,
   "teamlscofficial": 228,
@@ -2725,7 +2733,7 @@
   "official_ssa": 20400,
   "crewjoin": 4760,
   "vak261": 4187,
-  "offshorejobatsea": 13088,
+  "offshorejobatsea": 13089,
   "lng_seafarer_jobs_channel": 228,
   "marinemaneuseafarers": 14740,
   "mca_7_seas": 3568,
@@ -2737,7 +2745,7 @@
   "offshore_vacancies": 1132,
   "marineodessa": 6388,
   "seamanwork": 37457,
-  "maritimeukraine": 346053,
+  "maritimeukraine": 346055,
   "merchantfleetjob": 80421,
   "passengerfleetjob": 3303,
   "stellamarine_public": 439,
@@ -4239,6 +4247,22 @@
    "off": 0,
    "posts": 7,
    "date": "2026-12-17"
+  },
+  "green_eyes_21_03": {
+   "jobs": 0,
+   "jdpo": 0,
+   "off": 0,
+   "posts": 0,
+   "via": "user",
+   "date": "2026-12-18"
+  },
+  "crewing_marvel": {
+   "jobs": 0,
+   "jdpo": 0,
+   "off": 0,
+   "posts": 0,
+   "via": "user",
+   "date": "2026-12-18"
   }
  },
  "suggested": {
@@ -4266,7 +4290,8 @@
    "2026-12-14": 12,
    "2026-12-15": 4,
    "2026-12-16": 9,
-   "2026-12-17": 9
+   "2026-12-17": 9,
+   "2026-12-18": 0
   },
   "onboard_su": {
    "2026-12-08": 0,
@@ -4311,7 +4336,8 @@
    "2026-12-14": 10,
    "2026-12-15": 2,
    "2026-12-16": 6,
-   "2026-12-17": 8
+   "2026-12-17": 8,
+   "2026-12-18": 0
   },
   "rekamore_su": {
    "2026-12-08": 0,
@@ -4335,7 +4361,8 @@
    "2026-12-14": 9,
    "2026-12-15": 5,
    "2026-12-16": 9,
-   "2026-12-17": 6
+   "2026-12-17": 6,
+   "2026-12-18": 6
   },
   "crew_radar": {
    "2026-12-08": 0,
@@ -4725,7 +4752,8 @@
    "2026-12-14": 39,
    "2026-12-15": 49,
    "2026-12-16": 40,
-   "2026-12-17": 29
+   "2026-12-17": 29,
+   "2026-12-18": 0
   },
   "lng_seafarer_jobs_channel": {
    "2026-12-09": 6,
@@ -4868,7 +4896,8 @@
    "2026-12-14": 33,
    "2026-12-15": 9,
    "2026-12-16": 14,
-   "2026-12-17": 23
+   "2026-12-17": 23,
+   "2026-12-18": 0
   },
   "merchantfleetjob": {
    "2026-12-11": 14,
@@ -5061,11 +5090,11 @@
   "elena_danica_crewing": "2026-12-09",
   "sonia_olivecrew": "2026-12-09"
  },
- "dir_day": "2026-12-17",
+ "dir_day": "2026-12-18",
  "search_cnt": {
-  "2026-12-17": 12
+  "2026-12-18": 1
  },
- "search_i": 85,
+ "search_i": 86,
  "user_chans": [
   "vak261",
   "vacanciess_at_sea",
@@ -5185,7 +5214,7 @@
   "elektroteknikofficer": "2026-12-17",
   "viramaritime": "2026-12-17"
  },
- "off_day": "2026-12-17",
+ "off_day": "2026-12-18",
  "invites": {
   "9vVPYYA6PGE0ODUy": {
    "n": 3,
