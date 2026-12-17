@@ -295,7 +295,7 @@ def join_now(bot, s, today, day, want=3, user_list=None, extra=0):
         if got:
             _pause()
         res = tguser.join(name, gap_h=0)
-        if res == "joined":
+        if res in ("joined", "requested"):
             _add_user(s, name)
             got.append(name)
         elif res in ("dead", "error"):
@@ -325,7 +325,8 @@ def join_now(bot, s, today, day, want=3, user_list=None, extra=0):
             "time": datetime.now(timezone.utc).isoformat(timespec="seconds"), "extra": extra,
             "ok_before": ok_today, "want": want, "candidates": len(names),
             "results": tguser.JOIN_RESULTS[-30:], "flood_until": st2.get("flood_until", ""),
-            "join_day": st2.get("join_day", {}), "left": left[:20]}, ensure_ascii=False, indent=1))
+            "join_day": st2.get("join_day", {}), "left": left[:20], "ok_today": ok,
+            "requested": st2.get("requested", {})}, ensure_ascii=False, indent=1))
     except Exception as e:
         print(f"Не записал join_report.json: {e}")
     try:
