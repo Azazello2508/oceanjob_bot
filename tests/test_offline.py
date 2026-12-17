@@ -428,6 +428,24 @@ assert [j["id"] for j in bot.get_site("crewplanet.eu")] == ["crewplanet.eu-79016
 bot.http_get = real_get
 print("RSS-источники ✅")
 
+# --- deckilo.com: только карточки с меткой «New», название из title, компания из логотипа ---
+_dk = ('<a data-testid="offer-card" href="/en/offer/f5032b1d-4127-400b-bb16-4187f4288c1f"><img alt="Ryan Ship Management">'
+       '<span title="Second Officer DPO on Fast Supply Intervention Vessel - 4 Months Contract" data-testid="offer-title">'
+       '<span><span>Second Officer DPO on Fast Supply Intervention Vessel - 4 Months Contract</span>'
+       '<span><div>New</div></span></span></span><span title="2/O DPO">2/O DPO</span></a>'
+       '<a data-testid="offer-card" href="/en/offer/ac8bef90-549c-466e-a84a-5350d7861149"><img alt="Navis">'
+       '<span title="2nd Officer / JDPO on CSOV DP3 in North Sea" data-testid="offer-title">'
+       '<span><span>2nd Officer / JDPO on CSOV DP3 in North Sea</span></span></span></a>')
+bot.http_get = lambda url, **kw: _R(_dk)
+try:
+    _d = bot.get_site("deckilo.com")
+    assert [(j["id"], j["title"], j["company"]) for j in _d] == [
+        ("deckilo.com-f5032b1d-4127-400b-bb16-4187f4288c1f",
+         "Second Officer DPO on Fast Supply Intervention Vessel - 4 Months Contract", "Ryan Ship Management")], _d
+finally:
+    bot.http_get = real_get
+print("deckilo ✅")
+
 # --- все написания Junior DPO ловятся и считаются JDPO ---
 for _t in ["Junior DPO for PSV", "Jr DPO - CSOV", "Jnr DPO wanted", "Junior DP Operator on SOV", "Junior DP Officer",
            "Junior-DPO", "J/DPO on OSV", "DPO (Junior) DP2", "Младший DPO на PSV"]:

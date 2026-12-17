@@ -657,17 +657,8 @@ SITES = {
         "ab_uk": ("able-seaman",),
         "pattern": r"/en/offer/([0-9a-f-]{36})",
         "base": "https://www.deckilo.com",
-        "title_tag": "span",      # в ссылке вся карточка; название — в первом <span title=…>
-    },
-    # 17.12.2026: CrewVal — оффшорная доска (UK, Северное море, Гайана); разделы Deck / Marine Deck, бывают
-    # «AB/ Deckhand (UK Work Permit)». robots.txt разрешает /job-board.
-    "crewval.com": {
-        "pages": ["https://www.crewval.com/job-board/category/Marine%20Deck",
-                  "https://www.crewval.com/job-board/category/Deck"],
-        "ab_uk": ("Deck",),
-        "pattern": r"/job-board/([a-z0-9-]+-[0-9a-f]{6})$",
-        "base": "https://www.crewval.com",
-        "skip_titles": ("view vacancy",),
+        "title_attr": "offer-title",   # в ссылке вся карточка; название — <span data-testid="offer-title" title=…>
+        "new_only": "New",        # только карточки с меткой «New» (свежие; старые висят там месяцами)
     },
     "deltamarinecrewing.nl": {    # Delta Marine Crewing (Нидерланды): оффшор, CTV, 3rd Officer/JDPO
         "pages": ["https://deltamarinecrewing.nl/en/category/vacatures-en/"],
@@ -795,6 +786,11 @@ def get_site(name):
                 parts = a.find_parent(site["card_title"]).get_text("|", strip=True).split("|")
                 title = parts[0] + (f" · Joining {parts[parts.index('Joining Date:') + 1]}"
                                     if "Joining Date:" in parts[:-1] else "")
+            if m and site.get("title_attr"):   # deckilo: название в атрибуте title, без метки «New»
+                el = a.find(attrs={"data-testid": site["title_attr"]})
+                title = (el.get("title") or el.get_text(" ", strip=True)) if el else title
+            if m and site.get("new_only") and not a.find(string=re.compile(r"^\s*%s\s*$" % site["new_only"])):
+                continue           # без метки «New» — вакансия висит давно (владелец: не старше 2 дней)
             if site.get("clean"):
                 title = re.sub(site["clean"], "", title)
             if (not m or not title or title.lower() in JUNK_TITLES
@@ -819,7 +815,9 @@ def get_site(name):
             if site.get("marine_only") and not any(w in where for w in MARINE_WORDS):
                 continue
             ids.add(job_id)
-            jobs.append({"id": job_id, "title": title, "url": url, "company": site.get("company", "")})
+            img = a.find("img", alt=True) if site.get("title_attr") else None   # deckilo: логотип агентства = компания
+            jobs.append({"id": job_id, "title": title, "url": url,
+                         "company": (img["alt"].strip() if img else "") or site.get("company", "")})
     if bad == len(site["pages"]):
         raise ValueError(f"сайт не открывается (ответ {resp.status_code})")
     return jobs
