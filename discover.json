@@ -2616,8 +2616,8 @@
   },
   "zee_pennyy": {
    "name": "Zee_pennyy",
-   "n": 3,
-   "last": "2026-12-17",
+   "n": 4,
+   "last": "2026-12-18",
    "how": [
     "упоминание"
    ]
@@ -2762,8 +2762,8 @@
   "crewingservices": 42254,
   "ukrcrewingsgroup": 46257,
   "seavacancies": 25479,
-  "off23_vacancy": 46527,
-  "shipcrewing": 14843,
+  "off23_vacancy": 46529,
+  "shipcrewing": 14845,
   "seamans_groupinfo": 25206,
   "jobspelaut": 15123,
   "marinemanwetfleet": 7958,
@@ -5036,13 +5036,14 @@
    "2026-12-15": 39,
    "2026-12-16": 44,
    "2026-12-17": 111,
-   "2026-12-18": 9
+   "2026-12-18": 10
   },
   "shipcrewing": {
    "2026-12-14": 1,
    "2026-12-15": 2,
    "2026-12-16": 3,
-   "2026-12-17": 1
+   "2026-12-17": 1,
+   "2026-12-18": 0
   },
   "help_seafarers": {
    "2026-12-14": 2,
@@ -5110,9 +5111,9 @@
  },
  "dir_day": "2026-12-18",
  "search_cnt": {
-  "2026-12-18": 5
+  "2026-12-18": 6
  },
- "search_i": 90,
+ "search_i": 91,
  "user_chans": [
   "vak261",
   "vacanciess_at_sea",
