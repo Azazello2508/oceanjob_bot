@@ -102,6 +102,34 @@ RANK_ALIASES = [
 ]
 
 
+def _tr(rx):
+    """Турецкие буквы в регулярке: «i» ловит и i/ı/İ/I, «s» — s/ş и т.п. (у İ нижний регистр — два знака, re.I не спасает)."""
+    m = {"i": "[iıİI]", "s": "[sşŞS]", "u": "[uüÜU]", "o": "[oöÖO]", "c": "[cçÇC]", "g": "[gğĞG]"}
+    return re.sub(r"(?<!\\)[isuocg]", lambda x: m[x.group()], rx)   # не трогает \s, \b и т.п.
+
+
+# Турецкие названия (17.12.2026, владелец хочет вакансии турецкого оффшора). На турецких судах: Kaptan → İkinci Kaptan
+# (= старпом) → Üçüncü Kaptan (= 2-й пом.) → Dördüncü Kaptan (= 3-й пом.); в объявлениях чаще «Birinci/Baş Zabit»,
+# «2. Zabit», «3. Zabit», «Vardiya Zabiti». Машинные («Makine Zabiti», «Makine Vardiya Zabiti», «2. Mühendis») — нет.
+_NOT_ENG = _tr(r"(?<!makine )(?<!makina )(?<!makine-)")
+# порядковые: «2.», «2-ci», «2 ci», «3-cü», «2nci» (тур. и азерб.); без точки/окончания цифра не считается
+_N = r"(?<![\w.,])%d\s*(?:\.|-?\s*n?c[iıuü](?!\w))\s*"
+_KPT = r"(?:kaptan|kapitan|kpt(?!\w)\.?)"   # «İKİNCİ KPT», азерб. «2 ci Kapitan»
+RANK_ALIASES += [
+    (re.compile(_NOT_ENG + r"(?:" + _tr(r"\bbirinci\s*") + "|" + _N % 1 + "|" + _tr(r"\bbas\s*-?\s*") + r")zabit", re.I), "chief officer"),
+    (re.compile(r"(?:" + _tr(r"\bikinci\s*") + "|" + _N % 2 + r")" + _KPT, re.I), "chief officer"),
+    (re.compile(_NOT_ENG + r"(?:" + _tr(r"\bikinci\s*") + "|" + _N % 2 + r")zabit", re.I), "2nd officer"),
+    (re.compile(r"(?:" + _tr(r"\buc\w*nc\w\s*") + "|" + _N % 3 + r")" + _KPT, re.I), "2nd officer"),
+    (re.compile(_NOT_ENG + r"(?:" + _tr(r"\buc\w*nc\w\s*") + "|" + _N % 3 + r")zabit", re.I), "3rd officer"),
+    (re.compile(r"(?:" + _tr(r"\bd\w*rd\w*nc\w\s*") + "|" + _N % 4 + r")" + _KPT, re.I), "3rd officer"),
+    (re.compile(_NOT_ENG + _tr(r"(?:guverte\s+)?vardiya\s+zabit"), re.I), "oow"),
+    (re.compile(_tr(r"\bdp\s*-?\s*(?:operat\w*r|zabit)"), re.I), "dpo"),
+    (re.compile(_tr(r"\busta\s+gemici"), re.I), "able seaman"),
+]
+# «açık deniz» = offshore, «sondaj gemisi/platformu» = буровое судно/платформа, «dinamik konumlandırma» = DP
+TR_OFFSHORE_RE = re.compile(_tr(r"\ba\w{1,2}k\s+deniz|\bsondaj\s+(?:gemi|platform|kule)|dinamik\s+konum"), re.I)
+
+
 # состав экипажа, а не вакансия: «International crew (Russian Master / Ch. Eng / Ch. Off)», «Master, Ch Off, 3rd off on the bridge»
 CREW_MIX_RE = re.compile(r"crew\s*\([^)]*\)|^[^\n]*\bon the bridge\b[^\n]*$", re.I | re.M)
 
@@ -155,6 +183,22 @@ def wanted(text, uk_site=False):
     return bool(UK_RANK_RE.search(text)) and (uk_site or bool(uk_permit(text)))
 
 
+# Турция (17.12.2026, владелец: «пусть будет отдельно, запутаюсь»): вакансии турецких каналов и с турецкими признаками
+# в тексте — в приложении на отдельном экране «🇹🇷 Турция» (j["tr"] в docs/jobs.json), не в оффшоре/торговом
+TR_CHANNELS = ["denizcilim", "elektroteknikofficer", "viramaritime"]
+# не «joining in Turkey», «Port of join: Istanbul», «Nationalities: Turkish» — это не турецкий работодатель
+TR_TEXT_RE = re.compile(_tr(r"\bsakarya\b|\btpao\b|\bkaradeniz\b|turk(?:ish|iye)?[\s-]+(?:owner|company|flag|offshore|shipowner|operator|crewing)"
+                            r"|aran\w*yor|\bzabit|\bkaptan\b|\bkpt\b|\bdenizci|\bgemi\b|\bbayrak|t\.\s*c\.\s*vatanda|\bturk\s+coc"), re.I)
+
+
+def is_turkish(j):
+    """Вакансия турецкого рынка: из турецкого канала или с турецкими словами/местами в тексте."""
+    src = (j.get("source") or "").lower()
+    if any("@" + c.lower() in src for c in TR_CHANNELS):
+        return True
+    return bool(TR_TEXT_RE.search(" ".join([j.get("title") or "", (j.get("full") or "")[:600], j.get("company") or "", j.get("place") or ""])))
+
+
 # Публичные Telegram-каналы с вакансиями: имя канала из ссылки t.me/ИМЯ
 CHANNELS = [
     "maritimeforum", "seajobfinder", "onboard_su", "marinejobs",
@@ -174,6 +218,9 @@ CHANNELS = [
     "SeaViewMaritime", "hotoffshorejobs", "alla_mariner_vacancies",  # каналы, на которые ссылается maritimeforum
     "marine_vacancy", "teamLSCofficial",  # NEXMAR (оффшор, бывает UK PSV) и LSC — зонд 09.12.2026
     "danicacrewing",  # Danica Crewing Specialists (6,6 тыс. подписчиков) — зонд 09.12.2026
+    # турецкие каналы (17.12.2026, владелец хочет турецкий рынок): 20–50 постов в неделю, по-турецки/по-азербайджански
+    # («İKİNCİ KPT», «2. Kaptan», «2 ci Kapitan» — см. турецкие RANK_ALIASES); в приложении — отдельный экран «🇹🇷 Турция»
+    *TR_CHANNELS,
     "ariesnav", "rabota_v_more4", "denmax_ua", "mariscrew_jobs",  # 12.12.2026: бот предлагал/проверял, 4–8 постов на CO/2O в неделю
     "raymarinecrewing", "shiprecruitelegram",  # Ray Marine Crewing: на него ссылаются 8 подключённых каналов (64 раза), ~6 постов на CO/2O в неделю; SHIPRECRUIT — тоже ~6 — 12.12.2026
     # Убраны 12.12.2026 — молчат больше месяца: galaxymaritimeua, oilrigs, vshipsoffshore, sidantey, ismira_agency,
@@ -903,7 +950,9 @@ LINKEDIN_QUERIES = ['Junior DPO vessel', '"DP Trainee"', '"2nd Officer" offshore
                     'Chief Officer AHTS', '2nd Officer AHTS anchor handling', 'Chief Officer DSV',
                     '2nd Officer CSOV', 'Deck Officer construction vessel subsea', 'Chief Officer ERRV',
                     'Deck Officer drillship', 'Chief Officer seismic vessel', 'Officer well intervention vessel',
-                    'Chief Officer non DP', 'Officer non-DP AHTS']
+                    'Chief Officer non DP', 'Officer non-DP AHTS',
+                    # турецкий оффшор (17.12.2026, просьба владельца): Sakarya / Чёрное море
+                    'Deck Officer offshore Turkey', 'DPO Black Sea vessel']
 LINKEDIN_PER_RUN = 3   # если вызвать fetch_linkedin() без списка запросов
 LINKEDIN_PAUSE = 12    # секунд между запросами
 LINKEDIN_CACHE = Path("linkedin_cache.json")   # пишет linkedin.py (задача linkedin.yml)
@@ -1074,6 +1123,9 @@ WEB_QUERIES = [   # без оффшорного Chief Officer / Chief Mate (16.1
     "2nd mate DP2 vessel crew vacancy", "3rd officer AHTS vacancy", "second officer DSV construction vessel vacancy",
     "junior DPO trainee vacancy North Sea", "AB UK visa sponsorship vessel crew", "3rd mate offshore supply vessel job",
     "2nd officer survey vessel vacancy", "DP induction trainee DPO vacancy", "третий помощник оффшор вакансия",
+    # турецкий оффшор (17.12.2026): месторождение Sakarya, Чёрное море; турецкие названия должностей
+    "2nd officer DPO offshore vessel Turkey vacancy", "DPO Black Sea offshore vessel vacancy",
+    "ikinci zabit offshore gemi iş ilanı", "DP operatör gemi iş ilanı", "vardiya zabiti açık deniz destek gemisi ilan",
 ]
 WEB_CACHE = Path("websearch_cache.json")
 WEB_EVERY, WEB_BATCH, WEB_DAY_MAX, WEB_MONTH_MAX = timedelta(hours=3), 4, 30, 950
@@ -1809,7 +1861,7 @@ def is_aht(text):
 def is_offshore(text):
     """Оффшор ли это. Короткие слова (ROV, ERV, rig…) ищем только целиком,
     чтобы не путать с «provide», «service», «origin» и т.п."""
-    if is_aht(text) or offshore_types(text):
+    if is_aht(text) or offshore_types(text) or TR_OFFSHORE_RE.search(text):
         return True
     t = " " + text.lower() + " "
     for w in OFFSHORE_WORDS:
@@ -2562,6 +2614,7 @@ def export_app(day, settings, n_hidden):
                      "first_seen": j.get("first_seen", ""),
                      # «мои должности» (как в чате, но и висящие с прошлых дней) — в приложении сверху
                      "mine": my_rank(j) and not is_junk(j), "old": is_old(j),
+                     "tr": is_turkish(j),   # экран «🇹🇷 Турция» (17.12.2026)
                      # контакты крюинга одной кнопкой в приложении (12.12.2026)
                      "email": i.get("email", ""), "tg": i.get("tg", ""), "phone": phone_of(j)})
     stats = features.load_stats()

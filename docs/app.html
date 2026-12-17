@@ -239,7 +239,9 @@ const OFF_V = /AHT|PSV|OSV|MPSV|ERRV|SSV|DSV|SOV|W2W|CTV|WTIV|jack|drill|semi|MO
 const isOff = j => j._off !== undefined ? j._off : (j._off = !!(j.off || j.dp || j.nondp || j.jdpo || j.entry)
   && !(MERCH_V.test(j.vessel || "") && !OFF_V.test((j.vessel || "").replace(/shuttle tanker/i, "shuttle"))) || /shuttle tanker/i.test(j.vessel || ""));
 let fleet = "off";
-const flt = j => tab === "ab" || (fleet === "off") === isOff(j);
+// экраны: оффшор / торговый / Турция (17.12.2026, владелец: «пусть будет отдельно, запутаюсь») — вакансия только на одном
+const fleetOf = j => j.tr ? "tr" : isOff(j) ? "off" : "merch";
+const flt = j => tab === "ab" || fleetOf(j) === fleet;
 const SFLEET = {uk: "", entry: "off", nondp: "off", off: "off", merch: "merch"};   // в каком экране показывать чип раздела
 const sect = j => j._sec !== undefined ? j._sec
   : (j._sec = j.mine && !j.blocked && !j.flag ? (j.uk ? "uk" : isOff(j) ? SECTS.find(x => x[4](j))[0] : "merch") : "");
@@ -283,7 +285,7 @@ const FILTERS = [
 ];
 const isPanel = k => !FILTERS.find(x => x[0] === k)[3];
 const fcnt = (k, fn) => JOBS.filter(j => fn(j) && flt(j) && (k === "hidden" || !hidden.has(j.url))).length;
-const mineName = () => fleet === "off" ? "🎯 Весь оффшор" : "🎯 Весь торговый";
+const mineName = () => fleet === "off" ? "🎯 Весь оффшор" : fleet === "tr" ? "🎯 Вся Турция" : "🎯 Весь торговый";
 const VESSEL_ICON = [["PSV","🚢"],["AHTS","⚓"],["AHT","⚓"],["DSV","🤿"],["Jack-up","🏗"],["Tug","⛴"],["LNG","🔥"],
   ["LPG","🔥"],["anker","🛢"],["Bulk","🪨"],["Container","📦"],["Cruise","🛳"],["Passenger","🛳"],["Dredger","🏗"]];
 let active = "mine", shown = 150, tab = (location.hash || "#jobs").slice(1).split("=")[0];
@@ -399,8 +401,8 @@ function drawJobs() {
   const base = j => flt(j) && (showHidden || !hidden.has(j.url)) && fpass(j) && (!q || j._s.includes(q));
   const fbase = j => (showHidden || !hidden.has(j.url)) && j.mine && !j.blocked && !j.flag;
   document.getElementById("fleet").style.display = tab === "ab" ? "none" : "";
-  document.getElementById("fleet").innerHTML = tab === "ab" ? "" : [["off", "🛢 Оффшор"], ["merch", "🚢 Торговый флот"]].map(([k, name]) =>
-    `<button class="fl ${k === fleet ? "on" : ""}" data-fleet="${k}">${name}<b>${JOBS.filter(j => fbase(j) && (k === "off") === isOff(j)).length}</b></button>`).join("");
+  document.getElementById("fleet").innerHTML = tab === "ab" ? "" : [["off", "🛢 Оффшор"], ["merch", "🚢 Торговый"], ["tr", "🇹🇷 Турция"]].map(([k, name]) =>
+    `<button class="fl ${k === fleet ? "on" : ""}" data-fleet="${k}">${name}<b>${JOBS.filter(j => (k === "tr" ? trMine(j) && (showHidden || !hidden.has(j.url)) : fbase(j)) && fleetOf(j) === k).length}</b></button>`).join("");
   if (tab === "jobs") return drawFlat(base);
   document.getElementById("chips").style.flexWrap = "";
   let list = JOBS.filter(j => f(j) && base(j) && rkf(j));
@@ -425,8 +427,10 @@ function drawJobs() {
     || `<div class="empty">${tab === "ab" ? "Сегодня вакансий с UK Work Permit на AB, 2/O, 3/O, DPO пока нет" + ((n => n ? `<br>Других вакансий с UK permit: ${n} — во вкладке ⚓ Вакансии, чип 🇬🇧 UK` : "")(JOBS.filter(j => j.uk && !hidden.has(j.url)).length)) : fcount() ? "Ничего не найдено — ослабьте фильтры (⚙︎ → Сбросить)" : fleet === "off" ? `Оффшорных вакансий по вашим должностям пока нет — бот проверяет каждые 15 минут` : "Ничего не найдено"}</div>`);
 }
 
+// на экране «Турция» — и вакансии «только для граждан Турции / Türk CoC» (❌ в карточке), чтобы было видно, что там есть
+const trMine = j => j.mine && !j.flag;
 function drawFlat(base) {
-  const mine = j => base(j) && !!sect(j);
+  const mine = j => base(j) && (fleet === "tr" ? trMine(j) : !!sect(j));
   const P = POS.map(([k, name, fn]) => [k, name, fn, JOBS.filter(j => mine(j) && fn(j)).length]);
   if (pos !== "all" && !P.find(x => x[0] === pos && x[3])) pos = "all";
   const pf = pos === "all" ? () => true : POS.find(x => x[0] === pos)[2];
@@ -439,7 +443,8 @@ function drawFlat(base) {
   const draw1 = compact ? row : card;
   const more = list.length > shown ? `<div class="empty">Показаны ${shown} из ${list.length}<br><button class="btn main" data-more="1">Показать ещё</button></div>` : "";
   document.getElementById("list").innerHTML = list.slice(0, shown).map(draw1).join("") + more
-    || `<div class="empty">${fleet === "off" ? "Оффшорных вакансий по вашим должностям пока нет — бот проверяет каждые 15 минут" : "Ничего не найдено"}</div>`;
+    || `<div class="empty">${fleet === "off" ? "Оффшорных вакансий по вашим должностям пока нет — бот проверяет каждые 15 минут"
+      : fleet === "tr" ? "Турецких вакансий по вашим должностям пока нет — бот читает турецкие каналы каждые 15 минут" : "Ничего не найдено"}</div>`;
 }
 
 // список по разделам: заголовок + пояснение; в «Всё моё» — по 5 в разделе и «ещё N →»
