@@ -286,6 +286,13 @@ def join(name, gap_h=None):
         client()(JoinChannelRequest(ent))
     except Exception as e:
         _flood(st, e)
+        if type(e).__name__ == "InviteRequestSentError":   # группа принимает по одобрению админа — заявка отправлена
+            jl.append(name)
+            st.setdefault("requested", {})[name.lower()] = now.strftime("%Y-%m-%d")
+            _log(st, "ok", f"@{name} (заявка, ждёт одобрения админа)")
+            JOIN_RESULTS.append((name, "requested", ""))
+            print(f"Telegram: @{name} — заявка на вступление отправлена, ждёт одобрения")
+            return "requested"
         if DEAD_RE.search(f"{type(e).__name__} {e}"):
             _dead(st, name, e)
             return "dead"
