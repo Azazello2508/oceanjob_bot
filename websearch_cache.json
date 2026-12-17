@@ -1,10 +1,10 @@
 {
  "day": "2026-12-17",
- "used": 4,
+ "used": 8,
  "month": "2026-12",
- "month_used": 24,
- "i": 0,
- "ok": "2026-12-17T00:46:50.072330+00:00",
+ "month_used": 28,
+ "i": 4,
+ "ok": "2026-12-17T04:05:09.434947+00:00",
  "jobs": [
   {
    "id": "web-ca635a66f0c2",
@@ -121,6 +121,15 @@
    "company": "ziprecruiter.co.uk",
    "desc": "Support crude oil cargo, ballast and tank operations as assigned, following the vessel's procedures and the Chief Officer's instructions.",
    "q": "2nd officer survey vessel vacancy",
+   "found": "2026-12-17"
+  },
+  {
+   "id": "web-eb103ad860a0",
+   "title": "Chief Officer - Platform Supply vessel",
+   "url": "https://maritime-zone.com/en/vacancy/656409",
+   "company": "maritime-zone.com",
+   "desc": "Information about vacancy Chief Officer (for Platform Supply vessel):. Position: Chief Officer DPO for DP2 PSV vessel. Contract duration: 60 Days +/- 30 Days",
+   "q": "third officer DPO offshore seafarer job",
    "found": "2026-12-17"
   }
  ]
