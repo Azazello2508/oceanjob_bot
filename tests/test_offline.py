@@ -794,4 +794,7 @@ assert bot.is_offshore("3. Zabit, açık deniz destek gemisi") and not bot.is_of
 assert bot.is_turkish({"title": "CO", "source": "Telegram: @denizcilim"}) and bot.is_turkish({"title": "2/O PSV, Sakarya field"})
 assert not bot.is_turkish({"title": "2/O PSV, joining in Turkey, Nationalities: TURKISH, Port of join: Istanbul"})
 assert match.NATION_RE.search("Bulk Carrier (Türk CoC)") and match.NATION_RE.search("T.C. vatandaşı olmak")
+assert bot.is_offshore("İKİNCİ KPT, römorkör") and bot.is_offshore("3. Zabit, destek gemisi")
+assert bot.is_turkish({"title": "Crew Positions for Tug Boat (Turkey)", "offshore": True})
+assert not bot.is_turkish({"title": "2/O bulk, Turkey"}) and not bot.is_turkish({"title": "2/O PSV, joining in Turkey", "offshore": True})
 print("Турецкие должности и экран «Турция» ✅")

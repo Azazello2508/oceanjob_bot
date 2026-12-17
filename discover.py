@@ -59,6 +59,8 @@ SEARCH_QUERIES = ["crewing", "offshore vacancies", "DPO vacancy", "seaman jobs",
                   # 12.12.2026: non-DP суда — вход в оффшор без DP (просьба владельца)
                   "non DP vessel", "non DP AHTS", "tug supply vacancy", "offshore tug jobs",
                   # 17.12.2026: турецкий оффшор (Sakarya, Чёрное море) и турецкие крюинги — идут следующими (индекс был 85)
+                  "römorkör iş ilanı", "offshore Türkiye", "PSV iş ilanı", "sondaj gemisi iş ilanı", "DP operatör iş ilanı",
+                  "Karadeniz gaz sahası iş", "Turkey offshore vacancy", "Turkish tug jobs",
                   "gemi adamı iş ilanları", "denizci iş ilanları", "zabit iş ilanı", "gemi personeli ilanları",
                   "denizcilik iş ilanları", "offshore iş ilanları", "açık deniz gemi personeli", "DP operatör",
                   "Turkey offshore jobs", "Turkish crewing", "crewing Istanbul", "Black Sea offshore jobs",

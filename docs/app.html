@@ -428,7 +428,7 @@ function drawJobs() {
 }
 
 // на экране «Турция» — и вакансии «только для граждан Турции / Türk CoC» (❌ в карточке), чтобы было видно, что там есть
-const trMine = j => j.mine && !j.flag;
+const trMine = j => j.mine && !j.flag && isOff(j);   // только турецкий оффшор, торговый не нужен (владелец 17.12.2026)
 function drawFlat(base) {
   const mine = j => base(j) && (fleet === "tr" ? trMine(j) : !!sect(j));
   const P = POS.map(([k, name, fn]) => [k, name, fn, JOBS.filter(j => mine(j) && fn(j)).length]);
@@ -444,7 +444,7 @@ function drawFlat(base) {
   const more = list.length > shown ? `<div class="empty">Показаны ${shown} из ${list.length}<br><button class="btn main" data-more="1">Показать ещё</button></div>` : "";
   document.getElementById("list").innerHTML = list.slice(0, shown).map(draw1).join("") + more
     || `<div class="empty">${fleet === "off" ? "Оффшорных вакансий по вашим должностям пока нет — бот проверяет каждые 15 минут"
-      : fleet === "tr" ? "Турецких вакансий по вашим должностям пока нет — бот читает турецкие каналы каждые 15 минут" : "Ничего не найдено"}</div>`;
+      : fleet === "tr" ? "Турецких оффшорных вакансий по вашим должностям пока нет — бот проверяет каждые 15 минут" : "Ничего не найдено"}</div>`;
 }
 
 // список по разделам: заголовок + пояснение; в «Всё моё» — по 5 в разделе и «ещё N →»
