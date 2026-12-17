@@ -2596,10 +2596,10 @@
   "maritimeforum": 264410,
   "seajobfinder": 43129,
   "onboard_su": 21023,
-  "marinejobs": 45169,
+  "marinejobs": 45170,
   "crewingua": 45531,
   "jobfor_seamen": 13000,
-  "seamenjob": 107352,
+  "seamenjob": 107353,
   "andreeyvstart": 1484,
   "job_for_seaman": 17258,
   "marineman_ltd": 48668,
@@ -2624,7 +2624,7 @@
   "oilrigs": 778,
   "vshipsoffshore": 1070,
   "onlyyacht": 2410,
-  "truemalina_offshore": 908,
+  "truemalina_offshore": 909,
   "crew_radar": 4289,
   "sea_format": 12382,
   "univis_crewing": 5090,
@@ -2632,7 +2632,7 @@
   "ismira_agency": 440,
   "cruiseshipjobs": 24,
   "marinejobz": 194158,
-  "rekamore_su": 167902,
+  "rekamore_su": 167918,
   "shipjobsindia": 1,
   "ukrcrewing_official": 2424,
   "tsmexp": 896,
@@ -2657,7 +2657,7 @@
   "teamlscofficial": 228,
   "danicacrewing": 1794,
   "official_ssa": 20374,
-  "crewjoin": 4680,
+  "crewjoin": 4686,
   "vak261": 4164,
   "offshorejobatsea": 13011,
   "lng_seafarer_jobs_channel": 228,
@@ -2688,9 +2688,9 @@
   "crewingservices": 42194,
   "ukrcrewingsgroup": 46241,
   "seavacancies": 25473,
-  "off23_vacancy": 46331,
+  "off23_vacancy": 46336,
   "shipcrewing": 14812,
-  "seamans_groupinfo": 25184,
+  "seamans_groupinfo": 25188,
   "jobspelaut": 15113,
   "marinemanwetfleet": 7957,
   "marinemanindia": 800,
@@ -4187,7 +4187,8 @@
    "2026-12-13": 1,
    "2026-12-14": 19,
    "2026-12-15": 22,
-   "2026-12-16": 11
+   "2026-12-16": 11,
+   "2026-12-17": 0
   },
   "offshorevacancies": {
    "2026-12-08": 0,
@@ -4217,7 +4218,8 @@
    "2026-12-13": 2,
    "2026-12-14": 23,
    "2026-12-15": 23,
-   "2026-12-16": 23
+   "2026-12-16": 23,
+   "2026-12-17": 5
   },
   "alla_mariner_vacancies": {
    "2026-12-08": 1,
@@ -4296,7 +4298,8 @@
    "2026-12-13": 0,
    "2026-12-14": 7,
    "2026-12-15": 8,
-   "2026-12-16": 11
+   "2026-12-16": 11,
+   "2026-12-17": 0
   },
   "supermariner_ua": {
    "2026-12-08": 0,
@@ -4359,7 +4362,8 @@
    "2026-12-13": 0,
    "2026-12-14": 0,
    "2026-12-15": 0,
-   "2026-12-16": 1
+   "2026-12-16": 1,
+   "2026-12-17": 0
   },
   "morehod_ru": {
    "2026-12-09": 4,
@@ -4831,7 +4835,7 @@
    "2026-12-14": 30,
    "2026-12-15": 39,
    "2026-12-16": 44,
-   "2026-12-17": 30
+   "2026-12-17": 31
   },
   "shipcrewing": {
    "2026-12-14": 1,
@@ -4886,9 +4890,9 @@
  },
  "dir_day": "2026-12-17",
  "search_cnt": {
-  "2026-12-17": 9
+  "2026-12-17": 10
  },
- "search_i": 82,
+ "search_i": 83,
  "user_chans": [
   "vak261",
   "vacanciess_at_sea",
