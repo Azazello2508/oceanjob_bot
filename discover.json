@@ -148,8 +148,8 @@
   },
   "kotobanmarineman": {
    "name": "kotobanMarineMAN",
-   "n": 28,
-   "last": "2026-12-17",
+   "n": 30,
+   "last": "2026-12-18",
    "how": [
     "справочник",
     "упоминание"
@@ -2670,7 +2670,7 @@
   "maritimeforum": 264702,
   "seajobfinder": 43165,
   "onboard_su": 21032,
-  "marinejobs": 45245,
+  "marinejobs": 45247,
   "crewingua": 45557,
   "jobfor_seamen": 13013,
   "seamenjob": 107397,
@@ -2733,9 +2733,9 @@
   "official_ssa": 20400,
   "crewjoin": 4760,
   "vak261": 4187,
-  "offshorejobatsea": 13093,
+  "offshorejobatsea": 13094,
   "lng_seafarer_jobs_channel": 228,
-  "marinemaneuseafarers": 14740,
+  "marinemaneuseafarers": 14742,
   "mca_7_seas": 3568,
   "vacanciess_at_sea": 150486,
   "rabota_v_more2": 136749,
@@ -2762,7 +2762,7 @@
   "crewingservices": 42254,
   "ukrcrewingsgroup": 46257,
   "seavacancies": 25479,
-  "off23_vacancy": 46505,
+  "off23_vacancy": 46513,
   "shipcrewing": 14843,
   "seamans_groupinfo": 25206,
   "jobspelaut": 15123,
@@ -4323,7 +4323,8 @@
    "2026-12-14": 19,
    "2026-12-15": 22,
    "2026-12-16": 11,
-   "2026-12-17": 15
+   "2026-12-17": 15,
+   "2026-12-18": 0
   },
   "offshorevacancies": {
    "2026-12-08": 0,
@@ -4778,7 +4779,8 @@
    "2026-12-12": 0,
    "2026-12-13": 2,
    "2026-12-14": 6,
-   "2026-12-16": 2
+   "2026-12-16": 2,
+   "2026-12-18": 0
   },
   "mca_7_seas": {
    "2026-12-10": 4,
@@ -5033,7 +5035,7 @@
    "2026-12-15": 39,
    "2026-12-16": 44,
    "2026-12-17": 111,
-   "2026-12-18": 1
+   "2026-12-18": 4
   },
   "shipcrewing": {
    "2026-12-14": 1,
@@ -5105,9 +5107,9 @@
  },
  "dir_day": "2026-12-18",
  "search_cnt": {
-  "2026-12-18": 2
+  "2026-12-18": 3
  },
- "search_i": 87,
+ "search_i": 88,
  "user_chans": [
   "vak261",
   "vacanciess_at_sea",
