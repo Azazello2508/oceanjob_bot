@@ -74,18 +74,23 @@ RANK_ALIASES = [
     # Chief Officer: «Chief Off.», «Ch. Officer», «Ch Off», «Ch. Mate», «Cheif Officer», «Chief Oficer», «Chiefofficer», «C.O.»
     (re.compile(r"\bch(?:ie|ei|i|e)?f?[\s./-]*" + _OFF, re.I), "chief officer"),
     (re.compile(r"(?<![\w.])C\.O\.(?!\w)"), "chief officer"),
+    (re.compile(r"\bc\.?off\b", re.I), "chief officer"),   # «COFF WAGE 6850 USD»
     # старпом: «ст. пом.», «ст.помощник», «старшего помощника», укр. «старший помічник»
     (re.compile(r"(?<!\w)ст\.?\s*пом(?:\.|ощ|ічн|\b)|старш\w*\s+пом(?:ощн|ічн)", re.I), "chief officer"),
     # 2nd Officer: «2-nd Officer», «2 nd officer», «2ndOfficer», «2nd Oficer», «2nd/O», «Sec. Officer», «Secnd officer», «Second Off.»
     (re.compile(r"\b2\s*-?\s*nd\s*[./-]?\s*(?:" + _OFF[3:-1] + r"|o\b)", re.I), "2nd officer"),
     (re.compile(r"\bsec(?:ond|nd)?\.?\s*" + _OFF, re.I), "2nd officer"),
+    # «2 OFF - 3800 USD», «2/0 3/E», «2/О» (русская О)
+    (re.compile(r"(?<![\w/.,$€£-])2\s*off\b|(?<![\w/.])2\s*/\s*[0оО](?![\w/.])", re.I), "2nd officer"),
+    (re.compile(r"(?<![\w/.,$€£-])3\s*off\b|(?<![\w/.])3\s*/\s*[0оО](?![\w/.])", re.I), "3rd officer"),
     # 2-й помощник: «второй помощник», «2-й пом.», «2 пом», «II помощник», укр. «другий помічник», «2-й помічник»
     (re.compile(r"(?:(?<!\w)(?:2|ii|іі)|втор\w*|друг\w*)\s*-?\s*(?:й|ой|ий|ого|го)?\s*пом(?:\.|ощ|ічн|\b)", re.I), "2nd officer"),
     # 3rd Officer: «3-rd Officer», «3rdOfficer», «Third Off.», «третий помощник», «3-й пом.», укр. «третій помічник»
     (re.compile(r"\b3\s*-?\s*rd\s*[./-]?\s*(?:" + _OFF[3:-1] + r"|o\b)|\bthird\.?\s*" + _OFF, re.I), "3rd officer"),
     (re.compile(r"(?:(?<!\w)(?:3|iii|ііі)|трет\w*)\s*-?\s*(?:й|ий|ій|его|ього|го)?\s*пом(?:\.|ощ|ічн|\b)", re.I), "3rd officer"),
     # вахтенный помощник / Officer of the Watch — как 3rd Officer: берём на оффшоре
-    (re.compile(r"officer\s+(?:of|on)\s+(?:the\s+)?watch|watch[\s-]*keeping\s+officer|вахтен\w*\s+пом|вахтов\w*\s+пом", re.I), "oow"),
+    # («Officer of the Watch» — только как должность в начале строки: в тексте вакансий механиков «report to the Officer of Watch»)
+    (re.compile(r"^\W*(?:officer\s+(?:of|on)\s+(?:the\s+)?watch|watch[\s-]*keeping\s+officer)|вахтен\w*\s+пом|вахтов\w*\s+пом", re.I | re.M), "oow"),
     # Junior DPO: «Jnr. DPO», «J-DPO», «Jr DP Officer», «Junior DP-Operator», «Junior Officer (DPO)», «молодший DPO», «мл. DPO»
     (re.compile(r"(?<!\w)(?:junior|jun\.?|jnr\.?|jr\.?|j|мл\.?|младш\w*|молодш\w*)[\s./-]*(?:dpo|дпо|dp[\s-]*o(?:f+i?c+e?r|perator)|дп[\s-]*оператор)\b"
                 r"|junior\s+(?:deck\s+)?officer\W{1,4}(?:dpo|dp)\b", re.I), "jdpo"),
@@ -93,15 +98,19 @@ RANK_ALIASES = [
     (re.compile(r"(?<!\w)(?:senior|snr\.?|sr\.?)[\s./-]*(?:dpo|dp[\s-]*o(?:f+i?c+e?r|perator))\b|(?<!\w)s[-./]dpo\b", re.I), "sdpo"),
     # DPO: «DP Officer», «DP-Operator», «Dynamic Positioning Officer/Operator», «D.P.O.», «ДПО», «ДП оператор»
     (re.compile(r"\bdp[\s-]*(?:of+i?c+e?r|operator)\b|dynamic(?:al)?\s+positioning\s+(?:of+i?c+e?r|operator)|\bd\.p\.o\b"
-                r"|(?<!\w)дпо(?!\w)|(?<!\w)дп[\s-]*оператор", re.I), "dpo"),
+                r"|(?<!\w)дп[\s-]*оператор", re.I), "dpo"),   # не «ДПО» — это «доп. проф. образование»
 ]
+
+
+# состав экипажа, а не вакансия: «International crew (Russian Master / Ch. Eng / Ch. Off)», «Master, Ch Off, 3rd off on the bridge»
+CREW_MIX_RE = re.compile(r"crew\s*\([^)]*\)|^[^\n]*\bon the bridge\b[^\n]*$", re.I | re.M)
 
 
 def canon(text):
     """Текст + стандартные названия должностей, найденных в других написаниях (см. RANK_ALIASES)."""
-    extra = []
+    extra, look = [], CREW_MIX_RE.sub(" ", text)
     for rx, name in RANK_ALIASES:
-        if name not in extra and rx.search(text):
+        if name not in extra and rx.search(look):
             extra.append(name)
     return text + ("\n[" + "; ".join(extra) + "]" if extra else "")
 
@@ -130,7 +139,7 @@ def wanted(text, uk_site=False):
         return True
     if CO_RE.search(text) or SO_RE.search(text):
         return True
-    if THIRD_RE.search(text) and is_offshore(text):
+    if THIRD_RE.search(text) and is_offshore(text) and not re.search(r"yacht|яхт", text, re.I):
         return True   # 3rd Officer в оффшоре — всегда
     if TRAINEE_RE.search(text) and is_offshore(text) and not NON_DECK_RE.search(text) and not ENGINE_TRAINEE_RE.search(text):
         return True   # стажёры в оффшор («Offshore Vessel Trainee Positions») — вход в оффшор, 12.12.2026
@@ -1993,6 +2002,8 @@ def summarize(text, found=None, contact=None):
                  r"|\bматрос\w*(?!\s*(?:2|II|второго)))|\bABs?\b(?!\s*[&.])|\bA\.B\.(?!\w)",
                  text):
         ranks.append("AB")
+    if "OOW" in ranks and len(ranks) > 1:
+        ranks.remove("OOW")   # «OOW» — только если конкретной должности нет
     if "Deck Officer" in ranks and len(ranks) > 1:
         ranks.remove("Deck Officer")   # «Deck Officer» — только если конкретной должности нет
     # DP-должность не обрезать: «CO DPO, 2/O, 3/O, 2O-DPO» → иначе «DPO» терялся за 3-й должностью,

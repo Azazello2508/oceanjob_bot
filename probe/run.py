@@ -40,3 +40,4 @@ for p, t in newly:
 print("RANK CHANGED", len(rank_fix))
 for r in rank_fix[:150]:
     print("RK", r[0], repr(r[1]), "->", repr(r[2]), "|", r[3].replace("\n", " | "))
+# rerun 1797514365

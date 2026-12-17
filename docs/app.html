@@ -258,7 +258,7 @@ let rk = localStorage.getItem("rk") || "all";
 const isJ = j => j.jdpo || /junior|JDPO|trainee|DP Basic|induction/i.test(j._t || (j._t = title(j)));
 const POS = [["co", "Старпом", j => /Chief (Officer|Mate)|C\/O\b|Ch\.? ?Mate|\bCO\b/i.test(j._t || (j._t = title(j)))],
   ["2o", "2-й пом.", j => /2nd Officer|2nd Mate|Second (Officer|Mate)|2\/O\b|\b2O\b/i.test(j._t || (j._t = title(j)))],
-  ["3o", "3-й пом.", j => /3rd Officer|3rd Mate|Third (Officer|Mate)|3\/O\b/i.test(j._t || (j._t = title(j)))],
+  ["3o", "3-й пом.", j => /3rd Officer|3rd Mate|Third (Officer|Mate)|3\/O\b|\bOOW\b/i.test(j._t || (j._t = title(j)))],
   ["dpo", "JDPO / DPO", j => isJ(j) || /DPO|DP Operator|DP Trainee/i.test(j._t || (j._t = title(j)))],
   ["ab", "AB · 🇬🇧 UK", j => !!j.uk && /\bAB\b|Able Seaman|Able[- ]bodied/i.test((j._t || (j._t = title(j))) + " " + j.rank)],
   ["uk", "🇬🇧 UK", j => !!j.uk]];
