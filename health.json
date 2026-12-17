@@ -92,6 +92,7 @@
 "ok": "2026-12-09"
 },
 "maritime-union.com": {
+"fail_since": "2026-12-17",
 "ok": "2026-12-17"
 },
 "martide.com": {
@@ -259,10 +260,16 @@
 "tg:danicacrewing": {
 "ok": "2026-12-17"
 },
+"tg:denizcilim": {
+"ok": "2026-12-17"
+},
 "tg:denmax_ua": {
 "ok": "2026-12-17"
 },
 "tg:ecrewing": {
+"ok": "2026-12-17"
+},
+"tg:elektroteknikofficer": {
 "ok": "2026-12-17"
 },
 "tg:findseajobs": {
@@ -461,6 +468,9 @@
 "ok": "2026-12-17"
 },
 "tg:vesselsea": {
+"ok": "2026-12-17"
+},
+"tg:viramaritime": {
 "ok": "2026-12-17"
 },
 "tg:vshipsoffshore": {
