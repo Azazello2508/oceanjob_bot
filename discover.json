@@ -2053,7 +2053,7 @@
   },
   "gloapnet": {
    "name": "gloapnet",
-   "n": 17,
+   "n": 18,
    "last": "2026-12-17",
    "how": [
     "упоминание"
@@ -2168,7 +2168,7 @@
   },
   "dm_elexusdtool": {
    "name": "DM_ELEXUSDTOOL",
-   "n": 7,
+   "n": 8,
    "last": "2026-12-17",
    "how": [
     "упоминание"
@@ -2611,7 +2611,7 @@
   },
   "zee_pennyy": {
    "name": "Zee_pennyy",
-   "n": 2,
+   "n": 3,
    "last": "2026-12-17",
    "how": [
     "упоминание"
@@ -2648,20 +2648,28 @@
    "how": [
     "упоминание"
    ]
+  },
+  "allseacrew": {
+   "name": "allseacrew",
+   "n": 4,
+   "last": "2026-12-17",
+   "how": [
+    "пересылка"
+   ]
   }
  },
  "upto": {
   "maritimeforum": 264605,
   "seajobfinder": 43160,
   "onboard_su": 21032,
-  "marinejobs": 45234,
+  "marinejobs": 45235,
   "crewingua": 45557,
   "jobfor_seamen": 13013,
   "seamenjob": 107396,
   "andreeyvstart": 1489,
   "job_for_seaman": 17275,
   "marineman_ltd": 48676,
-  "balticcareer": 6924,
+  "balticcareer": 6925,
   "bsmcscukraine": 4649,
   "olive_crew": 3074,
   "allcrewing": 3859,
@@ -2701,8 +2709,8 @@
   "gm_seaman_cv": 2875,
   "cvcrewcom": 12926,
   "vesselsea": 3220,
-  "cvsenderseaman": 18938,
-  "oceancrewjobs": 33320,
+  "cvsenderseaman": 18940,
+  "oceancrewjobs": 33325,
   "crs_vacancies": 3624,
   "pervoemorskoe": 4581,
   "ecrewing": 3329,
@@ -2711,13 +2719,13 @@
   "hotoffshorejobs": 1258,
   "alla_mariner_vacancies": 1420,
   "rabota_v_more_russia": 18221,
-  "marine_vacancy": 5586,
+  "marine_vacancy": 5606,
   "teamlscofficial": 228,
   "danicacrewing": 1795,
   "official_ssa": 20400,
-  "crewjoin": 4754,
+  "crewjoin": 4759,
   "vak261": 4187,
-  "offshorejobatsea": 13078,
+  "offshorejobatsea": 13082,
   "lng_seafarer_jobs_channel": 228,
   "marinemaneuseafarers": 14740,
   "mca_7_seas": 3568,
@@ -2746,14 +2754,17 @@
   "crewingservices": 42254,
   "ukrcrewingsgroup": 46257,
   "seavacancies": 25479,
-  "off23_vacancy": 46485,
-  "shipcrewing": 14839,
+  "off23_vacancy": 46492,
+  "shipcrewing": 14841,
   "seamans_groupinfo": 25206,
-  "jobspelaut": 15122,
+  "jobspelaut": 15123,
   "marinemanwetfleet": 7957,
   "marinemanindia": 811,
   "marinemanindonesia": 9011,
-  "vesselwork1": 58878
+  "vesselwork1": 58878,
+  "denizcilim": 3804,
+  "elektroteknikofficer": 8923,
+  "viramaritime": 234
  },
  "checked": {
   "univisltd": {
@@ -4221,6 +4232,13 @@
    "posts": 0,
    "via": "user",
    "date": "2026-12-17"
+  },
+  "allseacrew": {
+   "jobs": 5,
+   "jdpo": 0,
+   "off": 0,
+   "posts": 7,
+   "date": "2026-12-17"
   }
  },
  "suggested": {
@@ -4231,7 +4249,8 @@
   "aiverniq_marinejobs": "2026-12-14",
   "thegalleyboss": "2026-12-15",
   "vesselwork1": "2026-12-15",
-  "jobpelautgls": "2026-12-16"
+  "jobpelautgls": "2026-12-16",
+  "allseacrew": "2026-12-17"
  },
  "skip": {
   "lng_seafarer_jobs_channel": "2026-12-09"
@@ -4340,7 +4359,7 @@
    "2026-12-14": 5,
    "2026-12-15": 11,
    "2026-12-16": 15,
-   "2026-12-17": 7
+   "2026-12-17": 8
   },
   "hotoffshorejobs": {
    "2026-12-08": 2,
@@ -4624,7 +4643,7 @@
    "2026-12-10": 21,
    "2026-12-11": 9,
    "2026-12-12": 8,
-   "2026-12-17": 50
+   "2026-12-17": 55
   },
   "teamlscofficial": {
    "2026-12-09": 7,
@@ -4683,7 +4702,7 @@
    "2026-12-14": 19,
    "2026-12-15": 15,
    "2026-12-16": 31,
-   "2026-12-17": 18
+   "2026-12-17": 19
   },
   "vak261": {
    "2026-12-09": 1,
@@ -4971,7 +4990,7 @@
    "2026-12-14": 30,
    "2026-12-15": 39,
    "2026-12-16": 44,
-   "2026-12-17": 101
+   "2026-12-17": 106
   },
   "shipcrewing": {
    "2026-12-14": 1,
@@ -4993,7 +5012,7 @@
   "jobspelaut": {
    "2026-12-15": 5,
    "2026-12-16": 9,
-   "2026-12-17": 5
+   "2026-12-17": 6
   },
   "marinemanwetfleet": {
    "2026-12-16": 4
@@ -5011,6 +5030,15 @@
   },
   "marinejobz": {
    "2026-12-17": 0
+  },
+  "denizcilim": {
+   "2026-12-17": 4
+  },
+  "elektroteknikofficer": {
+   "2026-12-17": 1
+  },
+  "viramaritime": {
+   "2026-12-17": 5
   }
  },
  "removed": {},
@@ -5151,7 +5179,10 @@
   "marinemanwetfleet": "2026-12-16",
   "marinemanindia": "2026-12-16",
   "marinemanindonesia": "2026-12-16",
-  "vesselwork1": "2026-12-17"
+  "vesselwork1": "2026-12-17",
+  "denizcilim": "2026-12-17",
+  "elektroteknikofficer": "2026-12-17",
+  "viramaritime": "2026-12-17"
  },
  "off_day": "2026-12-17",
  "invites": {
