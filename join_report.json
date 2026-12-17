@@ -1,26 +1,28 @@
 {
- "time": "2026-12-17T08:42:26+00:00",
- "extra": 2,
+ "time": "2026-12-17T09:03:12+00:00",
+ "extra": 0,
  "ok_before": 4,
- "want": 1,
- "candidates": 3,
+ "want": 0,
+ "candidates": 1,
  "results": [
   [
    "Vesselwork1",
    "blocked",
    "сегодня уже 5 вступлений"
-  ],
-  [
-   "Vesselwork1",
-   "error",
-   "InviteRequestSentError You have successfully requested to join this chat or channel (caused by JoinChannelRequest)"
   ]
  ],
  "flood_until": "2026-12-09T13:08:55.096714+00:00",
  "join_day": {
-  "2026-12-17": 5
+  "2026-12-17": 4
  },
  "left": [
   "Vesselwork1"
- ]
+ ],
+ "ok_today": [
+  "@seavacancies",
+  "@shipcrewing",
+  "@seamans_groupinfo",
+  "@ocean_armada"
+ ],
+ "requested": {}
 }
