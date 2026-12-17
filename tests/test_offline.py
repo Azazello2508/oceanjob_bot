@@ -816,3 +816,16 @@ print("Западная Африка и Каспий ✅")
 assert bot.stale({"title": "DPO", "url": "https://oceancrew.org/vacancies/drilling/dpo/dpo-for-drillship_04-11-2026"})
 assert not bot.stale({"title": "DPO", "url": "https://oceancrew.org/vacancies/drilling/dpo/dpo-for-drillship_" + datetime.now(bot.LOCAL_TZ).strftime("%d-%m-%Y")})
 print("Дата в адресе oceancrew ✅")
+
+# ukrcrewing: оффшорный раздел — строки таблицы, старые (размещены > 2 дней назад) не берём, 3rd Officer — да
+_ukr = ('<table><tr><td><a href="/en/vacancy/374032?v_sort=0">Chief Officer</a></td><td>Anchor Handling Tug</td>'
+        '<td>3 months</td><td>330-340</td><td>$</td><td>20.12.26</td><td>15.12.26</td></tr>'
+        '<tr><td><a href="/en/vacancy/370001?v_sort=0">2nd Officer</a></td><td>OSV - Offshore Supply Vessel</td>'
+        '<td>2 months</td><td>from 1</td><td>$</td><td>18.12.26</td><td>22.09.26</td></tr>'
+        '<tr><td><a href="/en/vacancy/374122?v_sort=0">3rd Officer</a></td><td>PSV</td><td>2 months</td>'
+        '<td>200</td><td>$</td><td>28.12.26</td><td>16.12.26</td></tr></table>')
+_uj = bot.ukr_rows(_ukr, set(), offshore=True, today=bot.date(2026, 12, 17))
+assert [j["id"] for j in _uj] == ["ukrcrewing-374032", "ukrcrewing-374122"], _uj
+assert _uj[0]["offshore"] and "Anchor Handling Tug" in _uj[0]["title"] and _uj[0]["url"].endswith("/vacancy/374032")
+assert bot.ukr_rows(_ukr, set(), today=bot.date(2026, 12, 17))[0]["id"] == "ukrcrewing-374032"   # главная: без даты-фильтра, без 3/O
+print("ukrcrewing offshore ok")

@@ -411,25 +411,53 @@ def crewell_home(page, ids=()):
     return jobs
 
 
-def get_ukrcrewing():
-    """Блок «New Vacancies» на главной ukrcrewing: 10 самых свежих вакансий."""
-    html = http_get("https://ukrcrewing.com.ua/en", timeout=30).text
-    soup = BeautifulSoup(html, "html.parser")
-    jobs, ids = [], set()
-    for a in soup.find_all("a", href=True):
+# Оффшорный раздел ukrcrewing (фильтр «Offshore fleet», v_fleet=2) по должностям: Chief Officer, 1st Officer,
+# 2nd Officer, 3rd Officer, Junior Officer. Зонд 17.12.2026: 30 оффшорных вакансий украинских крюингов
+# (Alpha Crew и др.: CO AHT/AHTS/jack-up/DSV, 2/O ROV/cable/PSV) с судном, зарплатой и датой; на главной их почти нет.
+UKRCREWING_OFFSHORE = [f"https://ukrcrewing.com.ua/en/vacancy?v_fleet=2&v_position={n}" for n in (2, 216, 26, 27, 98)]
+UKR_POSTED_RE = re.compile(r"(\d\d)\.(\d\d)\.(\d\d)\s*$")
+
+
+def ukr_rows(html, ids, offshore=False, today=None):
+    """Строки таблицы вакансий ukrcrewing → вакансии. Оффшорный раздел: и 3rd/Junior Officer, без старых
+    (последняя дата в строке — когда размещена; старше MAX_AGE_DAYS — не берём)."""
+    today = today or datetime.now(LOCAL_TZ).date()
+    jobs = []
+    for a in BeautifulSoup(html, "html.parser").find_all("a", href=True):
         m = re.search(r"/vacancy/(\d+)", a["href"])
         title = a.get_text(" ", strip=True)
         if not m or not title:
             continue
         job_id = "ukrcrewing-" + m.group(1)
-        if job_id in ids or not wanted(title):
+        if job_id in ids or not (wanted(title) or offshore and re.search(r"(?i)3rd officer|junior officer", title)):
             continue
-        ids.add(job_id)
         row = a.find_parent("tr")  # строка таблицы: судно, срок, дата, зарплата
         if row:
             title = row.get_text(" · ", strip=True)
-        jobs.append({"id": job_id, "title": title,
-                     "url": f"https://ukrcrewing.com.ua/en/vacancy/{m.group(1)}"})
+        if offshore:
+            pm = UKR_POSTED_RE.search(title)
+            try:
+                if pm and date(2000 + int(pm.group(3)), int(pm.group(2)), int(pm.group(1))) < today - timedelta(days=MAX_AGE_DAYS):
+                    continue
+            except ValueError:
+                pass
+        ids.add(job_id)
+        j = {"id": job_id, "title": title, "url": f"https://ukrcrewing.com.ua/en/vacancy/{m.group(1)}"}
+        if offshore:
+            j["offshore"] = True
+        jobs.append(j)
+    return jobs
+
+
+def get_ukrcrewing():
+    """Блок «New Vacancies» на главной ukrcrewing (10 самых свежих) + оффшорный раздел по должностям."""
+    ids = set()
+    jobs = ukr_rows(http_get("https://ukrcrewing.com.ua/en", timeout=30).text, ids)
+    for page in UKRCREWING_OFFSHORE:
+        try:
+            jobs += ukr_rows(http_get(page, timeout=30).text, ids, offshore=True)
+        except Exception as e:
+            print("ukrcrewing offshore:", page, e)
     return jobs
 
 
