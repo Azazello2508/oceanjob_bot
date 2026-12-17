@@ -659,6 +659,12 @@ bot.HISTORY.clear()
 _w = set("one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty".split())
 assert bot.seen_before({"title": "Chief Officer AHTS", "url": "a"}, "fp1", "", _w, "2026-12-10") == "2026-12-10"
 assert bot.seen_before({"title": "Chief Officer AHTS #repost", "url": "b"}, "fp2", "", _w, "2026-12-12") == "2026-12-10"
+_a = "Chief Officer\nVessel: AHTS\nSalary: 220 USD/day\nContract: 2 months\nJoining: 20 Dec\nContact @agentA"
+_b = "URGENT!!! Chief Officer for AHTS\nRate 220 USD/day, contract 2 months, joining 20 Dec. CV: @agentB"
+assert bot.seen_before({"title": _a, "url": "https://t.me/x/1"}, "fp3", "", set(), "2026-12-15") == "2026-12-15"
+_s = bot.summarize(_b)
+if _s.get("contract") and _s.get("vessel"):   # перепост другим каналом через день — не новая (17.12.2026)
+    assert bot.seen_before({"title": _b, "url": "https://t.me/y/2"}, "fp4", "", set(), "2026-12-16") == "2026-12-15", (bot.summarize(_a), _s)
 print("Повтор на другой день — не новая ✅")
 _t = "✅ URGENT - 2O - AHT - 150-162 USD/d\nPosition: 2O\nVessel: AHT\nJoining: beg of Jan\n#SECOND_OFFICER #AHT #OFFSHORE_FLEET"
 assert bot.wanted(_t) and bot.is_offshore(_t) and bot.summarize(_t)["rank"] == "2nd Officer", _t
@@ -731,6 +737,8 @@ assert bot.offshore_chief(_oc("Chief Officer DP2 - PSV - North Sea")) and not bo
 assert bot.offshore_chief(_oc("URGENT - CO - AHTS - 200 USD/d"))
 assert not bot.offshore_chief(_oc("Chief Officer - Bulk Carrier", off=False)) and bot.my_rank(_oc("Chief Officer - Bulk Carrier", off=False))
 assert not bot.offshore_chief(_oc("Chief Officer / 2nd Officer DPO - PSV"))
+assert bot.offshore_chief(_oc("Chief Officer / AB - AHTS, PSV")) and not bot.my_rank(_oc("Chief Officer / AB - AHTS, PSV"))   # 17.12.2026
+assert not bot.offshore_chief({**_oc("Chief Officer / AB - AHTS"), "uk": "UK work permit"})
 assert not bot.offshore_chief(_oc("Chief Officer DP vessel", v="Oil/Chemical Tanker"))
 assert not bot.offshore_chief(_oc("2nd Officer DPO - AHTS")) and bot.my_rank({**_oc("2nd Officer DPO - AHTS"), "dp_officer": True})
 print("Оффшорный старпом — не нужен, торговый — нужен ✅")
