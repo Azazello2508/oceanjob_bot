@@ -745,4 +745,7 @@ _sq["checked"]["skcrewing1"] = {"jobs": 2, "jdpo": 0, "off": 0, "via": "user"}
 _sent.clear()
 _d.join_now(_B(), _sq, "2026-12-17", {}, user_list=[], extra=2)   # «и ещё в 2 вступи» — разово сверх 3
 assert {"skcrewing1", "weak"} <= _tu.joined() and _tu.join("evenmore", gap_h=0) == "blocked", _sent
+_jr = json.loads(Path("join_report.json").read_text())
+assert _jr["extra"] == 2 and any(r[1] == "joined" for r in _jr["results"])
+Path("join_report.json").unlink()
 print("Закрытые группы по приглашениям, очередь и «вступи сейчас» ✅")
