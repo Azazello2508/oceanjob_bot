@@ -459,6 +459,18 @@ finally:
     bot.http_get = real_get
 print("TOS ✅")
 
+# --- crewing.rynda.io: название из адреса (судно и дата посадки), хвост «Ext» срезается ---
+_ry = ('<a href="/en/jobs/second-officer-crude-oil-tanker-23-december-2026-826">Second Officer ASAP $4,800 Monthly</a>'
+       '<a href="/en/jobs/2nd-officer-ext-53183">2nd Officer</a><a href="/en/jobs/bosun-bulk-carrier-2-january-2027-836">Bosun</a>')
+bot.http_get = lambda url, **kw: _R(_ry)
+try:
+    _y = bot.get_site("crewing.rynda.io")
+    assert [(j["id"], j["title"]) for j in _y] == [("crewing.rynda.io-826", "Second Officer Crude Oil Tanker 23 December 2026"),
+                                                  ("crewing.rynda.io-53183", "2Nd Officer")], _y
+finally:
+    bot.http_get = real_get
+print("Rynda ✅")
+
 # --- все написания Junior DPO ловятся и считаются JDPO ---
 for _t in ["Junior DPO for PSV", "Jr DPO - CSOV", "Jnr DPO wanted", "Junior DP Operator on SOV", "Junior DP Officer",
            "Junior-DPO", "J/DPO on OSV", "DPO (Junior) DP2", "Младший DPO на PSV"]:
