@@ -351,7 +351,7 @@ NATION_RE = re.compile(
     r"|(?i:\b(?:EU|EEA|UK|British)\s+passport\s+holders?\b)"
     r"|(?i:паспорт\w*\s+(?:ЕС|EU|евросоюз\w*)\s*(?:обязател\w*|нужен|требуется)?)"
     # турецкие объявления (17.12.2026): «T.C. vatandaşı olmak», «Türk vatandaşı», «Turkish nationals/citizens»
-    r"|(?i:\bt\.\s*c\.\s*vatanda\w*|\bt[üu]rk\s+vatanda\w*|\bturkish\s+(?:nationals?|citizens?|citizenship)\b)")
+    r"|(?i:\bt\.\s*c\.\s*vatanda\w*|\bt[üu]rk\s+vatanda\w*|\bturkish\s+(?:nationals?|citizens?|citizenship)\b|\bt[üu]rk(?:ish)?\s+(?:coc|yeterlik|yeterlilik)\b)")
 VISA_RE = {
     "US": re.compile(r"\bc1\s*/\s*d\b|\bus\s+visa|\bamerican\s+visa|\bвиз\w*\s+(?:сша|c1)", re.I),
     "Schengen": re.compile(r"schengen|шенген", re.I),

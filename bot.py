@@ -112,13 +112,16 @@ def _tr(rx):
 # (= старпом) → Üçüncü Kaptan (= 2-й пом.) → Dördüncü Kaptan (= 3-й пом.); в объявлениях чаще «Birinci/Baş Zabit»,
 # «2. Zabit», «3. Zabit», «Vardiya Zabiti». Машинные («Makine Zabiti», «Makine Vardiya Zabiti», «2. Mühendis») — нет.
 _NOT_ENG = _tr(r"(?<!makine )(?<!makina )(?<!makine-)")
+# порядковые: «2.», «2-ci», «2 ci», «3-cü», «2nci» (тур. и азерб.); без точки/окончания цифра не считается
+_N = r"(?<![\w.,])%d\s*(?:\.|-?\s*n?c[iıuü](?!\w))\s*"
+_KPT = r"(?:kaptan|kapitan|kpt(?!\w)\.?)"   # «İKİNCİ KPT», азерб. «2 ci Kapitan»
 RANK_ALIASES += [
-    (re.compile(_NOT_ENG + _tr(r"(?:\bbirinci|(?<![\w.])1\s*\.?|\bbas)\s*-?\s*zabit"), re.I), "chief officer"),
-    (re.compile(_tr(r"(?:\bikinci|(?<![\w.])2\s*\.)\s*kaptan"), re.I), "chief officer"),
-    (re.compile(_NOT_ENG + _tr(r"(?:\bikinci|(?<![\w.])2\s*\.)\s*zabit"), re.I), "2nd officer"),
-    (re.compile(_tr(r"(?:\buc\w*ncu|(?<![\w.])3\s*\.)\s*kaptan"), re.I), "2nd officer"),
-    (re.compile(_NOT_ENG + _tr(r"(?:\buc\w*ncu|(?<![\w.])3\s*\.)\s*zabit"), re.I), "3rd officer"),
-    (re.compile(_tr(r"(?:\bd\w*rd\w*ncu|(?<![\w.])4\s*\.)\s*kaptan"), re.I), "3rd officer"),
+    (re.compile(_NOT_ENG + r"(?:" + _tr(r"\bbirinci\s*") + "|" + _N % 1 + "|" + _tr(r"\bbas\s*-?\s*") + r")zabit", re.I), "chief officer"),
+    (re.compile(r"(?:" + _tr(r"\bikinci\s*") + "|" + _N % 2 + r")" + _KPT, re.I), "chief officer"),
+    (re.compile(_NOT_ENG + r"(?:" + _tr(r"\bikinci\s*") + "|" + _N % 2 + r")zabit", re.I), "2nd officer"),
+    (re.compile(r"(?:" + _tr(r"\buc\w*nc\w\s*") + "|" + _N % 3 + r")" + _KPT, re.I), "2nd officer"),
+    (re.compile(_NOT_ENG + r"(?:" + _tr(r"\buc\w*nc\w\s*") + "|" + _N % 3 + r")zabit", re.I), "3rd officer"),
+    (re.compile(r"(?:" + _tr(r"\bd\w*rd\w*nc\w\s*") + "|" + _N % 4 + r")" + _KPT, re.I), "3rd officer"),
     (re.compile(_NOT_ENG + _tr(r"(?:guverte\s+)?vardiya\s+zabit"), re.I), "oow"),
     (re.compile(_tr(r"\bdp\s*-?\s*(?:operat\w*r|zabit)"), re.I), "dpo"),
     (re.compile(_tr(r"\busta\s+gemici"), re.I), "able seaman"),
