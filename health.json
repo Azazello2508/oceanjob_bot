@@ -87,6 +87,7 @@
 "ok": "2026-12-09"
 },
 "maritime-union.com": {
+"fail_since": "2026-12-17",
 "ok": "2026-12-17"
 },
 "martide.com": {
@@ -274,6 +275,9 @@
 },
 "tg:hotoffshorejobs": {
 "ok": "2026-12-17"
+},
+"tg:id2144892448": {
+"fail_since": "2026-12-17"
 },
 "tg:ismira_agency": {
 "ok": "2026-12-12"
