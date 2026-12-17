@@ -2480,7 +2480,8 @@ MY_RANKS_RE = re.compile(r"Chief Officer|2nd Officer|JDPO|DP Trainee|SDPO|\bDPO\
 
 # Оффшорный Chief Officer владельцу не нужен (16.12.2026: «для оффшора убери, для торгового флота оставь»).
 CHIEF_RE = re.compile(r"chief (?:officer|mate)|\bC/O\b|\bCh\.? ?Mate|(?<![\w/&.-])CO(?![\w/&.-])|старпом|старш\w+ помощн", re.I)
-OTHER_RANK_RE = re.compile(r"2nd|second|3rd|third|\b[23]/?O\b|junior|JDPO|trainee|\bAB\b|able sea|второй|третий|матрос", re.I)
+OTHER_RANK_RE = re.compile(r"2nd|second|3rd|third|\b[23]/?O\b|junior|JDPO|trainee|второй|третий", re.I)
+AB_RANK_RE = re.compile(r"\bAB\b|able sea|матрос", re.I)   # AB владельцу нужен только с UK permit
 MERCH_VESSEL_RE = re.compile(r"tanker|LNG|LPG|bulk|container|ro-?ro|car carrier|reefer|general cargo|cruise|passenger|ferry", re.I)
 OFF_VESSEL_RE = re.compile(r"AHT|PSV|OSV|MPSV|ERRV|SSV|DSV|SOV|W2W|CTV|WTIV|jack|drill|semi|MODU|FPSO|FSO|FPU|shuttle|cable|pipe|"
                            r"survey|seismic|tug|MUV|flotel|crew boat|supply|dredg|heavy|IMR|ROV|well", re.I)
@@ -2493,6 +2494,8 @@ def offshore_chief(j):
     rank = i.get("rank") or summarize(j["title"]).get("rank", "")
     if not CHIEF_RE.search(rank) or OTHER_RANK_RE.search(rank + " " + j["title"]) or j.get("junior_dp"):
         return False   # «CO / 2/O», «Chief Officer or 2nd Officer» — 2/O владельцу нужен
+    if j.get("uk") and AB_RANK_RE.search(rank + " " + j["title"]):
+        return False   # «CO / AB» с UK permit — AB с UK нужен; без UK «/ AB» старпома не спасает (17.12.2026)
     if not (j.get("offshore") or j.get("non_dp")):
         return False
     v = i.get("vessel", "")

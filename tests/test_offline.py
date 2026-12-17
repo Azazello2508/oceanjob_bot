@@ -731,6 +731,8 @@ assert bot.offshore_chief(_oc("Chief Officer DP2 - PSV - North Sea")) and not bo
 assert bot.offshore_chief(_oc("URGENT - CO - AHTS - 200 USD/d"))
 assert not bot.offshore_chief(_oc("Chief Officer - Bulk Carrier", off=False)) and bot.my_rank(_oc("Chief Officer - Bulk Carrier", off=False))
 assert not bot.offshore_chief(_oc("Chief Officer / 2nd Officer DPO - PSV"))
+assert bot.offshore_chief(_oc("Chief Officer / AB - AHTS, PSV")) and not bot.my_rank(_oc("Chief Officer / AB - AHTS, PSV"))   # 17.12.2026
+assert not bot.offshore_chief({**_oc("Chief Officer / AB - AHTS"), "uk": "UK work permit"})
 assert not bot.offshore_chief(_oc("Chief Officer DP vessel", v="Oil/Chemical Tanker"))
 assert not bot.offshore_chief(_oc("2nd Officer DPO - AHTS")) and bot.my_rank({**_oc("2nd Officer DPO - AHTS"), "dp_officer": True})
 print("Оффшорный старпом — не нужен, торговый — нужен ✅")
