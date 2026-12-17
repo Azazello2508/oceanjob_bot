@@ -2574,12 +2574,28 @@
    "how": [
     "поиск Telegram"
    ]
+  },
+  "soon_engineer": {
+   "name": "soon_engineer",
+   "n": 1,
+   "last": "2026-12-17",
+   "how": [
+    "упоминание"
+   ]
+  },
+  "soon_enoineer": {
+   "name": "soon_enoineer",
+   "n": 1,
+   "last": "2026-12-17",
+   "how": [
+    "упоминание"
+   ]
   }
  },
  "upto": {
   "maritimeforum": 264410,
   "seajobfinder": 43129,
-  "onboard_su": 21021,
+  "onboard_su": 21023,
   "marinejobs": 45169,
   "crewingua": 45531,
   "jobfor_seamen": 13000,
@@ -2641,7 +2657,7 @@
   "teamlscofficial": 228,
   "danicacrewing": 1794,
   "official_ssa": 20374,
-  "crewjoin": 4658,
+  "crewjoin": 4664,
   "vak261": 4164,
   "offshorejobatsea": 13011,
   "lng_seafarer_jobs_channel": 228,
@@ -2672,9 +2688,9 @@
   "crewingservices": 42194,
   "ukrcrewingsgroup": 46241,
   "seavacancies": 25473,
-  "off23_vacancy": 46261,
+  "off23_vacancy": 46295,
   "shipcrewing": 14812,
-  "seamans_groupinfo": 25114,
+  "seamans_groupinfo": 25148,
   "jobspelaut": 15098,
   "marinemanwetfleet": 7957,
   "marinemanindia": 800,
@@ -4159,7 +4175,8 @@
    "2026-12-13": 0,
    "2026-12-14": 1,
    "2026-12-15": 4,
-   "2026-12-16": 0
+   "2026-12-16": 0,
+   "2026-12-17": 0
   },
   "marinejobs": {
    "2026-12-08": 3,
@@ -4548,7 +4565,7 @@
    "2026-12-14": 19,
    "2026-12-15": 15,
    "2026-12-16": 31,
-   "2026-12-17": 5
+   "2026-12-17": 6
   },
   "vak261": {
    "2026-12-09": 1,
@@ -4813,7 +4830,7 @@
    "2026-12-14": 30,
    "2026-12-15": 39,
    "2026-12-16": 44,
-   "2026-12-17": 12
+   "2026-12-17": 18
   },
   "shipcrewing": {
    "2026-12-14": 1,
@@ -4829,7 +4846,8 @@
   "seamans_groupinfo": {
    "2026-12-14": 0,
    "2026-12-15": 2,
-   "2026-12-16": 3
+   "2026-12-16": 3,
+   "2026-12-17": 0
   },
   "jobspelaut": {
    "2026-12-15": 5,
@@ -4866,9 +4884,9 @@
  },
  "dir_day": "2026-12-17",
  "search_cnt": {
-  "2026-12-17": 5
+  "2026-12-17": 6
  },
- "search_i": 78,
+ "search_i": 79,
  "user_chans": [
   "vak261",
   "vacanciess_at_sea",
