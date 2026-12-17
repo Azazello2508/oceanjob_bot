@@ -575,6 +575,9 @@ assert bot.nice_company({"company": "https://oceancrew.org/vacancies/off…"}, {
 assert bot.nice_company({}, {"company": "Company: E-CREWING (via Maritime-Zo…"}) == "E-CREWING"
 assert bot.nice_company({}, {"company": "NEED FULL CREW FOR CRUDE OIL TANKER…"}) == ""
 assert bot.summarize("Second Mate H/F").get("rank") == "2nd Officer"
+# много должностей: DPO не теряется за 3-й (Columbia Aurus 17.12.2026 — не было под «JDPO / DPO» в приложении)
+assert bot.summarize("Ranks required: i) MASTER DPO ii) CO DPO iii) 2/O iv) 3/O v) 2O- DPO unlimited")["rank"] \
+    == "Chief Officer / 2nd Officer / 3rd Officer / DPO"
 assert "salary" not in features.tidy_info({"salary": "@crewjoinbot 3976"})
 _now = datetime.now(bot.LOCAL_TZ)
 _t = lambda m: (_now.replace(hour=10, minute=0, second=0) + __import__("datetime").timedelta(minutes=m)).isoformat()

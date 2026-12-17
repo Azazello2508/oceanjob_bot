@@ -1941,7 +1941,10 @@ def summarize(text, found=None, contact=None):
         ranks.append("AB")
     if "Deck Officer" in ranks and len(ranks) > 1:
         ranks.remove("Deck Officer")   # «Deck Officer» — только если конкретной должности нет
-    info["rank"] = " / ".join(ranks[:3])
+    # DP-должность не обрезать: «CO DPO, 2/O, 3/O, 2O-DPO» → иначе «DPO» терялся за 3-й должностью,
+    # и в приложении вакансии не было под «JDPO / DPO» (Columbia Aurus, 17.12.2026)
+    dp_cut = [r for r in ranks[3:] if r in ("JDPO", "DP Trainee", "SDPO", "DPO")][:1]
+    info["rank"] = " / ".join(ranks[:3] + dp_cut)
     vessels = offshore_types(text) + [name for name, ws in VESSEL_TYPES if any(w in low for w in ws)]
     if "AHTS" in vessels and "AHT" in vessels:
         vessels.remove("AHT")
