@@ -845,6 +845,18 @@ SITES = {
         "wanted_full": True,      # должность ищем во всей карточке (название + описание)
         "company": "TOS",
     },
+    # 17.12.2026: Rynda Crewing (crewing.rynda.io) — доска крюингов (в основном Россия/СНГ, торговый флот, бывают
+    # DPO/OOW), судно и дата посадки в адресе вакансии; robots.txt разрешает /en/jobs. Две серии номеров (свои ~800 и
+    # импортированные «ext» ~53000), поэтому не SEQUENTIAL: при подключении всё висящее помечается виденным, дальше — только новые.
+    "crewing.rynda.io": {
+        "pages": [f"https://crewing.rynda.io/en/jobs/{r}"
+                  for r in ("dpo-dynamic-positioning-operator", "officer-of-the-watch-oow", "second-officer",
+                            "third-officer", "chief-officer")],
+        "pattern": r"/en/jobs/[a-z0-9-]+-(\d+)$",
+        "base": "https://crewing.rynda.io",
+        "slug_title": r"/en/jobs/([a-z0-9-]+)-\d+$",   # «second-officer-crude-oil-tanker-23-december-2026»
+        "clean": r"\s+Ext$",
+    },
     "deltamarinecrewing.nl": {    # Delta Marine Crewing (Нидерланды): оффшор, CTV, 3rd Officer/JDPO
         "pages": ["https://deltamarinecrewing.nl/en/category/vacatures-en/"],
         "pattern": r"deltamarinecrewing\.nl/en/([a-z0-9-]{12,})/?$",
