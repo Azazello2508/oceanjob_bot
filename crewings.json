@@ -25962,7 +25962,7 @@
 "ukrcrewing": "https://ukrcrewing.com.ua/en/agency/alpha_crew"
 },
 "name": "Subsea Vessel. at OffshoreCrew AS",
-"off": 190,
+"off": 191,
 "offshore_hint": false,
 "phones": [],
 "so": 17,
@@ -25973,7 +25973,7 @@
 "ukrcrewing.com.ua"
 ],
 "telegram": [],
-"total": 266,
+"total": 267,
 "uk": 3,
 "vessels": [
 "Dredger",
@@ -30298,7 +30298,7 @@
 "marlowgroup.com": {
 "address": "",
 "city": "",
-"co": 9,
+"co": 13,
 "country": "",
 "emails": [
 "applications.mnpl@marlowgroup.com",
@@ -30308,10 +30308,10 @@
 "last": "2026-12-17",
 "links": {},
 "name": "",
-"off": 15,
+"off": 19,
 "offshore_hint": false,
 "phones": [],
-"so": 13,
+"so": 17,
 "sources": [
 "@MaritimeUkraine",
 "@OnlyOffshore",
@@ -30326,7 +30326,7 @@
 "@shipscreweu"
 ],
 "telegram": [],
-"total": 16,
+"total": 20,
 "vessels": [
 "Offshore",
 "Tanker"
@@ -38300,6 +38300,32 @@
 "total": 4,
 "vessels": [
 "Bulk"
+],
+"website": ""
+},
+"name:hamburg maritime": {
+"address": "",
+"city": "",
+"co": 0,
+"country": "",
+"emails": [],
+"first": "2026-12-17",
+"last": "2026-12-17",
+"links": {},
+"name": "Hamburg Maritime",
+"off": 1,
+"offshore_hint": false,
+"phones": [],
+"so": 0,
+"sources": [
+"@seamenjob"
+],
+"telegram": [],
+"total": 1,
+"vessels": [
+"LPG/LNG",
+"Offshore",
+"Tanker"
 ],
 "website": ""
 },
@@ -64874,7 +64900,7 @@
 "crewell": "https://crewell.net/en/companies/194804/"
 },
 "name": "Transport & Offshore Services Ukraine",
-"off": 605,
+"off": 609,
 "offshore_hint": false,
 "phones": [
 "+380672802995"
@@ -64895,7 +64921,7 @@
 "@help_seafarers"
 ],
 "telegram": [],
-"total": 668,
+"total": 672,
 "uk": 24,
 "vessels": [
 "Bulk",
@@ -68071,7 +68097,7 @@
 "crewell.net"
 ],
 "telegram": [],
-"total": 19,
+"total": 20,
 "vessels": [
 "Container",
 "General cargo",
@@ -69558,7 +69584,7 @@
 "crewell": "https://crewell.net/en/companies/54631/"
 },
 "name": "Worldwide Recruitment Solutions",
-"off": 467,
+"off": 471,
 "offshore_hint": false,
 "phones": [],
 "so": 51,
@@ -69577,7 +69603,7 @@
 "@help_seafarers"
 ],
 "telegram": [],
-"total": 635,
+"total": 639,
 "uk": 53,
 "vessels": [
 "Dredger",
@@ -71684,6 +71710,7 @@
 "gulfstream": "gulfstream-shipping.com.ua",
 "h&p crewing": "name:h&p crewing",
 "hal offshore": "haloffshore.in",
+"hamburg maritime": "name:hamburg maritime",
 "hanem deni̇zci̇li̇k": "hanemdenizcilik.com",
 "hansa ship management oü": "hansashipping.ee",
 "hanwha shipping": "name:hanwha shipping",
@@ -72880,6 +72907,7 @@
 "urgent crewing": "bs-shipmanagement.com",
 "urgent lng crewing": "bs-shipmanagement.com",
 "urgent marine": "ocean-armada.com",
+"urgent vacancy at alpha crew": "jobatsea.online",
 "usa at offshorecrew": "jobatsea.online",
 "usd ulysses crewing agency": "ulysses-agency.com",
 "usv vessel marpo crewing": "marpocrew.com.ua",
@@ -73343,7 +73371,7 @@
 "JobForMariners": 1229,
 "MCA_7_SEAS": 3568,
 "MarineOdessa": 6388,
-"MaritimeUkraine": 346035,
+"MaritimeUkraine": 346053,
 "Merchant_Fleet": 744,
 "Navis_NCM": 5541,
 "Official_SSA": 20400,
@@ -73351,7 +73379,7 @@
 "Offshore_Vacancies": 1132,
 "OnlyOffshore": 39678,
 "OnlyYacht": 2410,
-"SM_job_center": 2596,
+"SM_job_center": 2597,
 "SeaSeaWorks": 3934,
 "SeaViewMaritime": 604,
 "Sea_format": 12383,
@@ -73366,7 +73394,7 @@
 "balticcareer": 6925,
 "crewingservices": 42254,
 "crewingua": 45557,
-"crewjoin": 4759,
+"crewjoin": 4760,
 "crewtrud": 15203,
 "crs_vacancies": 3624,
 "cruiseshipjobs": 24,
@@ -73388,7 +73416,7 @@
 "jobspelaut": 15123,
 "lng_seafarer_jobs_channel": 228,
 "marine_vacancy": 5606,
-"marinecareerorg": 17796,
+"marinecareerorg": 17797,
 "marinejobs": 45245,
 "marinejobz": 194160,
 "marineman_ltd": 48676,
@@ -73397,15 +73425,15 @@
 "marinemanindonesia": 9011,
 "marinemanwetfleet": 7957,
 "mariscrew_jobs": 138,
-"maritimeforum": 264690,
+"maritimeforum": 264702,
 "merchantFleetJob": 80421,
 "merchantNavyrealjob": 269,
 "morehod_ru": 31860,
 "oceancrewjobs": 33325,
-"off23_vacancy": 46498,
+"off23_vacancy": 46503,
 "offshoreatsea": 26884,
 "offshorecv": 1659,
-"offshorejobatsea": 13083,
+"offshorejobatsea": 13088,
 "offshoreoffer": 10282,
 "offshorevacancies": 48026,
 "oilrigs": 778,
@@ -73420,19 +73448,19 @@
 "rekamore_su": 168001,
 "roster_marine": 1763,
 "sea111work": 358,
-"seajobfinder": 43160,
+"seajobfinder": 43163,
 "sealander_crewing": 29454,
 "seamans_groupinfo": 25206,
-"seamenjob": 107396,
+"seamenjob": 107397,
 "seamenvacancy": 1441,
 "seavacancies": 25479,
-"shipcrewing": 14841,
+"shipcrewing": 14843,
 "shipjobsindia": 420,
 "shiprecruitelegram": 7260,
-"shipscreweu": 16831,
+"shipscreweu": 16834,
 "sidantey": 399,
 "stellamarine_public": 439,
-"supermariner_ua": 4058,
+"supermariner_ua": 4059,
 "teamLSCofficial": 228,
 "truemalina_offshore": 913,
 "ukrcrewing_official": 2425,
