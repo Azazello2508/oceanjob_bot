@@ -43,7 +43,7 @@ SEARCH_QUERIES = ["crewing", "offshore vacancies", "DPO vacancy", "seaman jobs",
                   "PSV vacancy", "DSV crew", "SOV jobs",
                   # 12.12.2026 (вечер, просьба владельца «ищи где только возможно»): должности, non-DP, регионы,
                   # оффшорные компании и крюинги — идут первыми, т.к. индекс поиска сейчас здесь
-                  "UK work permit seaman", "AB UK work permit", "UK visa sponsorship seafarer", "second officer vacancy", "third officer offshore", "2nd officer jobs", "junior DPO", "DP trainee",
+                  "UK work permit seaman", "AB UK work permit", "UK visa sponsorship seafarer", "second officer vacancy", "third officer offshore", "2nd officer jobs", "junior DPO", "DP trainee", "trainee DPO", "JDPO vacancy", "3rd officer DPO", "DP sea time vacancy",
                   "старпом вакансии", "второй помощник", "третий помощник", "вакансии AHTS", "вакансии PSV",
                   "буксир вакансии", "оффшор работа", "вакансії моряків", "крюінг", "offshore crewing",
                   "supply vessel jobs", "crew boat jobs", "CTV jobs", "offshore wind crew", "North Sea jobs",

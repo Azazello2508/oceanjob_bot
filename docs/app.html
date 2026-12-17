@@ -144,7 +144,7 @@
   .sub2 { margin: 10px 4px 6px; font-size: 13px; font-weight: 650; color: var(--muted); }
   .secmore { display: block; width: 100%; border: 0; background: transparent; color: var(--accent); font-weight: 600; font-size: 14px; padding: 4px 0 6px; text-align: left; }
   .pos { font-size: 11.5px; font-weight: 700; padding: 1px 6px; border-radius: 5px; margin-right: 5px; vertical-align: 1px; white-space: nowrap; color: #fff; }
-  .p-co { background: #2563eb; } .p-2o { background: #059669; } .p-3o { background: #7c3aed; } .p-dpo { background: #d97706; } .p-ab { background: #b91c1c; } .p-uk { background: #b91c1c; }
+  .p-co { background: #2563eb; } .p-2o { background: #059669; } .p-3o { background: #7c3aed; } .p-dpo { background: #d97706; } .p-ab { background: #b91c1c; } .p-uk { background: #b91c1c; } .p-dph { background: #0e7490; }
   .kind { font-size: 11px; font-weight: 700; padding: 1px 5px; border-radius: 5px; margin-left: 4px; vertical-align: 1px; }
   .k-uk { background: var(--uk-soft); color: var(--uk); } .k-entry, .k-dp { background: var(--dp-soft); color: var(--dp); }
   .k-nondp, .k-off { background: var(--off-soft); color: var(--off); } .k-merch { background: var(--bg); color: var(--muted); border: 1px solid var(--line); }
@@ -268,8 +268,10 @@ const POS = [["co", "Старпом", j => /Chief (Officer|Mate)|C\/O\b|Ch\.? ?M
   ["3o", "3-й пом.", j => /3rd Officer|3rd Mate|Third (Officer|Mate)|3\/O\b|\bOOW\b/i.test(j._t || (j._t = title(j)))],
   ["dpo", "JDPO / DPO", j => isJ(j) || /DPO|DP Operator|DP Trainee/i.test(j._t || (j._t = title(j)))],
   ["ab", "AB · 🇬🇧 UK", j => !!j.uk && /\bAB\b|Able Seaman|Able[- ]bodied/i.test((j._t || (j._t = title(j))) + " " + j.rank)],
-  ["uk", "🇬🇧 UK", j => !!j.uk]];
-const POSNAME = {co: "Старпом", "2o": "2-й пом.", "3o": "3-й пом.", ab: "AB · 🇬🇧 UK permit", uk: "🇬🇧 UK permit"};
+  ["uk", "🇬🇧 UK", j => !!j.uk],
+  // можно набирать DP-часы: 2/O, 3/O, JDPO, стажёр на DP-судне; AB — только если в посте прямо про DP trainee / логбук (17.12.2026)
+  ["dph", "🕹 DP-часы", j => !!j.dph]];
+const POSNAME = {co: "Старпом", "2o": "2-й пом.", "3o": "3-й пом.", ab: "AB · 🇬🇧 UK permit", uk: "🇬🇧 UK permit", dph: "🕹 DP-часы"};
 const badges = j => POS.filter((x, i, A) => x[2](j) && !(x[0] === "uk" && A.find(y => y[0] === "ab")[2](j))).map(([k]) => `<span class="pos p-${k}">${k === "dpo" ? (isJ(j) ? "JDPO" : "DPO") : POSNAME[k]}</span>`).join("");
 let pos = "all";
 const rkf = j => tab === "ab" || (RKS.find(x => x[0] === rk) || RKS[0])[2](j);
