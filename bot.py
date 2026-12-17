@@ -60,12 +60,52 @@ UK_RANK_RE = re.compile(
     r"|\bABs?\b(?!\s*[&.])")
 
 # 3-й помощник: берём, если вакансия оффшорная (просьба владельца 11.12.2026) или с UK permit
-THIRD_RE = re.compile(r"\b(?:third|3rd)[\s-]*(?:officer|mate|off)\b|\b3/o\b|\b3/?off\b|\b3o\b", re.I)
+THIRD_RE = re.compile(r"\b(?:third|3rd)[\s-]*(?:officer|mate|off)\b|\b3/o\b|\b3/?off\b|\b3o\b|\boow\b", re.I)   # OOW — вахтенный помощник
 
 # «CO for C-CSOV», «MST, CO, 3O»: Chief Officer сокращением CO (только заглавными, чтобы не путать с CO2 и «Co.»)
 CO_RE = re.compile(r"(?<![\w/&.-])CO(?![\w/&.-])")
 # «URGENT - 2O - AHT», «Position: 2O»: 2nd Officer сокращением 2O (ALPHA CREW, 14.12.2026 — такие посты терялись)
 SO_RE = re.compile(r"(?<![\w/&.-])2O(?![\w&.-])", re.I)
+# Другие написания должностей (17.12.2026, владелец: «ты точно все вариации читаешь?»): сокращения с точками и пробелами,
+# опечатки, слитно/через дефис, по-русски и по-украински. canon() дописывает к тексту стандартное название
+# («2-й пом.» → «2nd officer»), дальше его видят KEYWORDS, RANKS, THIRD_RE и признаки JDPO/DP.
+_OFF = r"(?:of+i?c+e?r|off\b\.?|mate\b)"   # не «of»: «second of December»
+RANK_ALIASES = [
+    # Chief Officer: «Chief Off.», «Ch. Officer», «Ch Off», «Ch. Mate», «Cheif Officer», «Chief Oficer», «Chiefofficer», «C.O.»
+    (re.compile(r"\bch(?:ie|ei|i|e)?f?[\s./-]*" + _OFF, re.I), "chief officer"),
+    (re.compile(r"(?<![\w.])C\.O\.(?!\w)"), "chief officer"),
+    # старпом: «ст. пом.», «ст.помощник», «старшего помощника», укр. «старший помічник»
+    (re.compile(r"(?<!\w)ст\.?\s*пом(?:\.|ощ|ічн|\b)|старш\w*\s+пом(?:ощн|ічн)", re.I), "chief officer"),
+    # 2nd Officer: «2-nd Officer», «2 nd officer», «2ndOfficer», «2nd Oficer», «2nd/O», «Sec. Officer», «Secnd officer», «Second Off.»
+    (re.compile(r"\b2\s*-?\s*nd\s*[./-]?\s*(?:" + _OFF[3:-1] + r"|o\b)", re.I), "2nd officer"),
+    (re.compile(r"\bsec(?:ond|nd)?\.?\s*" + _OFF, re.I), "2nd officer"),
+    # 2-й помощник: «второй помощник», «2-й пом.», «2 пом», «II помощник», укр. «другий помічник», «2-й помічник»
+    (re.compile(r"(?:(?<!\w)(?:2|ii|іі)|втор\w*|друг\w*)\s*-?\s*(?:й|ой|ий|ого|го)?\s*пом(?:\.|ощ|ічн|\b)", re.I), "2nd officer"),
+    # 3rd Officer: «3-rd Officer», «3rdOfficer», «Third Off.», «третий помощник», «3-й пом.», укр. «третій помічник»
+    (re.compile(r"\b3\s*-?\s*rd\s*[./-]?\s*(?:" + _OFF[3:-1] + r"|o\b)|\bthird\.?\s*" + _OFF, re.I), "3rd officer"),
+    (re.compile(r"(?:(?<!\w)(?:3|iii|ііі)|трет\w*)\s*-?\s*(?:й|ий|ій|его|ього|го)?\s*пом(?:\.|ощ|ічн|\b)", re.I), "3rd officer"),
+    # вахтенный помощник / Officer of the Watch — как 3rd Officer: берём на оффшоре
+    (re.compile(r"officer\s+(?:of|on)\s+(?:the\s+)?watch|watch[\s-]*keeping\s+officer|вахтен\w*\s+пом|вахтов\w*\s+пом", re.I), "oow"),
+    # Junior DPO: «Jnr. DPO», «J-DPO», «Jr DP Officer», «Junior DP-Operator», «Junior Officer (DPO)», «молодший DPO», «мл. DPO»
+    (re.compile(r"(?<!\w)(?:junior|jun\.?|jnr\.?|jr\.?|j|мл\.?|младш\w*|молодш\w*)[\s./-]*(?:dpo|дпо|dp[\s-]*o(?:f+i?c+e?r|perator)|дп[\s-]*оператор)\b"
+                r"|junior\s+(?:deck\s+)?officer\W{1,4}(?:dpo|dp)\b", re.I), "jdpo"),
+    # Senior DPO: «Senior DPO», «Snr DPO», «Sr. DPO», «S-DPO», «Senior DP Officer»
+    (re.compile(r"(?<!\w)(?:senior|snr\.?|sr\.?)[\s./-]*(?:dpo|dp[\s-]*o(?:f+i?c+e?r|perator))\b|(?<!\w)s[-./]dpo\b", re.I), "sdpo"),
+    # DPO: «DP Officer», «DP-Operator», «Dynamic Positioning Officer/Operator», «D.P.O.», «ДПО», «ДП оператор»
+    (re.compile(r"\bdp[\s-]*(?:of+i?c+e?r|operator)\b|dynamic(?:al)?\s+positioning\s+(?:of+i?c+e?r|operator)|\bd\.p\.o\b"
+                r"|(?<!\w)дпо(?!\w)|(?<!\w)дп[\s-]*оператор", re.I), "dpo"),
+]
+
+
+def canon(text):
+    """Текст + стандартные названия должностей, найденных в других написаниях (см. RANK_ALIASES)."""
+    extra = []
+    for rx, name in RANK_ALIASES:
+        if name not in extra and rx.search(text):
+            extra.append(name)
+    return text + ("\n[" + "; ".join(extra) + "]" if extra else "")
+
+
 # Слабый признак UK: просто слово UK / British в названии («AB UK», «Crew Vacancies (UK)»)
 UK_WORD_RE = re.compile(r"\b(?:uk|u\.k\.|british|united kingdom)\b", re.I)
 UK_AB_CI_RE = re.compile(r"\bABs?\b", re.I)
@@ -85,6 +125,7 @@ ENGINE_TRAINEE_RE = re.compile(r"engine|engineer|eto\b|electric|motorman|oiler|c
 def wanted(text, uk_site=False):
     """Нужна ли вакансия: подходит должность из KEYWORDS, либо (3-й помощник / AB) в вакансии с UK permit.
     uk_site=True — площадка, где UK-разрешение подразумевается (см. uk_note в SITES)."""
+    text = canon(text)
     if any(k in text.lower() for k in KEYWORDS):
         return True
     if CO_RE.search(text) or SO_RE.search(text):
@@ -1629,7 +1670,7 @@ THIRD_DPO_RE = re.compile(r"(?:3rd|third)\s*(?:officer|mate|off\.?)\s*(?:[/&,(+-
 
 
 def is_junior_dp(text):
-    t = text.lower()
+    t = canon(text).lower()
     return any(w in t for w in JUNIOR_DP_WORDS) or bool(THIRD_DPO_RE.search(t))
 
 
@@ -1708,7 +1749,7 @@ def is_quiet_non_dp(text, full=""):
 
 def is_dp_officer(text):
     """2-й/3-й помощник на DP-судне: вакансии, на которые можно пробовать подаваться с DP Induction."""
-    text = NON_DP_RE.sub(" ", text)   # «2nd Officer Non DP AHTS» — не DP-судно
+    text = NON_DP_RE.sub(" ", canon(text))   # «2nd Officer Non DP AHTS» — не DP-судно
     return bool(DP_OFFICER_RANK_RE.search(text) and DP_WORD_RE.search(text))
 
 
@@ -1909,6 +1950,7 @@ RANKS = [("Chief Officer", ["chief officer", "c/o", "chief mate", "1st officer",
          ("DP Trainee", ["trainee dpo", "dpo trainee", "dp trainee", "trainee dp", "dp sea time",
                          "dp seatime", "dp sea-time", "sea time dp"]),
          ("3rd Officer", ["third officer", "3rd officer", "third mate", "3rd mate", "3/o", "3off", "3rd off", "3/off"]),
+         ("OOW", ["oow"]),
          ("SDPO", ["sdpo"]), ("DPO", ["dpo", "dp operator"]),
          ("DP Basic/Induction", ["dp basic", "basic dp", "dp induction", "induction dp",
                                  "dp familiarization", "dp limited"]),
@@ -1938,7 +1980,7 @@ def clean(v, limit=30):
 
 def summarize(text, found=None, contact=None):
     """Достаёт из текста вакансии главное: должность, судно, зарплату, посадку, контракт, крюинг."""
-    low = " " + text.lower() + " "
+    low = " " + canon(text).lower() + " "
     info = {}
     ranks = [name for name, ws in RANKS if any(w in low for w in ws)]
     if CO_RE.search(text) and "Chief Officer" not in ranks:
