@@ -1898,8 +1898,8 @@ def is_quiet_non_dp(text, full=""):
 # Где можно набирать DP-часы (17.12.2026, владелец меняет флот: «нужны 2/O, 3/O, даже AB — но только с возможностью
 # строить DP-часы»). По правилам Nautical Institute DP-дни пишутся в логбук держателю офицерского диплома (II/1–II/3)
 # на мостике во время DP-операций; рядовой — только в утверждённой программе стажёров. Поэтому:
-# 2/O, 3/O, OOW, JDPO, стажёр на DP-судне (без требования полного DP-сертификата) — да; AB — только если в посте
-# прямо сказано про DP trainee / DP-часы / логбук / DP-вахту. CO, капитан, SDPO и машина — нет.
+# 2/O, 3/O, OOW, JDPO, стажёр на DP-судне (без требования полного DP-сертификата) — да. AB — нет (владелец 17.12.2026:
+# AB только в UK-секторе, это уже есть). CO, капитан, SDPO и машина — нет.
 DP_TRAIN_RE = re.compile(r"dp[\s-]*trainee|trainee[\s-]*(?:2/o\s*|2nd\s+officer\s*|3rd\s+officer\s*|3/o\s*)?[/\s-]*dpo\b|dpo[\s-]*trainee|"
                          r"trainee[\s-]+dp\b|dp[\s-]*log[\s-]*book|dp\s*(?:sea[\s-]*)?(?:time|hours|days)\b|dp\s+watch|"
                          r"dp\s+familiari[sz]ation|(?:min(?:imum)?\.?|only)\s*dp\s*(?:basic|induction)|"
@@ -1921,9 +1921,11 @@ def dp_hours(j):
     head = canon(j["title"] + " " + rank + " " + " ".join(j.get("found") or []))
     if ENGINE_TRAINEE_RE.search(rank or j["title"]) or CHIEF_RE.search(rank) and not DP_HOURS_RANK_RE.search(rank):
         return False   # машина, берег, старпом/капитан — не про DP-часы помощника
+    if AB_RANK_RE.search(rank or j["title"]) and not DP_HOURS_RANK_RE.search(rank or j["title"]):
+        return False   # AB владельцу нужен только с UK permit (17.12.2026) — это уже есть, DP-часы AB не пишутся
     text = head + " " + (j.get("full") or "")
-    if DP_TRAIN_RE.search(head) or (DP_TRAIN_RE.search(text) and (DP_HOURS_RANK_RE.search(head) or AB_RANK_RE.search(head))):
-        return True    # прямо сказано: DP trainee / DP-часы / логбук / DP-вахта (в т.ч. AB)
+    if DP_TRAIN_RE.search(head) or (DP_TRAIN_RE.search(text) and DP_HOURS_RANK_RE.search(head)):
+        return True    # прямо сказано: DP trainee / DP-часы / логбук / DP-вахта
     if j.get("junior_dp"):
         return True
     rank_line = re.sub(r"(?i)\bj(?:unior\s*)?dpo\b|dpo\s*trainee|trainee\s*dpo", " ", rank + " " + j["title"])
@@ -2363,7 +2365,7 @@ def classify(day):
             j["non_dp"] = True   # AHT / буксир / supply без слова DP — non-DP (владелец 14.12.2026)
         if j["non_dp"]:
             j["offshore"] = True   # «non-DP» пишут только про оффшорные суда (AHTS, supply, LCT, crew boat)
-        j["dp_hours"] = dp_hours(j)   # можно набирать DP-часы (2/O, 3/O, JDPO, стажёр; AB — только если сказано прямо)
+        j["dp_hours"] = dp_hours(j)   # можно набирать DP-часы (2/O, 3/O, JDPO, стажёр на DP-судне)
 
 
 MAX_AGE_DAYS = 2   # вакансии старше — нигде не показываем (12.12.2026 было 5; 13.12.2026 владелец: «больше 2 дней — убирать»)
@@ -2503,7 +2505,7 @@ def my_rank(j):
                 or (j.get("offshore") and THIRD_RE.search(rank + " " + j["title"]))   # 3rd Officer в оффшоре
                 or (j.get("offshore") and TRAINEE_RE.search(j["title"]) and not ENGINE_TRAINEE_RE.search(j["title"]))
                 or (j.get("ev") or {}).get("entry")
-                or j.get("dp_hours")   # можно набирать DP-часы — в т.ч. AB с DP trainee / логбуком (владелец 17.12.2026)
+                or j.get("dp_hours")   # можно набирать DP-часы: 2/O, 3/O, JDPO, стажёр на DP-судне (владелец 17.12.2026)
                 # non-DP оффшор (AHTS, tug, supply без DP) — любой палубный офицер, всегда в чат (владелец 12.12.2026)
                 or (j.get("non_dp") and bool(NON_DP_OFFICER_RE.search(rank + " " + j["title"]))
                     and not ENGINE_TRAINEE_RE.search(j["title"])))

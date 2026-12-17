@@ -269,7 +269,7 @@ const POS = [["co", "Старпом", j => /Chief (Officer|Mate)|C\/O\b|Ch\.? ?M
   ["dpo", "JDPO / DPO", j => isJ(j) || /DPO|DP Operator|DP Trainee/i.test(j._t || (j._t = title(j)))],
   ["ab", "AB · 🇬🇧 UK", j => !!j.uk && /\bAB\b|Able Seaman|Able[- ]bodied/i.test((j._t || (j._t = title(j))) + " " + j.rank)],
   ["uk", "🇬🇧 UK", j => !!j.uk],
-  // можно набирать DP-часы: 2/O, 3/O, JDPO, стажёр на DP-судне; AB — только если в посте прямо про DP trainee / логбук (17.12.2026)
+  // можно набирать DP-часы: 2/O, 3/O, JDPO, стажёр на DP-судне (17.12.2026)
   ["dph", "🕹 DP-часы", j => !!j.dph]];
 const POSNAME = {co: "Старпом", "2o": "2-й пом.", "3o": "3-й пом.", ab: "AB · 🇬🇧 UK permit", uk: "🇬🇧 UK permit", dph: "🕹 DP-часы"};
 const badges = j => POS.filter((x, i, A) => x[2](j) && !(x[0] === "uk" && A.find(y => y[0] === "ab")[2](j))).map(([k]) => `<span class="pos p-${k}">${k === "dpo" ? (isJ(j) ? "JDPO" : "DPO") : POSNAME[k]}</span>`).join("");

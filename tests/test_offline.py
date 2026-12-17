@@ -847,7 +847,7 @@ assert not _dph("2nd Officer Non DP AHTS")[0]
 assert not _dph("Chief Officer DP2 PSV")[0]
 assert not _dph("2nd Engineer DP2 PSV")[0]
 assert not _dph("AB for DP2 PSV")[0]
-_ok, _j = _dph("AB for DP2 PSV", "Possibility to gain DP sea time and open DP logbook")
-assert _ok and bot.my_rank(dict(_j, dp_hours=True))
+assert not _dph("AB for DP2 PSV", "Possibility to gain DP sea time and open DP logbook")[0]   # AB — только UK (17.12.2026)
+assert _dph("2nd Officer for MPSV", "Possibility to gain DP sea time and open DP logbook")[0]
 assert _dph("2nd Officer bulk carrier")[0] is False
 print("DP-часы ✅")
