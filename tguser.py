@@ -188,8 +188,9 @@ def _join_blocked(st, now, gap_h=None):
     from datetime import timedelta
     today = now.strftime("%Y-%m-%d")
     gap_h = JOIN_GAP_H if gap_h is None else gap_h
-    if st.get("join_day", {}).get(today, 0) >= JOIN_PER_DAY:
-        return f"сегодня уже {JOIN_PER_DAY} вступления"
+    limit = JOIN_PER_DAY + st.get("join_extra", {}).get(today, 0)   # разовая прибавка — только по слову владельца
+    if st.get("join_day", {}).get(today, 0) >= limit:
+        return f"сегодня уже {limit} вступлений"
     if st.get("flood_until", "") > now.isoformat():
         return "Telegram просит подождать (FloodWait)"
     if gap_h and st.get("join_last", "") > (now - timedelta(hours=gap_h)).isoformat():

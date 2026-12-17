@@ -268,7 +268,7 @@ def queue(s, user_list=None):
     return out
 
 
-def join_now(bot, s, today, day, want=3, user_list=None):
+def join_now(bot, s, today, day, want=3, user_list=None, extra=0):
     """Владелец 17.12.2026: «прям сейчас вступи в 3 новые группы». Вступает в подходящие группы из очереди (и по
     приглашениям), с паузами 1–2,5 мин вместо 2 ч. Лимит владельца — 3 в сутки — остаётся (неудачные попытки
     сегодня не считаются)."""
@@ -277,10 +277,19 @@ def join_now(bot, s, today, day, want=3, user_list=None):
     utc = datetime.now(timezone.utc).strftime("%Y-%m-%d")
     ok_today = len(st.get("join_log", {}).get(utc, {}).get("ok", []))
     st["join_day"] = {utc: ok_today}
+    st["join_extra"] = {utc: extra} if extra else {}
     st.pop("join_last", None)
     tguser._save(tguser.SESSION_FILE, st)
+    want = max(0, min(want + extra, tguser.JOIN_PER_DAY + extra - ok_today))
     got, fail = [], []
-    for name in queue(s, user_list):
+    names = queue(s, user_list)
+    if extra:      # разовая прибавка: если очередь кончилась — группы послабее (2+ вакансии за неделю)
+        done = tguser.joined() | tguser.dead() | {n.lower() for n in names} | set(s.get("removed", {}))
+        names += [s["mentions"].get(low, {}).get("name", low) for *_, low in sorted(
+            [(r["jdpo"], r["off"], r["jobs"], low) for low, r in s.get("checked", {}).items()
+             if r.get("via") == "user" and r["jobs"] >= 2 and low not in done and low not in s.get("skip", {})],
+            reverse=True)]
+    for name in names:
         if len(got) >= want or not tguser.can_join(0):
             break
         if got:
@@ -500,7 +509,7 @@ def run(bot, day):
     if by_user:
         try:
             if getattr(bot, "JOIN_NOW", False):
-                join_now(bot, s, today, day)
+                join_now(bot, s, today, day, extra=getattr(bot, "JOIN_EXTRA", 0))
             watchdog(bot, s, today, day)
         except Exception as e:
             print(f"Второй аккаунт (вступления/сторож): {e}")

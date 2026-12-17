@@ -1257,6 +1257,7 @@ LAST_POST = {}
 ALL_POSTS = {}
 # Пересланные посты: канал → [(номер поста, из какого канала переслан)] — для поиска новых каналов
 FORWARDS = {}
+JOIN_EXTRA = 0     # join_now.txt со строкой «extra=N» — разово ещё N вступлений сегодня сверх 3
 JOIN_NOW = False   # join_now.txt: второй аккаунт вступает в подходящие группы сразу (discover.join_now)
 LINKS = {}         # канал → [(номер поста, скрытая ссылка-приглашение t.me/+…)] — для discover (закрытые группы)
 # До какого номера поста листать канал назад (если сегодня канал уже читали)
@@ -2582,7 +2583,10 @@ def main():
     if force_now:
         Path("force.txt").unlink()
     global JOIN_NOW
+    global JOIN_EXTRA
     if Path("join_now.txt").exists():        # «вступи в группы сейчас» (короткие паузы вместо 2 ч, лимит 3 в сутки)
+        m = re.search(r"extra\s*=\s*(\d)", Path("join_now.txt").read_text())
+        JOIN_EXTRA = int(m.group(1)) if m else 0   # «и ещё в 2 вступи» — разово сверх 3, только по слову владельца
         Path("join_now.txt").unlink()
         JOIN_NOW = force_now = True
     crew = crewings.load()

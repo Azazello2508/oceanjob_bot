@@ -741,4 +741,8 @@ assert "gonegroup" in _tu.dead() and {"oldmember", "ocean_armada", "vesselwork1"
 assert "@ocean_armada" in _sent[0] and "@vesselwork1" in _sent[0] and "@oldmember" not in _sent[0], _sent
 assert "группы больше нет" in _sent[0] and _sq["user_chans"] == ["ocean_armada", "vesselwork1"]
 assert _tu.join("another", gap_h=0) == "joined" and _tu.join("more", gap_h=0) == "blocked"   # лимит 3 в сутки
+_sq["checked"]["skcrewing1"] = {"jobs": 2, "jdpo": 0, "off": 0, "via": "user"}
+_sent.clear()
+_d.join_now(_B(), _sq, "2026-12-17", {}, user_list=[], extra=2)   # «и ещё в 2 вступи» — разово сверх 3
+assert {"skcrewing1", "weak"} <= _tu.joined() and _tu.join("evenmore", gap_h=0) == "blocked", _sent
 print("Закрытые группы по приглашениям, очередь и «вступи сейчас» ✅")
