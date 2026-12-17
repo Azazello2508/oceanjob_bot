@@ -13,7 +13,4 @@ jobs:
       - uses: actions/setup-python@v5
         with: {python-version: "3.12"}
       - run: pip install -r requirements.txt
-      - run: python probe/region.py sites "https://www.hotnigerianjobs.com/industry/133/" "https://www.hotnigerianjobs.com/industry/128/" "https://oceancrew.org/vacancies/drilling" "https://oceancrew.org/vacancies/drilling/full-crew" "https://www.myjobmag.com/jobs-by-industry/oil-gas-energy"
-        continue-on-error: true
-      - run: python probe/region.py check careermattersng nigeriaoffshorejobs offshorejobsnigeria naijaoffshorejobs maritimejobsnigeria marinejobsnigeria oilandgasjobsnigeria angolaoffshorejobs ghanaoffshorejobs westafricaoffshore caspianjobs caspian_jobs caspianoffshore bakujobs jobsbaku vakansiya_az azvakansiya isaxtaran aktaujobs aktau_rabota rabota_aktau vakansii_aktau atyrau_rabota rabotaatyrau kazakhstanjobs offshorejobat
-        continue-on-error: true
+      - run: python probe/oc.py
