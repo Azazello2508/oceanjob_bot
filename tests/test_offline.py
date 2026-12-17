@@ -829,3 +829,25 @@ assert [j["id"] for j in _uj] == ["ukrcrewing-374032", "ukrcrewing-374122"], _uj
 assert _uj[0]["offshore"] and "Anchor Handling Tug" in _uj[0]["title"] and _uj[0]["url"].endswith("/vacancy/374032")
 assert bot.ukr_rows(_ukr, set(), today=bot.date(2026, 12, 17))[0]["id"] == "ukrcrewing-374032"   # главная: без даты-фильтра, без 3/O
 print("ukrcrewing offshore ok")
+
+# DP-часы (17.12.2026): 2/O / 3/O на DP-судне без требования DP-сертификата, JDPO, стажёр; AB — только если прямо сказано
+def _dph(title, full=""):
+    j = {"title": title, "full": full, "url": "x"}
+    j["offshore"] = bot.is_offshore(title)
+    t = title
+    j["junior_dp"] = bot.is_junior_dp(t); j["dp_officer"] = not j["junior_dp"] and bot.is_dp_officer(t)
+    j["non_dp"] = bot.is_non_dp(t + " " + full)
+    return bot.dp_hours(j), j
+assert _dph("2nd Officer for PSV DP2, North Sea")[0]
+assert _dph("3rd Officer DP2 MPSV")[0]
+assert _dph("Trainee DPO for CSOV")[0]
+assert _dph("JDPO for OSV, Angola")[0]
+assert not _dph("2nd Officer DPO for PSV DP2", "DP Unlimited certificate required")[0]
+assert not _dph("2nd Officer Non DP AHTS")[0]
+assert not _dph("Chief Officer DP2 PSV")[0]
+assert not _dph("2nd Engineer DP2 PSV")[0]
+assert not _dph("AB for DP2 PSV")[0]
+assert not _dph("AB for DP2 PSV", "Possibility to gain DP sea time and open DP logbook")[0]   # AB — только UK (17.12.2026)
+assert _dph("2nd Officer for MPSV", "Possibility to gain DP sea time and open DP logbook")[0]
+assert _dph("2nd Officer bulk carrier")[0] is False
+print("DP-часы ✅")

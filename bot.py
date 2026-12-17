@@ -1032,7 +1032,9 @@ LINKEDIN_QUERIES = ['Junior DPO vessel', '"DP Trainee"', '"2nd Officer" offshore
                     'Deck Officer offshore Turkey', 'DPO Black Sea vessel',
                     # Западная Африка и Каспий (17.12.2026, просьба владельца; только оффшор)
                     'DPO West Africa vessel', '2nd Officer Nigeria offshore', 'Officer Angola offshore vessel',
-                    'DPO Caspian', 'Deck Officer Azerbaijan offshore', 'Officer Kazakhstan vessel Caspian']
+                    'DPO Caspian', 'Deck Officer Azerbaijan offshore', 'Officer Kazakhstan vessel Caspian',
+                    # где набирать DP-часы (17.12.2026, владелец меняет флот: 2/O, 3/O, стажёр DPO)
+                    'Trainee DPO', '3rd Officer DPO', 'Junior Officer DP vessel', 'DP trainee offshore vessel']
 LINKEDIN_PER_RUN = 3   # если вызвать fetch_linkedin() без списка запросов
 LINKEDIN_PAUSE = 12    # секунд между запросами
 LINKEDIN_CACHE = Path("linkedin_cache.json")   # пишет linkedin.py (задача linkedin.yml)
@@ -1195,6 +1197,7 @@ def get_jobapi():
 # Лимит: раз в 3 часа по 4 запроса по кругу, не больше 30 в день и 950 в месяц (кэш — websearch_cache.json).
 # Берём только страницы одной вакансии (не «1 234 Chief Officer jobs»), опубликованные за последние 2 дня.
 WEB_QUERIES = [   # без оффшорного Chief Officer / Chief Mate (16.12.2026, владелец: «чифа в оффшор можно не искать»)
+    "trainee DPO vacancy DP logbook", "3rd officer JDPO vacancy offshore", "DP sea time trainee deck officer vacancy",   # DP-часы, 17.12.2026
     "2nd officer DPO offshore vacancy", "junior DPO offshore seafarer job", "able seaman AB UK work permit seafarer job",
     "third officer DPO offshore seafarer job", "DP trainee deck officer vacancy", "2nd officer UK work permit vessel",
     "second officer PSV vacancy", "able seaman UK visa sponsorship offshore", "DPO UK work permit vacancy",
@@ -1892,6 +1895,45 @@ def is_quiet_non_dp(text, full=""):
     return bool((AHT_RE.search(text or "") or NON_DP_VESSEL_RE.search(text or "")) and not ANY_DP_RE.search(both))
 
 
+# Где можно набирать DP-часы (17.12.2026, владелец меняет флот: «нужны 2/O, 3/O, даже AB — но только с возможностью
+# строить DP-часы»). По правилам Nautical Institute DP-дни пишутся в логбук держателю офицерского диплома (II/1–II/3)
+# на мостике во время DP-операций; рядовой — только в утверждённой программе стажёров. Поэтому:
+# 2/O, 3/O, OOW, JDPO, стажёр на DP-судне (без требования полного DP-сертификата) — да. AB — нет (владелец 17.12.2026:
+# AB только в UK-секторе, это уже есть). CO, капитан, SDPO и машина — нет.
+DP_TRAIN_RE = re.compile(r"dp[\s-]*trainee|trainee[\s-]*(?:2/o\s*|2nd\s+officer\s*|3rd\s+officer\s*|3/o\s*)?[/\s-]*dpo\b|dpo[\s-]*trainee|"
+                         r"trainee[\s-]+dp\b|dp[\s-]*log[\s-]*book|dp\s*(?:sea[\s-]*)?(?:time|hours|days)\b|dp\s+watch|"
+                         r"dp\s+familiari[sz]ation|(?:min(?:imum)?\.?|only)\s*dp\s*(?:basic|induction)|"
+                         r"dp\s*(?:basic|induction)\s*(?:is\s+)?(?:enough|sufficient|accepted|minimum)|"
+                         r"(?:набор|набрать|наработ\w*)\s+dp|dp[\s-]*(?:часы|дни|стаж)|стаж[её]р\w*\s+dpo?", re.I)
+FULL_DP_RE = re.compile(r"\bs?dpo\b|dp\s*(?:unlimited|limited|full|certificate|cert\b|licen)|(?:unlimited|full|valid)\s+dp\b|"
+                        r"dp\s*operator\s*cert", re.I)
+DP_HOURS_RANK_RE = re.compile(r"\b(?:2nd|second|3rd|third|junior)\s*(?:officer|mate|off)\b|\b[23]/o\b|\b[23]o\b|\boow\b|"
+                              r"trainee|jdpo|второй помощник|третий помощник|вахтенный помощник", re.I)
+AB_RANK_RE = re.compile(r"\bAB\b|able[\s-]*(?:bodied|seam[ae]n|seafarer)|матрос", re.I)
+
+
+def dp_hours(j):
+    """Можно набирать DP-часы: см. DP_TRAIN_RE. Пометка «🕹 DP-часы» в чате и приложении."""
+    if j.get("non_dp"):
+        return False
+    i = j.get("info") or {}
+    rank = i.get("rank") or summarize(j["title"]).get("rank", "")
+    head = canon(j["title"] + " " + rank + " " + " ".join(j.get("found") or []))
+    if ENGINE_TRAINEE_RE.search(rank or j["title"]) or CHIEF_RE.search(rank) and not DP_HOURS_RANK_RE.search(rank):
+        return False   # машина, берег, старпом/капитан — не про DP-часы помощника
+    if AB_RANK_RE.search(rank or j["title"]) and not DP_HOURS_RANK_RE.search(rank or j["title"]):
+        return False   # AB владельцу нужен только с UK permit (17.12.2026) — это уже есть, DP-часы AB не пишутся
+    text = head + " " + (j.get("full") or "")
+    if DP_TRAIN_RE.search(head) or (DP_TRAIN_RE.search(text) and DP_HOURS_RANK_RE.search(head)):
+        return True    # прямо сказано: DP trainee / DP-часы / логбук / DP-вахта
+    if j.get("junior_dp"):
+        return True
+    rank_line = re.sub(r"(?i)\bj(?:unior\s*)?dpo\b|dpo\s*trainee|trainee\s*dpo", " ", rank + " " + j["title"])
+    dp_vessel = j.get("dp_officer") or (j.get("offshore") and ANY_DP_RE.search(i.get("vessel", "") + " " + (j.get("full") or "")))
+    return bool(dp_vessel and DP_HOURS_RANK_RE.search(head) and not FULL_DP_RE.search(rank_line)
+                and not re.search(r"(?i)dp\s*(?:unlimited|full)|(?:unlimited|full)\s+dp|valid\s+dp\s*cert", j.get("full") or ""))
+
+
 def is_dp_officer(text):
     """2-й/3-й помощник на DP-судне: вакансии, на которые можно пробовать подаваться с DP Induction."""
     text = NON_DP_RE.sub(" ", canon(text))   # «2nd Officer Non DP AHTS» — не DP-судно
@@ -2323,6 +2365,7 @@ def classify(day):
             j["non_dp"] = True   # AHT / буксир / supply без слова DP — non-DP (владелец 14.12.2026)
         if j["non_dp"]:
             j["offshore"] = True   # «non-DP» пишут только про оффшорные суда (AHTS, supply, LCT, crew boat)
+        j["dp_hours"] = dp_hours(j)   # можно набирать DP-часы (2/O, 3/O, JDPO, стажёр на DP-судне)
 
 
 MAX_AGE_DAYS = 2   # вакансии старше — нигде не показываем (12.12.2026 было 5; 13.12.2026 владелец: «больше 2 дней — убирать»)
@@ -2462,6 +2505,7 @@ def my_rank(j):
                 or (j.get("offshore") and THIRD_RE.search(rank + " " + j["title"]))   # 3rd Officer в оффшоре
                 or (j.get("offshore") and TRAINEE_RE.search(j["title"]) and not ENGINE_TRAINEE_RE.search(j["title"]))
                 or (j.get("ev") or {}).get("entry")
+                or j.get("dp_hours")   # можно набирать DP-часы: 2/O, 3/O, JDPO, стажёр на DP-судне (владелец 17.12.2026)
                 # non-DP оффшор (AHTS, tug, supply без DP) — любой палубный офицер, всегда в чат (владелец 12.12.2026)
                 or (j.get("non_dp") and bool(NON_DP_OFFICER_RE.search(rank + " " + j["title"]))
                     and not ENGINE_TRAINEE_RE.search(j["title"])))
@@ -2520,7 +2564,7 @@ def card_line(j, why=False):
             else f"⭐{ev['score']} " if ev.get("score", 0) >= 70 else "")
     mark += (("🆕 " if j["new"] and not old else "") + ("🔁 " if j.get("repeat") and not old else "")
              + ("🇬🇧 " if j.get("uk") else "") + ("🚪 " if ev.get("entry") else "")
-             + ("⚓non-DP " if j.get("non_dp") else ""))
+             + ("⚓non-DP " if j.get("non_dp") else "") + ("🕹DP-часы " if j.get("dp_hours") else ""))
     rank = i.get("rank") or ", ".join(j.get("found") or []) or "Вакансия"
     bits = [f"<b>{e(rank)}</b>"] + ([e(i["vessel"])] if i.get("vessel") else [])
     if i.get("salary"):
@@ -2704,7 +2748,7 @@ def export_app(day, settings, n_hidden):
                      "time": j["time"], "new": bool(j["new"]), "repeat": bool(j.get("repeat")),
                      "also": [a.replace("Telegram: ", "") for a in j.get("also", [])][:8],
                      "off": bool(j["offshore"]), "dp": bool(j["junior_dp"] or j["dp_officer"]),
-                     "jdpo": bool(j["junior_dp"]), "nondp": bool(j.get("non_dp")), "score": j["ev"]["score"], "why": j["ev"]["reasons"],
+                     "jdpo": bool(j["junior_dp"]), "nondp": bool(j.get("non_dp")), "dph": bool(j.get("dp_hours")), "score": j["ev"]["score"], "why": j["ev"]["reasons"],
                      "blocked": j["ev"]["blocked"], "flag": j["ev"]["flag"], "watch": j["ev"]["watch"],
                      "entry": j["ev"].get("entry", False), "key": job_key(j["url"]),
                      "first_seen": j.get("first_seen", ""),
