@@ -2657,7 +2657,7 @@
   "teamlscofficial": 228,
   "danicacrewing": 1794,
   "official_ssa": 20374,
-  "crewjoin": 4670,
+  "crewjoin": 4674,
   "vak261": 4164,
   "offshorejobatsea": 13011,
   "lng_seafarer_jobs_channel": 228,
@@ -2688,10 +2688,10 @@
   "crewingservices": 42194,
   "ukrcrewingsgroup": 46241,
   "seavacancies": 25473,
-  "off23_vacancy": 46320,
+  "off23_vacancy": 46324,
   "shipcrewing": 14812,
-  "seamans_groupinfo": 25176,
-  "jobspelaut": 15098,
+  "seamans_groupinfo": 25184,
+  "jobspelaut": 15100,
   "marinemanwetfleet": 7957,
   "marinemanindia": 800,
   "marinemanindonesia": 9005
@@ -4565,7 +4565,7 @@
    "2026-12-14": 19,
    "2026-12-15": 15,
    "2026-12-16": 31,
-   "2026-12-17": 6
+   "2026-12-17": 8
   },
   "vak261": {
    "2026-12-09": 1,
@@ -4831,7 +4831,7 @@
    "2026-12-14": 30,
    "2026-12-15": 39,
    "2026-12-16": 44,
-   "2026-12-17": 25
+   "2026-12-17": 27
   },
   "shipcrewing": {
    "2026-12-14": 1,
@@ -4848,11 +4848,12 @@
    "2026-12-14": 0,
    "2026-12-15": 2,
    "2026-12-16": 3,
-   "2026-12-17": 1
+   "2026-12-17": 3
   },
   "jobspelaut": {
    "2026-12-15": 5,
-   "2026-12-16": 9
+   "2026-12-16": 9,
+   "2026-12-17": 1
   },
   "marinemanwetfleet": {
    "2026-12-16": 4
@@ -4885,9 +4886,9 @@
  },
  "dir_day": "2026-12-17",
  "search_cnt": {
-  "2026-12-17": 7
+  "2026-12-17": 8
  },
- "search_i": 80,
+ "search_i": 81,
  "user_chans": [
   "vak261",
   "vacanciess_at_sea",
