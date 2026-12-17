@@ -660,6 +660,17 @@ SITES = {
         "title_attr": "offer-title",   # в ссылке вся карточка; название — <span data-testid="offer-title" title=…>
         "new_only": "New",        # только карточки с меткой «New» (свежие; старые висят там месяцами)
     },
+    # 17.12.2026: TOS People (Нидерланды, jobs.tospeople.com) — оффшор (AHTS/PSV DP2, FSIV, ERRV), буксиры, дредеры;
+    # много береговых (по-нидерландски) и «экипаж на PSV» — должности в кратком описании карточки (`wanted_full`).
+    # Старые объявления висят месяцами — номера растут, берём только новые (SEQUENTIAL). robots.txt разрешает всё.
+    "jobs.tospeople.com": {
+        "pages": [f"https://jobs.tospeople.com/en?page={p}" for p in (1, 2, 3)],
+        "pattern": r"/en/job-posting/(\d+)/",
+        "base": "https://jobs.tospeople.com",
+        "title_tag": "span",      # первый <span> карточки — название; дальше место, раздел и краткое описание
+        "wanted_full": True,      # должность ищем во всей карточке (название + описание)
+        "company": "TOS",
+    },
     "deltamarinecrewing.nl": {    # Delta Marine Crewing (Нидерланды): оффшор, CTV, 3rd Officer/JDPO
         "pages": ["https://deltamarinecrewing.nl/en/category/vacatures-en/"],
         "pattern": r"deltamarinecrewing\.nl/en/([a-z0-9-]{12,})/?$",
@@ -702,7 +713,7 @@ JUNK_TITLES = {"details & apply", "details", "apply", "view", "view & apply »",
 # На этих сайтах у вакансий номера идут по порядку: новая вакансия = номер больше прежних
 SEQUENTIAL = {"crewell", "gloap.net", "ariacrew.com", "ukrcrewing", "seajobs.ru", "seacareer.com", "maritime-union.com",
               "crewlinker.com", "rigzone.com", "seafarerjobs.com",
-              "northstarshipping.co.uk", "ainostri.ro", "findseajobs.com",
+              "northstarshipping.co.uk", "ainostri.ro", "findseajobs.com", "jobs.tospeople.com",
               "bourbonoffshore.com", "kuokmaritime.com", "spinnaker-global.com"}
 
 
@@ -802,7 +813,8 @@ def get_site(name):
             url = a["href"] if a["href"].startswith("http") else site["base"] + a["href"]
             if job_id in ids:
                 continue
-            if not (site.get("digest") or wanted(title + " " + a["href"].replace("-", " "),
+            if not (site.get("digest") or wanted((a.get_text(" ", strip=True) if site.get("wanted_full") else title)
+                                                 + " " + a["href"].replace("-", " "),
                                                  uk_site=bool(site.get("uk_note")))
                     or (site.get("offshore") and THIRD_RE.search(where))):   # 3rd Officer на оффшорном сайте
                 entry = entry_in_text(title, PAGE_TEXT.get(url, ""))   # 3rd Officer и т.п. — но вход в оффшор
