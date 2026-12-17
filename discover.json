@@ -130,8 +130,8 @@
   },
   "marinemanapply": {
    "name": "marinemanapply",
-   "n": 18,
-   "last": "2026-12-17",
+   "n": 19,
+   "last": "2026-12-18",
    "how": [
     "справочник",
     "упоминание"
@@ -2699,7 +2699,7 @@
   "vshipsoffshore": 1070,
   "onlyyacht": 2410,
   "truemalina_offshore": 913,
-  "crew_radar": 4290,
+  "crew_radar": 4292,
   "sea_format": 12383,
   "univis_crewing": 5090,
   "sidantey": 399,
@@ -2737,7 +2737,7 @@
   "lng_seafarer_jobs_channel": 228,
   "marinemaneuseafarers": 14742,
   "mca_7_seas": 3568,
-  "vacanciess_at_sea": 150486,
+  "vacanciess_at_sea": 150490,
   "rabota_v_more2": 136749,
   "crewtrud": 15203,
   "sea111work": 358,
@@ -2762,14 +2762,14 @@
   "crewingservices": 42254,
   "ukrcrewingsgroup": 46257,
   "seavacancies": 25479,
-  "off23_vacancy": 46513,
+  "off23_vacancy": 46527,
   "shipcrewing": 14843,
   "seamans_groupinfo": 25206,
   "jobspelaut": 15123,
-  "marinemanwetfleet": 7957,
+  "marinemanwetfleet": 7958,
   "marinemanindia": 811,
   "marinemanindonesia": 9011,
-  "vesselwork1": 58900,
+  "vesselwork1": 58909,
   "denizcilim": 3804,
   "elektroteknikofficer": 8923,
   "viramaritime": 234
@@ -4383,7 +4383,8 @@
    "2026-12-14": 12,
    "2026-12-15": 14,
    "2026-12-16": 10,
-   "2026-12-17": 0
+   "2026-12-17": 0,
+   "2026-12-18": 0
   },
   "oceancrewjobs": {
    "2026-12-08": 0,
@@ -5035,7 +5036,7 @@
    "2026-12-15": 39,
    "2026-12-16": 44,
    "2026-12-17": 111,
-   "2026-12-18": 4
+   "2026-12-18": 9
   },
   "shipcrewing": {
    "2026-12-14": 1,
@@ -5060,7 +5061,8 @@
    "2026-12-17": 6
   },
   "marinemanwetfleet": {
-   "2026-12-16": 4
+   "2026-12-16": 4,
+   "2026-12-18": 1
   },
   "marinemanindia": {
    "2026-12-16": 4,
@@ -5071,7 +5073,8 @@
    "2026-12-17": 1
   },
   "vesselwork1": {
-   "2026-12-17": 1
+   "2026-12-17": 1,
+   "2026-12-18": 0
   },
   "marinejobz": {
    "2026-12-17": 0
@@ -5107,9 +5110,9 @@
  },
  "dir_day": "2026-12-18",
  "search_cnt": {
-  "2026-12-18": 3
+  "2026-12-18": 4
  },
- "search_i": 88,
+ "search_i": 89,
  "user_chans": [
   "vak261",
   "vacanciess_at_sea",
