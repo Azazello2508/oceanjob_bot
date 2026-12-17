@@ -14,6 +14,7 @@ Telegram-аккаунт владельца (второй номер), сам в�
 
 import json
 import os
+import re
 from datetime import datetime, timezone
 from pathlib import Path
 from types import SimpleNamespace
@@ -31,7 +32,8 @@ USER_CHANNELS = [
     # 12.12.2026: группы, где бот уже находил вакансии (оффшор, JDPO) при проверке под аккаунтом
     "offshoreoffer", "ukrcrewingsgroup", "sealander_crewing",
     # группы, подключённые раньше через /addchannel как каналы — веб-страницы нет, с 09.12 не читались (12.12.2026)
-    "crewingservices", "UkrCrewingGroup",
+    # (UkrCrewingGroup убрана 17.12.2026: группы с таким именем больше нет — каждый день тратила попытку вступления)
+    "crewingservices",
     # официальный Telegram-канал crewell.net (ссылка на главной сайта) — легальная замена закрытым спискам crewell (12.12.2026)
     "seavacancies",
 ]
@@ -181,35 +183,187 @@ JOIN_GAP_H = 2     # и не чаще одного вступления в 2 ч�
 _JOINED_NOW = []
 
 
-def join(name):
-    """Вступить в группу/канал (один раз; не больше JOIN_PER_DAY в сутки — защита аккаунта от блокировки)."""
-    from telethon.tl.functions.channels import JoinChannelRequest
-    st = _load(SESSION_FILE) or {}
-    joined = st.setdefault("joined", [])
-    today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+def _join_blocked(st, now, gap_h=None):
+    """Причина, по которой сейчас вступать нельзя (лимит владельца: 3 в сутки, пауза 2 часа, FloodWait), или ""."""
     from datetime import timedelta
-    now = datetime.now(timezone.utc)
-    if (name in joined or st.get("join_day", {}).get(today, 0) >= JOIN_PER_DAY
-            or st.get("flood_until", "") > now.isoformat()
-            or st.get("join_last", "") > (now - timedelta(hours=JOIN_GAP_H)).isoformat()):
-        return
+    today = now.strftime("%Y-%m-%d")
+    gap_h = JOIN_GAP_H if gap_h is None else gap_h
+    if st.get("join_day", {}).get(today, 0) >= JOIN_PER_DAY:
+        return f"сегодня уже {JOIN_PER_DAY} вступления"
+    if st.get("flood_until", "") > now.isoformat():
+        return "Telegram просит подождать (FloodWait)"
+    if gap_h and st.get("join_last", "") > (now - timedelta(hours=gap_h)).isoformat():
+        return f"пауза {JOIN_GAP_H} ч после прошлого вступления"
+    return ""
+
+
+def can_join(gap_h=None):
+    return not _join_blocked(_load(SESSION_FILE) or {}, datetime.now(timezone.utc), gap_h)
+
+
+def _count_join(st, now):
+    today = now.strftime("%Y-%m-%d")
     st["join_last"] = now.isoformat()
     st["join_day"] = {today: st.get("join_day", {}).get(today, 0) + 1}   # считаем и неудачную попытку
     _save(SESSION_FILE, st)
-    try:
-        client()(JoinChannelRequest(name))
-    except Exception as e:
-        secs = getattr(e, "seconds", 0)
-        if secs:      # FloodWait: Telegram просит подождать — больше не вступаем до этого времени
-            from datetime import timedelta
-            st["flood_until"] = (datetime.now(timezone.utc) + timedelta(seconds=secs)).isoformat()
-            _save(SESSION_FILE, st)
-        print(f"Telegram: не вступил в @{name}: {e}")
-        return
-    _JOINED_NOW.append(name)
-    joined.append(name)
+
+
+def _flood(st, e):
+    secs = getattr(e, "seconds", 0)
+    if secs:      # FloodWait: Telegram просит подождать — больше не вступаем до этого времени
+        from datetime import timedelta
+        st["flood_until"] = (datetime.now(timezone.utc) + timedelta(seconds=secs)).isoformat()
+        _save(SESSION_FILE, st)
+
+
+def _log(st, kind, text):
+    """Журнал вступлений по дням (UTC): {"ok": [...], "err": [...]} — для сторожа (discover.watchdog), 7 дней."""
+    today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    log = st.setdefault("join_log", {})
+    log.setdefault(today, {"ok": [], "err": []})[kind].append(text)
+    for d in sorted(log)[:-7]:
+        del log[d]
     _save(SESSION_FILE, st)
+
+
+def join_log():
+    return (_load(SESSION_FILE) or {}).get("join_log", {})
+
+
+def joined():
+    return {c.lower() for c in (_load(SESSION_FILE) or {}).get("joined", [])}
+
+
+# Группы, которых больше нет (имя свободно / удалена / закрыта) — убираются из очереди, чтобы не тратить попытки
+DEAD_RE = re.compile(r"No user has|Nobody is using|username.*(not occupied|invalid)|Cannot find any entity|"
+                     r"ChannelPrivate|channel.*(private|invalid)|banned", re.I)
+
+
+def dead():
+    return {k.lower() for k in (_load(SESSION_FILE) or {}).get("dead", {})}
+
+
+def _dead(st, name, e):
+    st.setdefault("dead", {})[name.lower()] = f"{datetime.now(timezone.utc):%Y-%m-%d} {str(e)[:80]}"
+    _log(st, "err", f"@{name}: группы больше нет — убрал из очереди")
+    print(f"Telegram: @{name} больше нет — убрал из очереди ({e})")
+
+
+def join(name, gap_h=None):
+    """Вступить в группу/канал (один раз; не больше JOIN_PER_DAY в сутки — защита аккаунта от блокировки).
+    Возвращает: "joined" (вступил), "already" (уже был), "dead" (группы нет), "blocked" (лимит), "error", "" (не нужно)."""
+    from telethon.tl.functions.channels import JoinChannelRequest
+    if is_private(name):
+        return ""         # закрытая группа — вступили по приглашению (join_invite)
+    st = _load(SESSION_FILE) or {}
+    jl = st.setdefault("joined", [])
+    now = datetime.now(timezone.utc)
+    if name in jl or name.lower() in dead():
+        return ""
+    if _join_blocked(st, now, gap_h):
+        return "blocked"
+    try:
+        ent = client().get_entity(name)   # группы с таким именем нет — попытку из лимита не тратим (17.12.2026)
+    except Exception as e:
+        if DEAD_RE.search(f"{type(e).__name__} {e}") or isinstance(e, ValueError):
+            _dead(st, name, e)
+            return "dead"
+        print(f"Telegram: @{name} не открылась: {e}")
+        return "error"
+    if getattr(ent, "left", True) is False:      # уже состоим (вступили раньше вручную) — попытку не тратим
+        jl.append(name)
+        _save(SESSION_FILE, st)
+        return "already"
+    _count_join(st, now)
+    try:
+        client()(JoinChannelRequest(ent))
+    except Exception as e:
+        _flood(st, e)
+        if DEAD_RE.search(f"{type(e).__name__} {e}"):
+            _dead(st, name, e)
+            return "dead"
+        _log(st, "err", f"@{name}: {type(e).__name__} {str(e)[:80]}")
+        print(f"Telegram: не вступил в @{name}: {e}")
+        return "error"
+    _JOINED_NOW.append(name)
+    jl.append(name)
+    _log(st, "ok", f"@{name}")
     print(f"Telegram: вступил в @{name}")
+    return "joined"
+
+
+# ---------- Закрытые группы по ссылкам-приглашениям t.me/+… (17.12.2026: код из PR #13 потерялся при слиянии) ----------
+PRIVATE_RE = re.compile(r"id\d+")
+_ENT = {}
+
+
+def is_private(name):
+    """Закрытая группа хранится как «id<номер>» (у неё нет имени @…)."""
+    return bool(PRIVATE_RE.fullmatch(name or ""))
+
+
+def entity(name):
+    """Для закрытой группы — объект чата из диалогов аккаунта, для обычной — само имя."""
+    if not is_private(name):
+        return name
+    if name not in _ENT:
+        cid = int(name[2:])
+        for d in client().iter_dialogs(limit=500):
+            if getattr(d.entity, "id", None) == cid:
+                _ENT[name] = d.entity
+                break
+        else:
+            raise RuntimeError(f"закрытой группы {name} нет среди чатов аккаунта")
+    return _ENT[name]
+
+
+def check_invite(h):
+    """Посмотреть приглашение, не вступая: {title, members, id (если уже в группе), already, broadcast}."""
+    from telethon.tl.functions.messages import CheckChatInviteRequest
+    r = client()(CheckChatInviteRequest(h))
+    chat = getattr(r, "chat", None)
+    if chat is not None:      # уже состоим (или можно посмотреть) — ChatInviteAlready / ChatInvitePeek
+        _ENT[f"id{chat.id}"] = chat
+        return {"title": getattr(chat, "title", "") or "", "members": getattr(chat, "participants_count", 0) or 0,
+                "id": chat.id, "already": True, "broadcast": bool(getattr(chat, "broadcast", False))}
+    return {"title": getattr(r, "title", "") or "", "members": getattr(r, "participants_count", 0) or 0,
+            "id": None, "already": False, "broadcast": bool(getattr(r, "broadcast", False))}
+
+
+def join_invite(h, gap_h=None):
+    """Вступить по приглашению (тот же лимит: 3 в сутки, пауза 2 ч). Возвращает «id<номер>» или ""."""
+    from telethon.tl.functions.messages import ImportChatInviteRequest
+    st = _load(SESSION_FILE) or {}
+    now = datetime.now(timezone.utc)
+    why = _join_blocked(st, now, gap_h)
+    if why:
+        print(f"Telegram: по приглашению пока не вступаю — {why}")
+        return ""
+    _count_join(st, now)
+    try:
+        upd = client()(ImportChatInviteRequest(h))
+    except Exception as e:
+        _flood(st, e)
+        _log(st, "err", f"приглашение {h[:6]}…: {type(e).__name__} {str(e)[:80]}")
+        print(f"Telegram: не вступил по приглашению: {e}")
+        return ""
+    chat = upd.chats[0]
+    name = f"id{chat.id}"
+    _ENT[name] = chat
+    _JOINED_NOW.append(name)
+    st.setdefault("joined", []).append(name)
+    _log(st, "ok", f"«{getattr(chat, 'title', '')}» (закрытая, по приглашению)")
+    print(f"Telegram: вступил по приглашению в «{getattr(chat, 'title', '')}» ({name})")
+    return name
+
+
+def leave(name):
+    from telethon.tl.functions.channels import LeaveChannelRequest
+    try:
+        client()(LeaveChannelRequest(entity(name)))
+        print(f"Telegram: вышел из {name}")
+    except Exception as e:
+        print(f"Telegram: не вышел из {name}: {e}")
 
 
 def search(query, limit=20):
@@ -225,6 +379,7 @@ def search(query, limit=20):
     return out
 
 
+LINKS = {}     # группа → [(номер, адрес скрытой ссылки)] — discover ищет в них приглашения t.me/+…
 MEDIA = {}     # (группа, номер) → вложение (картинка или PDF) — для распознавания текста (ocr.py)
 
 
@@ -251,13 +406,18 @@ def download(media):
 
 def messages(name, since, stop_at=0, limit=150, join_first=True):
     """Посты/сообщения за сегодня: [(номер, текст, время, @источник пересылки или "")], новые сверху."""
+    if name.lower() in dead():
+        return []
     if join_first:
         join(name)
     out = []
-    for m in client().iter_messages(name, limit=limit):
+    for m in client().iter_messages(entity(name), limit=limit):
         if m.date < since or (stop_at and m.id <= stop_at):
             break
         text = m.message or ""
+        for e in (m.entities or []):      # скрытые ссылки («Вступить» → t.me/+…) — для поиска закрытых групп
+            if getattr(e, "url", None):
+                LINKS.setdefault(name, []).append((m.id, e.url))
         kind = media_kind(m)
         if kind:
             MEDIA[(name, m.id)] = SimpleNamespace(msg=m, kind=kind)

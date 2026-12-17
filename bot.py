@@ -1238,6 +1238,8 @@ LAST_POST = {}
 ALL_POSTS = {}
 # Пересланные посты: канал → [(номер поста, из какого канала переслан)] — для поиска новых каналов
 FORWARDS = {}
+JOIN_NOW = False   # join_now.txt: второй аккаунт вступает в подходящие группы сразу (discover.join_now)
+LINKS = {}         # канал → [(номер поста, скрытая ссылка-приглашение t.me/+…)] — для discover (закрытые группы)
 # До какого номера поста листать канал назад (если сегодня канал уже читали)
 STOP_AT = {}
 
@@ -1292,6 +1294,9 @@ def get_channel(name, max_pages=6):
         if not text:
             continue
         ALL_POSTS.setdefault(name, []).append((num(post), text))
+        for a in (box.select("a[href]") if box else []):   # скрытые ссылки-приглашения в закрытые группы (t.me/+…)
+            if re.search(r"t\.me/(?:\+|joinchat/)", a["href"]):
+                LINKS.setdefault(name, []).append((num(post), a["href"]))
         fwd = msg.select_one("a.tgme_widget_message_forwarded_from_name[href]")
         m = re.search(r"t\.me/([A-Za-z]\w{3,31})", fwd["href"]) if fwd else None
         if m:
@@ -1345,6 +1350,7 @@ def get_user_channel(name):
     jobs = []
     for mid, text, when, fwd in msgs:
         post = f"{name}/{mid}"
+        link = f"https://t.me/c/{name[2:]}/{mid}" if tguser.is_private(name) else "https://t.me/" + post
         media = tguser.MEDIA.get((name, mid))
         if media and not wanted(text):
             text = with_ocr(text, [(f"tg:{post}", lambda m=media: tguser.download(m), media.kind)])
@@ -1358,7 +1364,7 @@ def get_user_channel(name):
                 "id": "tg-" + post,
                 "title": text[:1500] + ("…" if len(text) > 1500 else ""),
                 "found": [k for k in KEYWORDS if k in text.lower()],
-                "url": "https://t.me/" + post,
+                "url": link,
                 "fp": fingerprint(text),
                 "date": when.isoformat(),
             })
@@ -2556,6 +2562,10 @@ def main():
     force_now = Path("force.txt").exists()   # «обнови сейчас»: файл кладут вручную
     if force_now:
         Path("force.txt").unlink()
+    global JOIN_NOW
+    if Path("join_now.txt").exists():        # «вступи в группы сейчас» (короткие паузы вместо 2 ч, лимит 3 в сутки)
+        Path("join_now.txt").unlink()
+        JOIN_NOW = force_now = True
     crew = crewings.load()
     if Path("send_crewings.txt").exists():   # «пришли справочник сейчас»
         Path("send_crewings.txt").unlink()
@@ -2595,15 +2605,17 @@ def main():
     try:
         import tguser
         if tguser.available():      # группы и закрытые каналы — под аккаунтом владельца
-            user_list = [c for c in tguser.USER_CHANNELS + discover.user_channels()
-                         if c.lower() not in discover.removed_channels()]
+            gone = discover.removed_channels() | tguser.dead()   # убранные и несуществующие группы
+            user_list = [c for c in tguser.USER_CHANNELS + discover.user_channels() if c.lower() not in gone]
     except Exception as e:
         print(f"Telegram под аккаунтом недоступен: {e}")
     user_low = {c.lower() for c in user_list}
     # группа без веб-страницы (например, подключённая через /addchannel) читается только под аккаунтом
     sources += [(f"tg:{c}", f"Telegram: @{c}", lambda c=c: get_channel(c), f"tg-{c}/")
                 for c in CHANNELS if c.lower() not in user_low]
-    sources += [(f"tg:{c}", f"Telegram: @{c}", lambda c=c: get_user_channel(c), f"tg-{c}/")
+    titles = discover.load_state().get("titles", {})   # закрытые группы «id<номер>» — по названию
+    sources += [(f"tg:{c}", f"Telegram: «{titles[c]}»" if c in titles else f"Telegram: @{c}",
+                 lambda c=c: get_user_channel(c), f"tg-{c}/")
                 for c in dict.fromkeys(user_list)]
 
     # Проверка идёт каждые 15 минут; справочник крюингов — раз в ~40 минут («полная» проверка).

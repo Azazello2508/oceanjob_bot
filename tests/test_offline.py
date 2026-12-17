@@ -672,3 +672,55 @@ assert not bot.offshore_chief(_oc("Chief Officer / 2nd Officer DPO - PSV"))
 assert not bot.offshore_chief(_oc("Chief Officer DP vessel", v="Oil/Chemical Tanker"))
 assert not bot.offshore_chief(_oc("2nd Officer DPO - AHTS")) and bot.my_rank({**_oc("2nd Officer DPO - AHTS"), "dp_officer": True})
 print("Оффшорный старпом — не нужен, торговый — нужен ✅")
+
+# Закрытые группы по приглашениям и автоподключение групп второго аккаунта (17.12.2026)
+import discover as _d
+_s = {"upto": {}}
+_d.scan_invites(_s, {"a": [(5, "join https://t.me/+AbCdEfGhIjKl12 now")]}, {"a": [(5, "https://t.me/+AbCdEfGhIjKl12")],
+                "b": [(1, "https://t.me/joinchat/AbCdEfGhIjKl12")]}, "2026-12-17")
+assert _s["invites"]["AbCdEfGhIjKl12"]["n"] == 2 and len(_s["invites"]["AbCdEfGhIjKl12"]["ch"]) == 2
+assert _d.INVITE_TITLE_RE.search("Offshore Vacancies 🇺🇦") and not _d.INVITE_TITLE_RE.search("Крипта и трейдинг")
+assert _d._strong({"jobs": 4, "jdpo": 0, "off": 0, "via": "user"}) and not _d._strong({"jobs": 4, "jdpo": 0, "off": 0})
+import tguser as _tu
+assert _tu.is_private("id1234567") and not _tu.is_private("crewtrud") and "UkrCrewingGroup" not in _tu.USER_CHANNELS
+assert _d._strong({"jobs": 3, "jdpo": 1, "off": 3, "via": "user"}) and not _d._strong({"jobs": 2, "jdpo": 0, "off": 0, "via": "user"})
+assert _tu.DEAD_RE.search("ValueError No user has \"ukrcrewinggroup\" as username")
+assert not _tu.DEAD_RE.search("ConnectionError Connection to Telegram failed 5 time(s)")
+# очередь второго аккаунта и «вступи сейчас» — на подменном tguser (без сети)
+_tmp = Path(tempfile.mkdtemp()) / "sess.json"
+_tu._load = lambda p, _f=_tmp: json.loads(_f.read_text()) if _f.exists() else None
+_tu._save = lambda p, d, _f=_tmp: _f.write_text(json.dumps(d))
+_tu._save(_tu.SESSION_FILE, {"joined": ["vak261"], "join_day": {"2000-01-01": 3}})
+class _Ent:
+    def __init__(self, left): self.left = left
+class _Cl:
+    def get_entity(self, n):
+        if n == "gonegroup": raise ValueError(f'No user has "{n}" as username')
+        return _Ent(n != "oldmember")
+    def __call__(self, req): return None
+_tu.client = lambda: _Cl()
+_sq = {"checked": {"ocean_armada": {"jobs": 3, "jdpo": 1, "off": 3, "via": "user"},
+                   "vesselwork1": {"jobs": 6, "jdpo": 0, "off": 0, "via": "user"},
+                   "weak": {"jobs": 2, "jdpo": 0, "off": 0, "via": "user"}},
+       "mentions": {}, "skip": {}, "removed": {}, "user_chans": []}
+_q = _d.queue(_sq, ["vak261", "gonegroup", "oldmember"])
+assert _q == ["gonegroup", "oldmember", "ocean_armada", "vesselwork1"], _q
+_d._pause = lambda: None
+try:
+    import telethon  # noqa: F401
+except ImportError:          # без telethon — подменный модуль с нужными именами
+    import types
+    for _m in ("telethon", "telethon.tl", "telethon.tl.functions", "telethon.tl.functions.channels",
+               "telethon.tl.functions.messages"):
+        sys.modules[_m] = types.ModuleType(_m)
+    sys.modules["telethon.tl.functions.channels"].JoinChannelRequest = lambda e: e
+_sent = []
+class _B:
+    LOCAL_TZ = bot.LOCAL_TZ
+    def send(self, t, html_mode=False): _sent.append(t); return 1
+_d.join_now(_B(), _sq, "2026-12-17", {}, user_list=["vak261", "gonegroup", "oldmember"])
+assert "gonegroup" in _tu.dead() and {"oldmember", "ocean_armada", "vesselwork1"} <= _tu.joined()
+assert "@ocean_armada" in _sent[0] and "@vesselwork1" in _sent[0] and "@oldmember" not in _sent[0], _sent
+assert "группы больше нет" in _sent[0] and _sq["user_chans"] == ["ocean_armada", "vesselwork1"]
+assert _tu.join("another", gap_h=0) == "joined" and _tu.join("more", gap_h=0) == "blocked"   # лимит 3 в сутки
+print("Закрытые группы по приглашениям, очередь и «вступи сейчас» ✅")
