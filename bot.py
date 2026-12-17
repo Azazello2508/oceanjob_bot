@@ -1687,6 +1687,15 @@ def history_keys(job, fp, tkey, words):
     co = (job.get("company") or i.get("company") or "").lower().strip()
     if i.get("rank") and i.get("vessel") and re.search(r"\d{3}", sal) and co:
         keys.append("k|" + "|".join([i["rank"].lower(), i["vessel"].split(",")[0].lower(), sal, co]))
+    # Перепост канала на другой день или в другом канале (@marine_vacancy, @off23_vacancy) — другой текст и подпись,
+    # но те же должность, судно, ставка/контракт и посадка (владелец 17.12.2026: «это я уже видел, а стоит как новая»)
+    if "t.me/" in job["url"] and i.get("rank") and i.get("vessel"):
+        pay = re.sub(r"\D", "", i.get("salary") or "")
+        pay = pay if len(pay) >= 3 else ""
+        cut = lambda x: re.split(r"[,;]|\.\s|\s(?:joining|join|cv|contact|send)\b", (x or "").lower())[0].replace(" ", "")[:16]
+        con = cut(i.get("contract"))
+        if pay or con:
+            keys.append("r|" + "|".join([i["rank"].lower(), i["vessel"].split(",")[0].lower(), pay, con, cut(i.get("joining"))]))
     return keys
 
 
