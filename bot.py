@@ -127,7 +127,10 @@ RANK_ALIASES += [
     (re.compile(_tr(r"\busta\s+gemici"), re.I), "able seaman"),
 ]
 # «açık deniz» = offshore, «sondaj gemisi/platformu» = буровое судно/платформа, «dinamik konumlandırma» = DP
-TR_OFFSHORE_RE = re.compile(_tr(r"\ba\w{1,2}k\s+deniz|\bsondaj\s+(?:gemi|platform|kule)|dinamik\s+konum"), re.I)
+# + «römorkör» (буксир), «destek gemisi» (судно обеспечения), «sismik/araştırma gemisi», «boru döşeme» (трубоукладчик),
+# «dalış destek» (DSV), «platform ikmal» (PSV)
+TR_OFFSHORE_RE = re.compile(_tr(r"\ba\w{1,2}k\s+deniz|\bsondaj\s+(?:gemi|platform|kule)|dinamik\s+konum|r\w*mork\w*r|destek\s+gemi"
+                                r"|sismik|ara\w*rma\s+gemi|boru\s+d\w*seme|dal\w*\s+destek|platform\s+ikmal"), re.I)
 
 
 # состав экипажа, а не вакансия: «International crew (Russian Master / Ch. Eng / Ch. Off)», «Master, Ch Off, 3rd off on the bridge»
@@ -193,7 +196,7 @@ TR_TEXT_RE = re.compile(_tr(r"\bsakarya\b|\btpao\b|\bkaradeniz\b|turk(?:ish|iye)
 
 # Западная Африка и Каспий (17.12.2026, владелец: «выдели для них ячейку», «только оффшорные»): по месту работы
 # в тексте — j["region"] = "waf" / "casp" в docs/jobs.json, в приложении свои экраны «🌍 Африка» и «🌊 Каспий»
-# (только оффшорные вакансии; торговые остаются на экране «Торговый»).
+# (только оффшорные вакансии; торговые этих регионов — не «мои»: my_rank()).
 WAF_RE = re.compile(
     r"\b(?:nigeria|lagos|port\s*harcourt|onne|escravos|bonga|agbami|angola|luanda|soyo|cabinda|lobito|ghana|takoradi|jubilee\s+field"
     r"|equatorial\s+guinea|malabo|guinea[\s-]bissau|conakry|senegal|dakar|sangomar|mauritania|nouakchott|ivory\s+coast"
@@ -228,14 +231,19 @@ def job_region(j):
     if _region_hit(WAF_RE, text):
         return "waf"
     return ""
+# оффшорная вакансия с работой в Турции («Crew for Tug Boat (Turkey)», «PSV in Türkiye», «Filyos») — тоже на экран «Турция»
+TR_PLACE_RE = re.compile(_tr(r"\bturk(?:ey|iye)\b|\bistanbul\b|\bizmir\b|\bmersin\b|\btuzla\b|\bfilyos\b|\bzonguldak\b"), re.I)
+TR_NATION_RE = re.compile(r"(?:nationalit\w*|citizenship|гражданств\w*|preferred\s+citizenship|port\s+of\s+join\w*|joining)\s*(?:in|:)?[^\n|]*", re.I)
 
 
 def is_turkish(j):
-    """Вакансия турецкого рынка: из турецкого канала или с турецкими словами/местами в тексте."""
+    """Вакансия турецкого рынка: из турецкого канала, с турецкими словами/работодателем или оффшор с работой в Турции."""
     src = (j.get("source") or "").lower()
     if any("@" + c.lower() in src for c in TR_CHANNELS):
         return True
-    return bool(TR_TEXT_RE.search(" ".join([j.get("title") or "", (j.get("full") or "")[:600], j.get("company") or "", j.get("place") or ""])))
+    t = " ".join([j.get("title") or "", (j.get("full") or "")[:600], j.get("company") or "", j.get("place") or ""])
+    t = TR_NATION_RE.sub(" ", t)   # «Nationalities: Turkish», «joining in Turkey» — не про место работы
+    return bool(TR_TEXT_RE.search(t) or ((j.get("offshore") or j.get("non_dp")) and TR_PLACE_RE.search(t)))
 
 
 # Публичные Telegram-каналы с вакансиями: имя канала из ссылки t.me/ИМЯ
@@ -2419,6 +2427,8 @@ def my_rank(j):
         return False   # оффшорный старпом — не нужен (16.12.2026); в приложении — только в «Все вакансии»
     if job_region(j) and not (j.get("offshore") or j.get("non_dp")):
         return False   # Западная Африка / Каспий — только оффшор, торговый флот там не нужен (владелец 17.12.2026)
+    if is_turkish(j) and not (j.get("offshore") or j.get("non_dp")):
+        return False   # турецкий торговый флот — не нужен, только турецкий оффшор (владелец 17.12.2026)
     # AB (матрос) — только с UK Work Permit (просьба владельца 11.12.2026): j["uk"]
     return bool(MY_RANKS_RE.search(rank) or j.get("uk") or j.get("junior_dp") or j.get("dp_officer")
                 or (j.get("offshore") and THIRD_RE.search(rank + " " + j["title"]))   # 3rd Officer в оффшоре
