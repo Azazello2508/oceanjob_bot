@@ -1,4 +1,5 @@
-import re, sys, json, time
+import re, sys, json, time, os
+sys.path.insert(0, os.getcwd())
 from collections import Counter, defaultdict
 from bs4 import BeautifulSoup
 import bot
