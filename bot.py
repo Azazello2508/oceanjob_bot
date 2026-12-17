@@ -2294,6 +2294,7 @@ _MON = r"(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec|янв|фев|мар
 DATE_RE = re.compile(rf"\b(\d{{1,2}})[./](\d{{1,2}})[./](20\d\d)\b|\b(20\d\d)-(\d\d)-(\d\d)\b|\b(\d{{1,2}})(?:st|nd|rd|th)?\s+({_MON})\s+(20\d\d)\b", re.I)
 POSTED_RE = re.compile(r"(?:опубликован\w*|размещен\w*|дата публикации|posted(?:\s+on)?|published|date posted|date created)\s*:?\s*", re.I)
 AGO_RE = re.compile(r"\b(\d+)\s+(days?|weeks?|months?|years?|дн\w*|недел\w*|месяц\w*|мес\.?|год\w*|лет)\s+(?:ago|назад)", re.I)
+URL_DATE_RE = re.compile(r"_(\d{2})-(\d{2})-(20\d\d)/?(?:[?#].*)?$")
 JOIN_CTX_RE = re.compile(r"(?:joining|join date|date of joining|embarkation|embark|landing date|посадк\w*)\s*(?:date)?\s*:?\s*(?:from\s+)?$", re.I)
 
 
@@ -2319,6 +2320,13 @@ def stale(j, today=None):
     fs = j.get("first_seen") or ""
     if fs and fs < edge.isoformat():
         return True
+    m = URL_DATE_RE.search(j.get("url") or "")   # oceancrew.org: дата публикации в адресе «…_09-12-2026»
+    if m:
+        try:
+            if date(int(m.group(3)), int(m.group(2)), int(m.group(1))) < edge:
+                return True
+        except ValueError:
+            pass
     text = (j.get("full") or j.get("title") or "")
     for m in AGO_RE.finditer(text):
         n, u = int(m.group(1)), m.group(2).lower()
