@@ -183,6 +183,22 @@ def wanted(text, uk_site=False):
     return bool(UK_RANK_RE.search(text)) and (uk_site or bool(uk_permit(text)))
 
 
+# Турция (17.12.2026, владелец: «пусть будет отдельно, запутаюсь»): вакансии турецких каналов и с турецкими признаками
+# в тексте — в приложении на отдельном экране «🇹🇷 Турция» (j["tr"] в docs/jobs.json), не в оффшоре/торговом
+TR_CHANNELS = ["denizcilim", "elektroteknikofficer", "viramaritime"]
+# не «joining in Turkey», «Port of join: Istanbul», «Nationalities: Turkish» — это не турецкий работодатель
+TR_TEXT_RE = re.compile(_tr(r"\bsakarya\b|\btpao\b|\bkaradeniz\b|turk(?:ish|iye)?[\s-]+(?:owner|company|flag|offshore|shipowner|operator|crewing)"
+                            r"|aran\w*yor|\bzabit|\bkaptan\b|\bkpt\b|\bdenizci|\bgemi\b|\bbayrak|t\.\s*c\.\s*vatanda|\bturk\s+coc"), re.I)
+
+
+def is_turkish(j):
+    """Вакансия турецкого рынка: из турецкого канала или с турецкими словами/местами в тексте."""
+    src = (j.get("source") or "").lower()
+    if any("@" + c.lower() in src for c in TR_CHANNELS):
+        return True
+    return bool(TR_TEXT_RE.search(" ".join([j.get("title") or "", (j.get("full") or "")[:600], j.get("company") or "", j.get("place") or ""])))
+
+
 # Публичные Telegram-каналы с вакансиями: имя канала из ссылки t.me/ИМЯ
 CHANNELS = [
     "maritimeforum", "seajobfinder", "onboard_su", "marinejobs",
@@ -202,6 +218,9 @@ CHANNELS = [
     "SeaViewMaritime", "hotoffshorejobs", "alla_mariner_vacancies",  # каналы, на которые ссылается maritimeforum
     "marine_vacancy", "teamLSCofficial",  # NEXMAR (оффшор, бывает UK PSV) и LSC — зонд 09.12.2026
     "danicacrewing",  # Danica Crewing Specialists (6,6 тыс. подписчиков) — зонд 09.12.2026
+    # турецкие каналы (17.12.2026, владелец хочет турецкий рынок): 20–50 постов в неделю, по-турецки/по-азербайджански
+    # («İKİNCİ KPT», «2. Kaptan», «2 ci Kapitan» — см. турецкие RANK_ALIASES); в приложении — отдельный экран «🇹🇷 Турция»
+    *TR_CHANNELS,
     "ariesnav", "rabota_v_more4", "denmax_ua", "mariscrew_jobs",  # 12.12.2026: бот предлагал/проверял, 4–8 постов на CO/2O в неделю
     "raymarinecrewing", "shiprecruitelegram",  # Ray Marine Crewing: на него ссылаются 8 подключённых каналов (64 раза), ~6 постов на CO/2O в неделю; SHIPRECRUIT — тоже ~6 — 12.12.2026
     # Убраны 12.12.2026 — молчат больше месяца: galaxymaritimeua, oilrigs, vshipsoffshore, sidantey, ismira_agency,
@@ -2595,6 +2614,7 @@ def export_app(day, settings, n_hidden):
                      "first_seen": j.get("first_seen", ""),
                      # «мои должности» (как в чате, но и висящие с прошлых дней) — в приложении сверху
                      "mine": my_rank(j) and not is_junk(j), "old": is_old(j),
+                     "tr": is_turkish(j),   # экран «🇹🇷 Турция» (17.12.2026)
                      # контакты крюинга одной кнопкой в приложении (12.12.2026)
                      "email": i.get("email", ""), "tg": i.get("tg", ""), "phone": phone_of(j)})
     stats = features.load_stats()

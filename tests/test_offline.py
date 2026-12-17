@@ -781,3 +781,17 @@ _jr = json.loads(Path("join_report.json").read_text())
 assert _jr["extra"] == 2 and any(r[1] == "joined" for r in _jr["results"])
 Path("join_report.json").unlink()
 print("Закрытые группы по приглашениям, очередь и «вступи сейчас» ✅")
+
+# Турция (17.12.2026): турецкие/азербайджанские написания должностей, машинные — нет; экран «🇹🇷 Турция»
+for _t, _r in [("TANKER | İKİNCİ KPT | 10000 usd", "chief officer"), ("2. Kaptan Aranıyor - LPG Carrier", "chief officer"),
+               ("Birinci Zabit", "chief officer"), ("ÜÇÜNÇÜ KPT | 4000 usd", "2nd officer"), ("3. Kaptan (2nd Officer)", "2nd officer"),
+               ("ACİL! İKİNCİ ZABİT, AHTS", "2nd officer"), ("2 ci Kapitana ehtiyyacım var", "chief officer"),
+               ("3. ZABİT açık deniz", "3rd officer"), ("DP Operatörü aranıyor", "dpo")]:
+    assert _r in bot.canon(_t).split("\n")[-1] and bot.wanted(_t), _t
+for _t in ["Makine 2. Zabit", "MAKİNE VARDİYA ZABİTİ", "Baş Mühendis", "2 kaptan lazım"]:
+    assert not bot.wanted(_t), _t
+assert bot.is_offshore("3. Zabit, açık deniz destek gemisi") and not bot.is_offshore("İkinci Kaptan tanker")
+assert bot.is_turkish({"title": "CO", "source": "Telegram: @denizcilim"}) and bot.is_turkish({"title": "2/O PSV, Sakarya field"})
+assert not bot.is_turkish({"title": "2/O PSV, joining in Turkey, Nationalities: TURKISH, Port of join: Istanbul"})
+assert match.NATION_RE.search("Bulk Carrier (Türk CoC)") and match.NATION_RE.search("T.C. vatandaşı olmak")
+print("Турецкие должности и экран «Турция» ✅")
