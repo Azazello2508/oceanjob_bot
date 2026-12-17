@@ -1,12 +1,11 @@
 import sys, os, re
 sys.path.insert(0, os.getcwd())
 import bot
-for u in ["https://www.deckilo.com/en/offer/ac8bef90-549c-466e-a84a-5350d7861149",
-          "https://www.deckilo.com/en/offer/d41d1344-8f34-4c87-a543-c82219396e2d",
-          "https://www.deckilo.com/en/offer/69239715-4ea6-4b1b-bfab-f1c61dcf1061",
-          "https://www.crewval.com/job-board/ab-deckhand-uk-work-permit-f0ccaf",
-          "https://www.crewval.com/job-board/chief-mate-1d51de"]:
-    t = bot.http_get(u, timeout=30).text
-    print("\n==", u)
-    for k in re.findall(r'.{0,80}(?:datePosted|validThrough|[Pp]osted|ago\b|Published|published|createdAt|publishedAt).{0,120}', t)[:8]: print("   ", k)
-    print("  TEXT:", bot.page_text(t)[:700] if hasattr(bot, "page_text") else "")
+t = bot.http_get("https://www.crewval.com/job-board/category/Deck", timeout=30).text
+i = t.find("ab-deckhand-uk-work-permit-f0ccaf")
+print(re.sub(r'class="[^"]*"', '', t[i-300:i+1500]))
+for k in sorted(set(re.findall(r'\\?"(\w*(?:[Dd]ate|[Pp]osted|created|published)\w*)\\?"', t)))[:30]: print("KEY", k)
+for k in re.findall(r'.{0,200}(?:posted_at|postedAt|date_posted|datePosted|created_at).{0,200}', t)[:5]: print("CTX", k)
+t = bot.http_get("https://www.deckilo.com/en/jobs/second-officer", timeout=30).text
+print("NEWCOUNT", len(re.findall(r'>New<', t)), "cards", t.count('offer-card'))
+i = t.find('>New<'); print(re.sub(r'class="[^"]*"|srcSet="[^"]*"', '', t[i-600:i+300]))
