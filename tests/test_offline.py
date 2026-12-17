@@ -446,6 +446,19 @@ finally:
     bot.http_get = real_get
 print("deckilo ✅")
 
+# --- jobs.tospeople.com: название — первый <span>, должность ищется и в описании карточки ---
+_tos = ('<a href="/en/job-posting/10736/we-are-looking-for-crew-for-ahts-dp-2-psv-dp-2"><div><span>WE ARE LOOKING FOR CREW'
+        ' FOR AHTS DP2</span><ul><li><span>Europe</span></li></ul><span>Master, Chief Officer, 2nd Officer DPO</span></div></a>'
+        '<a href="/en/job-posting/10724/crewing-coordinator-zeeland"><div><span>Crewing Coordinator Zeeland</span>'
+        '<span>Ben jij een organisatorisch sterke professional?</span></div></a>')
+bot.http_get = lambda url, **kw: _R(_tos)
+try:
+    _t = bot.get_site("jobs.tospeople.com")
+    assert [(j["id"], j["title"]) for j in _t] == [("jobs.tospeople.com-10736", "WE ARE LOOKING FOR CREW FOR AHTS DP2")], _t
+finally:
+    bot.http_get = real_get
+print("TOS ✅")
+
 # --- все написания Junior DPO ловятся и считаются JDPO ---
 for _t in ["Junior DPO for PSV", "Jr DPO - CSOV", "Jnr DPO wanted", "Junior DP Operator on SOV", "Junior DP Officer",
            "Junior-DPO", "J/DPO on OSV", "DPO (Junior) DP2", "Младший DPO на PSV"]:
