@@ -653,6 +653,22 @@ assert bot.wanted(_t) and bot.is_offshore(_t) and bot.summarize(_t)["rank"] == "
 assert not bot.wanted("H2O tank cleaning") and bot.wanted("Cook, 2O, AB")
 print("2O = 2nd Officer (ALPHA CREW) ✅")
 assert bot.is_quiet_non_dp("2nd Officer AHT", "URGENT - 2O - AHT - 150-162 USD/d #AHT #OFFSHORE_FLEET")
+
+# Другие написания должностей (17.12.2026): сокращения, опечатки, по-русски и по-украински
+for _t, _r in [("CH OFF -7500$", "Chief Officer"), ("Ch. Officer", "Chief Officer"), ("Cheif Officer", "Chief Officer"),
+               ("COFF WAGE 6850 USD", "Chief Officer"), ("Старшего помощника капитана", "Chief Officer"),
+               ("Старший помічник", "Chief Officer"), ("2 OFF - 3800 USD", "2nd Officer"), ("2-nd Officer", "2nd Officer"),
+               ("2/О 2800$", "2nd Officer"), ("Второй помощник капитана", "2nd Officer"), ("2-й пом.", "2nd Officer"),
+               ("Другий помічник", "2nd Officer"), ("Sec. Officer", "2nd Officer"), ("Jnr. DPO", "JDPO"), ("J-DPO", "JDPO"),
+               ("Senior DPO", "SDPO"), ("Dynamic Positioning Officer", "DPO"), ("DP Officer", "DPO")]:
+    assert bot.wanted(_t) and bot.summarize(_t)["rank"] == _r, (_t, bot.summarize(_t))
+assert bot.wanted("Третий помощник на PSV DP2") and bot.wanted("Вахтенный помощник на AHTS")
+for _t in ["Третий помощник на балкер", "International crew (Russian Master / Ch. Eng / Ch. Off). El. Engineer wanted",
+           "Mechanic offshore rig, report to the Officer of Watch", "Deckhand on motor yacht, OOW ticket, offshore",
+           "Курсы ДПО для трактористов", "Joining on the second of December, cook wanted", "20% off all courses",
+           "Master, Ch Off, 3rd off on the bridge"]:
+    assert not bot.wanted(_t), _t
+print("Другие написания должностей ✅")
 assert not bot.is_quiet_non_dp("2nd Officer / DPO AHTS", "") and not bot.is_quiet_non_dp("CO AHTS DP2", "")
 assert not bot.is_quiet_non_dp("Chief Officer PSV", "") and bot.is_quiet_non_dp("2nd Officer tug", "")
 print("AHT / буксир без DP — non-DP ✅")
