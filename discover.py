@@ -57,7 +57,13 @@ SEARCH_QUERIES = ["crewing", "offshore vacancies", "DPO vacancy", "seaman jobs",
                   "jack-up jobs", "FPSO jobs",
                   "ERRV jobs", "drillship jobs", "seismic vessel jobs", "flotel jobs", "survey vessel crew",
                   # 12.12.2026: non-DP суда — вход в оффшор без DP (просьба владельца)
-                  "non DP vessel", "non DP AHTS", "tug supply vacancy", "offshore tug jobs"]
+                  "non DP vessel", "non DP AHTS", "tug supply vacancy", "offshore tug jobs",
+                  # 17.12.2026: турецкий оффшор (Sakarya, Чёрное море) и турецкие крюинги — идут следующими (индекс был 85)
+                  "gemi adamı iş ilanları", "denizci iş ilanları", "zabit iş ilanı", "gemi personeli ilanları",
+                  "denizcilik iş ilanları", "offshore iş ilanları", "açık deniz gemi personeli", "DP operatör",
+                  "Turkey offshore jobs", "Turkish crewing", "crewing Istanbul", "Black Sea offshore jobs",
+                  "Karadeniz offshore", "uzakyol vardiya zabiti", "ikinci kaptan iş ilanı", "römorkör personel ilanı",
+                  "Tuzla gemi adamı", "Türk denizciler iş"]
 SEARCH_PER_DAY = 12
 DEAD_DAYS = 30         # канал без подходящих вакансий столько дней — в /channels «молчащие»
 AUTO_OFF_DAYS = 14     # столько дней читаю канал и ни одной подходящей вакансии — отключаю сам

@@ -334,7 +334,7 @@ NATIONS = {   # страна → как её пишут в вакансиях
     "georgia": ["georgia", "georgian", "грузи"], "ukraine": ["ukrain", "украин"], "russia": ["russia", "росси", "рф "],
     "india": ["india"], "philippines": ["filipino", "philippin"], "latvia": ["latvia"], "lithuania": ["lithuania"],
     "estonia": ["estonia"], "poland": ["poland", "polish"], "romania": ["romania"], "bulgaria": ["bulgaria"],
-    "croatia": ["croatia"], "turkey": ["turk"], "azerbaijan": ["azerbaijan", "азербайдж"],
+    "croatia": ["croatia"], "turkey": ["turk", "türk", "t.c."], "azerbaijan": ["azerbaijan", "азербайдж"],
     "moldova": ["moldov", "молдав"], "belarus": ["belarus", "белорус"], "kazakhstan": ["kazakh", "казах"],
     "united kingdom": ["british", "uk ", "united kingdom"], "norway": ["norw"], "greece": ["greek", "greece"],
     "indonesia": ["indonesia"], "myanmar": ["myanmar"], "egypt": ["egypt"], "nigeria": ["nigeria"],
@@ -349,7 +349,9 @@ NATION_RE = re.compile(
     r"|(?i:\b(?:must|need to|required to)\s+(?:be|hold|have)\s+(?:an?\s+)?(?:valid\s+)?(?:EU|EEA|UK|British|European)\s+(?:passport|citizen\w*|national\w*))"
     r"|(?i:\b(?:EU|EEA|UK|British|European)\s*(?:/\s*(?:EU|EEA|UK)\s*)?(?:passport|citizen\w*|national\w*)\s*(?:holders?\s*)?(?:is\s+|are\s+)?(?:required|a must|mandatory|essential|needed|only)\b)"
     r"|(?i:\b(?:EU|EEA|UK|British)\s+passport\s+holders?\b)"
-    r"|(?i:паспорт\w*\s+(?:ЕС|EU|евросоюз\w*)\s*(?:обязател\w*|нужен|требуется)?)")
+    r"|(?i:паспорт\w*\s+(?:ЕС|EU|евросоюз\w*)\s*(?:обязател\w*|нужен|требуется)?)"
+    # турецкие объявления (17.12.2026): «T.C. vatandaşı olmak», «Türk vatandaşı», «Turkish nationals/citizens»
+    r"|(?i:\bt\.\s*c\.\s*vatanda\w*|\bt[üu]rk\s+vatanda\w*|\bturkish\s+(?:nationals?|citizens?|citizenship)\b)")
 VISA_RE = {
     "US": re.compile(r"\bc1\s*/\s*d\b|\bus\s+visa|\bamerican\s+visa|\bвиз\w*\s+(?:сша|c1)", re.I),
     "Schengen": re.compile(r"schengen|шенген", re.I),

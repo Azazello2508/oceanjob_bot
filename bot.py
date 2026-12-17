@@ -102,6 +102,31 @@ RANK_ALIASES = [
 ]
 
 
+def _tr(rx):
+    """Турецкие буквы в регулярке: «i» ловит и i/ı/İ/I, «s» — s/ş и т.п. (у İ нижний регистр — два знака, re.I не спасает)."""
+    m = {"i": "[iıİI]", "s": "[sşŞS]", "u": "[uüÜU]", "o": "[oöÖO]", "c": "[cçÇC]", "g": "[gğĞG]"}
+    return re.sub(r"(?<!\\)[isuocg]", lambda x: m[x.group()], rx)   # не трогает \s, \b и т.п.
+
+
+# Турецкие названия (17.12.2026, владелец хочет вакансии турецкого оффшора). На турецких судах: Kaptan → İkinci Kaptan
+# (= старпом) → Üçüncü Kaptan (= 2-й пом.) → Dördüncü Kaptan (= 3-й пом.); в объявлениях чаще «Birinci/Baş Zabit»,
+# «2. Zabit», «3. Zabit», «Vardiya Zabiti». Машинные («Makine Zabiti», «Makine Vardiya Zabiti», «2. Mühendis») — нет.
+_NOT_ENG = _tr(r"(?<!makine )(?<!makina )(?<!makine-)")
+RANK_ALIASES += [
+    (re.compile(_NOT_ENG + _tr(r"(?:\bbirinci|(?<![\w.])1\s*\.?|\bbas)\s*-?\s*zabit"), re.I), "chief officer"),
+    (re.compile(_tr(r"(?:\bikinci|(?<![\w.])2\s*\.)\s*kaptan"), re.I), "chief officer"),
+    (re.compile(_NOT_ENG + _tr(r"(?:\bikinci|(?<![\w.])2\s*\.)\s*zabit"), re.I), "2nd officer"),
+    (re.compile(_tr(r"(?:\buc\w*ncu|(?<![\w.])3\s*\.)\s*kaptan"), re.I), "2nd officer"),
+    (re.compile(_NOT_ENG + _tr(r"(?:\buc\w*ncu|(?<![\w.])3\s*\.)\s*zabit"), re.I), "3rd officer"),
+    (re.compile(_tr(r"(?:\bd\w*rd\w*ncu|(?<![\w.])4\s*\.)\s*kaptan"), re.I), "3rd officer"),
+    (re.compile(_NOT_ENG + _tr(r"(?:guverte\s+)?vardiya\s+zabit"), re.I), "oow"),
+    (re.compile(_tr(r"\bdp\s*-?\s*(?:operat\w*r|zabit)"), re.I), "dpo"),
+    (re.compile(_tr(r"\busta\s+gemici"), re.I), "able seaman"),
+]
+# «açık deniz» = offshore, «sondaj gemisi/platformu» = буровое судно/платформа, «dinamik konumlandırma» = DP
+TR_OFFSHORE_RE = re.compile(_tr(r"\ba\w{1,2}k\s+deniz|\bsondaj\s+(?:gemi|platform|kule)|dinamik\s+konum"), re.I)
+
+
 # состав экипажа, а не вакансия: «International crew (Russian Master / Ch. Eng / Ch. Off)», «Master, Ch Off, 3rd off on the bridge»
 CREW_MIX_RE = re.compile(r"crew\s*\([^)]*\)|^[^\n]*\bon the bridge\b[^\n]*$", re.I | re.M)
 
@@ -903,7 +928,9 @@ LINKEDIN_QUERIES = ['Junior DPO vessel', '"DP Trainee"', '"2nd Officer" offshore
                     'Chief Officer AHTS', '2nd Officer AHTS anchor handling', 'Chief Officer DSV',
                     '2nd Officer CSOV', 'Deck Officer construction vessel subsea', 'Chief Officer ERRV',
                     'Deck Officer drillship', 'Chief Officer seismic vessel', 'Officer well intervention vessel',
-                    'Chief Officer non DP', 'Officer non-DP AHTS']
+                    'Chief Officer non DP', 'Officer non-DP AHTS',
+                    # турецкий оффшор (17.12.2026, просьба владельца): Sakarya / Чёрное море
+                    'Deck Officer offshore Turkey', 'DPO Black Sea vessel']
 LINKEDIN_PER_RUN = 3   # если вызвать fetch_linkedin() без списка запросов
 LINKEDIN_PAUSE = 12    # секунд между запросами
 LINKEDIN_CACHE = Path("linkedin_cache.json")   # пишет linkedin.py (задача linkedin.yml)
@@ -1074,6 +1101,9 @@ WEB_QUERIES = [   # без оффшорного Chief Officer / Chief Mate (16.1
     "2nd mate DP2 vessel crew vacancy", "3rd officer AHTS vacancy", "second officer DSV construction vessel vacancy",
     "junior DPO trainee vacancy North Sea", "AB UK visa sponsorship vessel crew", "3rd mate offshore supply vessel job",
     "2nd officer survey vessel vacancy", "DP induction trainee DPO vacancy", "третий помощник оффшор вакансия",
+    # турецкий оффшор (17.12.2026): месторождение Sakarya, Чёрное море; турецкие названия должностей
+    "2nd officer DPO offshore vessel Turkey vacancy", "DPO Black Sea offshore vessel vacancy",
+    "ikinci zabit offshore gemi iş ilanı", "DP operatör gemi iş ilanı", "vardiya zabiti açık deniz destek gemisi ilan",
 ]
 WEB_CACHE = Path("websearch_cache.json")
 WEB_EVERY, WEB_BATCH, WEB_DAY_MAX, WEB_MONTH_MAX = timedelta(hours=3), 4, 30, 950
@@ -1809,7 +1839,7 @@ def is_aht(text):
 def is_offshore(text):
     """Оффшор ли это. Короткие слова (ROV, ERV, rig…) ищем только целиком,
     чтобы не путать с «provide», «service», «origin» и т.п."""
-    if is_aht(text) or offshore_types(text):
+    if is_aht(text) or offshore_types(text) or TR_OFFSHORE_RE.search(text):
         return True
     t = " " + text.lower() + " "
     for w in OFFSHORE_WORDS:
