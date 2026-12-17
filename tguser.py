@@ -181,6 +181,7 @@ def close():
 JOIN_PER_DAY = 3   # владелец 13.12.2026: «пусть в 3 вступает» (было 1) — не больше 3 в сутки, не увеличивать без просьбы
 JOIN_GAP_H = 2     # и не чаще одного вступления в 2 часа — паузы, чтобы не выглядеть ботом
 _JOINED_NOW = []
+JOIN_RESULTS = []   # (имя, итог, причина) за запуск — discover.join_now пишет их в join_report.json
 
 
 def _join_blocked(st, now, gap_h=None):
@@ -261,17 +262,22 @@ def join(name, gap_h=None):
     now = datetime.now(timezone.utc)
     if name in jl or name.lower() in dead():
         return ""
-    if _join_blocked(st, now, gap_h):
+    why = _join_blocked(st, now, gap_h)
+    if why:
+        JOIN_RESULTS.append((name, "blocked", why))
         return "blocked"
     try:
         ent = client().get_entity(name)   # группы с таким именем нет — попытку из лимита не тратим (17.12.2026)
     except Exception as e:
+        _flood(st, e)                     # FloodWait на поиск имени — тоже ждём
+        JOIN_RESULTS.append((name, "error", f"{type(e).__name__} {str(e)[:100]}"))
         if DEAD_RE.search(f"{type(e).__name__} {e}") or isinstance(e, ValueError):
             _dead(st, name, e)
             return "dead"
         print(f"Telegram: @{name} не открылась: {e}")
         return "error"
     if getattr(ent, "left", True) is False:      # уже состоим (вступили раньше вручную) — попытку не тратим
+        JOIN_RESULTS.append((name, "already", ""))
         jl.append(name)
         _save(SESSION_FILE, st)
         return "already"
@@ -284,9 +290,11 @@ def join(name, gap_h=None):
             _dead(st, name, e)
             return "dead"
         _log(st, "err", f"@{name}: {type(e).__name__} {str(e)[:80]}")
+        JOIN_RESULTS.append((name, "error", f"{type(e).__name__} {str(e)[:100]}"))
         print(f"Telegram: не вступил в @{name}: {e}")
         return "error"
     _JOINED_NOW.append(name)
+    JOIN_RESULTS.append((name, "joined", ""))
     jl.append(name)
     _log(st, "ok", f"@{name}")
     print(f"Telegram: вступил в @{name}")

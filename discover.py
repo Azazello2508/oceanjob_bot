@@ -319,6 +319,15 @@ def join_now(bot, s, today, day, want=3, user_list=None, extra=0):
     left = queue(s, user_list)
     text += f"\n\nВ очереди ещё: {len(left)}" + (f" ({', '.join('@' + n for n in left[:5])})" if left else "")
     print(text)
+    try:      # отчёт для проверки без логов вахты (данные бота; без личного — только имена групп и итог)
+        st2 = tguser._load(tguser.SESSION_FILE) or {}
+        Path("join_report.json").write_text(json.dumps({
+            "time": datetime.now(timezone.utc).isoformat(timespec="seconds"), "extra": extra,
+            "ok_before": ok_today, "want": want, "candidates": len(names),
+            "results": tguser.JOIN_RESULTS[-30:], "flood_until": st2.get("flood_until", ""),
+            "join_day": st2.get("join_day", {}), "left": left[:20]}, ensure_ascii=False, indent=1))
+    except Exception as e:
+        print(f"Не записал join_report.json: {e}")
     try:
         day.setdefault("alert_ids", []).append(bot.send(text, html_mode=True))
     except Exception as e:
