@@ -1020,8 +1020,8 @@
   },
   "sailor_on_board": {
    "name": "sailor_on_board",
-   "n": 84,
-   "last": "2026-12-16",
+   "n": 104,
+   "last": "2026-12-17",
    "how": [
     "пересылка"
    ]
@@ -2174,8 +2174,8 @@
   },
   "thegalleyboss": {
    "name": "TheGalleyBoss",
-   "n": 19,
-   "last": "2026-12-16",
+   "n": 21,
+   "last": "2026-12-17",
    "how": [
     "упоминание"
    ]
@@ -2593,13 +2593,13 @@
   }
  },
  "upto": {
-  "maritimeforum": 264410,
+  "maritimeforum": 264416,
   "seajobfinder": 43129,
   "onboard_su": 21023,
-  "marinejobs": 45172,
+  "marinejobs": 45175,
   "crewingua": 45531,
   "jobfor_seamen": 13000,
-  "seamenjob": 107357,
+  "seamenjob": 107358,
   "andreeyvstart": 1484,
   "job_for_seaman": 17259,
   "marineman_ltd": 48668,
@@ -2632,13 +2632,13 @@
   "ismira_agency": 440,
   "cruiseshipjobs": 24,
   "marinejobz": 194158,
-  "rekamore_su": 167940,
+  "rekamore_su": 167952,
   "shipjobsindia": 1,
   "ukrcrewing_official": 2424,
   "tsmexp": 896,
   "marinecareerorg": 17796,
   "findseajobs": 32590,
-  "morehod_ru": 31840,
+  "morehod_ru": 31841,
   "offshoreatsea": 26855,
   "gm_seaman_cv": 2869,
   "cvcrewcom": 12926,
@@ -2646,31 +2646,31 @@
   "cvsenderseaman": 18860,
   "oceancrewjobs": 33315,
   "crs_vacancies": 3622,
-  "pervoemorskoe": 4580,
+  "pervoemorskoe": 4581,
   "ecrewing": 3327,
   "seaseaworks": 3934,
   "seaviewmaritime": 604,
   "hotoffshorejobs": 1257,
   "alla_mariner_vacancies": 1403,
-  "rabota_v_more_russia": 18200,
+  "rabota_v_more_russia": 18202,
   "marine_vacancy": 5265,
   "teamlscofficial": 228,
   "danicacrewing": 1794,
   "official_ssa": 20376,
-  "crewjoin": 4694,
-  "vak261": 4164,
-  "offshorejobatsea": 13014,
+  "crewjoin": 4698,
+  "vak261": 4175,
+  "offshorejobatsea": 13016,
   "lng_seafarer_jobs_channel": 228,
   "marinemaneuseafarers": 14740,
   "mca_7_seas": 3559,
-  "vacanciess_at_sea": 150384,
-  "rabota_v_more2": 136706,
+  "vacanciess_at_sea": 150386,
+  "rabota_v_more2": 136708,
   "crewtrud": 15202,
   "sea111work": 358,
   "crew_aria": 14493,
   "offshore_vacancies": 1111,
   "marineodessa": 6381,
-  "seamanwork": 37422,
+  "seamanwork": 37428,
   "maritimeukraine": 345567,
   "merchantfleetjob": 80421,
   "passengerfleetjob": 3303,
@@ -2685,11 +2685,11 @@
   "sealander_crewing": 29434,
   "raymarinecrewing": 3306,
   "shiprecruitelegram": 7240,
-  "crewingservices": 42208,
+  "crewingservices": 42210,
   "ukrcrewingsgroup": 46241,
   "seavacancies": 25474,
   "off23_vacancy": 46336,
-  "shipcrewing": 14818,
+  "shipcrewing": 14822,
   "seamans_groupinfo": 25188,
   "jobspelaut": 15113,
   "marinemanwetfleet": 7957,
@@ -4188,7 +4188,7 @@
    "2026-12-14": 19,
    "2026-12-15": 22,
    "2026-12-16": 11,
-   "2026-12-17": 0
+   "2026-12-17": 1
   },
   "offshorevacancies": {
    "2026-12-08": 0,
@@ -4277,7 +4277,7 @@
    "2026-12-14": 10,
    "2026-12-15": 8,
    "2026-12-16": 6,
-   "2026-12-17": 0
+   "2026-12-17": 1
   },
   "maritimeforum": {
    "2026-12-08": 0,
@@ -4288,7 +4288,8 @@
    "2026-12-13": 12,
    "2026-12-14": 18,
    "2026-12-15": 55,
-   "2026-12-16": 41
+   "2026-12-16": 41,
+   "2026-12-17": 1
   },
   "seamenjob": {
    "2026-12-08": 0,
@@ -4346,7 +4347,8 @@
    "2026-12-11": 0,
    "2026-12-14": 0,
    "2026-12-15": 0,
-   "2026-12-16": 0
+   "2026-12-16": 0,
+   "2026-12-17": 0
   },
   "sm_job_center": {
    "2026-12-09": 3,
@@ -4575,7 +4577,7 @@
    "2026-12-14": 19,
    "2026-12-15": 15,
    "2026-12-16": 31,
-   "2026-12-17": 8
+   "2026-12-17": 9
   },
   "vak261": {
    "2026-12-09": 1,
@@ -4585,7 +4587,8 @@
    "2026-12-13": 2,
    "2026-12-14": 0,
    "2026-12-15": 1,
-   "2026-12-16": 3
+   "2026-12-16": 3,
+   "2026-12-17": 1
   },
   "offshorejobatsea": {
    "2026-12-09": 9,
@@ -4639,7 +4642,7 @@
    "2026-12-14": 9,
    "2026-12-15": 9,
    "2026-12-16": 7,
-   "2026-12-17": 2
+   "2026-12-17": 3
   },
   "cruiseshipjobs": {
    "2026-12-10": 0,
@@ -4707,7 +4710,8 @@
    "2026-12-12": 0,
    "2026-12-14": 4,
    "2026-12-15": 0,
-   "2026-12-16": 3
+   "2026-12-16": 3,
+   "2026-12-17": 0
   },
   "offshorecv": {
    "2026-12-10": 0,
