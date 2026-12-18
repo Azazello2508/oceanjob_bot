@@ -2668,9 +2668,9 @@
  },
  "upto": {
   "maritimeforum": 264702,
-  "seajobfinder": 43165,
+  "seajobfinder": 43166,
   "onboard_su": 21033,
-  "marinejobs": 45247,
+  "marinejobs": 45248,
   "crewingua": 45557,
   "jobfor_seamen": 13013,
   "seamenjob": 107397,
@@ -2692,7 +2692,7 @@
   "help_seafarers": 4966,
   "offshorefleetjob": 11150,
   "alphacrew": 3637,
-  "onlyoffshore": 39680,
+  "onlyoffshore": 39681,
   "roster_marine": 1763,
   "galaxymaritimeua": 1250,
   "oilrigs": 778,
@@ -2733,7 +2733,7 @@
   "official_ssa": 20400,
   "crewjoin": 4760,
   "vak261": 4187,
-  "offshorejobatsea": 13095,
+  "offshorejobatsea": 13097,
   "lng_seafarer_jobs_channel": 228,
   "marinemaneuseafarers": 14742,
   "mca_7_seas": 3568,
@@ -2745,7 +2745,7 @@
   "offshore_vacancies": 1132,
   "marineodessa": 6388,
   "seamanwork": 37457,
-  "maritimeukraine": 346059,
+  "maritimeukraine": 346093,
   "merchantfleetjob": 80421,
   "passengerfleetjob": 3303,
   "stellamarine_public": 439,
@@ -2762,9 +2762,9 @@
   "crewingservices": 42254,
   "ukrcrewingsgroup": 46257,
   "seavacancies": 25479,
-  "off23_vacancy": 46533,
+  "off23_vacancy": 46534,
   "shipcrewing": 14845,
-  "seamans_groupinfo": 25206,
+  "seamans_groupinfo": 25209,
   "jobspelaut": 15123,
   "marinemanwetfleet": 7958,
   "marinemanindia": 811,
@@ -5055,7 +5055,8 @@
    "2026-12-14": 0,
    "2026-12-15": 2,
    "2026-12-16": 3,
-   "2026-12-17": 3
+   "2026-12-17": 3,
+   "2026-12-18": 1
   },
   "jobspelaut": {
    "2026-12-15": 5,
@@ -5112,9 +5113,9 @@
  },
  "dir_day": "2026-12-18",
  "search_cnt": {
-  "2026-12-18": 8
+  "2026-12-18": 9
  },
- "search_i": 93,
+ "search_i": 94,
  "user_chans": [
   "vak261",
   "vacanciess_at_sea",
