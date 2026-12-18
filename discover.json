@@ -2669,7 +2669,7 @@
  "upto": {
   "maritimeforum": 264702,
   "seajobfinder": 43165,
-  "onboard_su": 21032,
+  "onboard_su": 21033,
   "marinejobs": 45247,
   "crewingua": 45557,
   "jobfor_seamen": 13013,
@@ -2769,7 +2769,7 @@
   "marinemanwetfleet": 7958,
   "marinemanindia": 811,
   "marinemanindonesia": 9011,
-  "vesselwork1": 58910,
+  "vesselwork1": 58913,
   "denizcilim": 3804,
   "elektroteknikofficer": 8923,
   "viramaritime": 234
@@ -4311,7 +4311,8 @@
    "2026-12-14": 1,
    "2026-12-15": 4,
    "2026-12-16": 0,
-   "2026-12-17": 1
+   "2026-12-17": 1,
+   "2026-12-18": 0
   },
   "marinejobs": {
    "2026-12-08": 3,
@@ -5111,9 +5112,9 @@
  },
  "dir_day": "2026-12-18",
  "search_cnt": {
-  "2026-12-18": 7
+  "2026-12-18": 8
  },
- "search_i": 92,
+ "search_i": 93,
  "user_chans": [
   "vak261",
   "vacanciess_at_sea",
