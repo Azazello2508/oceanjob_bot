@@ -2588,7 +2588,9 @@ def card_line(j, why=False):
             else f"⭐{ev['score']} " if ev.get("score", 0) >= 70 else "")
     mark += (("🆕 " if j["new"] and not old else "") + ("🔁 " if j.get("repeat") and not old else "")
              + ("🇬🇧 " if j.get("uk") else "") + ("🚪 " if ev.get("entry") else "")
-             + ("⚓non-DP " if j.get("non_dp") else "") + ("🕹DP-часы " if j.get("dp_hours") else ""))
+             + ("⚓non-DP " if j.get("non_dp") else "") + ("🕹DP-часы " if j.get("dp_hours") else "")
+             # в приложении такие вакансии — на своём экране, а не в «Оффшор» (владелец 18.12.2026 не нашёл Lowland/Намибия)
+             + {"waf": "🌍Африка ", "casp": "🌊Каспий "}.get(job_region(j), "") + ("🇹🇷Турция " if is_turkish(j) else ""))
     rank = i.get("rank") or ", ".join(j.get("found") or []) or "Вакансия"
     bits = [f"<b>{e(rank)}</b>"] + ([e(i["vessel"])] if i.get("vessel") else [])
     if i.get("salary"):
