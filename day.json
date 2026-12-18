@@ -642,16 +642,46 @@
 "dp_officer": false,
 "non_dp": false,
 "dp_hours": false
+},
+{
+"full": "ABLE SEAMAN · Offshore / supply 💵 Wage not stated 📅 Joining 07/12 · 4 months 🏢 etpm.co.uk 🇬🇧 ✉️ marine@etpm.co.uk 🔗 t.me/marinejobs/44661 ↗ Open or share this berth 🔎 Your rank, vessel, region and wage: @crewjoin_bot",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-19",
+"uk": "",
+"title": "ABLE SEAMAN",
+"url": "https://t.me/crewjoin/4840",
+"source": "Telegram: @crewjoin",
+"found": [],
+"fp": "fp-fb80f322a2ab5e7e",
+"offshore": true,
+"info": {
+"rank": "AB",
+"salary": "not stated",
+"joining": "07/12 · 4 months",
+"email": "marine@etpm.co.uk",
+"company": "etpm.co.uk"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-18T21:26:32+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": false
 }
 ],
 "msg_ids": [
-14880,
-14881,
-14882
+14885,
+14886,
+14887
 ],
-"last_list": "2026-12-18T20:35:21.617861+00:00",
+"last_list": "2026-12-18T21:48:07.450606+00:00",
 "uk_prev": 14,
-"cleared_upto": 14879,
-"last_full": "2026-12-18T20:51:30.745270+00:00",
-"last_msg_id": 14882
+"cleared_upto": 14884,
+"last_full": "2026-12-18T21:39:41.913189+00:00",
+"last_msg_id": 14887
 }
