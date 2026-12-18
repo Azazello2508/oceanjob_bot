@@ -2667,18 +2667,20 @@
   },
   "ercus": {
    "name": "ercus",
-   "n": 1,
-   "last": "2026-12-18",
+   "n": 2,
+   "last": "2026-12-19",
    "how": [
-    "упоминание"
+    "упоминание",
+    "справочник"
    ]
   },
   "goldilancarid": {
    "name": "goldilancarid",
-   "n": 1,
-   "last": "2026-12-18",
+   "n": 2,
+   "last": "2026-12-19",
    "how": [
-    "упоминание"
+    "упоминание",
+    "справочник"
    ]
   },
   "fleetforcellc": {
@@ -2699,7 +2701,7 @@
   }
  },
  "upto": {
-  "maritimeforum": 264945,
+  "maritimeforum": 264948,
   "seajobfinder": 43182,
   "onboard_su": 21043,
   "marinejobs": 45313,
@@ -2763,14 +2765,14 @@
   "teamlscofficial": 228,
   "danicacrewing": 1795,
   "official_ssa": 20417,
-  "crewjoin": 4829,
+  "crewjoin": 4832,
   "vak261": 4207,
   "offshorejobatsea": 13240,
   "lng_seafarer_jobs_channel": 230,
   "marinemaneuseafarers": 14803,
   "mca_7_seas": 3576,
   "vacanciess_at_sea": 150611,
-  "rabota_v_more2": 136801,
+  "rabota_v_more2": 136803,
   "crewtrud": 15207,
   "sea111work": 358,
   "crew_aria": 14507,
@@ -4319,6 +4321,13 @@
    "posts": 0,
    "via": "user",
    "date": "2026-12-18"
+  },
+  "ercus": {
+   "jobs": 0,
+   "jdpo": 0,
+   "off": 0,
+   "posts": 0,
+   "date": "2026-12-19"
   }
  },
  "suggested": {
@@ -4488,7 +4497,8 @@
    "2026-12-15": 55,
    "2026-12-16": 41,
    "2026-12-17": 43,
-   "2026-12-18": 57
+   "2026-12-18": 57,
+   "2026-12-19": 0
   },
   "seamenjob": {
    "2026-12-08": 0,
@@ -4824,7 +4834,8 @@
    "2026-12-15": 15,
    "2026-12-16": 31,
    "2026-12-17": 19,
-   "2026-12-18": 17
+   "2026-12-18": 17,
+   "2026-12-19": 2
   },
   "vak261": {
    "2026-12-09": 1,
@@ -4896,7 +4907,8 @@
    "2026-12-15": 9,
    "2026-12-16": 7,
    "2026-12-17": 12,
-   "2026-12-18": 11
+   "2026-12-18": 11,
+   "2026-12-19": 0
   },
   "cruiseshipjobs": {
    "2026-12-10": 0,
@@ -5225,11 +5237,11 @@
   "elena_danica_crewing": "2026-12-09",
   "sonia_olivecrew": "2026-12-09"
  },
- "dir_day": "2026-12-18",
+ "dir_day": "2026-12-19",
  "search_cnt": {
-  "2026-12-18": 12
+  "2026-12-19": 1
  },
- "search_i": 97,
+ "search_i": 98,
  "user_chans": [
   "vak261",
   "vacanciess_at_sea",
@@ -5350,7 +5362,7 @@
   "viramaritime": "2026-12-17",
   "yacht_vacancies": "2026-12-18"
  },
- "off_day": "2026-12-18",
+ "off_day": "2026-12-19",
  "invites": {
   "9vVPYYA6PGE0ODUy": {
    "n": 6,
