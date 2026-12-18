@@ -6580,7 +6580,7 @@
 "@gm_seaman_cv"
 ],
 "telegram": [],
-"total": 332,
+"total": 333,
 "uk": 88,
 "vessels": [
 "Bulk",
@@ -8753,7 +8753,7 @@
 "cv@assedo.net"
 ],
 "first": "2026-11-03",
-"last": "2026-12-15",
+"last": "2026-12-18",
 "links": {
 "ukrcrewing": "https://ukrcrewing.com.ua/en/agency/assedo"
 },
@@ -8777,7 +8777,7 @@
 "ukrcrewing.com.ua"
 ],
 "telegram": [],
-"total": 64,
+"total": 66,
 "vessels": [
 "Ro-Ro/PCTC",
 "Tanker"
@@ -26175,7 +26175,7 @@
 "ukrcrewing": "https://ukrcrewing.com.ua/en/agency/alpha_crew"
 },
 "name": "Subsea Vessel. at OffshoreCrew AS",
-"off": 197,
+"off": 198,
 "offshore_hint": false,
 "phones": [],
 "so": 18,
@@ -26183,14 +26183,17 @@
 "@Crew_Radar",
 "@offshorejobatsea",
 "@offshorevacancies",
+"@seamenjob",
 "ukrcrewing.com.ua"
 ],
 "telegram": [],
-"total": 273,
+"total": 274,
 "uk": 3,
 "vessels": [
 "Dredger",
+"LPG/LNG",
 "Offshore",
+"Tanker",
 "Tug"
 ],
 "website": "jobatsea.online"
@@ -55093,17 +55096,18 @@
 "salma@primeoceangroup.com"
 ],
 "first": "2026-11-03",
-"last": "2026-12-09",
+"last": "2026-12-18",
 "links": {
 "crewell": "https://crewell.net/en/companies/382807/"
 },
 "name": "Prime Ocean Personnel Services",
-"off": 30,
+"off": 31,
 "offshore_hint": false,
 "phones": [],
 "so": 0,
 "sources": [
 "@OnlyOffshore",
+"@crewjoin",
 "@cvsenderseaman",
 "@galaxymaritimeua",
 "@marine_vacancy",
@@ -55115,7 +55119,7 @@
 "crewell.net"
 ],
 "telegram": [],
-"total": 34,
+"total": 35,
 "vessels": [
 "Offshore"
 ],
@@ -74083,7 +74087,7 @@
 "Offshore_Vacancies": 1132,
 "OnlyOffshore": 39699,
 "OnlyYacht": 2415,
-"SM_job_center": 2600,
+"SM_job_center": 2601,
 "SeaSeaWorks": 3934,
 "SeaViewMaritime": 605,
 "Sea_format": 12384,
@@ -74098,7 +74102,7 @@
 "balticcareer": 6954,
 "crewingservices": 42297,
 "crewingua": 45574,
-"crewjoin": 4824,
+"crewjoin": 4829,
 "crewtrud": 15207,
 "crs_vacancies": 3625,
 "cruiseshipjobs": 24,
@@ -74120,7 +74124,7 @@
 "jobspelaut": 15139,
 "lng_seafarer_jobs_channel": 230,
 "marine_vacancy": 5795,
-"marinecareerorg": 17797,
+"marinecareerorg": 17798,
 "marinejobs": 45313,
 "marinejobz": 194160,
 "marineman_ltd": 48684,
@@ -74129,15 +74133,15 @@
 "marinemanindonesia": 9017,
 "marinemanwetfleet": 7979,
 "mariscrew_jobs": 138,
-"maritimeforum": 264877,
+"maritimeforum": 264945,
 "merchantFleetJob": 80421,
 "merchantNavyrealjob": 269,
 "morehod_ru": 31895,
-"oceancrewjobs": 33346,
+"oceancrewjobs": 33352,
 "off23_vacancy": 46553,
 "offshoreatsea": 27027,
 "offshorecv": 1660,
-"offshorejobatsea": 13239,
+"offshorejobatsea": 13240,
 "offshoreoffer": 10282,
 "offshorevacancies": 48042,
 "oilrigs": 778,
@@ -74155,7 +74159,7 @@
 "seajobfinder": 43182,
 "sealander_crewing": 29472,
 "seamans_groupinfo": 25219,
-"seamenjob": 107436,
+"seamenjob": 107437,
 "seamenvacancy": 1443,
 "seavacancies": 25487,
 "shipcrewing": 14860,
@@ -74164,7 +74168,7 @@
 "shipscreweu": 16834,
 "sidantey": 399,
 "stellamarine_public": 443,
-"supermariner_ua": 4062,
+"supermariner_ua": 4063,
 "teamLSCofficial": 228,
 "truemalina_offshore": 916,
 "ukrcrewing_official": 2426,
