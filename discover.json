@@ -2823,7 +2823,7 @@
   "off23_vacancy": 46553,
   "shipcrewing": 14860,
   "seamans_groupinfo": 25219,
-  "jobspelaut": 15139,
+  "jobspelaut": 15142,
   "marinemanwetfleet": 7979,
   "marinemanindia": 818,
   "marinemanindonesia": 9017,
@@ -4367,6 +4367,13 @@
    "off": 0,
    "posts": 0,
    "date": "2026-12-19"
+  },
+  "denizcilikisilani": {
+   "jobs": 0,
+   "jdpo": 0,
+   "off": 0,
+   "posts": 0,
+   "date": "2026-12-19"
   }
  },
  "suggested": {
@@ -5223,7 +5230,8 @@
    "2026-12-15": 5,
    "2026-12-16": 9,
    "2026-12-17": 6,
-   "2026-12-18": 7
+   "2026-12-18": 7,
+   "2026-12-19": 0
   },
   "marinemanwetfleet": {
    "2026-12-16": 4,
@@ -5284,9 +5292,9 @@
  },
  "dir_day": "2026-12-19",
  "search_cnt": {
-  "2026-12-19": 3
+  "2026-12-19": 4
  },
- "search_i": 100,
+ "search_i": 101,
  "user_chans": [
   "vak261",
   "vacanciess_at_sea",
