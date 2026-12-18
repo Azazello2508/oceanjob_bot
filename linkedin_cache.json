@@ -1,6 +1,14 @@
 {
- "ok": "2026-12-18T15:54:34.426668+00:00",
+ "ok": "2026-12-18T16:15:30.000043+00:00",
  "jobs": [
+  {
+   "id": "linkedin-4494165245",
+   "title": "Chief Officer, Marine Operations · Suncor · Greater St. John's Metropolitan Area",
+   "url": "https://www.linkedin.com/jobs/view/4494165245",
+   "company": "Suncor",
+   "place": "Greater St. John's Metropolitan Area",
+   "found_at": "2026-12-18T16:15:30.000043+00:00"
+  },
   {
    "id": "linkedin-4503994377",
    "title": "Skandi Skansen 2nd Officer 10.02.2027 · DOF · Storebø, Vestland, Norway",
@@ -179,12 +187,19 @@
    "title": "2ND MATE [Tug & Barge]",
    "place": "Jacksonville, FL",
    "link": "https://www.linkedin.com/company/crowley"
+  },
+  {
+   "id": "4494165245",
+   "company": "Suncor",
+   "title": "Chief Officer, Marine Operations",
+   "place": "Greater St. John's Metropolitan Area",
+   "link": "https://ca.linkedin.com/company/suncor"
   }
  ],
  "last": {
-  "time": "2026-12-18T15:54:34.426668+00:00",
-  "answered": 24,
+  "time": "2026-12-18T16:15:30.000043+00:00",
+  "answered": 27,
   "total": 41
  },
- "start": 62
+ "start": 48
 }
