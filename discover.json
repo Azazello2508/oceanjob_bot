@@ -405,8 +405,8 @@
   },
   "marine": {
    "name": "marine",
-   "n": 4,
-   "last": "2026-12-16",
+   "n": 5,
+   "last": "2026-12-18",
    "how": [
     "упоминание"
    ]
@@ -2667,7 +2667,7 @@
   }
  },
  "upto": {
-  "maritimeforum": 264702,
+  "maritimeforum": 264733,
   "seajobfinder": 43166,
   "onboard_su": 21033,
   "marinejobs": 45248,
@@ -2706,7 +2706,7 @@
   "ismira_agency": 440,
   "cruiseshipjobs": 24,
   "marinejobz": 194160,
-  "rekamore_su": 168006,
+  "rekamore_su": 168016,
   "shipjobsindia": 1,
   "ukrcrewing_official": 2425,
   "tsmexp": 897,
@@ -2731,7 +2731,7 @@
   "teamlscofficial": 228,
   "danicacrewing": 1795,
   "official_ssa": 20400,
-  "crewjoin": 4760,
+  "crewjoin": 4764,
   "vak261": 4187,
   "offshorejobatsea": 13100,
   "lng_seafarer_jobs_channel": 228,
@@ -2762,10 +2762,10 @@
   "crewingservices": 42254,
   "ukrcrewingsgroup": 46257,
   "seavacancies": 25479,
-  "off23_vacancy": 46537,
+  "off23_vacancy": 46538,
   "shipcrewing": 14850,
   "seamans_groupinfo": 25211,
-  "jobspelaut": 15127,
+  "jobspelaut": 15132,
   "marinemanwetfleet": 7958,
   "marinemanindia": 811,
   "marinemanindonesia": 9011,
@@ -4360,7 +4360,7 @@
    "2026-12-15": 23,
    "2026-12-16": 23,
    "2026-12-17": 21,
-   "2026-12-18": 1
+   "2026-12-18": 3
   },
   "alla_mariner_vacancies": {
    "2026-12-08": 1,
@@ -4435,7 +4435,8 @@
    "2026-12-14": 18,
    "2026-12-15": 55,
    "2026-12-16": 41,
-   "2026-12-17": 43
+   "2026-12-17": 43,
+   "2026-12-18": 7
   },
   "seamenjob": {
    "2026-12-08": 0,
@@ -4745,7 +4746,8 @@
    "2026-12-14": 19,
    "2026-12-15": 15,
    "2026-12-16": 31,
-   "2026-12-17": 19
+   "2026-12-17": 19,
+   "2026-12-18": 1
   },
   "vak261": {
    "2026-12-09": 1,
@@ -5065,7 +5067,7 @@
    "2026-12-15": 5,
    "2026-12-16": 9,
    "2026-12-17": 6,
-   "2026-12-18": 3
+   "2026-12-18": 7
   },
   "marinemanwetfleet": {
    "2026-12-16": 4,
@@ -5117,9 +5119,9 @@
  },
  "dir_day": "2026-12-18",
  "search_cnt": {
-  "2026-12-18": 11
+  "2026-12-18": 12
  },
- "search_i": 96,
+ "search_i": 97,
  "user_chans": [
   "vak261",
   "vacanciess_at_sea",
