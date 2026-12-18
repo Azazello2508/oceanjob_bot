@@ -3846,7 +3846,7 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": false,
 "time": "2026-12-18T02:58:15.135358+00:00",
 "entry_seen": true,
@@ -3877,7 +3877,7 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": false,
 "time": "2026-12-18T02:52:08+00:00",
 "entry_seen": true,
@@ -3905,9 +3905,45 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": false,
 "time": "2026-12-18T02:43:44+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": false
+},
+{
+"full": "PT. GRAND LINE SAMUDERA -------------------------------------------- NEED CANDIDATES ONLY INDONESIAN CREW We are currently looking crew member for a Bulk Carrier, General Cargo, Container and Tanker. Please check vacancy below and send ur CV 08950-2726-051 -------------------------------------------- ⛴ Quota, Crude Oil Tanker, Grt 78845 Need : 3e & Iii5 Olr Eta : 30th Dec, Suez ⛴ Honrun (Pos Logistics 1), Bc, Grt 51255 Need : Ftr Eta : Dec, Malaysia Note : 1 Or 2 Voyage (1-2 Month Contract), Sign Normal Contract If Work Good, After Vsl Update ⛴ Dubai Tower, Container, Grt 18326 Need : 2o & Ftr, Deck Crews Need Container Exp Eta : End Dec, China Note : Will Pass Persian Gulf, Bonus : One Full Month’s Salary For Each Transit Through The Persian Gulf. ⛴ Sl Golden Fortune, Gc, Grt 11927 Need : 2o & Ab Eta : Dec Note : Not Pass War Zone ⛴ Stellina, Gc, Grt 18036 Need : 2o & Bsn *Ab*3, 3e & Ftr & Olr*3 Eta : Early Jan, Fujairah Note : Can Accept Short Or Normal Contract, Short Contract 1-2 Months ⛴ Verbena, Oil Products Tanker, Grt 25287 Need : 2o & 3e & Ee & Ftr Eta : 27th Dec, Suez Note : Will Pass Black Sea ⛴ Lazurit, Crude Oil Tanker, Grt 58667 Need : 3e & Ab & Mb, Need Aframax Exp E",
+"req": [
+{
+"kind": "nation",
+"need": "ONLY INDONESIAN CREW",
+"text": "NEED CANDIDATES ONLY INDONESIAN CREW We are currently looking crew"
+}
+],
+"flags": [],
+"first_seen": "2026-12-18",
+"uk": "",
+"title": "PT. GRAND LINE SAMUDERA",
+"url": "https://t.me/jobspelaut/15127",
+"source": "Telegram: @jobspelaut",
+"found": [],
+"fp": "fp-9efa875aa3f9bda4",
+"offshore": false,
+"info": {
+"rank": "2nd Officer",
+"vessel": "Aframax, Chemical tanker",
+"salary": "For Each Transit Through The P…",
+"contract": "), Sign Normal Contract I",
+"company": "ONLY INDONESIAN CREW"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-18T03:15:46+00:00",
 "entry_seen": true,
 "junior_dp": false,
 "dp_officer": false,
@@ -3916,18 +3952,18 @@
 }
 ],
 "msg_ids": [
-14598,
-14599,
-14600,
-14601,
-14602,
-14603
+14604,
+14605,
+14606,
+14607,
+14608,
+14609
 ],
-"last_list": "2026-12-18T02:41:12.113438+00:00",
+"last_list": "2026-12-18T03:19:26.286760+00:00",
 "uk_prev": 20,
-"cleared_upto": 14597,
+"cleared_upto": 14603,
 "last_full": "2026-12-18T02:37:38.366575+00:00",
-"last_msg_id": 14603,
+"last_msg_id": 14609,
 "alert_ids": [
 14584,
 14585
