@@ -3396,19 +3396,183 @@
 "dp_officer": false,
 "non_dp": false,
 "dp_hours": false
+},
+{
+"full": "Chief Officer on the ship Oil/Ch. Tanker Duration: 4 months Landing date: 29.12.2026 Ch. engine: B&W DWT: 49 999 Year of construction: 2 025 — *** › *** › *** Position *** on vessel *** *** *** *** Salary *** *** Citizenship *** Contract duration *** Joining date *** Main engine *** DWT *** Year built *** *** Company *** Company *** *** Vessel Vessel type *** Year built *** DWT *** Sign in or register to open this vacancy",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-18",
+"uk": "",
+"title": "Chief Officer on the ship Oil/Ch. Tanker Duration: 4 months Landing date: 29.12.2026 Ch. engine: B&W DWT: 49 999 Year of construction: 2 025",
+"url": "https://gloap.net/en/vacancy/item/441336/",
+"source": "gloap.net",
+"found": [],
+"fp": null,
+"offshore": false,
+"info": {
+"rank": "Chief Officer",
+"vessel": "Tanker",
+"contract": "4 months Landing date: 29"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-18T01:21:07.440792+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": false
+},
+{
+"full": "Chief Officer on the ship LPG Duration: 4 months Landing date: 29.12.2026 Ch. engine: B&W DWT: 54 336 Year of construction: 2 014 — *** › *** › *** Position *** on vessel *** *** *** *** Salary *** *** Citizenship *** Contract duration *** Joining date *** Main engine *** DWT *** Year built *** *** Company *** Company *** *** Vessel Vessel type *** Year built *** DWT *** Sign in or register to open this vacancy",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-18",
+"uk": "",
+"title": "Chief Officer on the ship LPG Duration: 4 months Landing date: 29.12.2026 Ch. engine: B&W DWT: 54 336 Year of construction: 2 014",
+"url": "https://gloap.net/en/vacancy/item/441339/",
+"source": "gloap.net",
+"found": [],
+"fp": null,
+"offshore": false,
+"info": {
+"rank": "Chief Officer",
+"vessel": "LPG",
+"contract": "4 months Landing date: 29"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-18T01:21:07.630530+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": false
+},
+{
+"full": "Chief Officer on General Cargo - 3 Months Contract — All Crew Applications via Deckilo Chief Officer on General Cargo - 3 Months Contract Chief Officer (C/O) General Cargo New offer Your salary Salary (Onboard) 6,200 EUR Monthly Rate Basis Net Contract duration Contract term A fixed-length contract or a single trip with a defined duration range. Contract structure Standard Work schedule Full-time Employment form MLC ITF Convention Contract duration 3 months Contract start time 14/01/2027 Vessel details General Cargo Vessel details Vacancy description We are looking for a Chief Officer to join a general cargo vessel on a 3-month contract, joining on 14 January 2027. You will also carry out deck maintenance and help prepare the holds. Recruitment is free of charge. You need good English skills and a Schengen visa. You will join a general cargo vessel of 5,422 GRT. About the employer All Crew Crewing agency Kaliningrad, Russia All Crew is a licensed and MLC 2006 certified crewing agency based in Kaliningrad, Russia, on the Baltic Sea. The agency recruits and delivers marine personnel for all types of cargo and offshore vessels, supplying shipowners and ship managers with complete or p",
+"req": [
+{
+"kind": "visa",
+"need": "Schengen",
+"text": "eed good English skills and a Schengen visa. You will join a general"
+}
+],
+"flags": [],
+"first_seen": "2026-12-18",
+"uk": "",
+"title": "Chief Officer on General Cargo - 3 Months Contract",
+"url": "https://www.deckilo.com/en/offer/a5a1cf40-437e-4a4b-9c27-292326473c6d",
+"source": "deckilo.com",
+"found": [],
+"fp": null,
+"offshore": false,
+"info": {
+"rank": "Chief Officer",
+"vessel": "General cargo",
+"contract": "a5a1cf40 437e 4a4b 9c27 2"
+},
+"company": "All Crew",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-18T01:21:50.974397+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": false
+},
+{
+"full": "Chief Officer on Research / Survey Vessel - 4-8 Weeks Contract (DP Basic — в описании) — Lowland International Applications via Deckilo Chief Officer on Research / Survey Vessel - 4-8 Weeks Contract Chief Officer (C/O) Research / Survey Vessel Western Africa New offer Your salary Salary (Onboard) Unspecified Rate Basis Unspecified Contract duration Contract term A fixed-length contract or a single trip with a defined duration range. Contract structure Standard Work schedule Full-time Employment form MLC ITF Convention Contract duration 4 weeks - 8 weeks Contract start time 27/01/2027 Vessel details Research / Survey Vessel Vessel details Vacancy description We are looking for an experienced Chief Officer to join a research and survey vessel on a contract of 4 to 8 weeks, joining on 27 January 2027. You will work on a project in Namibia, Africa. You must hold a DP Basic Induction certificate. You will join a DP1 research and survey vessel with a gross tonnage of 1,503 and a deadweight of 1,300. The vessel is fitted with a Rolls-Royce engine. About the employer Lowland International Crewing agency Nieuw-Vennep, Netherlands We are a shipping and offshore company and specialist in ship",
+"req": [
+{
+"kind": "dp",
+"need": "induction",
+"text": "oject in Namibia, Africa. You must hold a DP Basic Induction certificate. You wi"
+}
+],
+"flags": [],
+"first_seen": "2026-12-18",
+"uk": "",
+"title": "Chief Officer on Research / Survey Vessel - 4-8 Weeks Contract (DP Basic — в описании)",
+"url": "https://www.deckilo.com/en/offer/b910ea8b-b5df-450a-8977-a8c3cfd69b86",
+"source": "deckilo.com",
+"found": [],
+"fp": null,
+"offshore": true,
+"info": {
+"rank": "Chief Officer / DP Basic/Induction",
+"vessel": "Seismic / survey",
+"contract": "(DP Basic — в описании) b"
+},
+"company": "Lowland International",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-18T01:21:51.746940+00:00",
+"entry_seen": true,
+"junior_dp": true,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": false,
+"alerted": true
+},
+{
+"full": "Second Officer on Research / Survey Vessel - 6-8 Weeks Contract (DP Induction — в описании) — Lowland International Applications via Deckilo Second Officer on Research / Survey Vessel - 6-8 Weeks Contract Second Officer (2/O) Research / Survey Vessel Western Africa New offer Your salary Salary (Onboard) Unspecified Rate Basis Unspecified Contract duration Contract term A fixed-length contract or a single trip with a defined duration range. Contract structure Standard Work schedule Full-time Employment form MLC ITF Convention Contract duration 4 weeks - 8 weeks Contract start time 27/01/2027 Vessel details Research / Survey Vessel Vessel details Vacancy description We are looking for a Second Officer to join a research and survey vessel on a contract of 4 to 8 weeks, joining on 27 January 2027. The vessel will operate in Namibia, Africa. You must hold a DP induction certificate. The vessel has a gross tonnage of 1,503 GT and a deadweight of 1,300. She is fitted with a Rolls-Royce engine. About the employer Lowland International Crewing agency Nieuw-Vennep, Netherlands We are a shipping and offshore company and specialist in ship management, crew- and offshore services, for LNG, oil-",
+"req": [
+{
+"kind": "dp",
+"need": "induction",
+"text": "erate in Namibia, Africa. You must hold a DP induction certificate. The vessel has a"
+}
+],
+"flags": [],
+"first_seen": "2026-12-18",
+"uk": "",
+"title": "Second Officer on Research / Survey Vessel - 6-8 Weeks Contract (DP Induction — в описании)",
+"url": "https://www.deckilo.com/en/offer/72d4cc4e-2ddc-4b60-aa4f-033cc6808135",
+"source": "deckilo.com",
+"found": [],
+"fp": null,
+"offshore": true,
+"info": {
+"rank": "2nd Officer / DP Basic/Induction",
+"vessel": "Seismic / survey",
+"contract": "(DP Induction — в описани"
+},
+"company": "Lowland International",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-18T01:21:52.528298+00:00",
+"entry_seen": true,
+"junior_dp": true,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": true,
+"alerted": true
 }
 ],
 "msg_ids": [
-14578,
-14579,
-14580,
-14581,
-14582,
-14583
+14586,
+14587,
+14588,
+14589,
+14590,
+14591
 ],
-"last_list": "2026-12-18T00:06:25.096123+00:00",
+"last_list": "2026-12-18T01:23:20.302721+00:00",
 "uk_prev": 20,
-"cleared_upto": 14577,
+"cleared_upto": 14585,
 "last_full": "2026-12-18T00:41:43.133366+00:00",
-"last_msg_id": 14583
+"last_msg_id": 14591,
+"alert_ids": [
+14584,
+14585
+]
 }
