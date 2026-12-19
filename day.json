@@ -6196,6 +6196,287 @@
 "dp_officer": false,
 "non_dp": false,
 "dp_hours": false
+},
+{
+"full": "A/B Crane Operator (Offshore)-Survey Ship (в описании: UK permit) — Vessel Information Type: Survey Ship Gross Tonnage: 2152 Dead Weight: 3350 Built Year: undefined Flag: NIS Additional Requirements UK work permit required 3 weeks contract. About V.Group V.Group provides a full range of ship management and marine support services to ship owners and operators around the globe, as well as the ability to blend those services together in unique combinations to meet specific customer needs. Guided by our values, we aim to deliver excellence in every area in which we operate, with safety being our number one priority. To help us achieve that, our group of companies and brands work interdependently, operating across different sectors, allowing us to become a comprehensive supplier of maritime and offshore services around the world.",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-19",
+"uk": "…Operator (Offshore)-Survey Ship (в описании: UK permit)",
+"title": "A/B Crane Operator (Offshore)-Survey Ship (в описании: UK permit)",
+"url": "https://www.seacareer.com/i37639/a-b-crane-operator-offshore-survey-ship/",
+"source": "seacareer.com",
+"found": [],
+"fp": null,
+"offshore": true,
+"info": {
+"rank": "AB"
+},
+"company": "",
+"place": "",
+"new": true,
+"repeat": false,
+"time": "2026-12-19T18:16:04.925205+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": false
+},
+{
+"full": "2nd Officer-Platform Supply vessel — Vessel Information Type: Platform Supply vessel Gross Tonnage: 2239 Dead Weight: 3326 Built Year: 2007 Flag: NIS Additional Requirements DP unlimited license required 4 weeks contract. About V.Group V.Group provides a full range of ship management and marine support services to ship owners and operators around the globe, as well as the ability to blend those services together in unique combinations to meet specific customer needs. Guided by our values, we aim to deliver excellence in every area in which we operate, with safety being our number one priority. To help us achieve that, our group of companies and brands work interdependently, operating across different sectors, allowing us to become a comprehensive supplier of maritime and offshore services around the world.",
+"req": [
+{
+"kind": "dp",
+"need": "unlimited",
+"text": "NIS Additional Requirements DP unlimited license required 4 weeks cont"
+}
+],
+"flags": [],
+"first_seen": "2026-12-19",
+"uk": "",
+"title": "2nd Officer-Platform Supply vessel",
+"url": "https://www.seacareer.com/i37642/2nd-officer-platform-supply-vessel/",
+"source": "seacareer.com",
+"found": [],
+"fp": null,
+"offshore": true,
+"info": {
+"rank": "2nd Officer",
+"vessel": "PSV"
+},
+"company": "",
+"place": "",
+"new": true,
+"repeat": false,
+"time": "2026-12-19T18:16:04.929243+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": false
+},
+{
+"full": "Master SDPO - Anchor Handling Tug Supply — Vessel Information Type: Anchor Handling/Tug/Supply Gross Tonnage: 1659 Dead Weight: 2000 Built Year: 2011 Flag: NGA Additional Requirements Minimum 2years experience required in AHTS DP 2 vessel Joining in Nigeria contract 2 months. About V.Group V.Group provides a full range of ship management and marine support services to ship owners and operators around the globe, as well as the ability to blend those services together in unique combinations to meet specific customer needs. Guided by our values, we aim to deliver excellence in every area in which we operate, with safety being our number one priority. To help us achieve that, our group of companies and brands work interdependently, operating across different sectors, allowing us to become a comprehensive supplier of maritime and offshore services around the world.",
+"req": [
+{
+"kind": "exp",
+"need": 2,
+"text": "NGA Additional Requirements Minimum 2years experience required in AHTS DP 2 vessel"
+}
+],
+"flags": [],
+"first_seen": "2026-12-19",
+"uk": "",
+"title": "Master SDPO - Anchor Handling Tug Supply",
+"url": "https://www.seacareer.com/i37681/master-sdpo-anchor-handling-tug-supply/",
+"source": "seacareer.com",
+"found": [],
+"fp": null,
+"offshore": true,
+"info": {
+"rank": "SDPO",
+"vessel": "AHTS"
+},
+"company": "",
+"place": "",
+"new": true,
+"repeat": false,
+"time": "2026-12-19T18:16:05.116883+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": false
+},
+{
+"full": "2nd Officer (DPO) - Anchor Handling Tug Supply — Vessel Information Type: Anchor Handling/Tug/Supply Gross Tonnage: 7473 Dead Weight: 3951 Built Year: 2011 Flag: NIS Engine Maker: Wartsila Joining Date: 06 January 2027 Additional Requirements AHTS experience Winch experience NIS/Norwegian medical required after approval. About V.Group V.Group provides a full range of ship management and marine support services to ship owners and operators around the globe, as well as the ability to blend those services together in unique combinations to meet specific customer needs. Guided by our values, we aim to deliver excellence in every area in which we operate, with safety being our number one priority. To help us achieve that, our group of companies and brands work interdependently, operating across different sectors, allowing us to become a comprehensive supplier of maritime and offshore services around the world.",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-19",
+"uk": "",
+"title": "2nd Officer (DPO) - Anchor Handling Tug Supply",
+"url": "https://www.seacareer.com/i37679/2nd-officer-dpo-anchor-handling-tug-supply/",
+"source": "seacareer.com",
+"found": [],
+"fp": null,
+"offshore": true,
+"info": {
+"rank": "2nd Officer / DPO",
+"vessel": "AHTS"
+},
+"company": "",
+"place": "",
+"new": true,
+"repeat": false,
+"time": "2026-12-19T18:16:05.292602+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": true,
+"non_dp": false,
+"dp_hours": false
+},
+{
+"full": "Chief Officer (SDPO) - Multi-purpose Support Vessel — Vessel Information Type: Offshore Support Vessel Gross Tonnage: 5299 Dead Weight: 4921 Built Year: 2018 Flag: MHL Engine Maker: undefined Joining Date: 31 January 2027 Additional Requirements Rank Experience - Require 24 months of MPSV DP II experience with Subsea and Accomodation Operations DP Experience - DP II Experience after Unlimited Certification. Certificate of Competency - National COC (unlimited) Documentation and Certification- All STCW Certificates to be valid within 5 Years. BRM needs to be valid for 5 years. Joining in Nigeria around Jan 2027. About V.Group V.Group provides a full range of ship management and marine support services to ship owners and operators around the globe, as well as the ability to blend those services together in unique combinations to meet specific customer needs. Guided by our values, we aim to deliver excellence in every area in which we operate, with safety being our number one priority. To help us achieve that, our group of companies and brands work interdependently, operating across different sectors, allowing us to become a comprehensive supplier of maritime and offshore services arou",
+"req": [
+{
+"kind": "dp",
+"need": "unlimited",
+"text": "on Operations DP Experience - DP II Experience after Unlimited Certification. Certificate of"
+}
+],
+"flags": [],
+"first_seen": "2026-12-19",
+"uk": "",
+"title": "Chief Officer (SDPO) - Multi-purpose Support Vessel",
+"url": "https://www.seacareer.com/i37685/chief-officer-sdpo-multi-purpose-support-vessel/",
+"source": "seacareer.com",
+"found": [],
+"fp": null,
+"offshore": true,
+"info": {
+"rank": "Chief Officer / SDPO",
+"vessel": "MPSV, MPP"
+},
+"company": "",
+"place": "",
+"new": true,
+"repeat": false,
+"time": "2026-12-19T18:16:05.480453+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": false
+},
+{
+"full": "Chief Officer - Diving Support vessel — Vessel Information Type: Diving Support vessel Gross Tonnage: 1973 Dead Weight: 1748 Flag: VCT Engine Maker: CAT MAK Additional Requirements Required 24 months experience in offshore vessel with minimum 6 months in DSV Master COC required Joining in UAE Contract 2 months on & 1 off. About V.Group V.Group provides a full range of ship management and marine support services to ship owners and operators around the globe, as well as the ability to blend those services together in unique combinations to meet specific customer needs. Guided by our values, we aim to deliver excellence in every area in which we operate, with safety being our number one priority. To help us achieve that, our group of companies and brands work interdependently, operating across different sectors, allowing us to become a comprehensive supplier of maritime and offshore services around the world.",
+"req": [
+{
+"kind": "exp",
+"need": 2,
+"text": "itional Requirements Required 24 months experience in offshore vessel with minim"
+}
+],
+"flags": [],
+"first_seen": "2026-12-19",
+"uk": "",
+"title": "Chief Officer - Diving  Support vessel",
+"url": "https://www.seacareer.com/i37624/chief-officer-diving-support-vessel/",
+"source": "seacareer.com",
+"found": [],
+"fp": null,
+"offshore": true,
+"info": {
+"rank": "Chief Officer"
+},
+"company": "",
+"place": "",
+"new": true,
+"repeat": false,
+"time": "2026-12-19T18:16:05.683234+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": false
+},
+{
+"full": "Chief Officer-Anchor Handling Tug Supply — Vessel Information Type: Anchor Handling/Tug/Supply Gross Tonnage: 7473 Dead Weight: 4250 Built Year: 2010 Flag: NIS Engine Maker: Caterpillar Joining Date: 16 December 2026 Additional Requirements Joining 16/12 in Singapore-arrival on 13/12 for hand over AHTS experience 2+ years WINCH experience would be an advantage DP full mandatory NIS medical after approval 6 weeks +/- 2 weeks. About V.Group V.Group provides a full range of ship management and marine support services to ship owners and operators around the globe, as well as the ability to blend those services together in unique combinations to meet specific customer needs. Guided by our values, we aim to deliver excellence in every area in which we operate, with safety being our number one priority. To help us achieve that, our group of companies and brands work interdependently, operating across different sectors, allowing us to become a comprehensive supplier of maritime and offshore services around the world.",
+"req": [
+{
+"kind": "dp",
+"need": "unlimited",
+"text": "erience would be an advantage DP full mandatory NIS medical after a"
+}
+],
+"flags": [],
+"first_seen": "2026-12-19",
+"uk": "",
+"title": "Chief Officer-Anchor Handling Tug Supply",
+"url": "https://www.seacareer.com/i37646/chief-officer-anchor-handling-tug-supply/",
+"source": "seacareer.com",
+"found": [],
+"fp": null,
+"offshore": true,
+"info": {
+"rank": "Chief Officer",
+"vessel": "AHTS"
+},
+"company": "",
+"place": "",
+"new": true,
+"repeat": false,
+"time": "2026-12-19T18:16:05.862513+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": false
+},
+{
+"full": "Chief Officer-Offshore Support Vessel — Vessel Information Type: Offshore Support Vessel Gross Tonnage: 189 Dead Weight: 27 Built Year: 2024 Flag: ARE Engine Maker: undefined Joining Date: 16 January 2027 Additional Requirements 24 months offshore experience required as CO Master license required Joining in UAE. About V.Group V.Group provides a full range of ship management and marine support services to ship owners and operators around the globe, as well as the ability to blend those services together in unique combinations to meet specific customer needs. Guided by our values, we aim to deliver excellence in every area in which we operate, with safety being our number one priority. To help us achieve that, our group of companies and brands work interdependently, operating across different sectors, allowing us to become a comprehensive supplier of maritime and offshore services around the world.",
+"req": [
+{
+"kind": "exp",
+"need": 2,
+"text": "2027 Additional Requirements 24 months offshore experience required as CO Master license"
+}
+],
+"flags": [],
+"first_seen": "2026-12-19",
+"uk": "",
+"title": "Chief Officer-Offshore Support Vessel",
+"url": "https://www.seacareer.com/i37684/chief-officer-offshore-support-vessel/",
+"source": "seacareer.com",
+"found": [],
+"fp": null,
+"offshore": true,
+"info": {
+"rank": "Chief Officer",
+"vessel": "OSV"
+},
+"company": "",
+"place": "",
+"new": true,
+"repeat": false,
+"time": "2026-12-19T18:16:06.041077+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": false
+},
+{
+"full": "🚢 VACANCY – CHIEF OFFICER (LNG) 🚢 S T A R T ⚓️ Rank: Chief Officer 🛳 Vessel Type: LNG 💰 Salary: USD 12,000-13,000 📅 Joining Date: ASAP 📩 Interested candidates are kindly requested to send their updated CV for consideration.",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-19",
+"uk": "",
+"title": "VACANCY – CHIEF OFFICER (LNG)",
+"url": "https://t.me/rabota_v_more2/136826",
+"source": "Telegram: @rabota_v_more2",
+"found": [
+"chief officer"
+],
+"fp": "fp-ccd06e0a31373110",
+"offshore": false,
+"info": {
+"rank": "Chief Officer",
+"vessel": "LNG",
+"salary": "USD 12,000-13,000",
+"joining": "ASAP"
+},
+"company": "",
+"place": "",
+"new": true,
+"repeat": false,
+"time": "2026-12-19T17:59:55+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": false
 }
 ],
 "msg_ids": [
@@ -6211,7 +6492,7 @@
 "last_list": "2026-12-19T17:59:36.121104+00:00",
 "uk_prev": 14,
 "cleared_upto": 15065,
-"last_full": "2026-12-19T17:30:32.779042+00:00",
+"last_full": "2026-12-19T18:15:42.950324+00:00",
 "last_msg_id": 15073,
 "alert_ids": [
 14938,
