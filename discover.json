@@ -2738,6 +2738,38 @@
    "how": [
     "упоминание"
    ]
+  },
+  "operator_dpoha": {
+   "name": "operator_dpoHa",
+   "n": 2,
+   "last": "2026-12-19",
+   "how": [
+    "поиск Telegram"
+   ]
+  },
+  "dp_operator": {
+   "name": "dp_operator",
+   "n": 2,
+   "last": "2026-12-19",
+   "how": [
+    "поиск Telegram"
+   ]
+  },
+  "distributorpulsagratis": {
+   "name": "DistributorPulsaGratis",
+   "n": 2,
+   "last": "2026-12-19",
+   "how": [
+    "поиск Telegram"
+   ]
+  },
+  "operatorisanitaridpi": {
+   "name": "operatorisanitariDPI",
+   "n": 2,
+   "last": "2026-12-19",
+   "how": [
+    "поиск Telegram"
+   ]
   }
  },
  "upto": {
@@ -2805,7 +2837,7 @@
   "teamlscofficial": 228,
   "danicacrewing": 1795,
   "official_ssa": 20417,
-  "crewjoin": 4847,
+  "crewjoin": 4852,
   "vak261": 4207,
   "offshorejobatsea": 13241,
   "lng_seafarer_jobs_channel": 230,
@@ -4398,6 +4430,20 @@
    "posts": 1,
    "via": "user",
    "date": "2026-12-19"
+  },
+  "operatorisanitaridpi": {
+   "jobs": 0,
+   "jdpo": 0,
+   "off": 0,
+   "posts": 0,
+   "date": "2026-12-19"
+  },
+  "operator_dpoha": {
+   "jobs": 0,
+   "jdpo": 0,
+   "off": 0,
+   "posts": 0,
+   "date": "2026-12-19"
   }
  },
  "suggested": {
@@ -4910,7 +4956,7 @@
    "2026-12-16": 31,
    "2026-12-17": 19,
    "2026-12-18": 17,
-   "2026-12-19": 5
+   "2026-12-19": 8
   },
   "vak261": {
    "2026-12-09": 1,
@@ -5320,9 +5366,9 @@
  },
  "dir_day": "2026-12-19",
  "search_cnt": {
-  "2026-12-19": 8
+  "2026-12-19": 9
  },
- "search_i": 105,
+ "search_i": 106,
  "user_chans": [
   "vak261",
   "vacanciess_at_sea",
