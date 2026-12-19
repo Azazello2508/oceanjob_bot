@@ -338,12 +338,15 @@ def check_invite(h):
     from telethon.tl.functions.messages import CheckChatInviteRequest
     r = client()(CheckChatInviteRequest(h))
     chat = getattr(r, "chat", None)
-    if chat is not None:      # уже состоим (или можно посмотреть) — ChatInviteAlready / ChatInvitePeek
+    if chat is not None:      # ChatInviteAlready — уже состоим; ChatInvitePeek — можно только посмотреть (не вступили!)
         _ENT[f"id{chat.id}"] = chat
-        return {"title": getattr(chat, "title", "") or "", "members": getattr(chat, "participants_count", 0) or 0,
-                "id": chat.id, "already": True, "broadcast": bool(getattr(chat, "broadcast", False))}
+        already = type(r).__name__ != "ChatInvitePeek"   # 19.12.2026: «посмотреть» считалось вступлением — группа
+        return {"title": getattr(chat, "title", "") or "",    # потом пропадала («нет среди чатов аккаунта»)
+                "members": getattr(chat, "participants_count", 0) or 0,
+                "id": chat.id, "already": already, "peek": not already,
+                "broadcast": bool(getattr(chat, "broadcast", False))}
     return {"title": getattr(r, "title", "") or "", "members": getattr(r, "participants_count", 0) or 0,
-            "id": None, "already": False, "broadcast": bool(getattr(r, "broadcast", False))}
+            "id": None, "already": False, "peek": False, "broadcast": bool(getattr(r, "broadcast", False))}
 
 
 def join_invite(h, gap_h=None):
@@ -360,6 +363,13 @@ def join_invite(h, gap_h=None):
         upd = client()(ImportChatInviteRequest(h))
     except Exception as e:
         _flood(st, e)
+        if type(e).__name__ == "InviteRequestSentError":   # группа по одобрению админа — заявка отправлена
+            st.setdefault("requested", {})[h[:8]] = now.strftime("%Y-%m-%d")
+            _log(st, "ok", f"приглашение {h[:6]}… (заявка, ждёт одобрения админа)")
+            JOIN_RESULTS.append((f"+{h[:6]}", "requested", ""))
+            print("Telegram: по приглашению — заявка отправлена, ждёт одобрения админа")
+            return "?"
+        JOIN_RESULTS.append((f"+{h[:6]}", "error", f"{type(e).__name__} {str(e)[:100]}"))
         _log(st, "err", f"приглашение {h[:6]}…: {type(e).__name__} {str(e)[:80]}")
         print(f"Telegram: не вступил по приглашению: {e}")
         return ""
@@ -368,6 +378,7 @@ def join_invite(h, gap_h=None):
     _ENT[name] = chat
     _JOINED_NOW.append(name)
     st.setdefault("joined", []).append(name)
+    JOIN_RESULTS.append((f"«{getattr(chat, 'title', '')}»", "joined", name))
     _log(st, "ok", f"«{getattr(chat, 'title', '')}» (закрытая, по приглашению)")
     print(f"Telegram: вступил по приглашению в «{getattr(chat, 'title', '')}» ({name})")
     return name
