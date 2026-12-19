@@ -2837,7 +2837,7 @@
   "teamlscofficial": 228,
   "danicacrewing": 1795,
   "official_ssa": 20417,
-  "crewjoin": 4852,
+  "crewjoin": 4857,
   "vak261": 4207,
   "offshorejobatsea": 13241,
   "lng_seafarer_jobs_channel": 230,
@@ -4444,6 +4444,20 @@
    "off": 0,
    "posts": 0,
    "date": "2026-12-19"
+  },
+  "dp_operator": {
+   "jobs": 0,
+   "jdpo": 0,
+   "off": 0,
+   "posts": 0,
+   "date": "2026-12-19"
+  },
+  "distributorpulsagratis": {
+   "jobs": 0,
+   "jdpo": 0,
+   "off": 0,
+   "posts": 0,
+   "date": "2026-12-19"
   }
  },
  "suggested": {
@@ -4956,7 +4970,7 @@
    "2026-12-16": 31,
    "2026-12-17": 19,
    "2026-12-18": 17,
-   "2026-12-19": 8
+   "2026-12-19": 9
   },
   "vak261": {
    "2026-12-09": 1,
@@ -5366,9 +5380,9 @@
  },
  "dir_day": "2026-12-19",
  "search_cnt": {
-  "2026-12-19": 9
+  "2026-12-19": 10
  },
- "search_i": 106,
+ "search_i": 107,
  "user_chans": [
   "vak261",
   "vacanciess_at_sea",
