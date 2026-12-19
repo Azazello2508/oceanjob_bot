@@ -328,8 +328,12 @@ def entity(name):
             if getattr(d.entity, "id", None) == cid:
                 _ENT[name] = d.entity
                 break
-        else:
-            raise RuntimeError(f"закрытой группы {name} нет среди чатов аккаунта")
+        else:     # 19.12.2026: группы нет в списке диалогов — достаём её по сохранённому приглашению
+            h = ((_load(SESSION_FILE) or {}).get("inv_of") or {}).get(name)
+            if h:
+                check_invite(h)
+            if name not in _ENT:
+                raise RuntimeError(f"закрытой группы {name} нет среди чатов аккаунта")
     return _ENT[name]
 
 
@@ -347,6 +351,16 @@ def check_invite(h):
                 "broadcast": bool(getattr(chat, "broadcast", False))}
     return {"title": getattr(r, "title", "") or "", "members": getattr(r, "participants_count", 0) or 0,
             "id": None, "already": False, "peek": False, "broadcast": bool(getattr(r, "broadcast", False))}
+
+
+def remember_invite(name, h, member=False):
+    """Закрытая группа ↔ её приглашение (чтобы найти группу, даже если её нет в списке диалогов);
+    member=True — аккаунт в ней уже состоит (ChatInviteAlready) — записать в joined."""
+    st = _load(SESSION_FILE) or {}
+    st.setdefault("inv_of", {})[name] = h
+    if member and name not in st.setdefault("joined", []):
+        st["joined"].append(name)
+    _save(SESSION_FILE, st)
 
 
 def join_invite(h, gap_h=None):
@@ -378,6 +392,7 @@ def join_invite(h, gap_h=None):
     _ENT[name] = chat
     _JOINED_NOW.append(name)
     st.setdefault("joined", []).append(name)
+    st.setdefault("inv_of", {})[name] = h
     JOIN_RESULTS.append((f"«{getattr(chat, 'title', '')}»", "joined", name))
     _log(st, "ok", f"«{getattr(chat, 'title', '')}» (закрытая, по приглашению)")
     print(f"Telegram: вступил по приглашению в «{getattr(chat, 'title', '')}» ({name})")

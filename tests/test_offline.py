@@ -820,6 +820,7 @@ _tu.join_invite = lambda h, g=None: (_jl.append(h), f"id{77 if 'Strong' in h els
 _tu.can_join = lambda g=None: True
 _tu.leave = lambda n: _jl.append("leave " + n)
 _tu.joined = lambda: {"id77"}
+_tu.remember_invite = lambda n, h, member=False: None
 _si = {"invites": {"Strong1234": {"n": 3, "ch": ["a", "b"], "last": "2026-12-19"},
                    "Weak5678": {"n": 3, "ch": ["a", "b"], "last": "2026-12-19"}},
        "inv_done": {"Strong1234": "2026-12-17 12 вак."}, "user_chans": ["id99", "vak261"]}
