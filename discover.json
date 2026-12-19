@@ -28,7 +28,7 @@
   },
   "artemraymarine": {
    "name": "ArtemRayMarine",
-   "n": 130,
+   "n": 131,
    "last": "2026-12-19",
    "how": [
     "справочник",
@@ -62,7 +62,7 @@
   },
   "maksraymarine": {
    "name": "MaksRaymarine",
-   "n": 151,
+   "n": 152,
    "last": "2026-12-19",
    "how": [
     "справочник",
@@ -88,7 +88,7 @@
   },
   "ukrainianseafarers": {
    "name": "Ukrainianseafarers",
-   "n": 209,
+   "n": 211,
    "last": "2026-12-19",
    "how": [
     "упоминание"
@@ -914,7 +914,7 @@
   },
   "anna_olivecrew": {
    "name": "Anna_OliveCrew",
-   "n": 16,
+   "n": 17,
    "last": "2026-12-19",
    "how": [
     "справочник",
@@ -2153,8 +2153,8 @@
   },
   "aiverniq_marinejobs": {
    "name": "AivernIQ_MarineJobs",
-   "n": 4,
-   "last": "2026-12-14",
+   "n": 5,
+   "last": "2026-12-19",
    "how": [
     "упоминание"
    ]
@@ -2786,6 +2786,14 @@
    "how": [
     "упоминание"
    ]
+  },
+  "offshore_atsea": {
+   "name": "Offshore_atsea",
+   "n": 1,
+   "last": "2026-12-19",
+   "how": [
+    "упоминание"
+   ]
   }
  },
  "upto": {
@@ -2801,7 +2809,7 @@
   "marineman_ltd": 48684,
   "balticcareer": 6955,
   "bsmcscukraine": 4659,
-  "olive_crew": 3081,
+  "olive_crew": 3082,
   "allcrewing": 3860,
   "jobformariners": 1229,
   "seamenvacancy": 1444,
@@ -2828,14 +2836,14 @@
   "ismira_agency": 440,
   "cruiseshipjobs": 24,
   "marinejobz": 194160,
-  "rekamore_su": 168121,
+  "rekamore_su": 168122,
   "shipjobsindia": 1,
   "ukrcrewing_official": 2427,
   "tsmexp": 897,
   "marinecareerorg": 17798,
   "findseajobs": 32590,
-  "morehod_ru": 31902,
-  "offshoreatsea": 27050,
+  "morehod_ru": 31904,
+  "offshoreatsea": 27052,
   "gm_seaman_cv": 2879,
   "cvcrewcom": 12926,
   "vesselsea": 3221,
@@ -2843,7 +2851,7 @@
   "oceancrewjobs": 33363,
   "crs_vacancies": 3625,
   "pervoemorskoe": 4581,
-  "ecrewing": 3335,
+  "ecrewing": 3336,
   "seaseaworks": 3934,
   "seaviewmaritime": 605,
   "hotoffshorejobs": 1265,
@@ -2853,13 +2861,13 @@
   "teamlscofficial": 228,
   "danicacrewing": 1795,
   "official_ssa": 20430,
-  "crewjoin": 4909,
+  "crewjoin": 4913,
   "vak261": 4207,
-  "offshorejobatsea": 13250,
+  "offshorejobatsea": 13261,
   "lng_seafarer_jobs_channel": 230,
   "marinemaneuseafarers": 14803,
   "mca_7_seas": 3576,
-  "vacanciess_at_sea": 150643,
+  "vacanciess_at_sea": 150665,
   "rabota_v_more2": 136808,
   "crewtrud": 15207,
   "sea111work": 358,
@@ -2879,8 +2887,8 @@
   "mariscrew_jobs": 138,
   "offshoreoffer": 10282,
   "sealander_crewing": 29477,
-  "raymarinecrewing": 3355,
-  "shiprecruitelegram": 7277,
+  "raymarinecrewing": 3357,
+  "shiprecruitelegram": 7278,
   "crewingservices": 42308,
   "ukrcrewingsgroup": 46271,
   "seavacancies": 25491,
@@ -2891,7 +2899,7 @@
   "marinemanwetfleet": 7979,
   "marinemanindia": 823,
   "marinemanindonesia": 9017,
-  "vesselwork1": 59083,
+  "vesselwork1": 59089,
   "denizcilim": 3815,
   "elektroteknikofficer": 8933,
   "viramaritime": 241,
@@ -4570,7 +4578,7 @@
    "2026-12-16": 23,
    "2026-12-17": 21,
    "2026-12-18": 27,
-   "2026-12-19": 3
+   "2026-12-19": 4
   },
   "alla_mariner_vacancies": {
    "2026-12-08": 1,
@@ -4757,7 +4765,7 @@
    "2026-12-16": 6,
    "2026-12-17": 6,
    "2026-12-18": 8,
-   "2026-12-19": 1
+   "2026-12-19": 2
   },
   "offshoreatsea": {
    "2026-12-09": 20,
@@ -5302,7 +5310,7 @@
    "2026-12-16": 3,
    "2026-12-17": 4,
    "2026-12-18": 5,
-   "2026-12-19": 2
+   "2026-12-19": 3
   },
   "crewingservices": {
    "2026-12-12": 3,
@@ -5445,7 +5453,8 @@
   "seavacancies",
   "ukrcrewing_chat",
   "Tanker_Vacancies",
-  "skcrewing1"
+  "skcrewing1",
+  "id2144892448"
  ],
  "since": {
   "maritimeforum": "2026-12-08",
@@ -5583,14 +5592,12 @@
   }
  },
  "inv_done": {
-  "jN3TmFXsSShmZTY6": "2026-12-19 12 вак.",
-  "9vVPYYA6PGE0ODUy": "2026-12-19 не открылось",
-  "BYbIZBwp46UyODhi": "2026-12-19 3 вак."
+  "jN3TmFXsSShmZTY6": "2026-12-19 12 вак."
  },
  "watch_day": "2026-12-19",
  "titles": {
   "id2144892448": "SM JobCenter | UA",
   "id1885191998": "SuperMariner | UA"
  },
- "inv_fix": 1
+ "inv_fix": 2
 }
