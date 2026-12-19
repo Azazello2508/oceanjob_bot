@@ -2730,6 +2730,14 @@
    "how": [
     "поиск Telegram"
    ]
+  },
+  "azzhra_luvv": {
+   "name": "Azzhra_luvv",
+   "n": 1,
+   "last": "2026-12-19",
+   "how": [
+    "упоминание"
+   ]
   }
  },
  "upto": {
@@ -2783,7 +2791,7 @@
   "gm_seaman_cv": 2879,
   "cvcrewcom": 12926,
   "vesselsea": 3221,
-  "cvsenderseaman": 19047,
+  "cvsenderseaman": 19048,
   "oceancrewjobs": 33352,
   "crs_vacancies": 3625,
   "pervoemorskoe": 4581,
@@ -2830,7 +2838,7 @@
   "seavacancies": 25487,
   "off23_vacancy": 46583,
   "shipcrewing": 14860,
-  "seamans_groupinfo": 25219,
+  "seamans_groupinfo": 25231,
   "jobspelaut": 15142,
   "marinemanwetfleet": 7979,
   "marinemanindia": 818,
@@ -4808,7 +4816,8 @@
    "2026-12-15": 17,
    "2026-12-16": 11,
    "2026-12-17": 15,
-   "2026-12-18": 29
+   "2026-12-18": 29,
+   "2026-12-19": 0
   },
   "allcrewing": {
    "2026-12-09": 1,
@@ -5242,7 +5251,8 @@
    "2026-12-15": 2,
    "2026-12-16": 3,
    "2026-12-17": 3,
-   "2026-12-18": 2
+   "2026-12-18": 2,
+   "2026-12-19": 0
   },
   "jobspelaut": {
    "2026-12-15": 5,
@@ -5310,9 +5320,9 @@
  },
  "dir_day": "2026-12-19",
  "search_cnt": {
-  "2026-12-19": 6
+  "2026-12-19": 7
  },
- "search_i": 103,
+ "search_i": 104,
  "user_chans": [
   "vak261",
   "vacanciess_at_sea",
