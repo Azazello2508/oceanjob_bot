@@ -6511,6 +6511,35 @@
 "dp_officer": false,
 "non_dp": false,
 "dp_hours": false
+},
+{
+"full": "Position publishing service was stopped for the night. Next 28 position(s) were not posted in main channel: 1. 2nd Engineer on Bulk Carrier 2. Chief Officer on Bulk Carrier 3. Master on Bulk Carrier 4. 3rd Officer on Container 5. Able Seaman on Ro-Ro 6. Fitter on Ro-Ro 7. 3rd Officer on Ro-Ro 8. Electrician on Ro-Ro 9. 2nd Engineer on Ro-Ro 10. 2nd Engineer on General Cargo and more 18 positions... If you dont want to miss any intresting position, join our bot @MarineCareerOfficialBot for free mailing service about new jobs in database. See you tomorrow.",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-19",
+"uk": "",
+"title": "Position publishing service was stopped for the night.",
+"url": "https://t.me/marinecareerorg/17799",
+"source": "Telegram: @marinecareerorg",
+"found": [
+"chief officer"
+],
+"fp": "fp-8662a7a77ff0bce7",
+"offshore": false,
+"info": {
+"rank": "Chief Officer / 3rd Officer / AB",
+"vessel": "Bulk carrier, Container"
+},
+"company": "",
+"place": "",
+"new": true,
+"repeat": false,
+"time": "2026-12-19T19:00:08+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": false
 }
 ],
 "msg_ids": [
@@ -6526,7 +6555,7 @@
 "last_list": "2026-12-19T18:49:14.298589+00:00",
 "uk_prev": 14,
 "cleared_upto": 15073,
-"last_full": "2026-12-19T18:15:42.950324+00:00",
+"last_full": "2026-12-19T19:05:23.042736+00:00",
 "last_msg_id": 15081,
 "alert_ids": [
 14938,
