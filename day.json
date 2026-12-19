@@ -2867,7 +2867,10 @@
 "junior_dp": false,
 "dp_officer": false,
 "non_dp": false,
-"dp_hours": false
+"dp_hours": false,
+"also": [
+"Telegram: @crewingservices"
+]
 },
 {
 "full": "CHIEF OFFICER · Offshore / supply, 2,948 dwt, Marshall Islands flag 💵 $440 / day 📅 Joining ASAP · 8 months 📍 Work in Asia 🔗 t.me/balticcareer/6560 ↗ Open or share this berth 🔎 Your rank, vessel, region and wage: @crewjoin_bot",
@@ -3292,7 +3295,7 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": false,
 "time": "2026-12-19T07:55:04+00:00",
 "also": [
@@ -3330,7 +3333,7 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": true,
 "time": "2026-12-19T07:56:10+00:00",
 "entry_seen": true,
@@ -3338,22 +3341,86 @@
 "dp_officer": false,
 "non_dp": false,
 "dp_hours": true
+},
+{
+"full": "🚢 Срочная вакансия: 2nd Officer (Второй помощник капитана) Тип судна: General Cargo Ship Рассмотрим в старт с чистым паспортом моряка Only Ukrainian 🇺🇦 Характеристики судна: • Год постройки: 1995 • Дедвейт (DWT): 4 084 т • Главный двигатель: MaK (2 840 кВт) • Флаг: Панама Условия работы: • Должность: 2nd Officer (2O) • Зарплата: 2 500 – 3 000 USD • Телефон / WhatsApp / Telegram: +380635287905",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-11",
+"uk": "",
+"title": "Срочная вакансия: 2nd Officer (Второй помощник капитана)",
+"url": "https://t.me/maritimeforum/264988",
+"source": "Telegram: @maritimeforum",
+"found": [
+"2nd officer",
+"2nd off"
+],
+"fp": "fp-c51826e5f2e00b04",
+"offshore": false,
+"info": {
+"rank": "2nd Officer",
+"vessel": "General cargo",
+"salary": "2 500 – 3 000 USD"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": true,
+"time": "2026-12-19T08:14:56+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": false
+},
+{
+"full": "🚢 СРОЧНАЯ ВАКАНСИЯ: CHIEF OFFICER (CO) Рассмотрим в старт с чистым паспортом моряка Only Ukrainian 🇺🇦 О судне: • Тип: Chemical / Oil Products Tanker • Год постройки: 2005 • DWT: 19 000 • Регион работы: India – Persian Gulf Условия контракта: • Должность: Chief Officer (Старший помощник капитана) • Зарплата: 9 500 USD + 100% надбавка за регион (Full Salary) • Длительность: 4 ± 1 месяца • Посадка: ASAP (срочная) • Телефон / WhatsApp / Telegram: +380635287905",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-10",
+"uk": "",
+"title": "СРОЧНАЯ ВАКАНСИЯ: CHIEF OFFICER (CO)",
+"url": "https://t.me/maritimeforum/264991",
+"source": "Telegram: @maritimeforum",
+"found": [
+"chief officer",
+"старший помощник"
+],
+"fp": "fp-d3776c7f5818ea3b",
+"offshore": false,
+"info": {
+"rank": "Chief Officer",
+"vessel": "Chemical tanker",
+"salary": "9 500 USD + 100% надбавка за р…",
+"joining": "ASAP (срочная)",
+"contract": "а"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": true,
+"time": "2026-12-19T08:23:08+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": false
 }
 ],
 "msg_ids": [
-14945,
-14946,
-14947,
-14948,
-14949,
-14950,
-14951
+14952,
+14953,
+14954,
+14955,
+14956,
+14957,
+14958
 ],
-"last_list": "2026-12-19T07:46:28.288848+00:00",
+"last_list": "2026-12-19T08:29:42.042397+00:00",
 "uk_prev": 14,
-"cleared_upto": 14944,
-"last_full": "2026-12-19T07:41:07.284161+00:00",
-"last_msg_id": 14951,
+"cleared_upto": 14951,
+"last_full": "2026-12-19T08:24:14.397183+00:00",
+"last_msg_id": 14958,
 "alert_ids": [
 14938
 ]
