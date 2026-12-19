@@ -3079,7 +3079,7 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": false,
 "time": "2026-12-19T07:15:28+00:00",
 "also": [
@@ -3115,7 +3115,7 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": false,
 "time": "2026-12-19T07:07:01+00:00",
 "entry_seen": true,
@@ -3150,7 +3150,7 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": true,
 "time": "2026-12-19T07:24:12+00:00",
 "entry_seen": true,
@@ -3183,9 +3183,82 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": false,
 "time": "2026-12-19T07:15:12+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": false
+},
+{
+"full": "⚓️ VACANCY – CHIEF OFFICER 🚢 Vessel: General Cargo 📦 DWT: 5,527 💰 Salary: 7,500–7,800 USD 📍 Joining: ASAP ✔️ Age limit: up to 55 years old 🚨 URGENT JOINING !!! 📩 Please send CV and documents in PM. 🕷 : www.start-manning.com ✉️ : ops@start-manning.com 😁 : WhatsApp: +380965371779 📱 : Telegram: t.me/andreeyVstart",
+"req": [
+{
+"kind": "age",
+"need": 55,
+"text": "7,800 USD 📍 Joining: ASAP ✔️ Age limit: up to 55 years old 🚨 URGENT JOINING !!"
+}
+],
+"flags": [],
+"first_seen": "2026-12-14",
+"uk": "",
+"title": "VACANCY – CHIEF OFFICER",
+"url": "https://t.me/maritimeforum/264981",
+"source": "Telegram: @maritimeforum",
+"found": [
+"chief officer"
+],
+"fp": "fp-ef84e2a8ca7455f3",
+"offshore": false,
+"info": {
+"rank": "Chief Officer",
+"vessel": "General cargo",
+"salary": "7,500–7,800 USD",
+"joining": "ASAP",
+"email": "ops@start-manning.com",
+"company": "start-manning.com"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": true,
+"time": "2026-12-19T07:26:12+00:00",
+"also": [
+"Telegram: @andreeyVstart"
+],
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": false
+},
+{
+"full": "CHIEF OFFICER · Bulk carrier 💵 Wage not stated 📅 Joining 25 Jan 2027 · 4 months 🔗 t.me/balticcareer/6562 ↗ Open or share this berth 🔎 Your rank, vessel, region and wage: @crewjoin_bot",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-19",
+"uk": "",
+"title": "CHIEF OFFICER",
+"url": "https://t.me/crewjoin/4879",
+"source": "Telegram: @crewjoin",
+"found": [
+"chief officer"
+],
+"fp": "fp-c3b19fe325052f3d",
+"offshore": false,
+"info": {
+"rank": "Chief Officer",
+"vessel": "Bulk carrier",
+"salary": "not stated",
+"joining": "25 Jan 2027 · 4 months"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-19T07:25:17+00:00",
 "entry_seen": true,
 "junior_dp": false,
 "dp_officer": false,
@@ -3194,18 +3267,19 @@
 }
 ],
 "msg_ids": [
-14939,
-14940,
-14941,
-14942,
-14943,
-14944
+14945,
+14946,
+14947,
+14948,
+14949,
+14950,
+14951
 ],
-"last_list": "2026-12-19T07:03:55.820862+00:00",
+"last_list": "2026-12-19T07:46:28.288848+00:00",
 "uk_prev": 14,
-"cleared_upto": 14938,
-"last_full": "2026-12-19T06:58:33.524022+00:00",
-"last_msg_id": 14944,
+"cleared_upto": 14944,
+"last_full": "2026-12-19T07:41:07.284161+00:00",
+"last_msg_id": 14951,
 "alert_ids": [
 14938
 ]
