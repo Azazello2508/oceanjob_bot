@@ -3058,7 +3058,11 @@
 "dp_officer": false,
 "non_dp": false,
 "dp_hours": true,
-"alerted": true
+"alerted": true,
+"also": [
+"Telegram: @marinejobs",
+"Telegram: @marine_vacancy"
+]
 },
 {
 "full": "TANKER 150 bın dwt -katılım 1-2 güne 📌 İKİNCİ KPT 11000 usd İRT:0541-816-88-46 sadece whatsaptan cv atabilirsiniz",
@@ -3264,6 +3268,76 @@
 "dp_officer": false,
 "non_dp": false,
 "dp_hours": false
+},
+{
+"full": "🔥 URGENT: Chief Officer (CO) | Chemical/Oil Products Tanker Рассмотрим в старт или смена флота Only Ukrainian 🇺🇦 💰 Зарплата: 8 000 – 8 500 USD (+ Double Basic за зону HRA) 📅 Контракт: 4 ± 1 мес. 📍 Посадка: ASAP в Фуджейре (ОАЭ), проход через Ормузский пролив 🚢 О судне: • Тип: Chemical/Oil Products Tanker • Год постройки: 1998 • DWT: 12 756 т • Телефон / WhatsApp / Telegram: +380635287905",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-19",
+"uk": "",
+"title": "URGENT: Chief Officer (CO) | Chemical/Oil Products Tanker",
+"url": "https://t.me/maritimeforum/264982",
+"source": "Telegram: @maritimeforum",
+"found": [
+"chief officer"
+],
+"fp": "fp-50779c6f79cec3c6",
+"offshore": false,
+"info": {
+"rank": "Chief Officer",
+"vessel": "Chemical tanker",
+"salary": "8 000 – 8 500 USD (+ Double Ba…",
+"joining": "ASAP в Фуджейре (ОАЭ), проход",
+"contract": "4 ± 1 мес"
+},
+"company": "",
+"place": "",
+"new": true,
+"repeat": false,
+"time": "2026-12-19T07:55:04+00:00",
+"also": [
+"Telegram: @Official_SSA",
+"Telegram: @sealander_crewing"
+],
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": false
+},
+{
+"full": "⚓ 2nd Officer 🚢 Vessel: AHTS 🌍 Region: Europe 🛂 Nationality: EU preferred 📅 Date: 1st February 🔄 Rotation: 6 weeks on/off long term 💰 Salary: €350/day ✅ Requirements: • AHT or similar vessel experience • DP endorsement preferred • Belgian or Dutch endorsement preferred ℹ️ Long-term contract; DP and Belgian/Dutch endorsement preferred but not mandatory. 📩 Contact: dr@offshore-operations.com #SecondOfficer #AHTS #OffshoreFleet SUBSCRIBE FOR VACANCIES",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-18",
+"uk": "",
+"title": "2nd Officer",
+"url": "https://t.me/marine_vacancy/5798",
+"source": "Telegram: @marine_vacancy",
+"found": [
+"2nd officer",
+"2nd off"
+],
+"fp": "fp-7333fd21e6a70584",
+"offshore": true,
+"info": {
+"rank": "2nd Officer",
+"vessel": "AHTS",
+"salary": "€350/day",
+"contract": "6 weeks on/off long term",
+"email": "dr@offshore-operations.com",
+"company": "offshore-operations.com"
+},
+"company": "",
+"place": "",
+"new": true,
+"repeat": true,
+"time": "2026-12-19T07:56:10+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": true
 }
 ],
 "msg_ids": [
