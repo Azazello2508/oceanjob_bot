@@ -203,8 +203,8 @@ def try_invites(bot, s, today, by_user, limit=INVITES_PER_RUN, gap_h=None):
         return 0
     import tguser
     done = s.setdefault("inv_done", {})
-    if s.get("inv_fix") != 1:   # 19.12.2026: «посмотреть» (ChatInvitePeek) считалось вступлением — проверить заново
-        s["inv_fix"] = 1
+    if s.get("inv_fix", 0) < 2:   # 19.12.2026: «посмотреть» (ChatInvitePeek) считалось вступлением — проверить заново
+        s["inv_fix"] = 2      # 2 — ещё раз: «уже состою» не записывалось в joined, группа выпадала из чтения
         for h in [h for h, v in done.items() if "вак." in v or "не открылось" in v]:
             del done[h]
     joined = tguser.joined()    # закрытая группа, в которую на самом деле не вступили, — не читаем (иначе ошибка)
@@ -231,6 +231,7 @@ def try_invites(bot, s, today, by_user, limit=INVITES_PER_RUN, gap_h=None):
         res = None
         if info["already"] or info.get("peek"):
             name = f"id{info['id']}"
+            tguser.remember_invite(name, h, member=info["already"])
             try:      # уже состоим или группу можно посмотреть без вступления — сначала считаем вакансии
                 res = _count(bot, [t for _, t, _, _ in tguser.messages(name, week_ago, limit=300, join_first=False)])
             except Exception as e:
