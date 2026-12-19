@@ -203,6 +203,12 @@ def try_invites(bot, s, today, by_user, limit=INVITES_PER_RUN, gap_h=None):
         return 0
     import tguser
     done = s.setdefault("inv_done", {})
+    if s.get("inv_fix") != 1:   # 19.12.2026: «посмотреть» (ChatInvitePeek) считалось вступлением — проверить заново
+        s["inv_fix"] = 1
+        for h in [h for h, v in done.items() if "вак." in v or "не открылось" in v]:
+            del done[h]
+    joined = tguser.joined()    # закрытая группа, в которую на самом деле не вступили, — не читаем (иначе ошибка)
+    s["user_chans"] = [c for c in s.get("user_chans", []) if not tguser.is_private(c) or c.lower() in joined]
     cands = sorted([(len(v["ch"]), v["n"], h) for h, v in s.get("invites", {}).items()
                     if h not in done and (v["n"] >= 2 or len(v["ch"]) >= 2)], reverse=True)
     joined_n = 0
@@ -221,25 +227,42 @@ def try_invites(bot, s, today, by_user, limit=INVITES_PER_RUN, gap_h=None):
             print(f"Приглашение {h[:6]}… «{title}» — не похоже на вакансии")
             done[h] = f"{today} не про вакансии: {title[:40]}"
             continue
-        if info["already"]:
+        week_ago = datetime.now(timezone.utc) - timedelta(days=7)
+        res = None
+        if info["already"] or info.get("peek"):
             name = f"id{info['id']}"
-        else:
+            try:      # уже состоим или группу можно посмотреть без вступления — сначала считаем вакансии
+                res = _count(bot, [t for _, t, _, _ in tguser.messages(name, week_ago, limit=300, join_first=False)])
+            except Exception as e:
+                print(f"Закрытая группа «{title}»: не прочиталась ({e})")
+                done[h] = f"{today} не прочиталась"
+                continue
+            if info.get("peek"):
+                print(f"Закрытая группа «{title}» (посмотрел без вступления): {res}")
+                if res["jobs"] < MIN_JOBS:
+                    done[h] = f"{today} {res['jobs']} вак. (не вступал)"
+                    continue
+        if not info["already"]:
             if not tguser.can_join(gap_h):
                 print(f"Приглашение «{title}»: вступлю позже (лимит вступлений)")
                 return joined_n                   # не отмечаем — попробуем в следующую проверку
             if joined_n and gap_h is not None:
                 _pause()
             name = tguser.join_invite(h, gap_h)
+            if name == "?":
+                done[h] = f"{today} заявка отправлена"
+                joined_n += 1
+                continue
             if not name:
                 return joined_n
             joined_n += 1
-        week_ago = datetime.now(timezone.utc) - timedelta(days=7)
-        try:
-            res = _count(bot, [t for _, t, _, _ in tguser.messages(name, week_ago, limit=300, join_first=False)])
-        except Exception as e:
-            print(f"Закрытая группа «{title}»: не прочиталась ({e})")
-            done[h] = f"{today} не прочиталась"
-            continue
+        if res is None:
+            try:
+                res = _count(bot, [t for _, t, _, _ in tguser.messages(name, week_ago, limit=300, join_first=False)])
+            except Exception as e:
+                print(f"Закрытая группа «{title}»: не прочиталась ({e})")
+                done[h] = f"{today} не прочиталась"
+                continue
         print(f"Закрытая группа «{title}» ({name}): {res}")
         done[h] = f"{today} {res['jobs']} вак."
         s.setdefault("titles", {})[name] = title
@@ -298,30 +321,37 @@ def join_now(bot, s, today, day, want=3, user_list=None, extra=0):
     want = max(0, min(want + extra, tguser.JOIN_PER_DAY + extra - ok_today))
     got, fail = [], []
     names = queue(s, user_list)
-    if extra:      # разовая прибавка: если очередь кончилась — группы послабее (2+ вакансии за неделю)
-        done = tguser.joined() | tguser.dead() | {n.lower() for n in names} | set(s.get("removed", {}))
-        names += [s["mentions"].get(low, {}).get("name", low) for *_, low in sorted(
-            [(r["jdpo"], r["off"], r["jobs"], low) for low, r in s.get("checked", {}).items()
-             if r.get("via") == "user" and r["jobs"] >= 2 and low not in done and low not in s.get("skip", {})],
-            reverse=True)]
-    for name in names:
-        if len(got) >= want or not tguser.can_join(0):
-            break
-        if got:
-            _pause()
-        res = tguser.join(name, gap_h=0)
-        if res in ("joined", "requested"):
-            _add_user(s, name)
-            got.append(name)
-        elif res in ("dead", "error"):
-            fail.append(f"@{name} — {'группы больше нет' if res == 'dead' else 'ошибка'}")
-    if len(got) < want and tguser.can_join(0):
+
+    def go(lst):
+        for name in lst:
+            if len(got) >= want or not tguser.can_join(0):
+                break
+            if got:
+                _pause()
+            res = tguser.join(name, gap_h=0)
+            if res in ("joined", "requested"):
+                _add_user(s, name)
+                got.append(name)
+            elif res in ("dead", "error"):
+                fail.append(f"@{name} — {'группы больше нет' if res == 'dead' else 'ошибка'}")
+
+    go(names)
+    if len(got) < want and tguser.can_join(0):      # закрытые группы по приглашениям (4+ вакансий за неделю)
         try:
             if got:
                 _pause()
-            try_invites(bot, s, today, True, limit=6, gap_h=0)
+            got += ["+"] * try_invites(bot, s, today, True, limit=6, gap_h=0)
         except Exception as e:
             fail.append(f"приглашения: {e}")
+    if len(got) < want and tguser.can_join(0):
+        # 19.12.2026: очередь кончилась (во все сильные группы уже вступил) — группы послабее (2+ вакансии за неделю)
+        done = tguser.joined() | tguser.dead() | {n.lower() for n in names} | set(s.get("removed", {}))
+        weak = [s["mentions"].get(low, {}).get("name", low) for *_, low in sorted(
+            [(r["jdpo"], r["off"], r["jobs"], low) for low, r in s.get("checked", {}).items()
+             if r.get("via") == "user" and r["jobs"] >= 2 and low not in done and low not in s.get("skip", {})],
+            reverse=True)]
+        names += weak
+        go(weak)
     ok = tguser.join_log().get(utc, {}).get("ok", [])
     lines = []
     for o in ok:

@@ -771,7 +771,7 @@ class _Cl:
 _tu.client = lambda: _Cl()
 _sq = {"checked": {"ocean_armada": {"jobs": 3, "jdpo": 1, "off": 3, "via": "user"},
                    "vesselwork1": {"jobs": 6, "jdpo": 0, "off": 0, "via": "user"},
-                   "weak": {"jobs": 2, "jdpo": 0, "off": 0, "via": "user"}},
+                   "weak": {"jobs": 1, "jdpo": 0, "off": 0, "via": "user"}},
        "mentions": {}, "skip": {}, "removed": {}, "user_chans": []}
 _q = _d.queue(_sq, ["vak261", "gonegroup", "oldmember"])
 assert _q == ["gonegroup", "oldmember", "ocean_armada", "vesselwork1"], _q
@@ -794,6 +794,7 @@ assert "@ocean_armada" in _sent[0] and "@vesselwork1" in _sent[0] and "@oldmembe
 assert "группы больше нет" in _sent[0] and _sq["user_chans"] == ["ocean_armada", "vesselwork1"]
 assert _tu.join("another", gap_h=0) == "joined" and _tu.join("more", gap_h=0) == "blocked"   # лимит 3 в сутки
 _sq["checked"]["skcrewing1"] = {"jobs": 2, "jdpo": 0, "off": 0, "via": "user"}
+_sq["checked"]["weak"]["jobs"] = 2
 _sent.clear()
 _d.join_now(_B(), _sq, "2026-12-17", {}, user_list=[], extra=2)   # «и ещё в 2 вступи» — разово сверх 3
 assert {"skcrewing1", "weak"} <= _tu.joined() and _tu.join("evenmore", gap_h=0) == "blocked", _sent
@@ -801,6 +802,34 @@ _jr = json.loads(Path("join_report.json").read_text())
 assert _jr["extra"] == 2 and any(r[1] == "joined" for r in _jr["results"])
 Path("join_report.json").unlink()
 print("Закрытые группы по приглашениям, очередь и «вступи сейчас» ✅")
+# 19.12.2026: «посмотреть без вступления» (ChatInvitePeek) — не вступление; вступаем, только если 4+ вакансий
+import types
+_tm = sys.modules.get("telethon.tl.functions.messages")
+if _tm is not None and not hasattr(_tm, "CheckChatInviteRequest"):
+    _tm.CheckChatInviteRequest = lambda h: h
+class ChatInvitePeek:
+    def __init__(self, cid): self.chat = types.SimpleNamespace(id=cid, title="SM JobCenter | UA", participants_count=900)
+_peek_jobs = {"id77": ["2nd Officer DPO PSV DP2"] * 5, "id88": ["2nd Officer bulk"]}
+_tu.check_invite = (lambda h, _o=_tu.check_invite: _o(h))
+_tu.client = lambda: (lambda req: ChatInvitePeek(77 if "Strong" in str(req) else 88))
+_info = _tu.check_invite("Strong1234")
+assert _info["peek"] and not _info["already"] and _info["id"] == 77
+_tu.messages = lambda name, *a, **k: [(1, x, None, "") for x in _peek_jobs.get(name, [])]
+_jl = []
+_tu.join_invite = lambda h, g=None: (_jl.append(h), f"id{77 if 'Strong' in h else 88}")[1]
+_tu.can_join = lambda g=None: True
+_tu.leave = lambda n: _jl.append("leave " + n)
+_tu.joined = lambda: {"id77"}
+_si = {"invites": {"Strong1234": {"n": 3, "ch": ["a", "b"], "last": "2026-12-19"},
+                   "Weak5678": {"n": 3, "ch": ["a", "b"], "last": "2026-12-19"}},
+       "inv_done": {"Strong1234": "2026-12-17 12 вак."}, "user_chans": ["id99", "vak261"]}
+class _BB(_B):
+    def __getattr__(self, n): return getattr(bot, n)
+_n = _d.try_invites(_BB(), _si, "2026-12-19", True, limit=5, gap_h=0)
+assert _n == 1 and _jl == ["Strong1234"], _jl            # слабую посмотрел и не вступал, сильную — вступил
+assert "id77" in _si["user_chans"] and "id99" not in _si["user_chans"], _si["user_chans"]
+assert "не вступал" in _si["inv_done"]["Weak5678"]
+print("Приглашения: «посмотреть» ≠ «вступил» ✅")
 
 # Турция (17.12.2026): турецкие/азербайджанские написания должностей, машинные — нет; экран «🇹🇷 Турция»
 for _t, _r in [("TANKER | İKİNCİ KPT | 10000 usd", "chief officer"), ("2. Kaptan Aranıyor - LPG Carrier", "chief officer"),
