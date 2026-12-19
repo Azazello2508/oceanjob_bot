@@ -2890,7 +2890,7 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": false,
 "time": "2026-12-19T06:44:48+00:00",
 "entry_seen": true,
@@ -2898,18 +2898,183 @@
 "dp_officer": false,
 "non_dp": false,
 "dp_hours": false
+},
+{
+"full": "Required Chief Off for Oil / Product Tanker · Joining 02 Jan, 2027 — Urgent Requirement Of Chief Officer For Oil/Product Tanker Vessel, Immediate Joining, Experience Required 6 Months, GRT 22,000, Joining KHK Or Fujairah Within 2-3 Days, Hormuz Cross, White COC Preferred But Other COC Can Also Apply, Salary 6000 to 6500 USD.",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-19",
+"uk": "",
+"title": "Required Chief Off for Oil / Product Tanker · Joining 02 Jan, 2027",
+"url": "https://www.seafarerjobs.com/hot-jobs/1375",
+"source": "seafarerjobs.com",
+"found": [],
+"fp": null,
+"offshore": false,
+"info": {
+"rank": "Chief Officer",
+"vessel": "Product tanker",
+"joining": "02 Jan, 2027 1375"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-19T06:59:28.529953+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": false
+},
+{
+"full": "Required 2nd Off for Oil / Product Tanker · Joining 02 Jan, 2027 — Urgent Requirement Of 2nd Officer For Oil/Product Tanker Vessel, Immediate Joining, Experience Required 6 Months, GRT 22,000, Joining KHK Or Fujairah Within 2-3 Days, Hormuz Cross, White COC Preferred But Other COC Can Also Apply, Salary 3000 USD.",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-19",
+"uk": "",
+"title": "Required 2nd Off for Oil / Product Tanker · Joining 02 Jan, 2027",
+"url": "https://www.seafarerjobs.com/hot-jobs/1376",
+"source": "seafarerjobs.com",
+"found": [],
+"fp": null,
+"offshore": false,
+"info": {
+"rank": "2nd Officer",
+"vessel": "Product tanker",
+"joining": "02 Jan, 2027 1376"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-19T06:59:28.848421+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": false
+},
+{
+"full": "Need Candidates for Offshore DP2 Vessels https://oceancrew.org/vacancies/offshore/full-crew/full-set-crew-for-offshore-dp2-vessels_16-12-2026?code=311660 CLICK HERE TO APPLY 🔺 🔺 SEND YOUR RESUME 🔺 🔺 Master Chief Officer 2nd Officer 3rd Officer Bosun Able Seaman (AB) Ordinary Seaman (OS) Engine Department Chief Engineer 2nd Engineer 3rd Engineer ETO Fitter Motorman Oiler Wiper Chief Cook Cook Steward #apply #cv #jobs #jobalert #maritime #oceancrew #offshore #drill Photo: Illustration, doesn’t coincide the vacancy",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-19",
+"uk": "",
+"title": "Need Candidates for Offshore DP2 Vessels",
+"url": "https://t.me/oceancrewjobs/33356",
+"source": "Telegram: @oceancrewjobs",
+"found": [
+"chief officer",
+"2nd officer",
+"2nd off"
+],
+"fp": "fp-47f929997d333bbc",
+"offshore": true,
+"info": {
+"rank": "Chief Officer / 2nd Officer / 3rd Officer",
+"company": "https://oceancrew.org/vacancies/off…"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-19T06:48:22+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": true,
+"non_dp": false,
+"dp_hours": true
+},
+{
+"full": "Need Candidates for PCTC / PCC Vessels https://oceancrew.org/vacancies/merchant/full-crew/all-ranks-for-pctc-pcc-vessels_16-12-2026?code=311660 TO SEND YOUR RESUME - FOLLOW THE LINK ⏏️ ⏏️ ⏏️ Master Chief Officer 2nd Officer 3rd Officer Chief Engineer 2nd Engineer 3rd Engineer 4th Engineer ETO Electrician Bosun AB OS Oiler Fitter Motorman Wiper Messman Chief Cook Cook Assistant Cook Steward Cadet #apply #cv #jobs #jobalert #maritime #oceancrew #merchant Photo: Illustration, doesn’t coincide the vacancy",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-19",
+"uk": "",
+"title": "Need Candidates for PCTC / PCC Vessels",
+"url": "https://t.me/oceancrewjobs/33357",
+"source": "Telegram: @oceancrewjobs",
+"found": [
+"chief officer",
+"2nd officer",
+"2nd off"
+],
+"fp": "fp-32f9087a9da07335",
+"offshore": false,
+"info": {
+"rank": "Chief Officer / 2nd Officer / 3rd Officer",
+"vessel": "PCTC",
+"company": "https://oceancrew.org/vacancies/mer…"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-19T06:48:45+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": false
+},
+{
+"full": "Vacancy Code 03 URGENTLY REQUIRED BELOW CANDIDATES ON SCOV DP2 GRT 9423, built 2009, Flag Norway, 1 Crane of 150 tonnes SWL Joining – 6th of January Area of sailing – North Sea Contract Duration: 4 weeks Would consider only applicants holding valid EU passport or Ukrainian with residence permit in EU due to vessel's flag specific requirements. 📍 3rd Officer/DPO (2nd Off/DPO in Norway) Wages – 240 EUR per day 📝 Required Experience: 12 months on MPSV/OCV/DSV types of vessels actual on board in the rank of 3rd Officer/DPO. ❗️ Special Requirements: The candidate must hold Officer of the Watch License, DP Full certificate, HUET and CA-EBS. 👉 Рls send your updated CV to crew@navis.eu Make certain following data is contained in subject of your email: Vacancy code / Rank / Full Name / Nationality / Min Day Rate Otherwise your message would be deleted without being read ❗️ Kindly share this employment offer to your friend opened to new challenges 📢",
+"req": [
+{
+"kind": "dp",
+"need": "unlimited",
+"text": "Officer of the Watch License, DP Full certificate, HUET and CA-EBS"
+}
+],
+"flags": [],
+"first_seen": "2026-12-19",
+"uk": "",
+"title": "Vacancy Code",
+"url": "https://t.me/Navis_NCM/5543",
+"source": "Telegram: @Navis_NCM",
+"found": [
+"dpo",
+"2nd off"
+],
+"fp": "fp-b6e07a71630796b9",
+"offshore": true,
+"info": {
+"rank": "2nd Officer / 3rd Officer / DPO",
+"vessel": "MPSV, CSV",
+"salary": "s – 240 EUR per day",
+"joining": "6th of January",
+"contract": "4 weeks",
+"email": "crew@navis.eu",
+"company": "navis.eu"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-19T07:02:29+00:00",
+"entry_seen": true,
+"junior_dp": true,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": true,
+"alerted": true
 }
 ],
 "msg_ids": [
-14933,
-14934,
-14935,
-14936,
-14937
+14939,
+14940,
+14941,
+14942,
+14943,
+14944
 ],
-"last_list": "2026-12-19T06:20:37.688189+00:00",
+"last_list": "2026-12-19T07:03:55.820862+00:00",
 "uk_prev": 14,
-"cleared_upto": 14932,
-"last_full": "2026-12-19T06:11:13.244435+00:00",
-"last_msg_id": 14937
+"cleared_upto": 14938,
+"last_full": "2026-12-19T06:58:33.524022+00:00",
+"last_msg_id": 14944,
+"alert_ids": [
+14938
+]
 }
