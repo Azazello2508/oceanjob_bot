@@ -1,6 +1,14 @@
 {
- "ok": "2026-12-19T09:53:47.264019+00:00",
+ "ok": "2026-12-19T10:15:20.632810+00:00",
  "jobs": [
+  {
+   "id": "linkedin-4478079217",
+   "title": "2nd Officer Offshore · Van Oord · Rotterdam, South Holland, Netherlands",
+   "url": "https://www.linkedin.com/jobs/view/4478079217",
+   "company": "Van Oord",
+   "place": "Rotterdam, South Holland, Netherlands",
+   "found_at": "2026-12-19T10:15:20.632810+00:00"
+  },
   {
    "id": "linkedin-4494165245",
    "title": "Chief Officer, Marine Operations · Suncor · Greater St. John's Metropolitan Area",
@@ -194,12 +202,19 @@
    "title": "Chief Officer, Marine Operations",
    "place": "Greater St. John's Metropolitan Area",
    "link": "https://ca.linkedin.com/company/suncor"
+  },
+  {
+   "id": "4478079217",
+   "company": "Van Oord",
+   "title": "2nd Officer Offshore",
+   "place": "Rotterdam, South Holland, Netherlands",
+   "link": "https://nl.linkedin.com/company/van-oord"
   }
  ],
  "last": {
-  "time": "2026-12-19T09:53:47.264019+00:00",
-  "answered": 30,
+  "time": "2026-12-19T10:15:20.632810+00:00",
+  "answered": 31,
   "total": 41
  },
- "start": 51
+ "start": 41
 }
