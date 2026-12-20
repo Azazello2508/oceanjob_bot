@@ -1930,18 +1930,44 @@
 "dp_officer": false,
 "non_dp": true,
 "dp_hours": false
+},
+{
+"full": "2nd Officer Job on Utility Vessel Found 20 Dec — A 2nd Officer is sought for a utility vessel. Applicants require 365 days of rank experience on similar vessels, a National CoC OOW II/1, and STCW certification. An ARAMCO approval and H2S certificate are advantageous. The contract duration is 4 months +/- 1, with joining in January. Indonesian nationality is preferred.",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-20",
+"uk": "",
+"title": "2nd Officer Job on Utility Vessel Found 20 Dec",
+"url": "https://maritime-union.com/job/266742",
+"source": "maritime-union.com",
+"found": [],
+"fp": null,
+"offshore": false,
+"info": {
+"rank": "2nd Officer"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-20T04:27:00.522734+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": false
 }
 ],
 "msg_ids": [
-15108,
-15109,
-15110,
-15111,
-15112
+15113,
+15114,
+15115,
+15116,
+15117
 ],
-"last_list": "2026-12-20T03:46:56.098151+00:00",
+"last_list": "2026-12-20T04:30:43.643997+00:00",
 "uk_prev": 6,
-"cleared_upto": 15107,
-"last_full": "2026-12-20T03:43:00.552035+00:00",
-"last_msg_id": 15112
+"cleared_upto": 15112,
+"last_full": "2026-12-20T04:23:17.729299+00:00",
+"last_msg_id": 15117
 }
