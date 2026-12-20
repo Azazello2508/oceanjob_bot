@@ -1006,6 +1006,39 @@
 "dp_officer": false,
 "non_dp": false,
 "dp_hours": false
+},
+{
+"full": "2nd Officer Job on Bulk Carrier Vessel Found 20 Dec — Experienced 2nd Officer is sought for a Bulk Carrier vessel. Joining is in Singapore on December 23, 2026, for an 8-month contract. The monthly salary is USD 2,800, with a Warzone Bonus. Requirements include valid certificates for at least 18 months, minimum 2 years of experience in rank on this vessel type, and fluent English. Previous experience with multinational crews is necessary.",
+"req": [
+{
+"kind": "exp",
+"need": 2,
+"text": "cates for at least 18 months, minimum 2 years of experience in rank on this vessel type"
+}
+],
+"flags": [],
+"first_seen": "2026-12-20",
+"uk": "",
+"title": "2nd Officer Job on Bulk Carrier Vessel Found 20 Dec",
+"url": "https://maritime-union.com/job/266735",
+"source": "maritime-union.com",
+"found": [],
+"fp": null,
+"offshore": false,
+"info": {
+"rank": "2nd Officer",
+"vessel": "Bulk carrier"
+},
+"company": "",
+"place": "",
+"new": true,
+"repeat": false,
+"time": "2026-12-20T00:33:59.719544+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": false
 }
 ],
 "msg_ids": [
