@@ -2814,6 +2814,22 @@
     "упоминание",
     "справочник"
    ]
+  },
+  "turkdenizcileri": {
+   "name": "turkdenizcileri",
+   "n": 2,
+   "last": "2026-12-20",
+   "how": [
+    "поиск Telegram"
+   ]
+  },
+  "denizciturkiye": {
+   "name": "denizciturkiye",
+   "n": 2,
+   "last": "2026-12-20",
+   "how": [
+    "поиск Telegram"
+   ]
   }
  },
  "upto": {
@@ -4518,6 +4534,14 @@
    "posts": 0,
    "via": "user",
    "date": "2026-12-20"
+  },
+  "turkdenizcileri": {
+   "jobs": 0,
+   "jdpo": 0,
+   "off": 0,
+   "posts": 5,
+   "via": "user",
+   "date": "2026-12-20"
   }
  },
  "suggested": {
@@ -5484,9 +5508,9 @@
  },
  "dir_day": "2026-12-20",
  "search_cnt": {
-  "2026-12-20": 6
+  "2026-12-20": 7
  },
- "search_i": 115,
+ "search_i": 116,
  "user_chans": [
   "vak261",
   "vacanciess_at_sea",
