@@ -2830,12 +2830,20 @@
    "how": [
     "поиск Telegram"
    ]
+  },
+  "mtwtu": {
+   "name": "MTWTU",
+   "n": 2,
+   "last": "2026-12-20",
+   "how": [
+    "пересылка"
+   ]
   }
  },
  "upto": {
-  "maritimeforum": 265134,
+  "maritimeforum": 265145,
   "seajobfinder": 43189,
-  "onboard_su": 21053,
+  "onboard_su": 21054,
   "marinejobs": 45329,
   "crewingua": 45576,
   "jobfor_seamen": 13027,
@@ -2872,7 +2880,7 @@
   "ismira_agency": 440,
   "cruiseshipjobs": 24,
   "marinejobz": 194160,
-  "rekamore_su": 168154,
+  "rekamore_su": 168155,
   "shipjobsindia": 1,
   "ukrcrewing_official": 2427,
   "tsmexp": 897,
@@ -2924,7 +2932,7 @@
   "offshoreoffer": 10282,
   "sealander_crewing": 29482,
   "raymarinecrewing": 3378,
-  "shiprecruitelegram": 7283,
+  "shiprecruitelegram": 7284,
   "crewingservices": 42308,
   "ukrcrewingsgroup": 46272,
   "seavacancies": 25498,
@@ -4549,6 +4557,13 @@
    "off": 0,
    "posts": 0,
    "via": "user",
+   "date": "2026-12-20"
+  },
+  "mtwtu": {
+   "jobs": 0,
+   "jdpo": 0,
+   "off": 0,
+   "posts": 6,
    "date": "2026-12-20"
   }
  },
