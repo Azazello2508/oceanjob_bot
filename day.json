@@ -4598,6 +4598,71 @@
 "dp_officer": false,
 "non_dp": false,
 "dp_hours": false
+},
+{
+"full": "🚨 DID YOU MISS THESE JOB OPPORTUNITIES THIS WEEK? While you were scrolling, new career opportunities were appearing on SeaFormat. 💰 LNG — SALARIES UP TO $22,300! 🔥 Master — $22,300 🔥 Chief Engineer — $21,500 🔥 Chief Officer / 2nd Engineer — $17,000 🌊 OFFSHORE — MASS RECRUITMENT! ⚓ DP2 Vessel — 18 open positions ⚓ PSV — ETO, ABs & Cooks ⚓ Offshore opportunities across multiple ranks 🚀 START IN RANK & CHANGE FLEET Looking for your first contract in a higher rank? Planning to move from Merchant Shipping to Offshore? Discover opportunities beyond your current fleet. 📊 3,000+ ACTIVE MARITIME OPPORTUNITIES ⚠️ HAVEN’T COMPLETED YOUR PROFILE YET? Without a completed career profile, we cannot accurately match vacancies to your rank and preferred vessel types. It only takes a few minutes to finish your setup. Already completed your profile? Check your latest matching vacancies — you may have missed some great opportunities! 🎁 Your first full SeaFormat Selected vacancy view is FREE! Don’t wait until the best positions are filled. 🔥 YOUR NEXT CONTRACT COULD BE ONE APPLICATION AWAY!",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-20",
+"uk": "",
+"title": "DID YOU MISS THESE JOB OPPORTUNITIES THIS WEEK?",
+"url": "https://t.me/seajobfinder/43187",
+"source": "Telegram: @seajobfinder",
+"found": [
+"chief officer"
+],
+"fp": "fp-f7a81ee78aa9a282",
+"offshore": true,
+"info": {
+"rank": "Chief Officer",
+"vessel": "PSV, LNG",
+"contract": "in a higher rank? Plannin",
+"salary": "$22,300"
+},
+"company": "",
+"place": "",
+"new": true,
+"repeat": false,
+"time": "2026-12-20T10:31:20+00:00",
+"also": [
+"Telegram: @Sea_format",
+"Telegram: @MaritimeUkraine"
+],
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": false
+},
+{
+"full": "SECOND OFFICER · Offshore / supply, 2,948 dwt 💵 $330 / day 📅 Joining ASAP · 8 months 📍 Work in Asia 🔗 t.me/balticcareer/6606 ↗ Open or share this berth 🔎 Your rank, vessel, region and wage: @crewjoin_bot",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-20",
+"uk": "",
+"title": "SECOND OFFICER",
+"url": "https://t.me/crewjoin/4958",
+"source": "Telegram: @crewjoin",
+"found": [
+"second officer"
+],
+"fp": "fp-5c933087ab1333e2",
+"offshore": true,
+"info": {
+"rank": "2nd Officer",
+"salary": "@crewjoinbot 4958",
+"joining": "ASAP · 8 months"
+},
+"company": "",
+"place": "",
+"new": true,
+"repeat": false,
+"time": "2026-12-20T10:15:20+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": false
 }
 ],
 "msg_ids": [
