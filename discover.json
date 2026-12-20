@@ -28,7 +28,7 @@
   },
   "artemraymarine": {
    "name": "ArtemRayMarine",
-   "n": 134,
+   "n": 135,
    "last": "2026-12-20",
    "how": [
     "справочник",
@@ -62,7 +62,7 @@
   },
   "maksraymarine": {
    "name": "MaksRaymarine",
-   "n": 154,
+   "n": 156,
    "last": "2026-12-20",
    "how": [
     "справочник",
@@ -88,7 +88,7 @@
   },
   "ukrainianseafarers": {
    "name": "Ukrainianseafarers",
-   "n": 217,
+   "n": 220,
    "last": "2026-12-20",
    "how": [
     "упоминание"
@@ -2840,7 +2840,7 @@
   "crewingua": 45575,
   "jobfor_seamen": 13027,
   "seamenjob": 107440,
-  "andreeyvstart": 1495,
+  "andreeyvstart": 1496,
   "job_for_seaman": 17285,
   "marineman_ltd": 48691,
   "balticcareer": 6955,
@@ -2854,7 +2854,7 @@
   "supermariner_ua": 4068,
   "sm_job_center": 2601,
   "offshorecv": 1660,
-  "offshorevacancies": 48047,
+  "offshorevacancies": 48049,
   "help_seafarers": 4966,
   "offshorefleetjob": 11154,
   "alphacrew": 3641,
@@ -2872,7 +2872,7 @@
   "ismira_agency": 440,
   "cruiseshipjobs": 24,
   "marinejobz": 194160,
-  "rekamore_su": 168145,
+  "rekamore_su": 168147,
   "shipjobsindia": 1,
   "ukrcrewing_official": 2427,
   "tsmexp": 897,
@@ -2884,10 +2884,10 @@
   "cvcrewcom": 12926,
   "vesselsea": 3221,
   "cvsenderseaman": 19048,
-  "oceancrewjobs": 33376,
+  "oceancrewjobs": 33379,
   "crs_vacancies": 3625,
   "pervoemorskoe": 4581,
-  "ecrewing": 3337,
+  "ecrewing": 3339,
   "seaseaworks": 3934,
   "seaviewmaritime": 605,
   "hotoffshorejobs": 1265,
@@ -2897,9 +2897,9 @@
   "teamlscofficial": 228,
   "danicacrewing": 1795,
   "official_ssa": 20440,
-  "crewjoin": 4948,
+  "crewjoin": 4952,
   "vak261": 4207,
-  "offshorejobatsea": 13271,
+  "offshorejobatsea": 13273,
   "lng_seafarer_jobs_channel": 230,
   "marinemaneuseafarers": 14850,
   "mca_7_seas": 3576,
@@ -2923,7 +2923,7 @@
   "mariscrew_jobs": 138,
   "offshoreoffer": 10282,
   "sealander_crewing": 29482,
-  "raymarinecrewing": 3363,
+  "raymarinecrewing": 3366,
   "shiprecruitelegram": 7281,
   "crewingservices": 42308,
   "ukrcrewingsgroup": 46272,
@@ -4685,7 +4685,7 @@
    "2026-12-17": 8,
    "2026-12-18": 16,
    "2026-12-19": 11,
-   "2026-12-20": 4
+   "2026-12-20": 7
   },
   "hotoffshorejobs": {
    "2026-12-08": 2,
@@ -4892,7 +4892,8 @@
    "2026-12-16": 0,
    "2026-12-17": 0,
    "2026-12-18": 0,
-   "2026-12-19": 0
+   "2026-12-19": 0,
+   "2026-12-20": 0
   },
   "jobfor_seamen": {
    "2026-12-09": 3,
@@ -4914,7 +4915,8 @@
    "2026-12-16": 0,
    "2026-12-17": 1,
    "2026-12-18": 2,
-   "2026-12-19": 1
+   "2026-12-19": 1,
+   "2026-12-20": 0
   },
   "balticcareer": {
    "2026-12-09": 16,
@@ -5088,7 +5090,7 @@
    "2026-12-17": 19,
    "2026-12-18": 17,
    "2026-12-19": 19,
-   "2026-12-20": 9
+   "2026-12-20": 11
   },
   "vak261": {
    "2026-12-09": 1,
@@ -5386,7 +5388,7 @@
    "2026-12-17": 4,
    "2026-12-18": 5,
    "2026-12-19": 5,
-   "2026-12-20": 1
+   "2026-12-20": 2
   },
   "shiprecruitelegram": {
    "2026-12-12": 5,
@@ -5687,6 +5689,13 @@
    "n": 1,
    "ch": [
     "denizcilim"
+   ],
+   "last": "2026-12-20"
+  },
+  "PXIJiUeYh684YjE0": {
+   "n": 1,
+   "ch": [
+    "rekamore_su"
    ],
    "last": "2026-12-20"
   }
