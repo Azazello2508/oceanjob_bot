@@ -2854,7 +2854,7 @@
   "supermariner_ua": 4070,
   "sm_job_center": 2601,
   "offshorecv": 1660,
-  "offshorevacancies": 48061,
+  "offshorevacancies": 48062,
   "help_seafarers": 4966,
   "offshorefleetjob": 11154,
   "alphacrew": 3641,
@@ -2897,7 +2897,7 @@
   "teamlscofficial": 228,
   "danicacrewing": 1795,
   "official_ssa": 20446,
-  "crewjoin": 4987,
+  "crewjoin": 4992,
   "vak261": 4221,
   "offshorejobatsea": 13297,
   "lng_seafarer_jobs_channel": 230,
@@ -2919,7 +2919,7 @@
   "navis_ncm": 5544,
   "ariesnav": 5352,
   "rabota_v_more4": 14416,
-  "denmax_ua": 371,
+  "denmax_ua": 372,
   "mariscrew_jobs": 138,
   "offshoreoffer": 10282,
   "sealander_crewing": 29482,
@@ -2939,7 +2939,7 @@
   "denizcilim": 3819,
   "elektroteknikofficer": 8936,
   "viramaritime": 241,
-  "yacht_vacancies": 368
+  "yacht_vacancies": 369
  },
  "checked": {
   "univisltd": {
@@ -4624,7 +4624,7 @@
    "2026-12-16": 13,
    "2026-12-17": 7,
    "2026-12-18": 5,
-   "2026-12-20": 4
+   "2026-12-20": 5
   },
   "onlyoffshore": {
    "2026-12-08": 1,
@@ -5110,7 +5110,7 @@
    "2026-12-17": 19,
    "2026-12-18": 17,
    "2026-12-19": 19,
-   "2026-12-20": 16
+   "2026-12-20": 17
   },
   "vak261": {
    "2026-12-09": 1,
@@ -5381,7 +5381,8 @@
    "2026-12-14": 2,
    "2026-12-15": 0,
    "2026-12-16": 1,
-   "2026-12-18": 1
+   "2026-12-18": 1,
+   "2026-12-20": 1
   },
   "mariscrew_jobs": {
    "2026-12-12": 19,
@@ -5535,7 +5536,8 @@
    "2026-12-18": 0
   },
   "yacht_vacancies": {
-   "2026-12-18": 0
+   "2026-12-18": 0,
+   "2026-12-20": 0
   }
  },
  "removed": {},

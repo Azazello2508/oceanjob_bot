@@ -5766,9 +5766,72 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": false,
 "time": "2026-12-20T15:17:33+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": false
+},
+{
+"full": "TANKERS FLEET VACANCIES 🖼 С картинки: Vessel Rank Relief Due RANK EXP AlYahr th Engineer 10-Jan-2027 6mths Al Shaheen 2nd Engineer 14-Jan-2027 tyr Das Chief Engineer 20-Jan-2027 32mths Al Adiah(non tyr Chief Officer 27-Jan-2027 soh) Al Adlah(non 2yr Chief Engineer 27-Jan-2027 soh) Al Adlah(non tyr 2nd Engineer 28-Jan-2027 soh) AlYasat Chief Engineer 04-Feb-2027 2уг ALYahr Master 06-Feb-2027 2yr Electro Technical tyr Al Yahr 06-Feb-2027 Officer Zakum 2nd Engineer 07-Feb-2027 tyr Das 2nd Engineer 09-Feb-2027 tyr Al Faya 2nd Officer 10-Feb-2027 ‘6mths-1yr Electro Technical tyr Al Shaheen 10-Feb-2027 Officer Al Dhannah Chief Engineer 27-Feb-2027 2yr AlAdlah(non | Electro Technical tyr 27-Feb-2027 soh) Officer Electro Technical tyr AlFaya (04-Mar-2027 Officer AlBarzan Chief Engineer 10-Mar-2027 2yr Hafeet 3rd Officer 30-Mar-2027 6mths",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-20",
+"uk": "",
+"title": "TANKERS FLEET VACANCIES",
+"url": "https://t.me/denmax_ua/372",
+"source": "Telegram: @denmax_ua",
+"found": [
+"chief officer",
+"2nd officer",
+"2nd off"
+],
+"fp": "fp-fc2ecf98a16d8cc4",
+"offshore": false,
+"info": {
+"rank": "Chief Officer / 2nd Officer / 3rd Officer",
+"vessel": "Tanker"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-20T15:47:36+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": false
+},
+{
+"full": "CHIEF OFFICER · Yacht 💵 Wage not stated 📅 Joining 1 Jan 2027 🏢 sevenseasrecruitment.com ✉️ laura@sevenseasrecruitment.com 🔗 t.me/marinejobs/44785 ↗ Open or share this berth 🔎 Your rank, vessel, region and wage: @crewjoin_bot",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-20",
+"uk": "",
+"title": "CHIEF OFFICER",
+"url": "https://t.me/crewjoin/4990",
+"source": "Telegram: @crewjoin",
+"found": [
+"chief officer"
+],
+"fp": "fp-e58eda346a9eed71",
+"offshore": false,
+"info": {
+"rank": "Chief Officer",
+"salary": "not stated",
+"joining": "1 Jan 2027",
+"email": "laura@sevenseasrecruitment.com",
+"company": "sevenseasrecruitment.com"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-20T15:37:38+00:00",
 "entry_seen": true,
 "junior_dp": false,
 "dp_officer": false,
@@ -5777,19 +5840,19 @@
 }
 ],
 "msg_ids": [
-15195,
-15196,
-15197,
-15198,
-15199,
-15200,
-15201
+15202,
+15203,
+15204,
+15205,
+15206,
+15207,
+15208
 ],
-"last_list": "2026-12-20T15:15:34.557794+00:00",
+"last_list": "2026-12-20T15:59:04.070379+00:00",
 "uk_prev": 6,
-"cleared_upto": 15194,
-"last_full": "2026-12-20T15:09:51.832522+00:00",
-"last_msg_id": 15201,
+"cleared_upto": 15201,
+"last_full": "2026-12-20T15:53:29.131272+00:00",
+"last_msg_id": 15208,
 "alert_ids": [
 15128
 ]
