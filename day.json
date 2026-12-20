@@ -4731,6 +4731,69 @@
 "dp_officer": false,
 "non_dp": false,
 "dp_hours": false
+},
+{
+"full": "Chief Officer Job on 50m+ Motor Yacht Found 20 Dec — A Chief Officer position is available on a 55m private motor yacht currently in Europe. The vessel will be heading to the Caribbean in mid to late January, with potential for further travel. This role offers the chance to join a newly launched yacht and contribute to establishing standards. Requirements include a Chief Mate CoC (ideally working towards Masters), B1B2 visa, up-to-date certificates, and proven longevity. The package includes salary based on experience (DOE) and 90 days of leave per year. Joining is expected around January 15th.",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-20",
+"uk": "",
+"title": "Chief Officer Job on 50m+ Motor Yacht Found 20 Dec",
+"url": "https://maritime-union.com/job/266774",
+"source": "maritime-union.com",
+"found": [],
+"fp": null,
+"offshore": false,
+"info": {
+"rank": "Chief Officer"
+},
+"company": "",
+"place": "",
+"new": true,
+"repeat": false,
+"time": "2026-12-20T11:10:54.876526+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": false
+},
+{
+"full": "❗ ❗ ❗ ❗ ❗ ❗ ❗ ❗ ❗ ❗ 🚢 Position: 2nd Officer & 2nd Engineer ⚓ Vessel type: PSV (Platform Supply Vessel) 📅 Joining date: 2nd Officer – 11th of January; 2nd Engineer – 10th of February 🌍 Region: Europe ✅ Requirements: CoC, STCW, DP Unlimited/Maintenance, BOSIET/FOET, CAEBS, Medical, Seaman's Book, Passport 📝 Notes: Employer: WRS – Worldwide Recruitment Solutions. Full-time positions. 🔗 Source: http://jobatsea.online/job/628163/2nd-officer-2nd-engineer-to-join-a-psv-in-europe-at-wrs/ #2ndOfficer #2ndEngineer #PSV",
+"req": [
+{
+"kind": "dp",
+"need": "unlimited",
+"text": "pe ✅ Requirements: CoC, STCW, DP Unlimited/Maintenance, BOSIET/FOET, CAE"
+}
+],
+"flags": [],
+"first_seen": "2026-12-20",
+"uk": "",
+"title": "Position: 2nd Officer & 2nd Engineer",
+"url": "https://t.me/offshorejobatsea/13285",
+"source": "Telegram: @offshorejobatsea",
+"found": [
+"2nd officer",
+"2nd off"
+],
+"fp": "fp-1dee73b4953f807d",
+"offshore": true,
+"info": {
+"rank": "2nd Officer",
+"vessel": "PSV",
+"joining": "2nd Officer – 11th of January"
+},
+"company": "",
+"place": "",
+"new": true,
+"repeat": false,
+"time": "2026-12-20T10:57:41+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": false
 }
 ],
 "msg_ids": [
