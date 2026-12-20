@@ -4621,7 +4621,7 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": false,
 "time": "2026-12-20T10:31:20+00:00",
 "also": [
@@ -4655,9 +4655,77 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": false,
 "time": "2026-12-20T10:15:20+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": false
+},
+{
+"full": "📋 VACANCY: CHIEF OFFICER 💰 Salary: 9000-9500 ⠀ 🚢 Vessel: Oil/Chemical Tanker 📅 Built: 2005 ⚓ DWT: 19000 ⠀ CONDITIONS: 📆 Contract: 4 +/- 1 months 🕓 Joining: 23.12.2026 ⠀ REQUIREMENTS: ✅ English: Good working level ✅ Documents: Valid for at least 1 year ⠀ 📩 CONTACTS: Telegram: @ArtemRayMarine Email: crew@raymarinecrewing.com Vacancies: https://t.me/Ukrainianseafarers ⠀ Отправить Вашу анкету: @RayMarineBot",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-12",
+"uk": "",
+"title": "VACANCY: CHIEF OFFICER",
+"url": "https://t.me/raymarinecrewing/3369",
+"source": "Telegram: @raymarinecrewing",
+"found": [
+"chief officer"
+],
+"fp": "fp-21208ae0142d44d0",
+"offshore": false,
+"info": {
+"rank": "Chief Officer",
+"vessel": "Chemical tanker",
+"salary": "9000-9500",
+"joining": "23.12.2026",
+"contract": "4 +/- 1 months",
+"email": "crew@raymarinecrewing.com",
+"tg": "ArtemRayMarine",
+"company": "raymarinecrewing.com"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": true,
+"time": "2026-12-20T10:33:46+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": false
+},
+{
+"full": "CHIEF OFFICER · Car carrier 💵 Wage not stated 📅 Joining 1 Jan 2027 🏢 csm-ua.com 🇺🇦 ✉️ forcv@csm-ua.com · 📞 +380504955422 🔗 t.me/marinejobs/44772 ↗ Open or share this berth 🔎 Your rank, vessel, region and wage: @crewjoin_bot",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-20",
+"uk": "",
+"title": "CHIEF OFFICER",
+"url": "https://t.me/crewjoin/4961",
+"source": "Telegram: @crewjoin",
+"found": [
+"chief officer"
+],
+"fp": "fp-7cb4d6331e1e50ee",
+"offshore": false,
+"info": {
+"rank": "Chief Officer",
+"vessel": "PCTC",
+"salary": "not stated",
+"joining": "1 Jan 2027",
+"email": "forcv@csm-ua.com",
+"company": "csm-ua.com"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-20T10:45:31+00:00",
 "entry_seen": true,
 "junior_dp": false,
 "dp_officer": false,
@@ -4666,18 +4734,18 @@
 }
 ],
 "msg_ids": [
-15150,
-15151,
-15152,
-15153,
-15154,
-15155
+15156,
+15157,
+15158,
+15159,
+15160,
+15161
 ],
-"last_list": "2026-12-20T10:11:40.466835+00:00",
+"last_list": "2026-12-20T10:54:03.755399+00:00",
 "uk_prev": 6,
-"cleared_upto": 15149,
-"last_full": "2026-12-20T10:04:09.263266+00:00",
-"last_msg_id": 15155,
+"cleared_upto": 15155,
+"last_full": "2026-12-20T10:49:08.491668+00:00",
+"last_msg_id": 15161,
 "alert_ids": [
 15128
 ]
