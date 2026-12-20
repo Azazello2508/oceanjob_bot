@@ -2847,7 +2847,7 @@
   "marinejobs": 45329,
   "crewingua": 45576,
   "jobfor_seamen": 13027,
-  "seamenjob": 107441,
+  "seamenjob": 107442,
   "andreeyvstart": 1497,
   "job_for_seaman": 17285,
   "marineman_ltd": 48698,
@@ -2937,7 +2937,7 @@
   "ukrcrewingsgroup": 46272,
   "seavacancies": 25501,
   "off23_vacancy": 46598,
-  "shipcrewing": 14878,
+  "shipcrewing": 14880,
   "seamans_groupinfo": 25244,
   "jobspelaut": 15145,
   "marinemanwetfleet": 7999,
@@ -4771,7 +4771,8 @@
    "2026-12-17": 9,
    "2026-12-18": 7,
    "2026-12-19": 0,
-   "2026-12-20": 0
+   "2026-12-20": 0,
+   "2026-12-21": 0
   },
   "supermariner_ua": {
    "2026-12-08": 0,
@@ -5492,7 +5493,8 @@
    "2026-12-17": 1,
    "2026-12-18": 1,
    "2026-12-19": 0,
-   "2026-12-20": 0
+   "2026-12-20": 0,
+   "2026-12-21": 0
   },
   "help_seafarers": {
    "2026-12-14": 2,
@@ -5584,11 +5586,11 @@
   "elena_danica_crewing": "2026-12-09",
   "sonia_olivecrew": "2026-12-09"
  },
- "dir_day": "2026-12-20",
+ "dir_day": "2026-12-21",
  "search_cnt": {
-  "2026-12-20": 12
+  "2026-12-21": 1
  },
- "search_i": 121,
+ "search_i": 122,
  "user_chans": [
   "vak261",
   "vacanciess_at_sea",
@@ -5713,7 +5715,7 @@
   "yacht_vacancies": "2026-12-18",
   "tanker_vacancies": "2026-12-20"
  },
- "off_day": "2026-12-20",
+ "off_day": "2026-12-21",
  "invites": {
   "9vVPYYA6PGE0ODUy": {
    "n": 7,
