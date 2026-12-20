@@ -2884,7 +2884,7 @@
   "shipjobsindia": 1,
   "ukrcrewing_official": 2427,
   "tsmexp": 897,
-  "marinecareerorg": 17799,
+  "marinecareerorg": 17800,
   "findseajobs": 32590,
   "morehod_ru": 31929,
   "offshoreatsea": 27058,
@@ -2892,7 +2892,7 @@
   "cvcrewcom": 12926,
   "vesselsea": 3221,
   "cvsenderseaman": 19049,
-  "oceancrewjobs": 33389,
+  "oceancrewjobs": 33391,
   "crs_vacancies": 3625,
   "pervoemorskoe": 4581,
   "ecrewing": 3340,
@@ -2907,7 +2907,7 @@
   "official_ssa": 20446,
   "crewjoin": 4994,
   "vak261": 4221,
-  "offshorejobatsea": 13298,
+  "offshorejobatsea": 13300,
   "lng_seafarer_jobs_channel": 230,
   "marinemaneuseafarers": 14850,
   "mca_7_seas": 3576,
@@ -2915,15 +2915,15 @@
   "rabota_v_more2": 136837,
   "crewtrud": 15207,
   "sea111work": 358,
-  "crew_aria": 14510,
-  "offshore_vacancies": 1135,
+  "crew_aria": 14512,
+  "offshore_vacancies": 1137,
   "marineodessa": 6406,
   "seamanwork": 37540,
   "maritimeukraine": 346631,
   "merchantfleetjob": 80421,
   "passengerfleetjob": 3303,
   "stellamarine_public": 443,
-  "merchant_fleet": 744,
+  "merchant_fleet": 748,
   "navis_ncm": 5544,
   "ariesnav": 5356,
   "rabota_v_more4": 14416,
@@ -2947,7 +2947,8 @@
   "denizcilim": 3819,
   "elektroteknikofficer": 8936,
   "viramaritime": 241,
-  "yacht_vacancies": 369
+  "yacht_vacancies": 369,
+  "tanker_vacancies": 600
  },
  "checked": {
   "univisltd": {
@@ -4711,7 +4712,7 @@
    "2026-12-17": 8,
    "2026-12-18": 16,
    "2026-12-19": 11,
-   "2026-12-20": 15
+   "2026-12-20": 16
   },
   "hotoffshorejobs": {
    "2026-12-08": 2,
@@ -4799,7 +4800,8 @@
    "2026-12-16": 1,
    "2026-12-17": 0,
    "2026-12-18": 1,
-   "2026-12-19": 1
+   "2026-12-19": 1,
+   "2026-12-20": 1
   },
   "onlyyacht": {
    "2026-12-09": 0,
@@ -5153,7 +5155,7 @@
    "2026-12-17": 29,
    "2026-12-18": 55,
    "2026-12-19": 2,
-   "2026-12-20": 12
+   "2026-12-20": 13
   },
   "lng_seafarer_jobs_channel": {
    "2026-12-09": 6,
@@ -5270,13 +5272,15 @@
    "2026-12-16": 0,
    "2026-12-17": 0,
    "2026-12-18": 0,
-   "2026-12-19": 0
+   "2026-12-19": 0,
+   "2026-12-20": 0
   },
   "offshore_vacancies": {
    "2026-12-10": 1,
    "2026-12-11": 1,
    "2026-12-17": 0,
-   "2026-12-19": 0
+   "2026-12-19": 0,
+   "2026-12-20": 0
   },
   "marineodessa": {
    "2026-12-10": 0,
@@ -5348,7 +5352,8 @@
    "2026-12-14": 0,
    "2026-12-15": 0,
    "2026-12-16": 0,
-   "2026-12-17": 0
+   "2026-12-17": 0,
+   "2026-12-20": 0
   },
   "findseajobs": {
    "2026-12-11": 1,
@@ -5555,6 +5560,9 @@
   "yacht_vacancies": {
    "2026-12-18": 0,
    "2026-12-20": 0
+  },
+  "tanker_vacancies": {
+   "2026-12-20": 0
   }
  },
  "removed": {},
@@ -5702,7 +5710,8 @@
   "denizcilim": "2026-12-17",
   "elektroteknikofficer": "2026-12-17",
   "viramaritime": "2026-12-17",
-  "yacht_vacancies": "2026-12-18"
+  "yacht_vacancies": "2026-12-18",
+  "tanker_vacancies": "2026-12-20"
  },
  "off_day": "2026-12-20",
  "invites": {
