@@ -4749,7 +4749,7 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": false,
 "time": "2026-12-20T11:10:54.876526+00:00",
 "entry_seen": true,
@@ -4786,7 +4786,7 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": false,
 "time": "2026-12-20T10:57:41+00:00",
 "entry_seen": true,
@@ -4794,21 +4794,114 @@
 "dp_officer": false,
 "non_dp": false,
 "dp_hours": false
+},
+{
+"full": "3rd Officer Start Date: 1st Feb 2027 Duration: 6 weeks +/- Vessel: AHTS Requirements Must have AHTS experience in Rank BOSIET Valid STCW’s If you are available and meet the above requirements, please send your CV to aaliyah.thurkettle@selectoffshore.com",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-20",
+"uk": "",
+"title": "3rd Officer",
+"url": "https://t.me/seajobfinder/43188",
+"source": "Telegram: @seajobfinder",
+"found": [],
+"fp": "fp-45eee4a5b36ad761",
+"offshore": true,
+"info": {
+"rank": "3rd Officer",
+"vessel": "AHTS",
+"contract": "6 weeks +/",
+"email": "aaliyah.thurkettle@selectoffshore.com",
+"company": "selectoffshore.com"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-20T11:16:23+00:00",
+"also": [
+"Telegram: @shipscreweu",
+"Telegram: @MaritimeUkraine"
+],
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": true,
+"dp_hours": false
+},
+{
+"full": "https://jobatsea.online/job/628052/chief-officer-4th-january-ahts-at-select-offshore/ Chief Officer - 4th January - AHTS at Select Offshore",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-20",
+"uk": "",
+"title": "https://jobatsea.online/job/628052/chief-officer-4th-january-ahts-at-select-offshore/",
+"url": "https://t.me/offshorevacancies/48054",
+"source": "Telegram: @offshorevacancies",
+"found": [
+"chief officer"
+],
+"fp": null,
+"offshore": true,
+"info": {
+"rank": "Chief Officer",
+"vessel": "AHTS"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-20T11:29:39+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": true,
+"dp_hours": false
+},
+{
+"full": "❗ ❗ ❗ ❗ ❗ ❗ ❗ ❗ ❗ ❗ 🚢 Position: Chief Officer ⚓ Vessel type: AHTS 📅 Joining date: 4th January 📝 Notes: Vacancy posted by Select Offshore 🔗 Source: https://jobatsea.online/job/628052/chief-officer-4th-january-ahts-at-select-offshore/ #ChiefOfficer #AHTS",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-20",
+"uk": "",
+"title": "Position: Chief Officer",
+"url": "https://t.me/offshorejobatsea/13288",
+"source": "Telegram: @offshorejobatsea",
+"found": [
+"chief officer"
+],
+"fp": "fp-43d9c10461c2e0de",
+"offshore": true,
+"info": {
+"rank": "Chief Officer",
+"vessel": "AHTS",
+"joining": "4th January"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-20T11:31:06+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": true,
+"dp_hours": false
 }
 ],
 "msg_ids": [
-15156,
-15157,
-15158,
-15159,
-15160,
-15161
+15162,
+15163,
+15164,
+15165,
+15166,
+15167
 ],
-"last_list": "2026-12-20T10:54:03.755399+00:00",
+"last_list": "2026-12-20T11:36:49.680604+00:00",
 "uk_prev": 6,
-"cleared_upto": 15155,
-"last_full": "2026-12-20T10:49:08.491668+00:00",
-"last_msg_id": 15161,
+"cleared_upto": 15161,
+"last_full": "2026-12-20T11:31:31.352253+00:00",
+"last_msg_id": 15167,
 "alert_ids": [
 15128
 ]
