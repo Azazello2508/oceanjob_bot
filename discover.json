@@ -2872,13 +2872,13 @@
   "ismira_agency": 440,
   "cruiseshipjobs": 24,
   "marinejobz": 194160,
-  "rekamore_su": 168133,
+  "rekamore_su": 168136,
   "shipjobsindia": 1,
   "ukrcrewing_official": 2427,
   "tsmexp": 897,
   "marinecareerorg": 17799,
   "findseajobs": 32590,
-  "morehod_ru": 31914,
+  "morehod_ru": 31915,
   "offshoreatsea": 27052,
   "gm_seaman_cv": 2879,
   "cvcrewcom": 12926,
@@ -2897,14 +2897,14 @@
   "teamlscofficial": 228,
   "danicacrewing": 1795,
   "official_ssa": 20434,
-  "crewjoin": 4929,
+  "crewjoin": 4934,
   "vak261": 4207,
-  "offshorejobatsea": 13263,
+  "offshorejobatsea": 13264,
   "lng_seafarer_jobs_channel": 230,
   "marinemaneuseafarers": 14803,
   "mca_7_seas": 3576,
-  "vacanciess_at_sea": 150698,
-  "rabota_v_more2": 136828,
+  "vacanciess_at_sea": 150702,
+  "rabota_v_more2": 136829,
   "crewtrud": 15207,
   "sea111work": 358,
   "crew_aria": 14510,
@@ -2924,10 +2924,10 @@
   "offshoreoffer": 10282,
   "sealander_crewing": 29477,
   "raymarinecrewing": 3360,
-  "shiprecruitelegram": 7279,
+  "shiprecruitelegram": 7280,
   "crewingservices": 42308,
   "ukrcrewingsgroup": 46272,
-  "seavacancies": 25494,
+  "seavacancies": 25495,
   "off23_vacancy": 46595,
   "shipcrewing": 14877,
   "seamans_groupinfo": 25244,
@@ -2935,8 +2935,8 @@
   "marinemanwetfleet": 7979,
   "marinemanindia": 823,
   "marinemanindonesia": 9017,
-  "vesselwork1": 59100,
-  "denizcilim": 3816,
+  "vesselwork1": 59101,
+  "denizcilim": 3817,
   "elektroteknikofficer": 8933,
   "viramaritime": 241,
   "yacht_vacancies": 368
@@ -5081,7 +5081,7 @@
    "2026-12-17": 19,
    "2026-12-18": 17,
    "2026-12-19": 19,
-   "2026-12-20": 1
+   "2026-12-20": 3
   },
   "vak261": {
    "2026-12-09": 1,
@@ -5106,7 +5106,8 @@
    "2026-12-16": 40,
    "2026-12-17": 29,
    "2026-12-18": 55,
-   "2026-12-19": 2
+   "2026-12-19": 2,
+   "2026-12-20": 0
   },
   "lng_seafarer_jobs_channel": {
    "2026-12-09": 6,
@@ -5158,7 +5159,7 @@
    "2026-12-17": 12,
    "2026-12-18": 11,
    "2026-12-19": 3,
-   "2026-12-20": 2
+   "2026-12-20": 3
   },
   "cruiseshipjobs": {
    "2026-12-10": 0,
@@ -5383,7 +5384,8 @@
    "2026-12-16": 3,
    "2026-12-17": 4,
    "2026-12-18": 5,
-   "2026-12-19": 3
+   "2026-12-19": 3,
+   "2026-12-20": 1
   },
   "crewingservices": {
    "2026-12-12": 3,
@@ -5412,7 +5414,8 @@
    "2026-12-16": 2,
    "2026-12-17": 2,
    "2026-12-18": 1,
-   "2026-12-19": 2
+   "2026-12-19": 2,
+   "2026-12-20": 0
   },
   "off23_vacancy": {
    "2026-12-14": 30,
@@ -5479,7 +5482,8 @@
   "denizcilim": {
    "2026-12-17": 4,
    "2026-12-18": 1,
-   "2026-12-19": 2
+   "2026-12-19": 2,
+   "2026-12-20": 0
   },
   "elektroteknikofficer": {
    "2026-12-17": 1,
@@ -5665,6 +5669,13 @@
     "supermariner_ua"
    ],
    "last": "2026-12-20"
+  },
+  "o7czVP1_Df0zNWU0": {
+   "n": 1,
+   "ch": [
+    "denizcilim"
+   ],
+   "last": "2026-12-20"
   }
  },
  "inv_done": {
@@ -5672,7 +5683,7 @@
   "9vVPYYA6PGE0ODUy": "2026-12-19 не открылось",
   "BYbIZBwp46UyODhi": "2026-12-19 3 вак."
  },
- "watch_day": "2026-12-19",
+ "watch_day": "2026-12-20",
  "titles": {
   "id2144892448": "SM JobCenter | UA",
   "id1885191998": "SuperMariner | UA"

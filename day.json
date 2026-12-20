@@ -2040,9 +2040,102 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": false,
 "time": "2026-12-20T05:29:46+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": false
+},
+{
+"full": "Chief Officer on Other / Unspecified - Immediate Start — Premium offer Chief Officer on Other / Unspecified - Immediate Start New higher-paying offers reach Premium first. Create a free account and check out Premium to open it. Chief Officer (C/O) Other / Unspecified Contract 3 months – 5 months Start Dec 2026 – Jan 2027 $11,000 – $11,500 · Monthly Listed December 18 Chief Officer on Research / Survey Vessel - 4-8 Weeks Contract New Chief Officer (C/O) Research / Survey Vessel Lowland International 4 weeks - 8 weeks Chief Officer on General Cargo - 3 Months Contract New Chief Officer (C/O) General Cargo All Crew 3 months €6,200 Monthly Chief Officer on General Cargo - 4-6 Months Contract New Chief Officer (C/O) General Cargo Bulkship Management 4 months - 6 months €5,812 Monthly Chief Officer on Other / Unspecified - Joining February 2027 New Chief Officer (C/O) Other / Unspecified Augustea Ship Manning Philippines Chief Officer on Cement Carrier - 6 Months Contract New Chief Officer (C/O) Cement Carrier Elburg Shipmanagement 5 months - 7 months Chief Officer on Products Tanker - Joining January 2027 New Chief Officer (C/O) Products Tanker Danica Crewing Services",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-20",
+"uk": "",
+"title": "Chief Officer on Other / Unspecified - Immediate Start",
+"url": "https://www.deckilo.com/en/offer/a9b4ccf5-1f37-4da6-90ab-295b377eecbf",
+"source": "deckilo.com",
+"found": [],
+"fp": null,
+"offshore": false,
+"info": {
+"rank": "Chief Officer"
+},
+"company": "Candina Group",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-20T06:08:30.406644+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": false
+},
+{
+"full": "⚓️ AKIRA SHIPPING | ОТКРЫТЫЕ ВАКАНСИИ 🌟 НАБОР НА ТАНКЕРНЫЙ ФЛОТ! 📌 Компания AKIRA SHIPPING приглашает опытных и квалифицированных моряков для трудоустройства на суда нашего флота. 🙂 Трудоустройство ПОЛНОСТЬЮ БЕСПЛАТНОЕ! 🙂 Никаких комиссий и платежей за трудоустройство. 🙂 Конкурентные условия оплаты труда. 🙂 Рассматриваем опытных специалистов и перспективных кандидатов. 🙂 Экипаж Микс 🙂 Контракт 4+-2 🙂 Старта в должности нет! 🙂 Выплата заработной платы любым удобным способом 🙂 Актуальны вакансии с разными сроками посадки: от срочных (ASAP) до плановых посадок на ближайшие месяцы. ━━━━━━━━━━━━━━━━━━ ⚪️ Дедвейт судов: от 50 000 до 300 000 тонн ⚪️ от 2000 до 2025 годов постройки ⚪️ Стабильный безлимитный интернет ⚓️ ПАЛУБНАЯ КОМАНДА 🙂 Капитан - 11000-16000$ 🙂 Старший помощник капитана - 9000-13000$ 🙂 Второй помощник капитана - 4600-5500$ 🙂 Третий помощник капитана - 3000-4500$ 🙂 Боцман - 2200-3000$ 🙂 Помпман - 2800-3500$ 🙂 Матрос первого класса - 1600-2700$ 🙂 Матрос второго класса - 1000-1800$ ⚙️ МАШИННОЕ ОТДЕЛЕНИЕ 🙂 Старший механик - 12000-16000$ 🙂 Второй механик - 9000-13000$ 🙂 Третий механик - 4600-5500$ 🙂 Четвёртый механик - 3000-4500$ 🙂 Электромеханик - 5000-8000$ 🙂 Моторист / тока",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-17",
+"uk": "",
+"title": "AKIRA SHIPPING | ОТКРЫТЫЕ ВАКАНСИИ",
+"url": "https://t.me/shiprecruitelegram/7280",
+"source": "Telegram: @shiprecruitelegram",
+"found": [
+"старший помощник"
+],
+"fp": "fp-56f8ef49ef6b5eb9",
+"offshore": false,
+"info": {
+"rank": "Chief Officer / 2nd Officer / 3rd Officer",
+"vessel": "Tanker",
+"contract": "4+-2",
+"salary": "11000-16000$",
+"email": "CV@AKIRASHIP.COM",
+"company": "akiraship.com"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": true,
+"time": "2026-12-20T06:00:40+00:00",
+"also": [
+"Telegram: @rabota_v_more2"
+],
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": false
+},
+{
+"full": "CHIEF OFFICER · LNG carrier 💵 Wage not stated 📅 Joining 1 Feb 2027 🏢 clyderecruit.com 🇬🇧 🔗 clyderecruit.com/jobs/rank/deck-officer ↗ Open or share this berth 🔎 Your rank, vessel, region and wage: @crewjoin_bot",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-20",
+"uk": "",
+"title": "CHIEF OFFICER",
+"url": "https://t.me/crewjoin/4933",
+"source": "Telegram: @crewjoin",
+"found": [
+"chief officer"
+],
+"fp": "fp-881595f9a78c8f40",
+"offshore": false,
+"info": {
+"rank": "Chief Officer",
+"vessel": "LNG",
+"salary": "not stated",
+"joining": "1 Feb 2027"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-20T06:00:56+00:00",
 "entry_seen": true,
 "junior_dp": false,
 "dp_officer": false,
@@ -2051,15 +2144,15 @@
 }
 ],
 "msg_ids": [
-15118,
-15119,
-15120,
-15121,
-15122
+15123,
+15124,
+15125,
+15126,
+15127
 ],
-"last_list": "2026-12-20T05:26:08.270351+00:00",
+"last_list": "2026-12-20T06:11:56.862103+00:00",
 "uk_prev": 6,
-"cleared_upto": 15117,
-"last_full": "2026-12-20T05:19:20.361952+00:00",
-"last_msg_id": 15122
+"cleared_upto": 15122,
+"last_full": "2026-12-20T06:05:20.128572+00:00",
+"last_msg_id": 15127
 }
