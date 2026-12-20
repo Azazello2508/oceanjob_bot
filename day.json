@@ -5676,7 +5676,7 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": false,
 "time": "2026-12-20T14:48:26.159486+00:00",
 "entry_seen": true,
@@ -5705,9 +5705,40 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": false,
 "time": "2026-12-20T14:50:20.569449+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": false
+},
+{
+"full": "CHIEF OFFICER · General cargo 💵 Wage not stated 📅 Joining ASAP · 3 months 🔗 t.me/balticcareer/6616 ↗ Open or share this berth 🔎 Your rank, vessel, region and wage: @crewjoin_bot",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-20",
+"uk": "",
+"title": "CHIEF OFFICER",
+"url": "https://t.me/crewjoin/4987",
+"source": "Telegram: @crewjoin",
+"found": [
+"chief officer"
+],
+"fp": "fp-e044b03acff669be",
+"offshore": false,
+"info": {
+"rank": "Chief Officer",
+"vessel": "General cargo",
+"salary": "not stated",
+"joining": "ASAP · 3 months"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-20T15:07:25+00:00",
 "entry_seen": true,
 "junior_dp": false,
 "dp_officer": false,
@@ -5716,19 +5747,19 @@
 }
 ],
 "msg_ids": [
-15188,
-15189,
-15190,
-15191,
-15192,
-15193,
-15194
+15195,
+15196,
+15197,
+15198,
+15199,
+15200,
+15201
 ],
-"last_list": "2026-12-20T14:32:03.266930+00:00",
+"last_list": "2026-12-20T15:15:34.557794+00:00",
 "uk_prev": 6,
-"cleared_upto": 15187,
-"last_full": "2026-12-20T14:26:39.458735+00:00",
-"last_msg_id": 15194,
+"cleared_upto": 15194,
+"last_full": "2026-12-20T15:09:51.832522+00:00",
+"last_msg_id": 15201,
 "alert_ids": [
 15128
 ]
