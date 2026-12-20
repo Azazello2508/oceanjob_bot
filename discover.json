@@ -2851,7 +2851,7 @@
   "seamenvacancy": 1444,
   "merchantnavyrealjob": 269,
   "shipscreweu": 16836,
-  "supermariner_ua": 4067,
+  "supermariner_ua": 4068,
   "sm_job_center": 2601,
   "offshorecv": 1660,
   "offshorevacancies": 48042,
@@ -2872,13 +2872,13 @@
   "ismira_agency": 440,
   "cruiseshipjobs": 24,
   "marinejobz": 194160,
-  "rekamore_su": 168131,
+  "rekamore_su": 168133,
   "shipjobsindia": 1,
   "ukrcrewing_official": 2427,
   "tsmexp": 897,
   "marinecareerorg": 17799,
   "findseajobs": 32590,
-  "morehod_ru": 31913,
+  "morehod_ru": 31914,
   "offshoreatsea": 27052,
   "gm_seaman_cv": 2879,
   "cvcrewcom": 12926,
@@ -2897,7 +2897,7 @@
   "teamlscofficial": 228,
   "danicacrewing": 1795,
   "official_ssa": 20434,
-  "crewjoin": 4928,
+  "crewjoin": 4929,
   "vak261": 4207,
   "offshorejobatsea": 13263,
   "lng_seafarer_jobs_channel": 230,
@@ -2935,7 +2935,7 @@
   "marinemanwetfleet": 7979,
   "marinemanindia": 823,
   "marinemanindonesia": 9017,
-  "vesselwork1": 59090,
+  "vesselwork1": 59100,
   "denizcilim": 3816,
   "elektroteknikofficer": 8933,
   "viramaritime": 241,
@@ -4639,7 +4639,7 @@
    "2026-12-17": 21,
    "2026-12-18": 27,
    "2026-12-19": 5,
-   "2026-12-20": 1
+   "2026-12-20": 2
   },
   "alla_mariner_vacancies": {
    "2026-12-08": 1,
@@ -4751,7 +4751,8 @@
    "2026-12-16": 0,
    "2026-12-17": 1,
    "2026-12-18": 0,
-   "2026-12-19": 1
+   "2026-12-19": 1,
+   "2026-12-20": 0
   },
   "marinecareerorg": {
    "2026-12-08": 1,
@@ -5079,7 +5080,8 @@
    "2026-12-16": 31,
    "2026-12-17": 19,
    "2026-12-18": 17,
-   "2026-12-19": 19
+   "2026-12-19": 19,
+   "2026-12-20": 1
   },
   "vak261": {
    "2026-12-09": 1,
@@ -5468,7 +5470,8 @@
   "vesselwork1": {
    "2026-12-17": 1,
    "2026-12-18": 1,
-   "2026-12-19": 0
+   "2026-12-19": 0,
+   "2026-12-20": 0
   },
   "marinejobz": {
    "2026-12-17": 0
@@ -5657,11 +5660,11 @@
    "last": "2026-12-19"
   },
   "BYbIZBwp46UyODhi": {
-   "n": 6,
+   "n": 7,
    "ch": [
     "supermariner_ua"
    ],
-   "last": "2026-12-19"
+   "last": "2026-12-20"
   }
  },
  "inv_done": {
