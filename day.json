@@ -21142,6 +21142,101 @@
 "dp_officer": false,
 "non_dp": false,
 "dp_hours": false
+},
+{
+"full": "Second Officer Job on AHTS/Supply/LCT Vessels in UAE Found 21 Dec — Experienced Second Officers (Non-DP) are sought for AHTS, Supply, and LCT vessels operating offshore in the UAE. The contract offers a rotation of 3 months on and 1 month off, with a daily rate of $100. Applicants must possess at least 2 years of experience in rank on offshore vessels, with a minimum of 12 months on similar vessel types. A valid National Master/Chief Officer CoC and experience in the Persian Gulf are mandatory.",
+"req": [
+{
+"kind": "exp",
+"need": 2,
+"text": "licants must possess at least 2 years of experience in rank on offshore vessels"
+}
+],
+"flags": [],
+"first_seen": "2026-12-21",
+"uk": "",
+"title": "Second Officer Job on AHTS/Supply/LCT Vessels in UAE Found 21 Dec",
+"url": "https://maritime-union.com/job/266857",
+"source": "maritime-union.com",
+"found": [],
+"fp": null,
+"offshore": true,
+"info": {
+"rank": "2nd Officer",
+"vessel": "AHTS"
+},
+"company": "",
+"place": "",
+"new": true,
+"repeat": false,
+"time": "2026-12-21T19:26:32.119596+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": true,
+"dp_hours": false
+},
+{
+"full": "Chief Officer — Multi-Purpose Vessel — Staff-centre Chief Officer — Multi-Purpose Vessel Chief Officer (Chief Mate) General Cargo Salary 7 900 USD per month Contract 4 months (4 ± 1) Joining 25 Dec 2026 Posted 21 Dec 2026 Views 0 Share Job description A crewing opportunity for a Chief Officer position aboard a general cargo vessel trading worldwide. The ship is a modern multi-purpose carrier built in 2012 with a deadweight of 17,287 tonnes, equipped with a MAN B&W 6S50MC main engine and operating with a mixed crew. The contract duration is 4 months with possible variation of ±1 month, and the monthly salary is USD 7,900. Vessel particulars Vessel type: Multi-Purpose Vessel (General Cargo) Year built: 2012 Deadweight: 17,287 tonnes Main engine: MAN B&W 6S50MC Trading area: Worldwide Crew composition: Mixed Requirements Fluent English proficiency Valid US visa Previous experience as Chief Officer on similar multi-purpose or general cargo vessel types How to apply Apply through SeaJobs.pro — your mail app opens a ready letter to the crewing manager; just attach your CV. Apply for this Position How to apply — step by step Never pay for a job, medical, certificates or a contract — a req",
+"req": [
+{
+"kind": "visa",
+"need": "US",
+"text": "ent English proficiency Valid US visa Previous experience as Chief"
+}
+],
+"flags": [],
+"first_seen": "2026-12-21",
+"uk": "",
+"title": "Chief Officer — Multi-Purpose Vessel",
+"url": "https://seajobs.pro/jobs/chief-officer-multi-purpose-vessel-aed284a7-adf5-497b-bef5-8a99a220b542",
+"source": "seajobs.pro",
+"found": [],
+"fp": null,
+"offshore": false,
+"info": {
+"rank": "Chief Officer",
+"vessel": "MPP"
+},
+"company": "",
+"place": "",
+"new": true,
+"repeat": false,
+"time": "2026-12-21T19:27:04.791029+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": false
+},
+{
+"full": "‼️СРОЧНАЯ ПОСАДКА 🇺🇦 ЗАХОДИТ В УКРАИНУ ✅ 2 МЕХ - 13500$ ✅ COOK - 5000$ ✅ 2 OFF - 7500$ Экипаж Украина ✉️globalust71@gmail.com 📲 +380631384667",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-21",
+"uk": "",
+"title": "‼️СРОЧНАЯ ПОСАДКА",
+"url": "https://t.me/crewtrud/15214",
+"source": "Telegram: @crewtrud",
+"found": [],
+"fp": "fp-51f6956cfaef3ec2",
+"offshore": false,
+"info": {
+"rank": "2nd Officer",
+"joining": "🇺🇦 ЗАХОДИТ В УКРАИНУ",
+"salary": "13500$",
+"email": "globalust71@gmail.com"
+},
+"company": "",
+"place": "",
+"new": true,
+"repeat": false,
+"time": "2026-12-21T19:09:07+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": false
 }
 ],
 "msg_ids": [
@@ -21164,7 +21259,7 @@
 "last_list": "2026-12-21T19:09:29.210454+00:00",
 "uk_prev": 3,
 "cleared_upto": 15450,
-"last_full": "2026-12-21T18:41:19.765271+00:00",
+"last_full": "2026-12-21T19:25:37.123412+00:00",
 "last_msg_id": 15465,
 "alert_ids": [
 15271,
