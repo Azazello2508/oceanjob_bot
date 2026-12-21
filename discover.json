@@ -819,10 +819,11 @@
   },
   "tankerjobatsea": {
    "name": "tankerjobatsea",
-   "n": 1,
-   "last": "2026-12-08",
+   "n": 2,
+   "last": "2026-12-21",
    "how": [
-    "справочник"
+    "справочник",
+    "упоминание"
    ]
   },
   "trueseahelper": {
@@ -2869,14 +2870,14 @@
   "maritimeforum": 265376,
   "seajobfinder": 43225,
   "onboard_su": 21062,
-  "marinejobs": 45398,
+  "marinejobs": 45399,
   "crewingua": 45605,
   "jobfor_seamen": 13045,
-  "seamenjob": 107471,
+  "seamenjob": 107472,
   "andreeyvstart": 1501,
   "job_for_seaman": 17297,
   "marineman_ltd": 48710,
-  "balticcareer": 7007,
+  "balticcareer": 7008,
   "bsmcscukraine": 4681,
   "olive_crew": 3093,
   "allcrewing": 3863,
@@ -2887,9 +2888,9 @@
   "supermariner_ua": 4073,
   "sm_job_center": 2604,
   "offshorecv": 1660,
-  "offshorevacancies": 48080,
+  "offshorevacancies": 48081,
   "help_seafarers": 4967,
-  "offshorefleetjob": 11154,
+  "offshorefleetjob": 11156,
   "alphacrew": 3644,
   "onlyoffshore": 39737,
   "roster_marine": 1764,
@@ -2905,7 +2906,7 @@
   "ismira_agency": 440,
   "cruiseshipjobs": 25,
   "marinejobz": 194160,
-  "rekamore_su": 168251,
+  "rekamore_su": 168252,
   "shipjobsindia": 1,
   "ukrcrewing_official": 2428,
   "tsmexp": 897,
@@ -2916,7 +2917,7 @@
   "gm_seaman_cv": 2885,
   "cvcrewcom": 12927,
   "vesselsea": 3223,
-  "cvsenderseaman": 19132,
+  "cvsenderseaman": 19133,
   "oceancrewjobs": 33416,
   "crs_vacancies": 3626,
   "pervoemorskoe": 4581,
@@ -2924,15 +2925,15 @@
   "seaseaworks": 3934,
   "seaviewmaritime": 605,
   "hotoffshorejobs": 1267,
-  "alla_mariner_vacancies": 1475,
+  "alla_mariner_vacancies": 1476,
   "rabota_v_more_russia": 18303,
-  "marine_vacancy": 5806,
+  "marine_vacancy": 5830,
   "teamlscofficial": 228,
   "danicacrewing": 1799,
   "official_ssa": 20460,
-  "crewjoin": 5071,
+  "crewjoin": 5075,
   "vak261": 4235,
-  "offshorejobatsea": 13427,
+  "offshorejobatsea": 13435,
   "lng_seafarer_jobs_channel": 231,
   "marinemaneuseafarers": 14908,
   "mca_7_seas": 3583,
@@ -2964,7 +2965,7 @@
   "off23_vacancy": 46626,
   "shipcrewing": 14900,
   "seamans_groupinfo": 25268,
-  "jobspelaut": 15170,
+  "jobspelaut": 15172,
   "marinemanwetfleet": 8020,
   "marinemanindia": 834,
   "marinemanindonesia": 9030,
@@ -4609,6 +4610,14 @@
    "posts": 200,
    "via": "user",
    "date": "2026-12-21"
+  },
+  "tankerjobatsea": {
+   "jobs": 35,
+   "jdpo": 0,
+   "off": 0,
+   "posts": 153,
+   "via": "user",
+   "date": "2026-12-21"
   }
  },
  "suggested": {
@@ -4687,7 +4696,7 @@
    "2026-12-17": 7,
    "2026-12-18": 5,
    "2026-12-20": 5,
-   "2026-12-21": 2
+   "2026-12-21": 3
   },
   "onlyoffshore": {
    "2026-12-08": 1,
@@ -4827,7 +4836,7 @@
    "2026-12-18": 7,
    "2026-12-19": 0,
    "2026-12-20": 0,
-   "2026-12-21": 2
+   "2026-12-21": 3
   },
   "supermariner_ua": {
    "2026-12-08": 0,
@@ -5039,7 +5048,8 @@
    "2026-12-11": 0,
    "2026-12-14": 1,
    "2026-12-16": 4,
-   "2026-12-18": 0
+   "2026-12-18": 0,
+   "2026-12-21": 0
   },
   "gm_seaman_cv": {
    "2026-12-09": 6,
@@ -5135,7 +5145,8 @@
    "2026-12-12": 8,
    "2026-12-17": 55,
    "2026-12-18": 41,
-   "2026-12-19": 2
+   "2026-12-19": 2,
+   "2026-12-21": 4
   },
   "teamlscofficial": {
    "2026-12-09": 7,
@@ -5240,7 +5251,7 @@
    "2026-12-18": 55,
    "2026-12-19": 2,
    "2026-12-20": 13,
-   "2026-12-21": 28
+   "2026-12-21": 32
   },
   "lng_seafarer_jobs_channel": {
    "2026-12-09": 6,
@@ -5758,7 +5769,8 @@
   "Tanker_Vacancies",
   "skcrewing1",
   "id2144892448",
-  "the_first_nautical"
+  "the_first_nautical",
+  "tankerjobatsea"
  ],
  "since": {
   "maritimeforum": "2026-12-08",
