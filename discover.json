@@ -1022,8 +1022,8 @@
   },
   "sailor_on_board": {
    "name": "sailor_on_board",
-   "n": 170,
-   "last": "2026-12-20",
+   "n": 172,
+   "last": "2026-12-21",
    "how": [
     "пересылка"
    ]
@@ -2169,8 +2169,8 @@
   },
   "dm_elexusdtool": {
    "name": "DM_ELEXUSDTOOL",
-   "n": 16,
-   "last": "2026-12-20",
+   "n": 17,
+   "last": "2026-12-21",
    "how": [
     "упоминание"
    ]
@@ -2847,7 +2847,7 @@
   "marinejobs": 45329,
   "crewingua": 45576,
   "jobfor_seamen": 13027,
-  "seamenjob": 107442,
+  "seamenjob": 107444,
   "andreeyvstart": 1497,
   "job_for_seaman": 17285,
   "marineman_ltd": 48698,
@@ -2859,8 +2859,8 @@
   "seamenvacancy": 1444,
   "merchantnavyrealjob": 269,
   "shipscreweu": 16838,
-  "supermariner_ua": 4070,
-  "sm_job_center": 2601,
+  "supermariner_ua": 4071,
+  "sm_job_center": 2602,
   "offshorecv": 1660,
   "offshorevacancies": 48063,
   "help_seafarers": 4966,
@@ -2880,7 +2880,7 @@
   "ismira_agency": 440,
   "cruiseshipjobs": 24,
   "marinejobz": 194160,
-  "rekamore_su": 168161,
+  "rekamore_su": 168174,
   "shipjobsindia": 1,
   "ukrcrewing_official": 2427,
   "tsmexp": 897,
@@ -2900,18 +2900,18 @@
   "seaviewmaritime": 605,
   "hotoffshorejobs": 1266,
   "alla_mariner_vacancies": 1446,
-  "rabota_v_more_russia": 18262,
+  "rabota_v_more_russia": 18268,
   "marine_vacancy": 5806,
   "teamlscofficial": 228,
   "danicacrewing": 1795,
   "official_ssa": 20446,
-  "crewjoin": 4997,
-  "vak261": 4221,
+  "crewjoin": 5002,
+  "vak261": 4222,
   "offshorejobatsea": 13300,
   "lng_seafarer_jobs_channel": 230,
   "marinemaneuseafarers": 14850,
   "mca_7_seas": 3576,
-  "vacanciess_at_sea": 150750,
+  "vacanciess_at_sea": 150758,
   "rabota_v_more2": 136840,
   "crewtrud": 15207,
   "sea111work": 358,
@@ -2937,7 +2937,7 @@
   "ukrcrewingsgroup": 46272,
   "seavacancies": 25501,
   "off23_vacancy": 46598,
-  "shipcrewing": 14885,
+  "shipcrewing": 14886,
   "seamans_groupinfo": 25264,
   "jobspelaut": 15164,
   "marinemanwetfleet": 7999,
@@ -2948,7 +2948,8 @@
   "elektroteknikofficer": 8936,
   "viramaritime": 241,
   "yacht_vacancies": 369,
-  "tanker_vacancies": 600
+  "tanker_vacancies": 600,
+  "id2144892448": 2602
  },
  "checked": {
   "univisltd": {
@@ -4670,7 +4671,7 @@
    "2026-12-18": 27,
    "2026-12-19": 5,
    "2026-12-20": 4,
-   "2026-12-21": 2
+   "2026-12-21": 7
   },
   "alla_mariner_vacancies": {
    "2026-12-08": 1,
@@ -4745,7 +4746,8 @@
    "2026-12-17": 6,
    "2026-12-18": 6,
    "2026-12-19": 1,
-   "2026-12-20": 1
+   "2026-12-20": 1,
+   "2026-12-21": 0
   },
   "maritimeforum": {
    "2026-12-08": 0,
@@ -4791,7 +4793,8 @@
    "2026-12-17": 1,
    "2026-12-18": 0,
    "2026-12-19": 1,
-   "2026-12-20": 0
+   "2026-12-20": 0,
+   "2026-12-21": 0
   },
   "marinecareerorg": {
    "2026-12-08": 1,
@@ -4844,7 +4847,8 @@
    "2026-12-15": 3,
    "2026-12-16": 3,
    "2026-12-17": 1,
-   "2026-12-18": 3
+   "2026-12-18": 3,
+   "2026-12-21": 1
   },
   "truemalina_offshore": {
    "2026-12-09": 0,
@@ -5147,7 +5151,8 @@
    "2026-12-16": 3,
    "2026-12-17": 4,
    "2026-12-18": 3,
-   "2026-12-20": 2
+   "2026-12-20": 2,
+   "2026-12-21": 0
   },
   "offshorejobatsea": {
    "2026-12-09": 9,
@@ -5574,6 +5579,9 @@
   },
   "tanker_vacancies": {
    "2026-12-20": 0
+  },
+  "id2144892448": {
+   "2026-12-21": 1
   }
  },
  "removed": {},
@@ -5597,9 +5605,9 @@
  },
  "dir_day": "2026-12-21",
  "search_cnt": {
-  "2026-12-21": 11
+  "2026-12-21": 12
  },
- "search_i": 132,
+ "search_i": 133,
  "user_chans": [
   "vak261",
   "vacanciess_at_sea",
@@ -5722,32 +5730,35 @@
   "elektroteknikofficer": "2026-12-17",
   "viramaritime": "2026-12-17",
   "yacht_vacancies": "2026-12-18",
-  "tanker_vacancies": "2026-12-20"
+  "tanker_vacancies": "2026-12-20",
+  "id2144892448": "2026-12-21"
  },
  "off_day": "2026-12-21",
  "invites": {
   "9vVPYYA6PGE0ODUy": {
-   "n": 7,
+   "n": 9,
    "ch": [
     "supermariner_ua",
-    "sm_job_center"
+    "sm_job_center",
+    "id2144892448"
    ],
-   "last": "2026-12-19"
+   "last": "2026-12-21"
   },
   "jN3TmFXsSShmZTY6": {
-   "n": 7,
+   "n": 9,
    "ch": [
     "supermariner_ua",
-    "sm_job_center"
+    "sm_job_center",
+    "id2144892448"
    ],
-   "last": "2026-12-19"
+   "last": "2026-12-21"
   },
   "BYbIZBwp46UyODhi": {
-   "n": 9,
+   "n": 10,
    "ch": [
     "supermariner_ua"
    ],
-   "last": "2026-12-20"
+   "last": "2026-12-21"
   },
   "o7czVP1_Df0zNWU0": {
    "n": 1,
