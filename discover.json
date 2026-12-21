@@ -2171,8 +2171,8 @@
   },
   "dm_elexusdtool": {
    "name": "DM_ELEXUSDTOOL",
-   "n": 19,
-   "last": "2026-12-21",
+   "n": 20,
+   "last": "2026-12-22",
    "how": [
     "упоминание"
    ]
@@ -2972,14 +2972,14 @@
   "crewingservices": 42352,
   "ukrcrewingsgroup": 46284,
   "seavacancies": 25508,
-  "off23_vacancy": 46626,
-  "shipcrewing": 14900,
+  "off23_vacancy": 46652,
+  "shipcrewing": 14903,
   "seamans_groupinfo": 25268,
   "jobspelaut": 15172,
   "marinemanwetfleet": 8020,
   "marinemanindia": 834,
   "marinemanindonesia": 9030,
-  "vesselwork1": 59180,
+  "vesselwork1": 59197,
   "denizcilim": 3829,
   "elektroteknikofficer": 8950,
   "viramaritime": 245,
@@ -5640,7 +5640,8 @@
    "2026-12-18": 20,
    "2026-12-19": 14,
    "2026-12-20": 3,
-   "2026-12-21": 12
+   "2026-12-21": 12,
+   "2026-12-22": 8
   },
   "shipcrewing": {
    "2026-12-14": 1,
@@ -5650,7 +5651,8 @@
    "2026-12-18": 1,
    "2026-12-19": 0,
    "2026-12-20": 0,
-   "2026-12-21": 4
+   "2026-12-21": 4,
+   "2026-12-22": 0
   },
   "help_seafarers": {
    "2026-12-14": 2,
@@ -5787,9 +5789,9 @@
  },
  "dir_day": "2026-12-22",
  "search_cnt": {
-  "2026-12-22": 4
+  "2026-12-22": 5
  },
- "search_i": 137,
+ "search_i": 1,
  "user_chans": [
   "vak261",
   "vacanciess_at_sea",
