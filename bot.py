@@ -269,6 +269,7 @@ CHANNELS = [
     # («İKİNCİ KPT», «2. Kaptan», «2 ci Kapitan» — см. турецкие RANK_ALIASES); в приложении — отдельный экран «🇹🇷 Турция»
     *TR_CHANNELS,
     "ariesnav", "rabota_v_more4", "denmax_ua", "mariscrew_jobs",  # 12.12.2026: бот предлагал/проверял, 4–8 постов на CO/2O в неделю
+    "VshipsOffshoreOpenings",  # V.Ships Offshore (официальный, 21.12.2026): только оффшор, ~2–3 поста в неделю, 2/O DPO AHTS
     "raymarinecrewing", "shiprecruitelegram",  # Ray Marine Crewing: на него ссылаются 8 подключённых каналов (64 раза), ~6 постов на CO/2O в неделю; SHIPRECRUIT — тоже ~6 — 12.12.2026
     # Убраны 12.12.2026 — молчат больше месяца: galaxymaritimeua, oilrigs, vshipsoffshore, sidantey, ismira_agency,
     # shipjobsindia, SeaSeaWorks (проверка всех каналов на серверах GitHub).
