@@ -890,7 +890,7 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": false,
 "time": "2026-12-21T03:38:20+00:00",
 "entry_seen": true,
@@ -920,9 +920,250 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": true,
 "time": "2026-12-21T03:38:54+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": false
+},
+{
+"full": "⚓ Компания ООО \"Легаси Марин\" приглашает на работу: ❗️ Срочно ❗️ 🚢 На танкер: AFRAMAX ✅ Chief Officer - Старший помощник капитана Зарплата: 11 300 USD ✅ Pumpman - Донкерман Зарплата: 3 500 USD ✅ OS - Вахтенный матрос Зарплата: 1 800 USD ✅ Fitter - Старший моторист (токарь/сварщик) Зарплата: 3 300 USD 🚢 На танкер: FRAMO ✅ Master - Капитан Зарплата: 14 255 USD ⚠️ Условия: Контракт 4 + 1 месяц Оформление по ТК РФ Срочный трудовой договор ⚠️ Прочее: ❗️ Посадка: в ближайшее время ❗️ ⚠️ Требования: Возраст до 65 лет Опыт работы в заявленной должности на аналогичном типе судна Действующие рабочие документы: STCW, необходимые танкерные сертификаты Действующие медицинские документы ☎️ Телефон: +7 (981) 119-41-80 (Telegram/WhatsApp) +7 (911) 268-89-91 ✉️ Резюме направлять с корректной темой письма: Резюме_Должность_Дата готовности_Фамилия Имя crew.cv@legacymarine.ru 📢 Уважаемые соискатели, пожалуйста, сообщайте работодателю, что увидели вакансию на рекаморе.су ID:Wv5SjUfp17",
+"req": [
+{
+"kind": "age",
+"need": 65,
+"text": "айшее время ❗️ ⚠️ Требования: Возраст до 65 лет Опыт работы в заявленной"
+}
+],
+"flags": [],
+"first_seen": "2026-12-18",
+"uk": "",
+"title": "Компания ООО \"Легаси Марин\" приглашает на работу:",
+"url": "https://t.me/rekamore_su/168160",
+"source": "Telegram: @rekamore_su",
+"found": [
+"chief officer",
+"старший помощник"
+],
+"fp": "fp-1d20c16864a2236f",
+"offshore": false,
+"info": {
+"rank": "Chief Officer / AB",
+"vessel": "Aframax",
+"salary": "11 300 USD",
+"joining": "в ближайшее время",
+"contract": "4 + 1 месяц",
+"email": "crew.cv@legacymarine.ru",
+"company": "legacymarine.ru"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": true,
+"time": "2026-12-21T04:12:04+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": false
+},
+{
+"full": "⚓️ Компания \"Polluks Star\" приглашает на работу: 🚢 На сухогрузы (5000-11000 двт): ✅ Старший помощник капитана (4900 dwt, флаг Антигуа) Зарплата: 5600 евро Посадка: 15 января ✅ Старший механик (8400 dwt, MAK 3840 kw, флаг Антигуа) Зарплата: 7500 евро Посадка: 20 января Требуется Шенген ❗ ✅ Боцман с навыками сварки (6700 dwt, флаг Антигуа) Зарплата: 2500 евро Посадка: 20 января ✅ Квалифицированный матрос (6700 dwt, флаг Антигуа) Зарплата: 2000 евро Посадка: 20 января Каюта совмещенная ❗ ✅ Вахтенный матрос (можно без опыта, 8300 двт, флаг Мальта) Зарплата: 1400 евро Посадка: 26 декабря, в Санкт-Петербурге ❗ ⚠️ Условия: Район работы: Балтика Экипажи РФ Контракт: 4 месяца ☎️ Телефон: 8 (814) 233-00-08 8 (911) 406-00-08 (МАХ) 📩 Почта: info@polluks-star.com 📢 Уважаемые соискатели, пожалуйста, сообщайте работодателю, что увидели вакансию на рекаморе.су ID:K1wT0nq87p",
+"req": [
+{
+"kind": "visa",
+"need": "Schengen",
+"text": "Посадка: 20 января Требуется Шенген ❗ ✅ Боцман с навыками сварки"
+}
+],
+"flags": [],
+"first_seen": "2026-12-16",
+"uk": "",
+"title": "Компания \"Polluks Star\" приглашает на работу:",
+"url": "https://t.me/rekamore_su/168161",
+"source": "Telegram: @rekamore_su",
+"found": [
+"старший помощник"
+],
+"fp": "fp-d04d66a3b4f8c20d",
+"offshore": false,
+"info": {
+"rank": "Chief Officer / AB",
+"vessel": "General cargo",
+"salary": "5600 евро",
+"joining": "15 января",
+"contract": "4 месяца",
+"email": "info@polluks-star.com",
+"company": "polluks-star.com"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": true,
+"time": "2026-12-21T04:14:05+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": false
+},
+{
+"full": "CHIEF OFFICER · Research / survey 💵 Wage not stated 📍 Work in the Middle East 🏢 jesseena.com ✉️ seafarer@jesseena.com 🔗 t.me/marinejobs/44790 ↗ Open or share this berth 🔎 Your rank, vessel, region and wage: @crewjoin_bot",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-21",
+"uk": "",
+"title": "CHIEF OFFICER",
+"url": "https://t.me/crewjoin/4996",
+"source": "Telegram: @crewjoin",
+"found": [
+"chief officer"
+],
+"fp": "fp-60dfc296f326d1c6",
+"offshore": false,
+"info": {
+"rank": "Chief Officer",
+"salary": "not stated",
+"email": "seafarer@jesseena.com",
+"company": "jesseena.com"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-21T03:57:45+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": false
+},
+{
+"full": "🚢 JOB VACANCY – SEAFARERS WANTED! We are currently looking for qualified and experienced seafarers to join our vessels. 📌 REQUIREMENTS ✅ Valid and complete seafarer documents ✅ Minimum 2 years of experience in the same rank and vessel type ✅ Good English communication skills ✅ Ready to join as scheduled 📩 HOW TO APPLY Interested candidates are welcome to submit their updated CV and complete documents through the following channels: 🔗 Apply via WhatsApp: https://bit.ly/applyjobTMS 👤 Contact Person: Ms. Niara 📱 WhatsApp: 0897-9846-051 📧 Email: msniaracrewing@gmail.com 📧 Alternative Email: ms.niara_crewing@yahoo.com Please mention the vessel name and position you are applying for. Feel free to share this post with qualified seafarers in your network. Referrals are highly appreciated! 🖼 С картинки: ПВА | strtPaennce , Орд Grow Your Career” with Us Ome” jou uv Ever. fd Nec: AB | $ Need: Oiler © зоне ея vec _ ВА Е ‘indonesia Pot = = (4) sev ever rsscrY д $ Need: Oiler | $ Need: со 2 = {ff} Ship Date: ® Ship Date: $ Need: BSN ‘Ship Date: a ВЕ (8) MV BAO RONG 7 ee Need: 4/E $ Need: 2/0 Ft) shippate: ie Date: = © Chinese Port Bits enon 2 илья еизыно |B ve Nia +42857995051 Фивы челом | № вю ",
+"req": [
+{
+"kind": "exp",
+"need": 2,
+"text": "complete seafarer documents ✅ Minimum 2 years of experience in the same rank and vessel t"
+}
+],
+"flags": [],
+"first_seen": "2026-12-21",
+"uk": "",
+"title": "JOB VACANCY – SEAFARERS WANTED!",
+"url": "https://t.me/jobspelaut/15152",
+"source": "Telegram: @jobspelaut",
+"found": [],
+"fp": "fp-323d6e3e69c994c3",
+"offshore": false,
+"info": {
+"rank": "Chief Officer / 2nd Officer / 3rd Officer",
+"email": "msniaracrewing@gmail.com"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-21T04:10:30+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": false
+},
+{
+"full": "PT. GRAND LINE SAMUDERA -------------------------------------------- NEED CANDIDATES ONLY INDONESIAN CREW We are currently looking crew member for a Bulk Carrier, General Cargo, Container and Tanker. Please check vacancy below and send ur CV 08950-2726-051 -------------------------------------------- ⛴ Best London - Oil & Chemical GRT 19000 Need: 2O, 4E Join Date: End of December in Suez Not passing through the Strait of Hormuz ⛴ HS798 - Oil & Chemical Tanker GRT: 20736 Need: 2O, 3E, 4E, EE, PM Join Date: Mid-January in China ⛴ OCTANKER GT5000+ Need:3O No pass war zone join 27th this month ⛴ Asphalt tanker GT 7000 Need AB II5/II4 all can try No war zone join end of this month ⛴ OCTANKER GT 12000+ need:ABII5 will pass war zone join end of DEC ⛴ GC GT12000+ need:4E may join end of DEC no pass war zone ⛴ BULK GT16000 need OLR/DECK FTR no war zone better have log carrier exp join mid-end of JAN ⛴ Quota, Crude Oil Tanker, Grt 78845 Need : 3e & Iii5 Olr Eta : 30th Dec, Suez ⛴ Honrun (Pos Logistics 1), Bc, Grt 51255 Need : Ftr Eta : Dec, Malaysia Note : 1 Or 2 Voyage (1-2 Month Contract), Sign Normal Contract If Work Good, After Vsl Update ⛴ Dubai Tower, Container, Grt 18326 Need : 2O (Cr",
+"req": [
+{
+"kind": "nation",
+"need": "ONLY INDONESIAN CREW",
+"text": "NEED CANDIDATES ONLY INDONESIAN CREW We are currently looking crew"
+}
+],
+"flags": [],
+"first_seen": "2026-12-21",
+"uk": "",
+"title": "PT. GRAND LINE SAMUDERA",
+"url": "https://t.me/jobspelaut/15157",
+"source": "Telegram: @jobspelaut",
+"found": [],
+"fp": "fp-ebec94be7f321508",
+"offshore": false,
+"info": {
+"rank": "2nd Officer / AB",
+"vessel": "Chemical tanker, Crude oil tanker",
+"salary": "For Each Transit Through The P…",
+"joining": "End of December in Suez",
+"contract": "), Sign Normal Contract I",
+"company": "ONLY INDONESIAN CREW"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-21T04:10:49+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": false
+},
+{
+"full": "📩 Send CV - PT. GLOBAL CREWING INDONESIA Staff Admin Crewing - FAST RESPON 👇🏻 📱 WhatsApp (Click to Chat for send CV) 👉🏻 081216669645 👉🏻 081649518429 👉🏻 081289201417 📧 pt.globalcrewingindonesia@gmail.com 🌐 website : https://globalcrewingindonesia.com/ 📍 Address : Jalan Kebon Bawang V No.30 A/B RT.001.RW06, Kel . Kebon Bawang, Kec. Tanjung Priok, Jakarta Utara #jobpelaut #marine #agencycrewing #crewindonesia #LowonganPelaut #InfoPelaut #LokerPelaut #PelautIndonesia #LokerKapal #InfoKapal #SeafarerJobs #SeafarerVacancy #CrewRecruitment #MarineJobs #ShipJobs #JoinOurCrew #GlobalCrewingIndonesia #GCISeafarers #GCIJobs ⚓ *FOLLOW OUR WHATSAPP CHANNEL* For more seafarer vacancies and recruitment updates. #lowonganPelaut #InfoPelaut #PelautIndonesia #SeafarerJobs #SecondOfficer #GeneralCargo #BulkCarrier #ChemicalTanker #OilTanker #Passanger #AHTS #OffShore #TowingTug #CrewBoat #LCT #GlobalCrewingIndonesia",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-21",
+"uk": "",
+"title": "Send CV - PT. GLOBAL CREWING INDONESIA",
+"url": "https://t.me/jobspelaut/15159",
+"source": "Telegram: @jobspelaut",
+"found": [],
+"fp": "fp-0d7cda3a4d6da8fc",
+"offshore": true,
+"info": {
+"rank": "2nd Officer / AB",
+"vessel": "AHTS, Crew boat / FSV",
+"email": "pt.globalcrewingindonesia@gmail.com"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-21T04:11:29+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": true,
+"dp_hours": false
+},
+{
+"full": "OPEN VACANCY DECEMBER WE ARE HIRING INDONESIAN SEAFARERS Vessel type 🚢 MT. New Integrity - 2O, 3O, Oiler 🚢 MV. Reachy Sumer - 2O 🚢 MV. Yangze 7 - AB, Oiler 🚢 MV. Heilan Rising - 3E 🚢 MV. Jasmine 8 - 3E 🚢 MV. Jin Yuan Men - AB, Oiler Requirement; - Experience local welcome - Mandatory sailing experience same rank and type of vessel - Valid STCW certification and statutory certificates - Good in english 📋 CONTRACT DETAILS: * Contract Duration: 8+/-1 * Join: December * Joining Date: ASAP * Document valid 18 Months Please send your good CV Whatsapp: 📞 088809239818 (Kevin) - 📞 081239512992 (Freji)",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-21",
+"uk": "",
+"title": "OPEN VACANCY DECEMBER",
+"url": "https://t.me/jobspelaut/15164",
+"source": "Telegram: @jobspelaut",
+"found": [],
+"fp": "fp-0846f9d4f936fab4",
+"offshore": false,
+"info": {
+"rank": "2nd Officer / AB",
+"joining": "ASAP",
+"contract": "DETAILS"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-21T04:14:56+00:00",
+"also": [
+"Telegram: @seamans_groupinfo"
+],
 "entry_seen": true,
 "junior_dp": false,
 "dp_officer": false,
@@ -931,12 +1172,14 @@
 }
 ],
 "msg_ids": [
-15250,
-15251
+15252,
+15253,
+15254,
+15255
 ],
-"last_list": "2026-12-21T03:27:54.422317+00:00",
+"last_list": "2026-12-21T04:16:20.798487+00:00",
 "uk_prev": 3,
-"cleared_upto": 15249,
-"last_full": "2026-12-21T03:19:42.349214+00:00",
-"last_msg_id": 15251
+"cleared_upto": 15251,
+"last_full": "2026-12-21T04:08:12.908799+00:00",
+"last_msg_id": 15255
 }
