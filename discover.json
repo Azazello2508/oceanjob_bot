@@ -2937,9 +2937,9 @@
   "ukrcrewingsgroup": 46272,
   "seavacancies": 25501,
   "off23_vacancy": 46598,
-  "shipcrewing": 14880,
-  "seamans_groupinfo": 25260,
-  "jobspelaut": 15146,
+  "shipcrewing": 14885,
+  "seamans_groupinfo": 25263,
+  "jobspelaut": 15147,
   "marinemanwetfleet": 7999,
   "marinemanindia": 828,
   "marinemanindonesia": 9023,
@@ -5500,7 +5500,7 @@
    "2026-12-18": 1,
    "2026-12-19": 0,
    "2026-12-20": 0,
-   "2026-12-21": 0
+   "2026-12-21": 1
   },
   "help_seafarers": {
    "2026-12-14": 2,
@@ -5514,7 +5514,7 @@
    "2026-12-17": 3,
    "2026-12-18": 2,
    "2026-12-19": 1,
-   "2026-12-21": 1
+   "2026-12-21": 3
   },
   "jobspelaut": {
    "2026-12-15": 5,
@@ -5596,9 +5596,9 @@
  },
  "dir_day": "2026-12-21",
  "search_cnt": {
-  "2026-12-21": 9
+  "2026-12-21": 10
  },
- "search_i": 130,
+ "search_i": 131,
  "user_chans": [
   "vak261",
   "vacanciess_at_sea",
