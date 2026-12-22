@@ -2882,6 +2882,22 @@
    "how": [
     "поиск Telegram"
    ]
+  },
+  "ab_seajobs": {
+   "name": "ab_seajobs",
+   "n": 2,
+   "last": "2026-12-22",
+   "how": [
+    "поиск Telegram"
+   ]
+  },
+  "seamanmarinecrewing": {
+   "name": "SEAMANMARINECREWING",
+   "n": 2,
+   "last": "2026-12-22",
+   "how": [
+    "поиск Telegram"
+   ]
   }
  },
  "upto": {
@@ -2980,14 +2996,14 @@
   "crewingservices": 42352,
   "ukrcrewingsgroup": 46284,
   "seavacancies": 25508,
-  "off23_vacancy": 46665,
+  "off23_vacancy": 46670,
   "shipcrewing": 14904,
-  "seamans_groupinfo": 25268,
+  "seamans_groupinfo": 25274,
   "jobspelaut": 15172,
   "marinemanwetfleet": 8020,
   "marinemanindia": 834,
   "marinemanindonesia": 9030,
-  "vesselwork1": 59203,
+  "vesselwork1": 59207,
   "denizcilim": 3829,
   "elektroteknikofficer": 8950,
   "viramaritime": 245,
@@ -4659,6 +4675,14 @@
    "off": 0,
    "posts": 0,
    "date": "2026-12-22"
+  },
+  "seamanmarinecrewing": {
+   "jobs": 0,
+   "jdpo": 0,
+   "off": 0,
+   "posts": 0,
+   "via": "user",
+   "date": "2026-12-22"
   }
  },
  "suggested": {
@@ -5658,7 +5682,7 @@
    "2026-12-19": 14,
    "2026-12-20": 3,
    "2026-12-21": 12,
-   "2026-12-22": 16
+   "2026-12-22": 20
   },
   "shipcrewing": {
    "2026-12-14": 1,
@@ -5684,7 +5708,8 @@
    "2026-12-17": 3,
    "2026-12-18": 2,
    "2026-12-19": 1,
-   "2026-12-21": 5
+   "2026-12-21": 5,
+   "2026-12-22": 1
   },
   "jobspelaut": {
    "2026-12-15": 5,
@@ -5807,9 +5832,9 @@
  },
  "dir_day": "2026-12-22",
  "search_cnt": {
-  "2026-12-22": 7
+  "2026-12-22": 8
  },
- "search_i": 3,
+ "search_i": 4,
  "user_chans": [
   "vak261",
   "vacanciess_at_sea",
