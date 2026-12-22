@@ -2336,8 +2336,8 @@
   },
   "jobpelautgls": {
    "name": "jobpelautgls",
-   "n": 4,
-   "last": "2026-12-18",
+   "n": 6,
+   "last": "2026-12-22",
    "how": [
     "пересылка"
    ]
@@ -2989,7 +2989,7 @@
   "teamlscofficial": 228,
   "danicacrewing": 1799,
   "official_ssa": 20460,
-  "crewjoin": 5080,
+  "crewjoin": 5082,
   "vak261": 4235,
   "offshorejobatsea": 13445,
   "lng_seafarer_jobs_channel": 231,
@@ -3023,11 +3023,11 @@
   "off23_vacancy": 46670,
   "shipcrewing": 14904,
   "seamans_groupinfo": 25274,
-  "jobspelaut": 15172,
+  "jobspelaut": 15181,
   "marinemanwetfleet": 8020,
   "marinemanindia": 834,
   "marinemanindonesia": 9030,
-  "vesselwork1": 59209,
+  "vesselwork1": 59210,
   "denizcilim": 3829,
   "elektroteknikofficer": 8950,
   "viramaritime": 245,
@@ -5339,7 +5339,8 @@
    "2026-12-18": 17,
    "2026-12-19": 19,
    "2026-12-20": 19,
-   "2026-12-21": 19
+   "2026-12-21": 19,
+   "2026-12-22": 1
   },
   "vak261": {
    "2026-12-09": 1,
@@ -5764,7 +5765,8 @@
    "2026-12-17": 6,
    "2026-12-18": 7,
    "2026-12-19": 1,
-   "2026-12-21": 7
+   "2026-12-21": 7,
+   "2026-12-22": 4
   },
   "marinemanwetfleet": {
    "2026-12-16": 4,
@@ -5879,9 +5881,9 @@
  },
  "dir_day": "2026-12-22",
  "search_cnt": {
-  "2026-12-22": 9
+  "2026-12-22": 10
  },
- "search_i": 5,
+ "search_i": 6,
  "user_chans": [
   "vak261",
   "vacanciess_at_sea",
