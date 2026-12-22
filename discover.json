@@ -2961,7 +2961,7 @@
   "maritimeforum": 265593,
   "seajobfinder": 43253,
   "onboard_su": 21074,
-  "marinejobs": 45453,
+  "marinejobs": 45459,
   "crewingua": 45632,
   "jobfor_seamen": 13059,
   "seamenjob": 107518,
@@ -2988,7 +2988,7 @@
   "galaxymaritimeua": 1250,
   "oilrigs": 778,
   "vshipsoffshore": 1070,
-  "onlyyacht": 2425,
+  "onlyyacht": 2426,
   "truemalina_offshore": 927,
   "crew_radar": 4481,
   "sea_format": 12388,
@@ -3024,11 +3024,11 @@
   "official_ssa": 20483,
   "crewjoin": 5162,
   "vak261": 4254,
-  "offshorejobatsea": 13592,
+  "offshorejobatsea": 13595,
   "lng_seafarer_jobs_channel": 231,
   "marinemaneuseafarers": 14910,
   "mca_7_seas": 3589,
-  "vacanciess_at_sea": 151028,
+  "vacanciess_at_sea": 151029,
   "rabota_v_more2": 136977,
   "crewtrud": 15221,
   "sea111work": 358,
@@ -3112,7 +3112,12 @@
    "date": "2026-12-23"
   },
   "olga_alpha_crew": {
-   "date": "2026-12-08"
+   "jobs": 0,
+   "jdpo": 0,
+   "off": 0,
+   "posts": 0,
+   "via": "user",
+   "date": "2026-12-23"
   },
   "katerynaolivecrew": {
    "jobs": 0,
@@ -3147,7 +3152,12 @@
    "date": "2026-12-23"
   },
   "marina_alpha_crew": {
-   "date": "2026-12-08"
+   "jobs": 0,
+   "jdpo": 0,
+   "off": 0,
+   "posts": 0,
+   "via": "user",
+   "date": "2026-12-23"
   },
   "igorraymarine": {
    "jobs": 0,
@@ -3177,10 +3187,20 @@
    "date": "2026-12-23"
   },
   "elyzaveta_olivecrew": {
-   "date": "2026-12-08"
+   "jobs": 0,
+   "jdpo": 0,
+   "off": 0,
+   "posts": 0,
+   "via": "user",
+   "date": "2026-12-23"
   },
   "anastasiia_alpha_crew": {
-   "date": "2026-12-08"
+   "jobs": 0,
+   "jdpo": 0,
+   "off": 0,
+   "posts": 0,
+   "via": "user",
+   "date": "2026-12-23"
   },
   "svetlana_olivecrew": {
    "date": "2026-12-08"
@@ -3203,7 +3223,12 @@
    "date": "2026-12-23"
   },
   "andreyvstart": {
-   "date": "2026-12-08"
+   "jobs": 0,
+   "jdpo": 0,
+   "off": 0,
+   "posts": 0,
+   "via": "user",
+   "date": "2026-12-23"
   },
   "anastasiia_semenchuk_alpha_crew": {
    "date": "2026-12-08"
@@ -3212,7 +3237,12 @@
    "date": "2026-12-08"
   },
   "tests_for_seamen": {
-   "date": "2026-12-08"
+   "jobs": 0,
+   "jdpo": 0,
+   "off": 0,
+   "posts": 0,
+   "via": "user",
+   "date": "2026-12-23"
   },
   "rudomyotova": {
    "jobs": 0,
@@ -3231,7 +3261,12 @@
    "date": "2026-12-23"
   },
   "olg_445": {
-   "date": "2026-12-08"
+   "jobs": 0,
+   "jdpo": 0,
+   "off": 0,
+   "posts": 0,
+   "via": "user",
+   "date": "2026-12-23"
   },
   "offscareer": {
    "date": "2026-12-08"
@@ -3252,7 +3287,12 @@
    "date": "2026-12-08"
   },
   "galina_marineman": {
-   "date": "2026-12-08"
+   "jobs": 0,
+   "jdpo": 0,
+   "off": 0,
+   "posts": 0,
+   "via": "user",
+   "date": "2026-12-23"
   },
   "balanadar": {
    "jobs": 0,
@@ -4935,7 +4975,8 @@
    "2026-12-19": 1,
    "2026-12-20": 1,
    "2026-12-21": 14,
-   "2026-12-22": 15
+   "2026-12-22": 15,
+   "2026-12-23": 2
   },
   "offshorevacancies": {
    "2026-12-08": 0,
@@ -5145,7 +5186,8 @@
    "2026-12-18": 0,
    "2026-12-20": 1,
    "2026-12-21": 0,
-   "2026-12-22": 0
+   "2026-12-22": 0,
+   "2026-12-23": 0
   },
   "vesselsea": {
    "2026-12-09": 1,
@@ -5546,7 +5588,8 @@
    "2026-12-19": 2,
    "2026-12-20": 13,
    "2026-12-21": 33,
-   "2026-12-22": 46
+   "2026-12-22": 46,
+   "2026-12-23": 1
   },
   "lng_seafarer_jobs_channel": {
    "2026-12-09": 6,
@@ -6100,9 +6143,9 @@
  },
  "dir_day": "2026-12-23",
  "search_cnt": {
-  "2026-12-23": 2
+  "2026-12-23": 3
  },
- "search_i": 10,
+ "search_i": 11,
  "user_chans": [
   "vak261",
   "vacanciess_at_sea",

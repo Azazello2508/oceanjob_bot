@@ -5599,13 +5599,13 @@
 "cv@ojcrew.com"
 ],
 "first": "2026-11-03",
-"last": "2026-12-22",
+"last": "2026-12-23",
 "links": {
 "crewell": "https://crewell.net/en/companies/64276/",
 "ukrcrewing": "https://ukrcrewing.com.ua/en/agency/alpha_crew"
 },
 "name": "AlphaCrew Maritime",
-"off": 1201,
+"off": 1203,
 "offshore_hint": true,
 "phones": [
 "+35726000899",
@@ -5617,7 +5617,7 @@
 "+380487373885",
 "+380676336888"
 ],
-"so": 74,
+"so": 76,
 "sources": [
 "@ALPHACREW",
 "@MaritimeUkraine",
@@ -5641,7 +5641,7 @@
 "@Olga_Alpha_Crew",
 "@irina_alpha"
 ],
-"total": 1291,
+"total": 1293,
 "uk": 65,
 "vessels": [
 "Bulk",
@@ -9208,20 +9208,20 @@
 "astonfleet.com": {
 "address": "",
 "city": "",
-"co": 74,
+"co": 75,
 "country": "",
 "emails": [
 "evtushenko_a@astonfleet.com",
 "gavrilova_o@astonfleet.com"
 ],
 "first": "2026-11-03",
-"last": "2026-12-22",
+"last": "2026-12-23",
 "links": {},
 "name": "ООО “Трэвелер Шиппинг”",
 "off": 0,
 "offshore_hint": false,
 "phones": [],
-"so": 4,
+"so": 5,
 "sources": [
 "@crewjoin",
 "@marine_vacancy",
@@ -9232,7 +9232,7 @@
 "@seamenjob"
 ],
 "telegram": [],
-"total": 101,
+"total": 102,
 "vessels": [
 "Chemical",
 "General cargo",
@@ -19950,10 +19950,10 @@
 "tilly.m@worldwide-rs.com"
 ],
 "first": "2026-11-03",
-"last": "2026-12-22",
+"last": "2026-12-23",
 "links": {},
 "name": "",
-"off": 165,
+"off": 167,
 "offshore_hint": false,
 "phones": [],
 "so": 26,
@@ -19972,7 +19972,7 @@
 "@offshoreatsea"
 ],
 "telegram": [],
-"total": 191,
+"total": 193,
 "uk": 67,
 "vessels": [
 "Offshore"
@@ -23246,9 +23246,9 @@
 "info@gretimybe.it"
 ],
 "first": "2026-11-03",
-"last": "2026-12-22",
+"last": "2026-12-23",
 "links": {},
-"name": "",
+"name": "Gretimybe Crewing",
 "off": 2,
 "offshore_hint": false,
 "phones": [
@@ -23258,12 +23258,13 @@
 "sources": [
 "@MaritimeUkraine",
 "@OnlyOffshore",
+"@marinejobs",
 "@roster_marine",
 "@seajobfinder",
 "@vesselsea"
 ],
 "telegram": [],
-"total": 6,
+"total": 7,
 "vessels": [
 "Tug"
 ],
@@ -28366,10 +28367,10 @@
 "𝗠𝗘𝗿𝗲𝗰𝗿𝘂𝗶𝘁𝗺𝗲𝗻𝘁@kuiper-group.com"
 ],
 "first": "2026-11-03",
-"last": "2026-12-22",
+"last": "2026-12-23",
 "links": {},
 "name": "Assistant Marine",
-"off": 39,
+"off": 41,
 "offshore_hint": false,
 "phones": [],
 "so": 0,
@@ -28388,7 +28389,7 @@
 "@seajobfinder"
 ],
 "telegram": [],
-"total": 40,
+"total": 42,
 "vessels": [
 "Offshore"
 ],
@@ -50308,7 +50309,7 @@
 "application@nauticalglobal.com"
 ],
 "first": "2026-11-03",
-"last": "2026-12-22",
+"last": "2026-12-23",
 "links": {
 "crewell": "https://crewell.net/en/companies/287106/"
 },
@@ -50318,11 +50319,12 @@
 "phones": [],
 "so": 0,
 "sources": [
+"@marinejobs",
 "@seamenjob",
 "crewell.net"
 ],
 "telegram": [],
-"total": 1,
+"total": 2,
 "vessels": [
 "Chemical",
 "LPG/LNG",
@@ -54423,13 +54425,14 @@
 "ost.andrey6@mail.ru"
 ],
 "first": "2026-12-10",
-"last": "2026-12-14",
+"last": "2026-12-23",
 "links": {},
 "name": "",
 "off": 0,
 "offshore_hint": false,
 "phones": [
 "+79021180329",
+"+79268486647",
 "+79881743367"
 ],
 "so": 0,
@@ -54437,7 +54440,7 @@
 "@vacanciess_at_sea"
 ],
 "telegram": [],
-"total": 5,
+"total": 6,
 "vessels": [
 "Tanker"
 ],
@@ -74085,6 +74088,7 @@
 "grete crewing agency": "name:grete crewing agency",
 "grete crewing agency offline lithuania member since: dec 2016 no active vacancies view profile": "name:grete crewing agency offline lithuania member since: dec 2016 no active vacancies view profile",
 "gretimybe": "gretimybe.lt",
+"gretimybe crewing": "gretimybe.it",
 "grt shipping pvt": "grtshipping.com",
 "gt crewing": "te.net.ua",
 "gtc oilfield service": "gtcoilfield.com",
@@ -75800,7 +75804,7 @@
 "OffshoreFleetJob": 11156,
 "Offshore_Vacancies": 1155,
 "OnlyOffshore": 39755,
-"OnlyYacht": 2425,
+"OnlyYacht": 2426,
 "SM_job_center": 2608,
 "SeaSeaWorks": 3934,
 "SeaViewMaritime": 606,
@@ -75845,7 +75849,7 @@
 "lng_seafarer_jobs_channel": 231,
 "marine_vacancy": 6072,
 "marinecareerorg": 17802,
-"marinejobs": 45453,
+"marinejobs": 45459,
 "marinejobz": 194160,
 "marineman_ltd": 48718,
 "marinemaneuseafarers": 14910,
@@ -75861,7 +75865,7 @@
 "off23_vacancy": 46688,
 "offshoreatsea": 27265,
 "offshorecv": 1661,
-"offshorejobatsea": 13592,
+"offshorejobatsea": 13595,
 "offshoreoffer": 10282,
 "offshorevacancies": 48109,
 "oilrigs": 778,
@@ -75900,7 +75904,7 @@
 "ukrcrewingsgroup": 46296,
 "ultramarinvacancies": 371,
 "univis_crewing": 5095,
-"vacanciess_at_sea": 151028,
+"vacanciess_at_sea": 151029,
 "vak261": 4254,
 "vesselsea": 3223,
 "viramaritime": 245,
