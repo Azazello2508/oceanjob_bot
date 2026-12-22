@@ -11084,7 +11084,8 @@
 "repeat": false,
 "time": "2026-12-22T09:28:47+00:00",
 "also": [
-"Telegram: @offshorejobatsea"
+"Telegram: @offshorejobatsea",
+"Telegram: @cvsenderseaman"
 ],
 "entry_seen": true,
 "junior_dp": false,
@@ -13517,6 +13518,221 @@
 "dp_officer": false,
 "non_dp": false,
 "dp_hours": false
+},
+{
+"full": "BARKLAV angajeaza CHIEF OFFICER pentru RORO — ",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-22",
+"uk": "",
+"title": "BARKLAV angajeaza CHIEF OFFICER pentru RORO",
+"url": "https://www.ainostri.ro/oferte/maritim/barklav-angajeaza-chief-officer-pentru-roro-15097",
+"source": "ainostri.ro",
+"found": [],
+"fp": null,
+"offshore": false,
+"info": {
+"rank": "Chief Officer",
+"vessel": "Ro-Ro"
+},
+"company": "",
+"place": "",
+"new": true,
+"repeat": false,
+"time": "2026-12-22T10:51:12.497633+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": false
+},
+{
+"full": "❗ ❗ ❗ ❗ ❗ ❗ ❗ ❗ ❗ ❗ 🚢 Position: CO FULL DP 💰 Salary: Negotiable ⚓ Vessel type: AHTS DP2 📄 Contract: 2 months on / 2 months off 📅 Joining date: ASAP 🌍 Region: Mediterranean 📝 Notes: Urgent vacancy at Atlas NextWave 🔗 Source: http://jobatsea.online/job/628293/co-ahts-dp2-asap-at-atlas-nextwave/ #COFULLDP #AHTSDP2",
+"req": [
+{
+"kind": "dp",
+"need": "unlimited",
+"text": "❗ ❗ ❗ ❗ ❗ ❗ ❗ 🚢 Position: CO FULL DP 💰 Salary: Negotiable ⚓ Vessel"
+}
+],
+"flags": [],
+"first_seen": "2026-12-22",
+"uk": "",
+"title": "Position: CO FULL DP",
+"url": "https://t.me/offshorejobatsea/13502",
+"source": "Telegram: @offshorejobatsea",
+"found": [],
+"fp": "fp-7fe180a8e31999c0",
+"offshore": true,
+"info": {
+"rank": "Chief Officer",
+"vessel": "AHTS",
+"salary": "Negotiable",
+"joining": "ASAP",
+"contract": "2 months on / 2 months of"
+},
+"company": "",
+"place": "",
+"new": true,
+"repeat": false,
+"time": "2026-12-22T10:41:49+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": false
+},
+{
+"full": "❗ ❗ ❗ ❗ ❗ ❗ ❗ ❗ ❗ ❗ 🚢 Position: 2nd Officer DPO ⚓ Vessel type: PSV 📄 Contract: 2-4 weeks +/- (duration) 📅 Joining date: 29th December 🌍 Region: EU/Ukrainian ✅ Requirements: DP Unlimited; EU/Ukrainian Nationals; Must have strong PSV experience; Marshall Island Documents preferred 📝 Notes: Full-time position. Company: Select Offshore. 🔗 Source: http://jobatsea.online/job/628294/2nd-officer-dpo-29th-december-psv-at-select-offshore/ #2ndOfficerDPO #PSV",
+"req": [
+{
+"kind": "dp",
+"need": "unlimited",
+"text": "EU/Ukrainian ✅ Requirements: DP Unlimited; EU/Ukrainian Nationals; Must"
+}
+],
+"flags": [],
+"first_seen": "2026-12-22",
+"uk": "",
+"title": "Position: 2nd Officer DPO",
+"url": "https://t.me/offshorejobatsea/13503",
+"source": "Telegram: @offshorejobatsea",
+"found": [
+"2nd officer",
+"dpo",
+"2nd off"
+],
+"fp": "fp-d271824ccd678402",
+"offshore": true,
+"info": {
+"rank": "2nd Officer / DPO",
+"vessel": "PSV",
+"joining": "29th December",
+"contract": "2-4 weeks +/- (duration)"
+},
+"company": "",
+"place": "",
+"new": true,
+"repeat": false,
+"time": "2026-12-22T10:41:51+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": true,
+"non_dp": false,
+"dp_hours": false
+},
+{
+"full": "🚨 URGENT VACANCIES | BULK CARRIER / GENERAL CARGO 🚨 🇺🇦 FOR UKRAINIAN SEAFARERS ONLY We are looking for experienced candidates for the following positions: 🔹 CHIEF OFFICER (C/O) • Vessel type: General Cargo / Bulk Carrier • DWT: 12,000 • Salary: 5,000 USD • Age limit: Up to 62 years 🔹 2ND ENGINEER (2/E) • Vessel type: General Cargo • DWT: 5,800 • Built: 1997 • Company: Ukrainian • Salary: 4,000–4,500 USD • Age limit: Up to 67 years ⚡ URGENT JOINING! Embarkation will be arranged upon successful candidate approval. 📩 Interested candidates, please send your CV: 📞 +380969062937 #UrgentVacancies #Seafarers #UkrainianSeafarers #ChiefOfficer #ChiefMate #SecondEngineer #2ndEngineer #BulkCarrier #GeneralCargo #DeckOfficers #MarineJobs #ShippingJobs #Crewing #SeafarerJobs #MaritimeCareers #JobAtSea #MerchantMarine #Ukraine",
+"req": [
+{
+"kind": "age",
+"need": 62,
+"text": "12,000 • Salary: 5,000 USD • Age limit: Up to 62 years 🔹 2ND ENGINEER (2/E)"
+}
+],
+"flags": [],
+"first_seen": "2026-12-22",
+"uk": "",
+"title": "🚨 URGENT VACANCIES | BULK CARRIER / GENERAL CARGO 🚨",
+"url": "https://t.me/crewingservices/42376",
+"source": "Telegram: @crewingservices",
+"found": [
+"chief officer",
+"c/o"
+],
+"fp": "fp-9789747f828db5e8",
+"offshore": false,
+"info": {
+"rank": "Chief Officer",
+"vessel": "Bulk carrier, General cargo",
+"salary": "5,000 USD",
+"joining": "will be arranged upon successf"
+},
+"company": "",
+"place": "",
+"new": true,
+"repeat": false,
+"time": "2026-12-22T10:40:11+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": false
+},
+{
+"full": "🧭 Flexible Recruitment for Crews 🔔🔔🔔 ASAP🔔🔔🔔 POSSIBLE IN START Oil / Chemical Tanker 50k DWT 🚢 CH Mate ⚡ 11.500 USD 🛠️ CH ENG ⚡ 15.000 USD ======================= VLCC TANKER (COPT) 300k dwt 🛠️ CH ENG ⚡ 15000 USD ====================== SUEZMAX 160k dwt 🚢 CH Mate ⚡ 11500 USD ====================== AFRAMAX 100k DWT 🚢 CHIEF Mate ⚡ 11000 USD 🛠️ CHIEF ENGINEER ⚡ 14500 USD ======================= Crude Oil Tanker 80k dwt COPT 🛠️ CHIEF ENGINEER⚡ 15000 USD 🛠️ 2nd ENG ⚡ 11.000 to 11.500 USD The vessel does not call at the Black Sea or the Strait of Hormuz. Must have 1 YEARS experience from FRAMO / COPT System ONLY RUSSIAN seaman. ⌛️ Duration: 4 months 🔥 Boarding: - urgent ☎️ WhatsApp +7 999 875 9392 or Telegram - Go to the account in this post.",
+"req": [
+{
+"kind": "exp",
+"need": 1,
+"text": "trait of Hormuz. Must have 1 YEARS experience from FRAMO / COPT System O"
+}
+],
+"flags": [],
+"first_seen": "2026-12-17",
+"uk": "",
+"title": "🧭 Flexible Recruitment for Crews",
+"url": "https://t.me/vacanciess_at_sea/150951",
+"source": "Telegram: @vacanciess_at_sea",
+"found": [
+"chief mate",
+"ch mate"
+],
+"fp": "fp-bf798f41d5453620",
+"offshore": false,
+"info": {
+"rank": "Chief Officer",
+"vessel": "VLCC, Aframax",
+"contract": "4 months",
+"salary": "11.500 USD"
+},
+"company": "",
+"place": "",
+"new": true,
+"repeat": true,
+"time": "2026-12-22T10:39:08+00:00",
+"also": [
+"Telegram: @rabota_v_more2",
+"Telegram: @the_first_nautical"
+],
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": false
+},
+{
+"full": "ПРИEМКА VLCC 3000000 DWT 23-31 DECEMBER MST CHOFF 2OFF 3OFF CHENG 2ENG 3ENG 4ENG JENG ETO BSN AB3 OS2 PMP MTM WPR COOK MESS Без HRA ЗП ОБСУЖДАЮТСЯ НА ИНТЕРВЬЮ ВОЗМОЖЕН ПЕРЕХОД С МЕНЬШЕГО DWT crew.dep@bsc-spb.com",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-22",
+"uk": "",
+"title": "ПРИEМКА VLCC  3000000 DWT",
+"url": "https://t.me/rabota_v_more2/136954",
+"source": "Telegram: @rabota_v_more2",
+"found": [
+"2off",
+"choff"
+],
+"fp": "fp-855d5c89709c5e68",
+"offshore": false,
+"info": {
+"rank": "Chief Officer / 2nd Officer / 3rd Officer",
+"vessel": "VLCC",
+"salary": "ОБСУЖДАЮТСЯ НА ИНТЕРВЬЮ ВОЗМОЖ…",
+"email": "crew.dep@bsc-spb.com",
+"company": "bsc-spb.com"
+},
+"company": "",
+"place": "",
+"new": true,
+"repeat": false,
+"time": "2026-12-22T10:45:56+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": false
 }
 ],
 "msg_ids": [
@@ -13536,7 +13752,7 @@
 "last_list": "2026-12-22T10:33:40.106525+00:00",
 "uk_prev": 10,
 "cleared_upto": 15595,
-"last_full": "2026-12-22T10:06:05.631906+00:00",
+"last_full": "2026-12-22T10:49:49.277430+00:00",
 "last_msg_id": 15607,
 "alert_ids": [
 15546,
