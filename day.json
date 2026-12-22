@@ -784,6 +784,122 @@
 "dp_officer": false,
 "non_dp": false,
 "dp_hours": false
+},
+{
+"full": "🚢 ⚓ Join a chemical tanker crew! Traveler Shipping LLC invites experienced seafarers to join their tanker-chemical vessel. Positions available: 🧑‍✈️ Chief Officer 🧑‍✈️ 2nd Officer 🧑‍✈️ 3rd Officer 🛠️ Chief Engineer 🛠️ Watchkeeping Engineer ⚡ Electro-Mechanic ⚓ Bosun ⚓ Able Seamen 👨‍🍳 Cook 📋 Other roles 🚢 Vessel: Chemical Tanker 📅 Embarkation: 28 December 2026 📍 Joining port: Rostov-on-Don 📩 Send your CV to: evtushenko_a@astonfleet.com #MaritimeJobs #TankerCrew #SeafarerHiring",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-23",
+"uk": "",
+"title": "Join a chemical tanker crew!",
+"url": "https://t.me/marinejobs/45454",
+"source": "Telegram: @marinejobs",
+"found": [
+"chief officer",
+"2nd officer",
+"2nd off"
+],
+"fp": "fp-f109fc6fefa90450",
+"offshore": false,
+"info": {
+"rank": "Chief Officer / 2nd Officer / 3rd Officer",
+"vessel": "Chemical tanker",
+"joining": "28 December 2026",
+"email": "evtushenko_a@astonfleet.com",
+"company": "astonfleet.com"
+},
+"company": "",
+"place": "",
+"new": true,
+"repeat": false,
+"time": "2026-12-22T21:01:18+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": false
+},
+{
+"full": "🚢 ⚓ Alpha Crew Group hiring for PSV DP2 New Build ⚡ Master/DPO — $480–530/day + bonus 🔧 2nd Officer/DPO — $300–320/day + bonus 📋 Requirements: • Solid PSV rank experience • Valid MI documents • DP Unlimited certificate • Fluent English 📅 Immediate joining available 📧 cv@alphacrew.com 📞 +380974006633 (ext. 104 — Inna Shaidiuk) ✅ Send CV directly for fastest response #SeafarerJobs #PSVJobs #OffshoreCareers",
+"req": [
+{
+"kind": "dp",
+"need": "unlimited",
+"text": "rience • Valid MI documents • DP Unlimited certificate • Fluent English"
+}
+],
+"flags": [],
+"first_seen": "2026-12-23",
+"uk": "",
+"title": "Alpha Crew Group",
+"url": "https://t.me/marinejobs/45456",
+"source": "Telegram: @marinejobs",
+"found": [
+"2nd officer",
+"dpo",
+"2nd off"
+],
+"fp": "fp-811787eb7220f651",
+"offshore": true,
+"info": {
+"rank": "2nd Officer / DPO",
+"vessel": "PSV",
+"joining": "available",
+"salary": "$480–530",
+"email": "cv@alphacrew.com",
+"company": "alphacrew.com"
+},
+"company": "",
+"place": "",
+"new": true,
+"repeat": false,
+"time": "2026-12-22T21:11:16+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": true,
+"non_dp": false,
+"dp_hours": false
+},
+{
+"full": "🚢 Position: Master/DPO; 2nd Officer/DPO 💰 Salary: Master/DPO — $480–530/day + bonus; 2nd Officer/DPO — $300–320/day + bonus ⚓ Vessel type: PSV DP2 New Build 📅 Joining date: Immediate joining available ✅ Requirements: Solid PSV rank experience; Valid MI documents; DP Unlimited certificate; Fluent English 📩 Contacts: cv@alphacrew.com; +380974006633 (ext. 104 — Inna Shaidiuk) 📝 Notes: Alpha Crew Group hiring. Send CV directly for fastest response. 🔗 Source: https://t.me/marinejobs/45456 #Master #DPO #2ndOfficer #PSVDP2NewBuild",
+"req": [
+{
+"kind": "dp",
+"need": "unlimited",
+"text": "perience; Valid MI documents; DP Unlimited certificate; Fluent English 📩"
+}
+],
+"flags": [],
+"first_seen": "2026-12-23",
+"uk": "",
+"title": "Position: Master/DPO; 2nd Officer/DPO",
+"url": "https://t.me/offshorejobatsea/13593",
+"source": "Telegram: @offshorejobatsea",
+"found": [
+"2nd officer",
+"dpo",
+"2nd off"
+],
+"fp": "fp-644e50dbd26ecc65",
+"offshore": true,
+"info": {
+"rank": "2nd Officer / DPO",
+"vessel": "PSV",
+"salary": "Master/DPO — $480–530/day + bo…",
+"joining": "Immediate joining available",
+"email": "cv@alphacrew.com",
+"company": "alphacrew.com"
+},
+"company": "",
+"place": "",
+"new": true,
+"repeat": false,
+"time": "2026-12-22T21:12:38+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": true,
+"non_dp": false,
+"dp_hours": false
 }
 ],
 "msg_ids": [
