@@ -502,14 +502,30 @@ function drawStats() {
   document.getElementById("list").innerHTML = h;
 }
 
+// 🙈 скрытые ботом вакансии (jobs.json → hidden_jobs): открываются из «⚙️ Ещё» (владелец 22.12.2026)
+let hidView = false;
+const HIDE_WHY = {old: "старше 2 дней", exclude: "слова-исключения", salary: "мин. зарплата", joining: "срок посадки"};
+function drawHidden() {
+  const L = [...(DATA.hidden_jobs || [])].sort((a, b) => b.first_seen.localeCompare(a.first_seen) || b.time.localeCompare(a.time));
+  const n = {}; L.forEach(j => { n[j.hide] = (n[j.hide] || 0) + 1; });
+  const my = j => j.mine && !j.blocked && !j.flag;
+  const G = [["🛢 Оффшор · твои должности", j => my(j) && isOff(j)], ["🚢 Торговый флот · твои должности", j => my(j) && !isOff(j)], ["Остальные", j => !my(j)]];
+  document.getElementById("list").innerHTML = `<button class="btn" style="width:100%;margin-bottom:10px" data-hid="0">← Назад</button>
+    <div class="panel"><h2>🙈 Скрытые: ${L.length}</h2>${Object.entries(n).map(([k, v]) => `<div class="srow"><div>${HIDE_WHY[k] || k}</div><div>${v}</div></div>`).join("")}
+    <p class="hint">Дата 📌 — когда бот увидел вакансию впервые. Часть таких вакансий ещё может быть открыта.</p></div>`
+    + G.map(([name, fn]) => { const g = L.filter(fn); return g.length ? `<div class="sec"><h2>${name} <b>${g.length}</b></h2></div>` + g.map(row).join("") : ""; }).join("");
+}
+
 function drawSettings() {
+  if (hidView) return drawHidden();
   const s = DATA.settings || {};
   const ex = (s.exclude || []).map(w => `<code>${esc(w)}</code>`).join(" ") || "нет";
   document.getElementById("list").innerHTML = `<div class="panel"><h2>⚙️ Сейчас включено</h2>
     <div class="srow"><div>🚫 Слова-исключения</div><div>${ex}</div></div>
     <div class="srow"><div>💰 Мин. зарплата</div><div>${s.min_salary ? money(s.min_salary) + "/мес" : "нет"}</div></div>
     <div class="srow"><div>📅 Посадка</div><div>${s.joining_days ? "до " + s.joining_days + " дн." : "любая"}</div></div>
-    <div class="srow"><div>🙈 Скрыто сегодня</div><div>${DATA.hidden || 0}</div></div></div>
+    <div class="srow"><div>🙈 Скрытые вакансии<small>старше 2 дней или убраны фильтрами</small></div><div>${DATA.hidden || 0}</div></div>
+    ${(DATA.hidden_jobs || []).length ? '<button class="btn main save" data-hid="1">Посмотреть скрытые →</button>' : ""}</div>
     <div class="panel form"><h2>✉️ Для писем</h2>
     <label>О себе — 1–2 предложения на английском (вставится в каждое письмо)</label>
     <textarea id="l_me" rows="3" placeholder="например: I have 4 years of experience as a deck officer and a valid … certificate.">${esc(localStorage.getItem("l_me") || "")}</textarea>
@@ -638,7 +654,8 @@ function draw() {
 }
 
 document.addEventListener("click", e => {
-  const t = e.target.closest("[data-tab]"); if (t) { tab = t.dataset.tab; history.replaceState(null, "", "#" + tab); draw(); window.scrollTo(0, 0); }
+  const t = e.target.closest("[data-tab]"); if (t) { tab = t.dataset.tab; hidView = false; openRow = null; history.replaceState(null, "", "#" + tab); draw(); window.scrollTo(0, 0); }
+  const hv = e.target.closest("[data-hid]"); if (hv) { hidView = hv.dataset.hid === "1"; openRow = null; draw(); window.scrollTo(0, 0); return; }
   const u = e.target.closest("[data-uk]"); if (u) { ukSel = u.dataset.uk; shown = 150; draw(); return; }
   const ps = e.target.closest("[data-pos]"); if (ps) { pos = ps.dataset.pos; shown = 150; draw(); window.scrollTo(0, 0); return; }
   const r = e.target.closest("[data-rk]"); if (r) { rk = r.dataset.rk; localStorage.setItem("rk", rk); shown = 150; draw(); return; }
@@ -666,7 +683,7 @@ document.addEventListener("click", e => {
   const a = e.target.closest("[data-applied]");
   if (a) { const u = a.dataset.applied;
     if (u in APPLIED) delete APPLIED[u];
-    else { const j = JOBS.find(x => x.url === u) || {}; APPLIED[u] = {d: new Date().toISOString().slice(0, 10), rank: j.rank, vessel: j.vessel, company: j.company || j.source, mail: j.mail};
+    else { const j = JOBS.concat(DATA.hidden_jobs || []).find(x => x.url === u) || {}; APPLIED[u] = {d: new Date().toISOString().slice(0, 10), rank: j.rank, vessel: j.vessel, company: j.company || j.source, mail: j.mail};
       if (DATA.bot && j.key) {
         const go = () => open("https://t.me/" + DATA.bot + "?start=ap_" + j.key);
         if (tg && tg.showConfirm) tg.showConfirm("Отметить отклик и в боте? Он напомнит через 6 дней, если не ответят.", ok => ok && go());
