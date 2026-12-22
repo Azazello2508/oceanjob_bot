@@ -2947,6 +2947,14 @@
    "how": [
     "упоминание"
    ]
+  },
+  "morskievakansiitop": {
+   "name": "morskievakansiitop",
+   "n": 2,
+   "last": "2026-12-23",
+   "how": [
+    "поиск Telegram"
+   ]
   }
  },
  "upto": {
@@ -3001,7 +3009,7 @@
   "cvcrewcom": 12928,
   "vesselsea": 3223,
   "cvsenderseaman": 19292,
-  "oceancrewjobs": 33442,
+  "oceancrewjobs": 33443,
   "crs_vacancies": 3626,
   "pervoemorskoe": 4581,
   "ecrewing": 3349,
@@ -3020,7 +3028,7 @@
   "lng_seafarer_jobs_channel": 231,
   "marinemaneuseafarers": 14910,
   "mca_7_seas": 3589,
-  "vacanciess_at_sea": 151023,
+  "vacanciess_at_sea": 151028,
   "rabota_v_more2": 136977,
   "crewtrud": 15221,
   "sea111work": 358,
@@ -3053,8 +3061,8 @@
   "marinemanindia": 839,
   "marinemanindonesia": 9037,
   "vesselwork1": 59238,
-  "denizcilim": 3847,
-  "elektroteknikofficer": 8976,
+  "denizcilim": 3848,
+  "elektroteknikofficer": 8977,
   "viramaritime": 245,
   "yacht_vacancies": 371,
   "tanker_vacancies": 602,
@@ -3080,10 +3088,20 @@
    "date": "2026-12-23"
   },
   "crewing_manager1": {
-   "date": "2026-12-08"
+   "jobs": 0,
+   "jdpo": 0,
+   "off": 0,
+   "posts": 0,
+   "via": "user",
+   "date": "2026-12-23"
   },
   "ekaterina_alpha_crew": {
-   "date": "2026-12-08"
+   "jobs": 0,
+   "jdpo": 0,
+   "off": 0,
+   "posts": 0,
+   "via": "user",
+   "date": "2026-12-23"
   },
   "ukrainianseafarers": {
    "jobs": 33,
@@ -3143,10 +3161,20 @@
    "date": "2026-12-08"
   },
   "sofia_olivecrew": {
-   "date": "2026-12-08"
+   "jobs": 0,
+   "jdpo": 0,
+   "off": 0,
+   "posts": 0,
+   "via": "user",
+   "date": "2026-12-23"
   },
   "help_for_seafarers": {
-   "date": "2026-12-08"
+   "jobs": 0,
+   "jdpo": 0,
+   "off": 0,
+   "posts": 0,
+   "via": "user",
+   "date": "2026-12-23"
   },
   "elyzaveta_olivecrew": {
    "date": "2026-12-08"
@@ -3167,7 +3195,12 @@
    "date": "2026-12-08"
   },
   "marinemanapply": {
-   "date": "2026-12-08"
+   "jobs": 0,
+   "jdpo": 0,
+   "off": 0,
+   "posts": 0,
+   "via": "user",
+   "date": "2026-12-23"
   },
   "andreyvstart": {
    "date": "2026-12-08"
@@ -3182,10 +3215,20 @@
    "date": "2026-12-08"
   },
   "rudomyotova": {
-   "date": "2026-12-08"
+   "jobs": 0,
+   "jdpo": 0,
+   "off": 0,
+   "posts": 0,
+   "via": "user",
+   "date": "2026-12-23"
   },
   "rinamarinemanindone": {
-   "date": "2026-12-08"
+   "jobs": 0,
+   "jdpo": 0,
+   "off": 0,
+   "posts": 0,
+   "via": "user",
+   "date": "2026-12-23"
   },
   "olg_445": {
    "date": "2026-12-08"
@@ -3212,7 +3255,12 @@
    "date": "2026-12-08"
   },
   "balanadar": {
-   "date": "2026-12-08"
+   "jobs": 0,
+   "jdpo": 0,
+   "off": 0,
+   "posts": 0,
+   "via": "user",
+   "date": "2026-12-23"
   },
   "ekaterina_asm_2023": {
    "date": "2026-12-08"
@@ -4985,7 +5033,7 @@
    "2026-12-20": 16,
    "2026-12-21": 16,
    "2026-12-22": 12,
-   "2026-12-23": 2
+   "2026-12-23": 3
   },
   "hotoffshorejobs": {
    "2026-12-08": 2,
@@ -5545,7 +5593,8 @@
    "2026-12-19": 0,
    "2026-12-20": 2,
    "2026-12-21": 14,
-   "2026-12-22": 13
+   "2026-12-22": 13,
+   "2026-12-23": 0
   },
   "rabota_v_more2": {
    "2026-12-10": 7,
@@ -5958,7 +6007,8 @@
    "2026-12-19": 2,
    "2026-12-20": 0,
    "2026-12-21": 1,
-   "2026-12-22": 5
+   "2026-12-22": 5,
+   "2026-12-23": 0
   },
   "elektroteknikofficer": {
    "2026-12-17": 1,
@@ -5966,7 +6016,8 @@
    "2026-12-19": 2,
    "2026-12-20": 0,
    "2026-12-21": 1,
-   "2026-12-22": 8
+   "2026-12-22": 8,
+   "2026-12-23": 0
   },
   "viramaritime": {
    "2026-12-17": 5,
@@ -6049,9 +6100,9 @@
  },
  "dir_day": "2026-12-23",
  "search_cnt": {
-  "2026-12-23": 1
+  "2026-12-23": 2
  },
- "search_i": 9,
+ "search_i": 10,
  "user_chans": [
   "vak261",
   "vacanciess_at_sea",
