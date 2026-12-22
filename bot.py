@@ -2639,11 +2639,15 @@ def render(day):
     settings = features.load_settings()
     today = datetime.now(LOCAL_TZ).date()
     shown = [j for j in day["jobs"] if not features.hidden_reason(j, settings, today) and not stale(j)]
-    n_hidden = len(day["jobs"]) - len(shown)
+    hid = [j for j in day["jobs"] if features.hidden_reason(j, settings, today) or stale(j)]
+    n_hidden = len(hid)
+    n_stale = sum(not features.hidden_reason(j, settings, today) for j in hid)
+    hid_day = dict(day, jobs=hid)   # скрытые можно открыть в приложении (владелец 22.12.2026)
+    classify(hid_day)
     day = dict(day, jobs=shown)
     classify(day)
     prof, mkt = match.load_profile(), match.market(features.load_stats())
-    for j in shown:
+    for j in shown + hid:
         j["ev"] = match.evaluate(j, prof, mkt, today)
     app_day = day                  # приложению — всё, как было
     junk = [j for j in shown if is_junk(j)]
@@ -2704,7 +2708,9 @@ def render(day):
             + (f"📱 в приложении ещё: {len(hanging)} открытых с прошлых дней" if hanging else "")
             + (f"{', ' if hanging else '📱 в приложении ещё: '}{len(other)} на другие должности (3rd Officer, AB…)" if other else "")
             + ("\n" if hanging or other else "")
-            + (f"🙈 скрыто фильтрами: {n_hidden} (/settings)\n" if n_hidden else "")
+            + ("🙈 скрыто: " + ", ".join(x for x in [f"{n_stale} старше {MAX_AGE_DAYS} дней" if n_stale else "",
+                                                     f"{n_hidden - n_stale} твоими фильтрами" if n_hidden > n_stale else ""] if x)
+               + " (📱 → ⚙️ Ещё → Скрытые)\n" if n_hidden else "")
             + (f"🧹 убрал повторы: {n_dups}" + (f", «только для своих» и не штурман: {len(junk)}" if junk else "")
                + " (всё есть в 📱)\n" if n_dups or junk else "")
             + f"<i>обновлено в {datetime.now(LOCAL_TZ):%H:%M}</i>" + uk_empty)
@@ -2745,7 +2751,7 @@ def render(day):
             chunk.append(c)
         if chunk:
             parts.append(flush(chunk, k))
-    export_app(app_day, settings, n_hidden)
+    export_app(app_day, settings, hid)
     return parts
 
 
@@ -2758,17 +2764,19 @@ def phone_of(j):
     return re.sub(r"[^\d+]", "", m.group(0).replace("(0)", "")) if m and 10 <= len(re.sub(r"\D", "", m.group(0))) <= 15 else ""
 
 
-def export_app(day, settings, n_hidden):
+def export_app(day, settings, hid=()):
     """docs/jobs.json — данные для страницы-приложения (docs/app.html на GitHub Pages)."""
     from urllib.parse import urlencode
-    jobs = []
-    for j in merge_dups([x for x in day["jobs"] if not stale(x)]):   # старше 2 дней — нет; репосты — одной карточкой
+    jobs, hidden_jobs = [], []
+    hid_ids = {id(j) for j in hid}
+    # старше 2 дней — в отдельный список «Скрытые» (вкладка «⚙️ Ещё»); репосты — одной карточкой
+    for j in merge_dups([x for x in day["jobs"] if not stale(x)]) + list(hid):
         i = features.tidy_info(j.get("info") or summarize(j["title"]))
         mail = mail_url(j, i)
         more = [m["source"] for m in j.get("_more") or [] if m["source"] != j["source"]]
         if more:
             j["also"] = list(dict.fromkeys((j.get("also") or []) + more))
-        jobs.append({"rank": i.get("rank") or "Вакансия", "vessel": i.get("vessel", ""),
+        (hidden_jobs if id(j) in hid_ids else jobs).append({"rank": i.get("rank") or "Вакансия", "vessel": i.get("vessel", ""),
                      "salary": i.get("salary", ""), "usd": features.salary_usd_month(i.get("salary")),
                      "joining": i.get("joining", ""), "contract": i.get("contract", ""),
                      "company": (j.get("company") or i.get("company") or "")[:40],
@@ -2787,17 +2795,19 @@ def export_app(day, settings, n_hidden):
                      "region": job_region(j),   # экраны «🌍 Африка» / «🌊 Каспий» (17.12.2026)
                      # контакты крюинга одной кнопкой в приложении (12.12.2026)
                      "email": i.get("email", ""), "tg": i.get("tg", ""), "phone": phone_of(j)})
+        if id(j) in hid_ids:   # почему скрыта: exclude / salary / joining — фильтр владельца, old — старше 2 дней
+            hidden_jobs[-1]["hide"] = features.hidden_reason(j, settings) or "old"
     stats = features.load_stats()
     now = datetime.now(LOCAL_TZ)
     try:
         bot_name = json.loads(Path("commands.json").read_text()).get("username", "")
     except Exception:
         bot_name = ""
-    data = {"date": day["date"], "updated": now.isoformat(timespec="minutes"), "hidden": n_hidden, "bot": bot_name,
+    data = {"date": day["date"], "updated": now.isoformat(timespec="minutes"), "hidden": len(hidden_jobs), "bot": bot_name,
             "settings": {k: settings.get(k) for k in ("exclude", "min_salary", "joining_days")},
             "stats": features.summary(stats, features.week_of(now))
             or features.summary(stats, features.week_of(now - timedelta(days=7))),
-            "jobs": jobs,
+            "jobs": jobs, "hidden_jobs": hidden_jobs,
             "interview": {"sections": interview.SECTIONS, "ask": interview.INTERVIEW_ASK}}
     try:
         APP_DATA.parent.mkdir(exist_ok=True)

@@ -906,3 +906,15 @@ assert not _dph("AB for DP2 PSV", "Possibility to gain DP sea time and open DP l
 assert _dph("2nd Officer for MPSV", "Possibility to gain DP sea time and open DP logbook")[0]
 assert _dph("2nd Officer bulk carrier")[0] is False
 print("DP-часы ✅")
+
+# --- 🙈 скрытые вакансии (старше 2 дней или убраны фильтрами) можно открыть в приложении (22.12.2026) ---
+_now = datetime.now(bot.LOCAL_TZ)
+_hj = lambda t, u, fs: {"title": t, "url": u, "source": "Telegram: @x", "time": _now.isoformat(), "new": False, "first_seen": fs}
+_h = bot.render({"date": _now.strftime("%Y-%m-%d"), "jobs": [
+    _hj("2nd Officer PSV DP2", "https://t.me/x/1", (_now - bot.timedelta(days=9)).strftime("%Y-%m-%d")),
+    _hj("2nd Officer AHTS", "https://t.me/x/2", _now.strftime("%Y-%m-%d"))]})[0]
+_dj = json.loads(bot.APP_DATA.read_text())
+assert [j["url"] for j in _dj["jobs"]] == ["https://t.me/x/2"], _dj["jobs"]
+assert [(j["url"], j["hide"]) for j in _dj["hidden_jobs"]] == [("https://t.me/x/1", "old")] and _dj["hidden"] == 1
+assert "скрыто: 1 старше 2 дней" in _h and "PSV" not in _h, _h
+print("Скрытые вакансии ✅")
