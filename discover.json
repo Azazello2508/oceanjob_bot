@@ -2959,9 +2959,9 @@
  },
  "upto": {
   "maritimeforum": 265593,
-  "seajobfinder": 43253,
+  "seajobfinder": 43254,
   "onboard_su": 21074,
-  "marinejobs": 45459,
+  "marinejobs": 45460,
   "crewingua": 45632,
   "jobfor_seamen": 13059,
   "seamenjob": 107518,
@@ -2983,7 +2983,7 @@
   "help_seafarers": 4967,
   "offshorefleetjob": 11156,
   "alphacrew": 3650,
-  "onlyoffshore": 39755,
+  "onlyoffshore": 39756,
   "roster_marine": 1764,
   "galaxymaritimeua": 1250,
   "oilrigs": 778,
@@ -3016,12 +3016,12 @@
   "seaseaworks": 3934,
   "seaviewmaritime": 606,
   "hotoffshorejobs": 1274,
-  "alla_mariner_vacancies": 1493,
+  "alla_mariner_vacancies": 1494,
   "rabota_v_more_russia": 18337,
   "marine_vacancy": 6072,
   "teamlscofficial": 228,
   "danicacrewing": 1799,
-  "official_ssa": 20483,
+  "official_ssa": 20486,
   "crewjoin": 5162,
   "vak261": 4254,
   "offshorejobatsea": 13595,
@@ -3036,7 +3036,7 @@
   "offshore_vacancies": 1155,
   "marineodessa": 6411,
   "seamanwork": 37602,
-  "maritimeukraine": 348013,
+  "maritimeukraine": 348022,
   "merchantfleetjob": 80421,
   "passengerfleetjob": 3303,
   "stellamarine_public": 444,
@@ -3168,7 +3168,12 @@
    "date": "2026-12-23"
   },
   "malynovsky_andriy": {
-   "date": "2026-12-08"
+   "jobs": 0,
+   "jdpo": 0,
+   "off": 0,
+   "posts": 0,
+   "via": "user",
+   "date": "2026-12-23"
   },
   "sofia_olivecrew": {
    "jobs": 0,
@@ -3206,13 +3211,28 @@
    "date": "2026-12-08"
   },
   "rostermarine": {
-   "date": "2026-12-08"
+   "jobs": 0,
+   "jdpo": 0,
+   "off": 0,
+   "posts": 0,
+   "via": "user",
+   "date": "2026-12-23"
   },
   "nftstore": {
-   "date": "2026-12-08"
+   "jobs": 0,
+   "jdpo": 0,
+   "off": 0,
+   "posts": 0,
+   "via": "user",
+   "date": "2026-12-23"
   },
   "nextid": {
-   "date": "2026-12-08"
+   "jobs": 0,
+   "jdpo": 0,
+   "off": 0,
+   "posts": 0,
+   "via": "user",
+   "date": "2026-12-23"
   },
   "marinemanapply": {
    "jobs": 0,
@@ -3234,7 +3254,12 @@
    "date": "2026-12-08"
   },
   "zurita827": {
-   "date": "2026-12-08"
+   "jobs": 0,
+   "jdpo": 0,
+   "off": 0,
+   "posts": 0,
+   "via": "user",
+   "date": "2026-12-23"
   },
   "tests_for_seamen": {
    "jobs": 0,
@@ -3303,13 +3328,28 @@
    "date": "2026-12-23"
   },
   "ekaterina_asm_2023": {
-   "date": "2026-12-08"
+   "jobs": 0,
+   "jdpo": 0,
+   "off": 0,
+   "posts": 0,
+   "via": "user",
+   "date": "2026-12-23"
   },
   "eka21k": {
-   "date": "2026-12-08"
+   "jobs": 0,
+   "jdpo": 0,
+   "off": 0,
+   "posts": 0,
+   "via": "user",
+   "date": "2026-12-23"
   },
   "anastasiia1011": {
-   "date": "2026-12-08"
+   "jobs": 0,
+   "jdpo": 0,
+   "off": 0,
+   "posts": 0,
+   "via": "user",
+   "date": "2026-12-23"
   },
   "ukrcrewing_feedback": {
    "jobs": 0,
@@ -4941,7 +4981,8 @@
    "2026-12-19": 1,
    "2026-12-20": 2,
    "2026-12-21": 10,
-   "2026-12-22": 10
+   "2026-12-22": 10,
+   "2026-12-23": 0
   },
   "onboard_su": {
    "2026-12-08": 0,
@@ -5005,7 +5046,8 @@
    "2026-12-18": 8,
    "2026-12-19": 0,
    "2026-12-21": 10,
-   "2026-12-22": 5
+   "2026-12-22": 5,
+   "2026-12-23": 0
   },
   "rekamore_su": {
    "2026-12-08": 0,
@@ -5039,7 +5081,8 @@
    "2026-12-19": 0,
    "2026-12-20": 1,
    "2026-12-21": 3,
-   "2026-12-22": 6
+   "2026-12-22": 6,
+   "2026-12-23": 0
   },
   "crew_radar": {
    "2026-12-08": 0,
@@ -5510,7 +5553,7 @@
    "2026-12-20": 1,
    "2026-12-21": 2,
    "2026-12-22": 1,
-   "2026-12-23": 1
+   "2026-12-23": 2
   },
   "marineman_ltd": {
    "2026-12-09": 1,
@@ -5792,7 +5835,8 @@
    "2026-12-19": 3,
    "2026-12-20": 3,
    "2026-12-21": 9,
-   "2026-12-22": 22
+   "2026-12-22": 22,
+   "2026-12-23": 0
   },
   "merchantfleetjob": {
    "2026-12-11": 14,
@@ -6143,9 +6187,9 @@
  },
  "dir_day": "2026-12-23",
  "search_cnt": {
-  "2026-12-23": 3
+  "2026-12-23": 4
  },
- "search_i": 11,
+ "search_i": 12,
  "user_chans": [
   "vak261",
   "vacanciess_at_sea",
