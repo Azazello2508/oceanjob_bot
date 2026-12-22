@@ -2955,7 +2955,7 @@
   "lng_seafarer_jobs_channel": 231,
   "marinemaneuseafarers": 14908,
   "mca_7_seas": 3583,
-  "vacanciess_at_sea": 150880,
+  "vacanciess_at_sea": 150887,
   "rabota_v_more2": 136907,
   "crewtrud": 15215,
   "sea111work": 358,
@@ -5342,7 +5342,8 @@
    "2026-12-18": 9,
    "2026-12-19": 0,
    "2026-12-20": 2,
-   "2026-12-21": 14
+   "2026-12-21": 14,
+   "2026-12-22": 0
   },
   "rabota_v_more2": {
    "2026-12-10": 7,
@@ -5806,9 +5807,9 @@
  },
  "dir_day": "2026-12-22",
  "search_cnt": {
-  "2026-12-22": 6
+  "2026-12-22": 7
  },
- "search_i": 2,
+ "search_i": 3,
  "user_chans": [
   "vak261",
   "vacanciess_at_sea",
