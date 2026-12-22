@@ -2793,10 +2793,11 @@
   },
   "offshore_atsea": {
    "name": "Offshore_atsea",
-   "n": 5,
-   "last": "2026-12-22",
+   "n": 6,
+   "last": "2026-12-23",
    "how": [
-    "упоминание"
+    "упоминание",
+    "справочник"
    ]
   },
   "tkucheva": {
@@ -3000,7 +3001,7 @@
   "cvcrewcom": 12928,
   "vesselsea": 3223,
   "cvsenderseaman": 19292,
-  "oceancrewjobs": 33438,
+  "oceancrewjobs": 33442,
   "crs_vacancies": 3626,
   "pervoemorskoe": 4581,
   "ecrewing": 3349,
@@ -3012,7 +3013,7 @@
   "marine_vacancy": 6072,
   "teamlscofficial": 228,
   "danicacrewing": 1799,
-  "official_ssa": 20478,
+  "official_ssa": 20483,
   "crewjoin": 5162,
   "vak261": 4254,
   "offshorejobatsea": 13592,
@@ -3071,7 +3072,12 @@
  },
  "checked": {
   "univisltd": {
-   "date": "2026-12-08"
+   "jobs": 0,
+   "jdpo": 0,
+   "off": 0,
+   "posts": 0,
+   "via": "user",
+   "date": "2026-12-23"
   },
   "crewing_manager1": {
    "date": "2026-12-08"
@@ -3080,28 +3086,58 @@
    "date": "2026-12-08"
   },
   "ukrainianseafarers": {
-   "date": "2026-12-08"
+   "jobs": 33,
+   "jdpo": 0,
+   "off": 0,
+   "posts": 125,
+   "via": "user",
+   "date": "2026-12-23"
   },
   "olga_alpha_crew": {
    "date": "2026-12-08"
   },
   "katerynaolivecrew": {
-   "date": "2026-12-08"
+   "jobs": 0,
+   "jdpo": 0,
+   "off": 0,
+   "posts": 0,
+   "via": "user",
+   "date": "2026-12-23"
   },
   "artemraymarine": {
-   "date": "2026-12-08"
+   "jobs": 0,
+   "jdpo": 0,
+   "off": 0,
+   "posts": 0,
+   "via": "user",
+   "date": "2026-12-23"
   },
   "maksraymarine": {
-   "date": "2026-12-08"
+   "jobs": 0,
+   "jdpo": 0,
+   "off": 0,
+   "posts": 0,
+   "via": "user",
+   "date": "2026-12-23"
   },
   "inna_alpha_crew": {
-   "date": "2026-12-08"
+   "jobs": 0,
+   "jdpo": 0,
+   "off": 0,
+   "posts": 0,
+   "via": "user",
+   "date": "2026-12-23"
   },
   "marina_alpha_crew": {
    "date": "2026-12-08"
   },
   "igorraymarine": {
-   "date": "2026-12-08"
+   "jobs": 0,
+   "jdpo": 0,
+   "off": 0,
+   "posts": 0,
+   "via": "user",
+   "date": "2026-12-23"
   },
   "malynovsky_andriy": {
    "date": "2026-12-08"
@@ -3158,7 +3194,12 @@
    "date": "2026-12-08"
   },
   "kotobanmarineman": {
-   "date": "2026-12-08"
+   "jobs": 0,
+   "jdpo": 0,
+   "off": 0,
+   "posts": 0,
+   "via": "user",
+   "date": "2026-12-23"
   },
   "rabota_v_more_russia": {
    "jobs": 16,
@@ -4943,7 +4984,8 @@
    "2026-12-19": 11,
    "2026-12-20": 16,
    "2026-12-21": 16,
-   "2026-12-22": 12
+   "2026-12-22": 12,
+   "2026-12-23": 2
   },
   "hotoffshorejobs": {
    "2026-12-08": 2,
@@ -5377,7 +5419,8 @@
    "2026-12-19": 1,
    "2026-12-20": 1,
    "2026-12-21": 2,
-   "2026-12-22": 1
+   "2026-12-22": 1,
+   "2026-12-23": 1
   },
   "marineman_ltd": {
    "2026-12-09": 1,
@@ -5981,7 +6024,11 @@
    "2026-12-22": 4
   }
  },
- "removed": {},
+ "removed": {
+  "crs_vacancies": "2026-12-23",
+  "pervoemorskoe": "2026-12-23",
+  "ecrewing": "2026-12-23"
+ },
  "notchan": {
   "anastaisha_m74": "2026-12-08",
   "katherina_olivecrew": "2026-12-08",
@@ -6000,11 +6047,11 @@
   "elena_danica_crewing": "2026-12-09",
   "sonia_olivecrew": "2026-12-09"
  },
- "dir_day": "2026-12-22",
+ "dir_day": "2026-12-23",
  "search_cnt": {
-  "2026-12-22": 12
+  "2026-12-23": 1
  },
- "search_i": 8,
+ "search_i": 9,
  "user_chans": [
   "vak261",
   "vacanciess_at_sea",
@@ -6019,7 +6066,8 @@
   "skcrewing1",
   "id2144892448",
   "the_first_nautical",
-  "tankerjobatsea"
+  "tankerjobatsea",
+  "Ukrainianseafarers"
  ],
  "since": {
   "maritimeforum": "2026-12-08",
@@ -6142,7 +6190,7 @@
   "skcrewing1": "2026-12-21",
   "tankerjobatsea": "2026-12-22"
  },
- "off_day": "2026-12-22",
+ "off_day": "2026-12-23",
  "invites": {
   "9vVPYYA6PGE0ODUy": {
    "n": 19,
