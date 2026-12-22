@@ -1,6 +1,14 @@
 {
- "ok": "2026-12-22T07:45:21.565743+00:00",
+ "ok": "2026-12-22T08:47:21.452096+00:00",
  "jobs": [
+  {
+   "id": "linkedin-4505167324",
+   "title": "Skandi Launcher, 2nd Officer, 20/01/2027 · DOF · Aberdeen, Scotland, United Kingdom",
+   "url": "https://www.linkedin.com/jobs/view/4505167324",
+   "company": "DOF",
+   "place": "Aberdeen, Scotland, United Kingdom",
+   "found_at": "2026-12-22T08:47:21.452096+00:00"
+  },
   {
    "id": "linkedin-4478079217",
    "title": "2nd Officer Offshore · Van Oord · Rotterdam, South Holland, Netherlands",
@@ -193,12 +201,19 @@
    "title": "2nd Officer Offshore",
    "place": "Rotterdam, South Holland, Netherlands",
    "link": "https://nl.linkedin.com/company/van-oord"
+  },
+  {
+   "id": "4505167324",
+   "company": "DOF",
+   "title": "Skandi Launcher, 2nd Officer, 20/01/2027",
+   "place": "Aberdeen, Scotland, United Kingdom",
+   "link": "https://no.linkedin.com/company/dof-group-official"
   }
  ],
  "last": {
-  "time": "2026-12-22T07:45:21.565743+00:00",
-  "answered": 36,
+  "time": "2026-12-22T08:47:21.452096+00:00",
+  "answered": 35,
   "total": 41
  },
- "start": 75
+ "start": 69
 }
