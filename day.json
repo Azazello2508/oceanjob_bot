@@ -3548,7 +3548,7 @@
 },
 "company": "eblueeconomy.com",
 "place": "",
-"new": true,
+"new": false,
 "repeat": false,
 "time": "2026-12-22T02:31:04.870881+00:00",
 "entry_seen": true,
@@ -3556,19 +3556,51 @@
 "dp_officer": false,
 "non_dp": false,
 "dp_hours": false
+},
+{
+"full": "🖼 С картинки: NOW HIRING TUG & BARGE OPERATIONS - 2 FULL CREW SETS. Join Our Crew Full-crew positions for two vessels on a 6-9 month contract, operating across Indonesia. POSITIONS REQUIRED MONTHLY SALARY Master Rp. 8.500.000 Chief Officer Rp. 6.500.000 Second Officer Rp. 6.000.000 Chief Engineer Rp. 8.000.000 Second Engineer Rp. 6.500.000 Third Engineer Rp. 6.000.000 AB (3) & Oiler Rp: 4.000.000; HOW TO APPLY CONTRACT 6-9 months OPERATING AREAS Sumatra Kalimantan, Java Bali Sulawesi Eastern Indonesia Interested and qualified candidates are invited to submit their updated CV, certificates and seafarer documents for consideration.",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-22",
+"uk": "",
+"title": "🖼 С картинки:",
+"url": "https://t.me/jobspelaut/15173",
+"source": "Telegram: @jobspelaut",
+"found": [
+"chief officer",
+"second officer"
+],
+"fp": "fp-e087890db90a5a61",
+"offshore": true,
+"info": {
+"rank": "Chief Officer / 2nd Officer / AB",
+"vessel": "Tug, Barge",
+"salary": "Master Rp. 8.500.000",
+"company": "TUG & BARGE OPERATIONS - 2 FULL CRE…"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-22T02:42:25+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": true,
+"dp_hours": false
 }
 ],
 "msg_ids": [
-15502,
-15503,
-15504,
-15505,
-15506,
-15507
+15508,
+15509,
+15510,
+15511,
+15512,
+15513
 ],
-"last_list": "2026-12-22T02:07:57.707470+00:00",
+"last_list": "2026-12-22T02:59:55.387446+00:00",
 "uk_prev": 10,
-"cleared_upto": 15501,
+"cleared_upto": 15507,
 "last_full": "2026-12-22T02:24:05.468501+00:00",
-"last_msg_id": 15507
+"last_msg_id": 15513
 }
