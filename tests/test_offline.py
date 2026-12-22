@@ -329,15 +329,20 @@ assert "Alpha Offshore" in _ot and "Free" not in _ot and "Merchant" not in _ot a
 assert "alpha.com" in _st["open_sent"] and "Alpha" not in tracker.open_text(_st, date(2026, 12, 16))
 tracker._crewings = _tc
 _iv = tracker.interview_text("DOF")
-assert len(_iv) == 2 and all(len(x) < 4000 for x in _iv) and "ASOG" in _iv[0], [len(x) for x in _iv]
+assert len(_iv) == 2 and all(len(x) < 4000 for x in _iv) and "/interview_7" in _iv[0], [len(x) for x in _iv]
 assert "Open application" in Path("docs/mail.html").read_text()
 print("Открытые заявки и собеседование ✅")
 
 # --- вкладка «🎤 Интервью» в приложении: вопросы приходят через docs/jobs.json ---
 _app = Path("docs/app.html").read_text()
 assert 'data-tab="interview"' in _app and "function drawInterview" in _app
-import interview
-assert len(interview.INTERVIEW_TECH) >= 10 and all(len(x) == 2 for x in interview.INTERVIEW_TECH + interview.INTERVIEW_GENERAL)
+import interview, commands
+import html as _html
+assert all(len(x) == 3 and all(x) for _, qs in interview.SECTIONS for x in qs)
+for _n in range(1, len(interview.SECTIONS) + 1):
+    _tp = commands.handle(f"/interview_{_n}", "", {})[0]
+    assert all(len(x.encode("utf-16-le")) // 2 <= 4096 for x in _tp), [len(x) for x in _tp]
+    assert all(_q in _html.unescape("".join(_tp)) for _q, _, _ in interview.SECTIONS[_n - 1][1])
 print("Интервью в приложении ✅")
 
 # --- строка 🇬🇧 UK в шапке списка есть всегда, даже когда UK-вакансий ещё нет ---

@@ -6,7 +6,7 @@
 - Проверка компании: /check имя_или_почта, кнопка «🔍» под оповещением или в приложении (start=ck_…).
 - Раз в месяц (1-го числа) — напоминание проверить программы для новичков (trainee / cadet).
 - По средам — «📮 Открытые заявки»: 5 компаний для письма без вакансии (/open).
-- /interview [компания] — вопросы к собеседованию на JDPO и сведения о компании.
+- /interview [компания] — темы вопросов к собеседованию (/interview_1 …) и сведения о компании.
 
 Вызывается из commands.py (каждые 4 минуты внутри вахты).
 """
@@ -21,7 +21,7 @@ from urllib.parse import urlencode
 
 import bot
 import match
-from interview import INTERVIEW_ASK, INTERVIEW_GENERAL, INTERVIEW_TECH
+from interview import INTERVIEW_ASK, SECTIONS
 
 APPS_FILE = Path("applications.enc")
 REMIND_DAYS = (6, 14)
@@ -392,16 +392,31 @@ def open_text(state, today=None):
 
 
 # ---------- Подготовка к собеседованию ----------
+def interview_topic(n):
+    """Одна тема (/interview_1 … или /interview 1): вопросы, подсказки, пример ответа. Список сообщений до 3800 знаков."""
+    title, items = SECTIONS[n - 1]
+    head = f"🎤 <b>{html.escape(title)}</b>"
+    parts, cur = [], head
+    for q, a, en in items:
+        block = f"• <b>{html.escape(q)}</b>\n{html.escape(a)}\n🇬🇧 <i>{html.escape(en)}</i>"
+        if len(cur) + len(block) > 3700:
+            parts.append(cur)
+            cur = head + " (продолжение)"
+        cur += "\n\n" + block
+    nav = f"Дальше: /interview_{n + 1}" if n < len(SECTIONS) else "Все темы: /interview"
+    return parts + [cur + "\n\n" + nav]
+
+
 def interview_text(query):
     query = (query or "").strip()
+    if query.isdigit() and 1 <= int(query) <= len(SECTIONS):
+        return interview_topic(int(query))
     lines = ["🎤 <b>Подготовка к собеседованию" + (f": {html.escape(query[:40])}" if query else "") + "</b>",
-             "Отвечать по-английски, коротко. Подсказки — по-русски.", "", "<b>Технические (DP)</b>"]
-    for q, a in INTERVIEW_TECH:
-        lines.append(f"• <b>{html.escape(q)}</b>\n  <i>{html.escape(a)}</i>")
-    lines += ["", "<b>Общие</b>"]
-    for q, a in INTERVIEW_GENERAL:
-        lines.append(f"• <b>{html.escape(q)}</b>\n  <i>{html.escape(a)}</i>")
-    lines += ["", "<b>Что спросить у них</b>"] + [f"• {html.escape(q)}" for q in INTERVIEW_ASK]
+             "Нажми на тему — придут вопросы, подсказки по-русски и пример ответа по-английски.", ""]
+    for n, (title, items) in enumerate(SECTIONS, 1):
+        lines.append(f"{html.escape(title)} — {len(items)} → /interview_{n}")
+    lines += ["", f"Удобнее в приложении: <a href=\"{html.escape(bot.APP_URL)}#interview\">🎤 Интервью</a>",
+              "", "<b>Что спросить у них</b>"] + [f"• {html.escape(q)}" for q in INTERVIEW_ASK]
     parts = ["\n".join(lines)]
     if len(query) >= 3:
         co = [company_report(query)]

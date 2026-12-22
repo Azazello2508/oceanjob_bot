@@ -55,7 +55,7 @@ HELP = """🤖 <b>Команды</b>
 /companies — что сейчас открыто на сайтах DOF, Olympic, Havila, Allseas, Subsea7, Boskalis
 /trainee — оффшорные компании, которые берут новичков (приходит и само, 1-го числа)
 /open — 5 компаний, которым стоит написать без вакансии, с готовым письмом (приходит и само, по средам)
-/interview <i>компания</i> — вопросы к собеседованию на JDPO с подсказками и что известно о компании
+/interview <i>компания</i> — вопросы к собеседованию по темам, подсказки, ответы по-английски и что известно о компании
 /watch <i>компания</i> — сразу сообщать о вакансиях этой компании (<code>/unwatch</code> — перестать)
 /channels — каналы: какие приносят вакансии, какие молчат, что бот нашёл сам; <code>/addchannel имя</code> — подключить, <code>/removechannel имя</code> — убрать, <code>/skipchannel имя</code> — не предлагать
 /settings — текущие настройки
@@ -114,8 +114,8 @@ def handle(cmd, arg, settings):
         return tracker.trainee_text(), False
     if cmd == "/open":
         return tracker.open_text(STATE), False
-    if cmd == "/interview":
-        return tracker.interview_text(arg), False
+    if cmd == "/interview" or re.fullmatch(r"/interview_\d+", cmd):     # /interview_3 — тема 3
+        return tracker.interview_text(cmd[11:] or arg), False
     if cmd == "/dp":
         p = match.load_profile()
         a = arg.strip().lower()
