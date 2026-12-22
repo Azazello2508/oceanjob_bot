@@ -2798,8 +2798,7 @@ def export_app(day, settings, n_hidden):
             "stats": features.summary(stats, features.week_of(now))
             or features.summary(stats, features.week_of(now - timedelta(days=7))),
             "jobs": jobs,
-            "interview": {"tech": interview.INTERVIEW_TECH, "general": interview.INTERVIEW_GENERAL,
-                          "ask": interview.INTERVIEW_ASK}}
+            "interview": {"sections": interview.SECTIONS, "ask": interview.INTERVIEW_ASK}}
     try:
         APP_DATA.parent.mkdir(exist_ok=True)
         APP_DATA.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")

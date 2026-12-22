@@ -107,6 +107,9 @@
   .qa .q { font-weight: 600; }
   .qa .a { color: var(--muted); font-size: 14px; margin-top: 6px; line-height: 1.4; display: none; }
   .qa.open .a { display: block; }
+  .qa .a .en { color: var(--text); margin-top: 8px; padding-left: 10px; border-left: 3px solid var(--accent); }
+  .ivs summary { font-size: 17px; font-weight: 700; cursor: pointer; padding: 4px 0; }
+  .ivs summary small { color: var(--muted); font-weight: 400; }
   .qa .tap { color: var(--accent); font-size: 13px; margin-top: 4px; }
   .qa.open .tap { display: none; }
   .empty { text-align: center; color: var(--muted); padding: 40px 0; }
@@ -554,17 +557,19 @@ function drawApplied() {
 }
 
 // ---------- 🎤 Интервью: вопросы (из jobs.json → interview) + что известно о компании ----------
+const ivOpen = new Set([0]);   // раскрытые темы
 let IVCO = localStorage.getItem("iv_co") || "";
 function drawInterview() {
-  const IV = DATA.interview || {tech: [], general: [], ask: []};
+  const IV = DATA.interview || {};
+  const secs = IV.sections || [["⚙️ Технические вопросы (DP)", IV.tech || []], ["💬 Общие вопросы", IV.general || []]];   // старый jobs.json
   const cos = [...new Set(JOBS.map(j => j.company).filter(Boolean))].sort();
   const q = IVCO.trim().toLowerCase();
   const its = q.length >= 2 ? JOBS.filter(j => ((j.company || "") + " " + j.text).toLowerCase().includes(q)) : [];
-  const qa = list => list.map(([qq, a]) => `<div class="qa" data-qa><div class="q">${esc(qq)}</div>
-    <div class="tap">👆 нажми — подсказка</div><div class="a">${esc(a)}</div></div>`).join("");
+  const qa = list => list.map(([qq, a, en]) => `<div class="qa" data-qa><div class="q">${esc(qq)}</div>
+    <div class="tap">👆 нажми — подсказка</div><div class="a">${esc(a)}${en ? `<div class="en">🇬🇧 ${esc(en)}</div>` : ""}</div></div>`).join("");
   document.getElementById("list").innerHTML = `
   <div class="panel form"><h2>🎤 Собеседование</h2>
-    <p class="hint" style="margin-top:0">Отвечать по-английски, коротко. Попробуй ответить сам, потом нажми на вопрос — откроется подсказка.</p>
+    <p class="hint" style="margin-top:0">Отвечать по-английски, коротко. Попробуй ответить сам, потом нажми на вопрос — откроется подсказка и пример ответа 🇬🇧. В [скобках] — подставь своё.</p>
     <label>Компания</label>
     <input type="text" id="iv_co" list="iv_list" value="${esc(IVCO)}" placeholder="например DOF, Bourbon">
     <datalist id="iv_list">${cos.map(c => `<option value="${esc(c)}">`).join("")}</datalist>
@@ -575,9 +580,9 @@ function drawInterview() {
       ${its[0] && its[0].key && DATA.bot ? `<button class="btn main save" data-check="${esc(its[0].key)}">🔍 Проверить компанию (ответ придёт в чат)</button>` : ""}
       <p class="hint">Перед звонком открой их сайт: какие суда и DP-класс, где работают, новости за месяц.</p></div>` : ""}
   </div>
-  <div class="panel"><h2>⚙️ Технические вопросы (DP)</h2>${qa(IV.tech)}</div>
-  <div class="panel"><h2>💬 Общие вопросы</h2>${qa(IV.general)}</div>
-  <div class="panel"><h2>❓ Что спросить у них</h2>${IV.ask.map(a => `<div class="qa"><div>• ${esc(a)}</div></div>`).join("")}</div>`;
+  ${secs.map(([t, list], i) => `<details class="panel ivs" data-ivs="${i}" ${ivOpen.has(i) ? "open" : ""}><summary>${esc(t)} <small>${list.length}</small></summary>${qa(list)}</details>`).join("")}
+  <div class="panel"><h2>❓ Что спросить у них</h2>${(IV.ask || []).map(a => `<div class="qa"><div>• ${esc(a)}</div></div>`).join("")}</div>`;
+  document.querySelectorAll("[data-ivs]").forEach(d => d.ontoggle = () => ivOpen[d.open ? "add" : "delete"](+d.dataset.ivs));
   const inp = document.getElementById("iv_co");
   inp.onchange = () => { IVCO = inp.value; localStorage.setItem("iv_co", IVCO); drawInterview(); };
 }
