@@ -1597,20 +1597,52 @@
 "dp_officer": false,
 "non_dp": false,
 "dp_hours": false
+},
+{
+"full": "PT BAHARI TIRTA SEJAHTERA URGENT CREW RECRUITMENT – OPEN NEW JOB VACANCIES GENERAL CARGO – JOIN CHINA (ASAP) Chief Engineer – $3,200 USD 2/E – $1,700 USD 3/E – $1,200 USD 2/O – $1,200 USD Send your best CV via WhatsApp: +62 877-8229-6557 (Rizal) Apply Now • Prepare Your Valid Documents",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-24",
+"uk": "",
+"title": "PT BAHARI TIRTA SEJAHTERA",
+"url": "https://t.me/jobspelaut/15212",
+"source": "Telegram: @jobspelaut",
+"found": [
+"2/o"
+],
+"fp": "fp-d3023852660a53d7",
+"offshore": false,
+"info": {
+"rank": "2nd Officer",
+"vessel": "General cargo",
+"salary": "$3,200",
+"company": "URGENT CREW RECRUITMENT – OPEN NEW…"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-23T21:50:05+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": false
 }
 ],
 "msg_ids": [
-16125,
-16126,
-16127,
-16128
+16129,
+16130,
+16131,
+16132
 ],
-"last_list": "2026-12-23T20:52:15.274563+00:00",
+"last_list": "2026-12-23T21:52:32.769144+00:00",
 "uk_prev": 21,
-"cleared_upto": 16124,
-"last_full": "2026-12-23T20:57:23.952717+00:00",
+"cleared_upto": 16128,
+"last_full": "2026-12-23T21:44:29.736203+00:00",
 "alert_ids": [
-16124
+16124,
+16133
 ],
-"last_msg_id": 16128
+"last_msg_id": 16133
 }
