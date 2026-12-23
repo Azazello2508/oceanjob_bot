@@ -21658,28 +21658,67 @@
 "dp_officer": false,
 "non_dp": false,
 "dp_hours": false
+},
+{
+"full": "CASPIAN SHIPPING CO LLC-MOSCOW - Fleet, Contacts & Sanctions - MagicPort — # CASPIAN SHIPPING CO LLC-MOSCOW CASPIAN SHIPPING CO LLC-MOSCOW is a registered ship owner and commercial ship manager based in Russia. The company owns and manages a fleet of 1 vessel with a combined capacity of 3,811 DWT. The fleet primarily consists of General Cargo vessels. CASPIAN SHIPPING CO LLC-MOSCOW's fleet is active across 5 ports and regions worldwide, including Amirabad and Amirabad. [...] Based on MagicPort's screening against 300+ international sanctions watchlists, CASPIAN SHIPPING CO LLC-MOSCOW is currently not sanctioned, but assessed as Elevated risk by MagicPort's screening.",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-23",
+"uk": "",
+"title": "CASPIAN SHIPPING CO LLC-MOSCOW - Fleet, Contacts & Sanctions - MagicPort",
+"url": "https://magicport.ai/owners-managers/russia/caspian-shipping-co-llc-moscow",
+"source": "Поиск в интернете",
+"found": [],
+"fp": null,
+"offshore": false,
+"info": {
+"rank": "Chief Officer",
+"company": "CASPIAN SHIPPING CO LLC-MOSCOW - Fl…"
+},
+"company": "magicport.ai",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-23T19:59:11.498307+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": false
+},
+{
+"full": "Société DPO CONSULTING à NEUILLY-SUR-SEINE (92200). Chiffre d'affaires, extrait Kbis, bénéfice, statuts, extrait RNE, bilans, actionnaires, valeur, valorisation — # DPO CONSULTING ## Dirigeants de DPO CONSULTING - - GRANT THORNTON CONSEIL Mandat Prsident depuis le 1 avril 2026 (moins d'un an) - - Observation de conformit Marine BROGLI Ne en 1985 (41 ans) Mandat Ancien Prsident du 19 janvier 2016 au 1 avril 2026 - MGF AUDIT Mandat Ancien Commissaire aux comptes titulaire du 15 janvier 2019 au 16 mai 2025 - MGF AUDIT [...] ## Documents de DPO CONSULTING - ### Copie des statuts mis jour - ### Liste des siges sociaux antrieurs - ### Liste des siges sociaux antrieurs - ### PV ayant dcid et constat la modification enregistre, certifi conforme par le reprsenta",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-23",
+"uk": "",
+"title": "Société DPO CONSULTING à NEUILLY-SUR-SEINE (92200). Chiffre d'affaires, extrait Kbis, bénéfice, statuts, extrait RNE, bilans, actionnaires, valeur, valorisation",
+"url": "https://www.societe.com/societe/dpo-consulting-817754138.html",
+"source": "Поиск в интернете",
+"found": [],
+"fp": null,
+"offshore": true,
+"info": {
+"rank": "DPO"
+},
+"company": "societe.com",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-23T19:59:11.501317+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": false
 }
 ],
 "msg_ids": [
-16104,
-16105,
-16106,
-16107,
-16108,
-16109,
-16110,
-16111,
-16112,
-16113,
-16114,
-16115,
-16116,
-16117,
-16118
+16119
 ],
-"last_list": "2026-12-23T19:08:56.585467+00:00",
+"last_list": "2026-12-23T20:00:48.336586+00:00",
 "uk_prev": 15,
-"cleared_upto": 16103,
+"cleared_upto": 16118,
 "last_full": "2026-12-23T19:25:03.628517+00:00",
 "alert_ids": [
 15788,
@@ -21703,5 +21742,5 @@
 16060,
 16089
 ],
-"last_msg_id": 16118
+"last_msg_id": 16119
 }
