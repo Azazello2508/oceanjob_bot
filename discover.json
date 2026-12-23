@@ -3031,8 +3031,8 @@
   }
  },
  "upto": {
-  "maritimeforum": 265783,
-  "seajobfinder": 43254,
+  "maritimeforum": 265792,
+  "seajobfinder": 43255,
   "onboard_su": 21081,
   "marinejobs": 45521,
   "crewingua": 45652,
@@ -3048,7 +3048,7 @@
   "jobformariners": 1231,
   "seamenvacancy": 1450,
   "merchantnavyrealjob": 269,
-  "shipscreweu": 16855,
+  "shipscreweu": 16856,
   "supermariner_ua": 4083,
   "sm_job_center": 2613,
   "offshorecv": 1661,
@@ -3077,12 +3077,12 @@
   "marinecareerorg": 17803,
   "findseajobs": 32590,
   "morehod_ru": 32030,
-  "offshoreatsea": 27370,
+  "offshoreatsea": 27377,
   "gm_seaman_cv": 2894,
   "cvcrewcom": 12929,
   "vesselsea": 3223,
   "cvsenderseaman": 19381,
-  "oceancrewjobs": 33461,
+  "oceancrewjobs": 33463,
   "crs_vacancies": 3626,
   "pervoemorskoe": 4581,
   "ecrewing": 3349,
@@ -3097,7 +3097,7 @@
   "official_ssa": 20518,
   "crewjoin": 5232,
   "vak261": 4280,
-  "offshorejobatsea": 13693,
+  "offshorejobatsea": 13694,
   "lng_seafarer_jobs_channel": 233,
   "marinemaneuseafarers": 14970,
   "mca_7_seas": 3598,
@@ -3109,7 +3109,7 @@
   "offshore_vacancies": 1155,
   "marineodessa": 6411,
   "seamanwork": 37602,
-  "maritimeukraine": 348385,
+  "maritimeukraine": 348392,
   "merchantfleetjob": 80421,
   "passengerfleetjob": 3303,
   "stellamarine_public": 444,
@@ -3552,7 +3552,7 @@
    "jdpo": 0,
    "off": 0,
    "posts": 0,
-   "date": "2026-12-09"
+   "date": "2026-12-24"
   },
   "seaman_jobs": {
    "jobs": 2,
@@ -3674,11 +3674,11 @@
    "date": "2026-12-09"
   },
   "tanker_jobs": {
-   "jobs": 2,
+   "jobs": 0,
    "jdpo": 0,
    "off": 0,
    "posts": 4,
-   "date": "2026-12-09"
+   "date": "2026-12-24"
   },
   "offshorejobatsea": {
    "jobs": 31,
@@ -3728,7 +3728,7 @@
    "jdpo": 0,
    "off": 0,
    "posts": 0,
-   "date": "2026-12-09"
+   "date": "2026-12-24"
   },
   "marinemaneuseafarers": {
    "jobs": 5,
@@ -5082,7 +5082,8 @@
    "2026-12-20": 2,
    "2026-12-21": 10,
    "2026-12-22": 10,
-   "2026-12-23": 0
+   "2026-12-23": 0,
+   "2026-12-24": 0
   },
   "onboard_su": {
    "2026-12-08": 0,
@@ -5425,7 +5426,8 @@
    "2026-12-20": 2,
    "2026-12-21": 21,
    "2026-12-22": 21,
-   "2026-12-23": 32
+   "2026-12-23": 32,
+   "2026-12-24": 1
   },
   "crewingua": {
    "2026-12-09": 9,
@@ -5638,7 +5640,8 @@
    "2026-12-20": 1,
    "2026-12-21": 3,
    "2026-12-22": 5,
-   "2026-12-23": 3
+   "2026-12-23": 3,
+   "2026-12-24": 0
   },
   "marine_vacancy": {
    "2026-12-09": 33,
@@ -5769,7 +5772,8 @@
    "2026-12-20": 13,
    "2026-12-21": 33,
    "2026-12-22": 46,
-   "2026-12-23": 31
+   "2026-12-23": 31,
+   "2026-12-24": 0
   },
   "lng_seafarer_jobs_channel": {
    "2026-12-09": 6,
@@ -5983,7 +5987,8 @@
    "2026-12-20": 3,
    "2026-12-21": 9,
    "2026-12-22": 22,
-   "2026-12-23": 4
+   "2026-12-23": 4,
+   "2026-12-24": 0
   },
   "merchantfleetjob": {
    "2026-12-11": 14,
@@ -6370,9 +6375,9 @@
  },
  "dir_day": "2026-12-24",
  "search_cnt": {
-  "2026-12-24": 1
+  "2026-12-24": 2
  },
- "search_i": 21,
+ "search_i": 22,
  "user_chans": [
   "vak261",
   "vacanciess_at_sea",
