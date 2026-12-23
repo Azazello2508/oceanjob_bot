@@ -2955,6 +2955,14 @@
    "how": [
     "поиск Telegram"
    ]
+  },
+  "maritimeshorebasedjob": {
+   "name": "maritimeshorebasedjob",
+   "n": 2,
+   "last": "2026-12-23",
+   "how": [
+    "поиск Telegram"
+   ]
   }
  },
  "upto": {
@@ -3024,7 +3032,7 @@
   "official_ssa": 20486,
   "crewjoin": 5162,
   "vak261": 4254,
-  "offshorejobatsea": 13595,
+  "offshorejobatsea": 13597,
   "lng_seafarer_jobs_channel": 231,
   "marinemaneuseafarers": 14910,
   "mca_7_seas": 3589,
@@ -3053,7 +3061,7 @@
   "crewingservices": 42396,
   "ukrcrewingsgroup": 46296,
   "seavacancies": 25516,
-  "off23_vacancy": 46705,
+  "off23_vacancy": 46721,
   "shipcrewing": 14928,
   "seamans_groupinfo": 25296,
   "jobspelaut": 15201,
@@ -4958,6 +4966,21 @@
    "posts": 0,
    "via": "user",
    "date": "2026-12-22"
+  },
+  "morskievakansiitop": {
+   "jobs": 43,
+   "jdpo": 0,
+   "off": 1,
+   "posts": 114,
+   "via": "user",
+   "date": "2026-12-23"
+  },
+  "maritimeshorebasedjob": {
+   "jobs": 1,
+   "jdpo": 0,
+   "off": 0,
+   "posts": 42,
+   "date": "2026-12-23"
   }
  },
  "suggested": {
@@ -5642,7 +5665,7 @@
    "2026-12-20": 13,
    "2026-12-21": 33,
    "2026-12-22": 46,
-   "2026-12-23": 1
+   "2026-12-23": 2
   },
   "lng_seafarer_jobs_channel": {
    "2026-12-09": 6,
@@ -6027,7 +6050,7 @@
    "2026-12-20": 3,
    "2026-12-21": 12,
    "2026-12-22": 27,
-   "2026-12-23": 8
+   "2026-12-23": 17
   },
   "shipcrewing": {
    "2026-12-14": 1,
@@ -6200,9 +6223,9 @@
  },
  "dir_day": "2026-12-23",
  "search_cnt": {
-  "2026-12-23": 5
+  "2026-12-23": 6
  },
- "search_i": 13,
+ "search_i": 14,
  "user_chans": [
   "vak261",
   "vacanciess_at_sea",
@@ -6218,7 +6241,8 @@
   "id2144892448",
   "the_first_nautical",
   "tankerjobatsea",
-  "Ukrainianseafarers"
+  "Ukrainianseafarers",
+  "morskievakansiitop"
  ],
  "since": {
   "maritimeforum": "2026-12-08",
