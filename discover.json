@@ -2963,6 +2963,14 @@
    "how": [
     "поиск Telegram"
    ]
+  },
+  "galaxymaritimeua": {
+   "name": "galaxymaritimeua",
+   "n": 2,
+   "last": "2026-12-23",
+   "how": [
+    "поиск Telegram"
+   ]
   }
  },
  "upto": {
@@ -3036,8 +3044,8 @@
   "lng_seafarer_jobs_channel": 231,
   "marinemaneuseafarers": 14910,
   "mca_7_seas": 3589,
-  "vacanciess_at_sea": 151029,
-  "rabota_v_more2": 136980,
+  "vacanciess_at_sea": 151035,
+  "rabota_v_more2": 136981,
   "crewtrud": 15221,
   "sea111work": 358,
   "crew_aria": 14540,
@@ -3061,7 +3069,7 @@
   "crewingservices": 42396,
   "ukrcrewingsgroup": 46296,
   "seavacancies": 25516,
-  "off23_vacancy": 46721,
+  "off23_vacancy": 46734,
   "shipcrewing": 14928,
   "seamans_groupinfo": 25296,
   "jobspelaut": 15201,
@@ -3084,7 +3092,8 @@
   "the_first_nautical": 67501,
   "ukrcrewing_chat": 2541,
   "skcrewing1": 13100,
-  "tankerjobatsea": 4180
+  "tankerjobatsea": 4180,
+  "morskievakansiitop": 1526
  },
  "checked": {
   "univisltd": {
@@ -6050,7 +6059,7 @@
    "2026-12-20": 3,
    "2026-12-21": 12,
    "2026-12-22": 27,
-   "2026-12-23": 17
+   "2026-12-23": 24
   },
   "shipcrewing": {
    "2026-12-14": 1,
@@ -6196,6 +6205,9 @@
   },
   "tankerjobatsea": {
    "2026-12-22": 4
+  },
+  "morskievakansiitop": {
+   "2026-12-23": 0
   }
  },
  "removed": {
@@ -6223,9 +6235,9 @@
  },
  "dir_day": "2026-12-23",
  "search_cnt": {
-  "2026-12-23": 6
+  "2026-12-23": 7
  },
- "search_i": 14,
+ "search_i": 15,
  "user_chans": [
   "vak261",
   "vacanciess_at_sea",
@@ -6363,7 +6375,8 @@
   "the_first_nautical": "2026-12-21",
   "ukrcrewing_chat": "2026-12-21",
   "skcrewing1": "2026-12-21",
-  "tankerjobatsea": "2026-12-22"
+  "tankerjobatsea": "2026-12-22",
+  "morskievakansiitop": "2026-12-23"
  },
  "off_day": "2026-12-23",
  "invites": {
