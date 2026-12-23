@@ -1,6 +1,14 @@
 {
- "ok": "2026-12-23T06:54:52.807998+00:00",
+ "ok": "2026-12-23T07:53:52.458428+00:00",
  "jobs": [
+  {
+   "id": "linkedin-4505684470",
+   "title": "1st Officer · Subsea7 · Singapore",
+   "url": "https://www.linkedin.com/jobs/view/4505684470",
+   "company": "Subsea7",
+   "place": "Singapore",
+   "found_at": "2026-12-23T07:53:52.458428+00:00"
+  },
   {
    "id": "linkedin-4505167324",
    "title": "Skandi Launcher, 2nd Officer, 20/01/2027 · DOF · Aberdeen, Scotland, United Kingdom",
@@ -192,12 +200,19 @@
    "title": "Skandi Launcher, 2nd Officer, 20/01/2027",
    "place": "Aberdeen, Scotland, United Kingdom",
    "link": "https://no.linkedin.com/company/dof-group-official"
+  },
+  {
+   "id": "4505684470",
+   "company": "Subsea7",
+   "title": "1st Officer",
+   "place": "Singapore",
+   "link": "https://uk.linkedin.com/company/subsea7"
   }
  ],
  "last": {
-  "time": "2026-12-23T06:54:52.807998+00:00",
-  "answered": 27,
+  "time": "2026-12-23T07:53:52.458428+00:00",
+  "answered": 33,
   "total": 41
  },
- "start": 52
+ "start": 44
 }
