@@ -1564,21 +1564,53 @@
 "dp_officer": true,
 "non_dp": false,
 "dp_hours": false
+},
+{
+"full": "⚓ First Officer / DPO 📅 Date: First week of January 2027 💰 Salary: 350 USD/day 📄 Documents/Certificates: • STCW II/1 • DP Certificate ℹ️ 1 position available; short-term offshore assignment 📩 Contact: seaman@hri-manpower.com #ChiefOfficerSDPO #Offshore #OffshoreFleet 🔗 @EasyWayAtSea_bot",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-24",
+"uk": "",
+"title": "First Officer / DPO",
+"url": "https://t.me/offshoreatsea/27376",
+"source": "Telegram: @offshoreatsea",
+"found": [
+"first officer",
+"sdpo",
+"dpo"
+],
+"fp": "fp-0b1792bfdf1421ce",
+"offshore": true,
+"info": {
+"rank": "Chief Officer / SDPO",
+"salary": "350 USD/day",
+"email": "seaman@hri-manpower.com",
+"company": "hri-manpower.com"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-23T20:32:55+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": false
 }
 ],
 "msg_ids": [
-16120,
-16121,
-16122,
-16123
+16125,
+16126,
+16127,
+16128
 ],
-"last_list": "2026-12-23T20:26:58.304787+00:00",
+"last_list": "2026-12-23T20:52:15.274563+00:00",
 "uk_prev": 21,
-"cleared_upto": 16119,
-"force": true,
+"cleared_upto": 16124,
 "last_full": "2026-12-23T20:16:55.617890+00:00",
 "alert_ids": [
 16124
 ],
-"last_msg_id": 16124
+"last_msg_id": 16128
 }
