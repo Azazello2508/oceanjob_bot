@@ -20887,6 +20887,75 @@
 "dp_officer": false,
 "non_dp": false,
 "dp_hours": false
+},
+{
+"full": "❗ ❗ ❗ ❗ ❗ ❗ ❗ ❗ ❗ ❗ 🚢 Position: 2nd Officer DPO ⚓ Vessel type: PSV 📄 Contract: 4 Weeks On / 4 Weeks Off, Regular Rotations 📅 Joining date: End of February 2027 🌍 Region: UK or UK Work Permit ✅ Requirements: Previous PSV/MPSV experience; DP Unlimited; UK Right to Work 📝 Notes: Full-time position. Employer: Select Offshore. 🔗 Source: http://jobatsea.online/job/628475/hiring-2nd-officer-dpo-psv-at-select-offshore/ #2ndOfficerDPO #PSV",
+"req": [
+{
+"kind": "dp",
+"need": "unlimited",
+"text": "Previous PSV/MPSV experience; DP Unlimited; UK Right to Work 📝 Notes: Fu"
+}
+],
+"flags": [],
+"first_seen": "2026-12-23",
+"uk": "…g date: End of February 2027 🌍 Region: UK or UK Work Permit ✅ Requirements: Previous PSV/MPSV experience…",
+"title": "Position: 2nd Officer DPO",
+"url": "https://t.me/offshorejobatsea/13689",
+"source": "Telegram: @offshorejobatsea",
+"found": [
+"2nd officer",
+"dpo",
+"2nd off"
+],
+"fp": "fp-b9c118d251892b98",
+"offshore": true,
+"info": {
+"rank": "2nd Officer / DPO",
+"vessel": "PSV, MPSV",
+"joining": "End of February 2027",
+"contract": "4 Weeks On / 4 Weeks Off"
+},
+"company": "",
+"place": "",
+"new": true,
+"repeat": false,
+"time": "2026-12-23T17:31:01+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": true,
+"non_dp": false,
+"dp_hours": false
+},
+{
+"full": "🚢 URGENT VACANCIES | GENERAL CARGO 5,000 MT (RIVER VESSEL) ⚓ MASTER 💰 €7,000/month 📅 DOJ: 27–29 December 2026 POJ: Serbia ⚓ CHIEF OFFICER - €4,500/month ⚓ BOSUN - €2,500/month 📅 DOJ: 27 December 2026 POJ: Galaţi (Romania) 🌍 Trading Area: Constanta – Izmail 🇺🇦 ЗАХОДЫ В УКРАИНУ 🇺🇦 Экипаж украинский ‼️ Без возрастных ограничений 📩 APPLY NOW Send your CV + full document package. OceanTrust Crewing Andrey 📲 WhatsApp / Telegram: +1 305 610 0913",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-23",
+"uk": "",
+"title": "URGENT VACANCIES | GENERAL CARGO 5,000 MT (RIVER VESSEL)",
+"url": "https://t.me/Official_SSA/20514",
+"source": "Telegram: @Official_SSA",
+"found": [
+"chief officer"
+],
+"fp": "fp-267ef9ce176d843b",
+"offshore": false,
+"info": {
+"rank": "Chief Officer",
+"vessel": "General cargo",
+"salary": "€7,000"
+},
+"company": "",
+"place": "",
+"new": true,
+"repeat": false,
+"time": "2026-12-23T17:44:24+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": false
 }
 ],
 "msg_ids": [
@@ -20908,7 +20977,7 @@
 "last_list": "2026-12-23T17:23:31.910063+00:00",
 "uk_prev": 15,
 "cleared_upto": 16074,
-"last_full": "2026-12-23T16:41:40.873719+00:00",
+"last_full": "2026-12-23T17:39:40.960633+00:00",
 "alert_ids": [
 15788,
 15789,
