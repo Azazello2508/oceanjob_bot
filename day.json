@@ -13949,7 +13949,7 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": false,
 "time": "2026-12-24T15:22:04+00:00",
 "entry_seen": true,
@@ -13981,7 +13981,7 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": false,
 "time": "2026-12-24T15:22:06+00:00",
 "entry_seen": true,
@@ -13989,26 +13989,121 @@
 "dp_officer": false,
 "non_dp": true,
 "dp_hours": false
+},
+{
+"full": "Hiring for Private & Charter Motor Yacht https://oceancrew.org/vacancies/cruises-yahts/full-crew/open-roles-on-private-charter-motor-yacht_24-12-2026?code=311660 CLICK HERE TO APPLY 🔺 🔺 SEND YOUR RESUME 🔺 🔺 2nd Officer 3rd Officer 1st Engineer 2nd Engineer 3rd Engineer Chief ETO Bosun Lead Deckhand Deck / Carpenter Deckhand / Security Deckhand / Dive Instructor Deckhand / Personal Trainer Head Chef Cook / Crew Chef #apply #cv #jobs #jobalert #maritime #oceancrew #merchant #cruise Photo: Illustration, doesn’t coincide the vacancy",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-24",
+"uk": "",
+"title": "Hiring for Private & Charter Motor Yacht",
+"url": "https://t.me/oceancrewjobs/33484",
+"source": "Telegram: @oceancrewjobs",
+"found": [
+"2nd officer",
+"2nd off"
+],
+"fp": "fp-4953fc7614e06d45",
+"offshore": false,
+"info": {
+"rank": "2nd Officer / 3rd Officer",
+"vessel": "Cruise",
+"company": "https://oceancrew.org/vacancies/cru…"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-24T15:39:59+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": false
+},
+{
+"full": "Hiring for General Cargo Vessel https://oceancrew.org/vacancies/merchant/full-crew/all-ranks-for-general-cargo-vessel-2_22-12-2026?code=311660 🔴 TO SEND YOUR RESUME - FOLLOW THE LINK ↑ Master Chief Officer 2nd/ 3rd Officers Chief Engineer 2nd Engineer 3rd Engineer 4th Engineer ETO / Electrician Bosun AB OS Crane Operator Oiler Fitter Motorman Wiper Chief Cook Cook Messman Steward Deck/ Engine Cadets #apply #cv #jobs #jobalert #maritime #oceancrew #merchant #cruise Photo: Illustration, doesn’t coincide the vacancy",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-24",
+"uk": "",
+"title": "Hiring for General Cargo Vessel",
+"url": "https://t.me/oceancrewjobs/33485",
+"source": "Telegram: @oceancrewjobs",
+"found": [
+"chief officer"
+],
+"fp": "fp-e0aafcad30f53f1a",
+"offshore": false,
+"info": {
+"rank": "Chief Officer / 3rd Officer / AB",
+"vessel": "General cargo, Cruise",
+"company": "https://oceancrew.org/vacancies/mer…"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-24T15:40:20+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": false
+},
+{
+"full": "Crew for Oil/Chemical Tanker Vessels 👇 👇 👇 https://oceancrew.org/vacancies/merchant/full-crew/crew-for-oilchemical-tanker-vessels-2_22-12-2026?code=378247 ❗️ APPLY NOW ❗️ Master Chief Officer (C/O) 2nd Officer (2/O) 3rd Officer (3/O) Chief Engineer (C/E) 2nd Engineer (2/E) 3rd Engineer (3/E) 4th Engineer (4/E) Chief Cook #marine #seaman #seafarer #jobatsea #maritime #cv #merchant #tanker #international This picture does not relevant to this job offer.",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-24",
+"uk": "",
+"title": "Crew for Oil/Chemical Tanker Vessels",
+"url": "https://t.me/oceancrewjobs/33487",
+"source": "Telegram: @oceancrewjobs",
+"found": [
+"chief officer",
+"c/o",
+"2nd officer",
+"2/o",
+"2nd off"
+],
+"fp": "fp-88d6e84391008143",
+"offshore": false,
+"info": {
+"rank": "Chief Officer / 2nd Officer / 3rd Officer",
+"vessel": "Chemical tanker",
+"company": "Crew for Oil/Chemical Tanker Vessel…"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-24T15:49:44+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": false
 }
 ],
 "msg_ids": [
-16302,
-16303,
-16304,
-16305,
-16306,
-16307,
-16308,
-16309,
-16310,
-16311,
-16312,
-16313
+16314,
+16315,
+16316,
+16317,
+16318,
+16319,
+16320,
+16321,
+16322,
+16323,
+16324,
+16325
 ],
-"last_list": "2026-12-24T15:20:00.107120+00:00",
+"last_list": "2026-12-24T15:59:32.826330+00:00",
 "uk_prev": 21,
-"cleared_upto": 16301,
-"last_full": "2026-12-24T14:56:16.320895+00:00",
+"cleared_upto": 16313,
+"last_full": "2026-12-24T15:55:52.249190+00:00",
 "alert_ids": [
 16124,
 16133,
@@ -14018,5 +14113,5 @@
 16264,
 16277
 ],
-"last_msg_id": 16313
+"last_msg_id": 16325
 }
