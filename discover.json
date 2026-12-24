@@ -3103,7 +3103,7 @@
   "teamlscofficial": 228,
   "danicacrewing": 1801,
   "official_ssa": 20518,
-  "crewjoin": 5240,
+  "crewjoin": 5245,
   "vak261": 4280,
   "offshorejobatsea": 13695,
   "lng_seafarer_jobs_channel": 233,
@@ -3134,14 +3134,14 @@
   "crewingservices": 42448,
   "ukrcrewingsgroup": 46302,
   "seavacancies": 25520,
-  "off23_vacancy": 46784,
-  "shipcrewing": 14951,
-  "seamans_groupinfo": 25323,
+  "off23_vacancy": 46785,
+  "shipcrewing": 14952,
+  "seamans_groupinfo": 25328,
   "jobspelaut": 15212,
   "marinemanwetfleet": 8048,
   "marinemanindia": 848,
   "marinemanindonesia": 9043,
-  "vesselwork1": 59273,
+  "vesselwork1": 59278,
   "denizcilim": 3853,
   "elektroteknikofficer": 8983,
   "viramaritime": 245,
@@ -6208,7 +6208,7 @@
    "2026-12-21": 4,
    "2026-12-22": 0,
    "2026-12-23": 1,
-   "2026-12-24": 0
+   "2026-12-24": 1
   },
   "help_seafarers": {
    "2026-12-14": 2,
@@ -6226,7 +6226,7 @@
    "2026-12-21": 5,
    "2026-12-22": 2,
    "2026-12-23": 3,
-   "2026-12-24": 0
+   "2026-12-24": 1
   },
   "jobspelaut": {
    "2026-12-15": 5,
@@ -6394,9 +6394,9 @@
  },
  "dir_day": "2026-12-24",
  "search_cnt": {
-  "2026-12-24": 10
+  "2026-12-24": 11
  },
- "search_i": 30,
+ "search_i": 31,
  "user_chans": [
   "vak261",
   "vacanciess_at_sea",
