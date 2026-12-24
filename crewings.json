@@ -4272,13 +4272,13 @@
 "akiraship.com": {
 "address": "",
 "city": "",
-"co": 20,
+"co": 22,
 "country": "",
 "emails": [
 "cv@akiraship.com"
 ],
 "first": "2026-12-10",
-"last": "2026-12-23",
+"last": "2026-12-24",
 "links": {},
 "name": "",
 "off": 0,
@@ -4292,7 +4292,7 @@
 "@shiprecruitelegram"
 ],
 "telegram": [],
-"total": 20,
+"total": 22,
 "vessels": [
 "Bulk",
 "General cargo",
@@ -8702,7 +8702,7 @@
 "rabota@ashipping.ru"
 ],
 "first": "2026-11-03",
-"last": "2026-12-23",
+"last": "2026-12-24",
 "links": {},
 "name": "ООО “ТК Северный проект”",
 "off": 0,
@@ -8717,7 +8717,7 @@
 "@seamenjob"
 ],
 "telegram": [],
-"total": 121,
+"total": 122,
 "vessels": [
 "General cargo",
 "Tanker",
@@ -11096,14 +11096,14 @@
 "balticss.com": {
 "address": "Pobeda sq. 4? office 18",
 "city": "Kaliningrad",
-"co": 60,
+"co": 61,
 "country": "Russia",
 "emails": [
 "crew@balticss.com",
 "info@balticss.com"
 ],
 "first": "2026-11-03",
-"last": "2026-12-23",
+"last": "2026-12-24",
 "links": {
 "crewell": "https://crewell.net/en/companies/262841/"
 },
@@ -11124,7 +11124,7 @@
 "crewell.net"
 ],
 "telegram": [],
-"total": 90,
+"total": 91,
 "vessels": [
 "Bulk",
 "Tanker"
@@ -17476,7 +17476,7 @@
 "staff@delta152.ru"
 ],
 "first": "2026-11-03",
-"last": "2026-12-23",
+"last": "2026-12-24",
 "links": {},
 "name": "ООО «Дельта»",
 "off": 0,
@@ -17494,7 +17494,7 @@
 "@seamenjob"
 ],
 "telegram": [],
-"total": 94,
+"total": 97,
 "vessels": [
 "General cargo"
 ],
@@ -28347,13 +28347,13 @@
 "krivonosoffi@yandex.ru": {
 "address": "",
 "city": "",
-"co": 46,
+"co": 50,
 "country": "",
 "emails": [
 "krivonosoffi@yandex.ru"
 ],
 "first": "2026-12-10",
-"last": "2026-12-23",
+"last": "2026-12-24",
 "links": {},
 "name": "",
 "off": 0,
@@ -28363,12 +28363,13 @@
 ],
 "so": 0,
 "sources": [
+"@morskievakansiitop",
 "@rabota_v_more2",
 "@the_first_nautical",
 "@vacanciess_at_sea"
 ],
 "telegram": [],
-"total": 46,
+"total": 50,
 "vessels": [
 "Tanker"
 ],
@@ -52395,16 +52396,16 @@
 "north-alliance.com": {
 "address": "",
 "city": "",
-"co": 90,
+"co": 91,
 "country": "",
 "emails": [
 "vacancy@north-alliance.com"
 ],
 "first": "2026-11-03",
-"last": "2026-12-23",
+"last": "2026-12-24",
 "links": {},
 "name": "",
-"off": 61,
+"off": 62,
 "offshore_hint": false,
 "phones": [],
 "so": 0,
@@ -52417,7 +52418,7 @@
 "@vesselsea"
 ],
 "telegram": [],
-"total": 320,
+"total": 325,
 "vessels": [
 "Offshore",
 "Passenger",
@@ -55314,7 +55315,7 @@
 "crewell.net"
 ],
 "telegram": [],
-"total": 372,
+"total": 374,
 "vessels": [
 "Bulk",
 "Chemical",
@@ -59909,10 +59910,11 @@
 "sources": [
 "@morehod_ru",
 "@rabota_v_more_russia",
-"@rekamore_su"
+"@rekamore_su",
+"@seamenjob"
 ],
 "telegram": [],
-"total": 219,
+"total": 220,
 "vessels": [
 "General cargo",
 "Tanker"
@@ -70397,7 +70399,7 @@
 "pegasuscrewing@gmail.com"
 ],
 "first": "2026-11-03",
-"last": "2026-12-23",
+"last": "2026-12-24",
 "links": {
 "crewell": "https://crewell.net/en/companies/6576/"
 },
@@ -70405,14 +70407,14 @@
 "off": 4,
 "offshore_hint": false,
 "phones": [
+"+380482329199",
 "+380482329426",
 "+380504905009",
 "+380504905081",
 "+380504905083",
 "+380504990229",
 "+380507708856",
-"+380635719490",
-"+380687201967"
+"+380635719490"
 ],
 "so": 33,
 "sources": [
@@ -70426,7 +70428,7 @@
 "crewell.net"
 ],
 "telegram": [],
-"total": 85,
+"total": 86,
 "vessels": [
 "Bulk",
 "Chemical",
@@ -76393,7 +76395,7 @@
 "id2144892448": 2612,
 "iqrew_management": 8341,
 "ismira_agency": 440,
-"job_for_seaman": 17310,
+"job_for_seaman": 17311,
 "jobfor_seamen": 13072,
 "jobspelaut": 15212,
 "lng_seafarer_jobs_channel": 233,
@@ -76410,8 +76412,8 @@
 "maritimeforum": 265822,
 "merchantFleetJob": 80421,
 "merchantNavyrealjob": 269,
-"morehod_ru": 32037,
-"morskievakansiitop": 1545,
+"morehod_ru": 32038,
+"morskievakansiitop": 1557,
 "oceancrewjobs": 33463,
 "off23_vacancy": 46785,
 "offshoreatsea": 27377,
@@ -76425,22 +76427,22 @@
 "osg_sm": 1423,
 "passengerFleetJob": 3303,
 "pervoemorskoe": 4581,
-"rabota_v_more2": 137037,
+"rabota_v_more2": 137051,
 "rabota_v_more4": 14432,
 "rabota_v_more_russia": 18364,
 "raymarinecrewing": 3429,
-"rekamore_su": 168478,
+"rekamore_su": 168489,
 "roster_marine": 1765,
 "sea111work": 358,
 "seajobfinder": 43255,
 "sealander_crewing": 29537,
-"seamans_groupinfo": 25328,
-"seamenjob": 107575,
+"seamans_groupinfo": 25330,
+"seamenjob": 107576,
 "seamenvacancy": 1450,
-"seavacancies": 25520,
+"seavacancies": 25524,
 "shipcrewing": 14952,
 "shipjobsindia": 420,
-"shiprecruitelegram": 7319,
+"shiprecruitelegram": 7320,
 "shipscreweu": 16856,
 "sidantey": 399,
 "skcrewing1": 13100,
@@ -76448,14 +76450,14 @@
 "supermariner_ua": 4084,
 "tankerjobatsea": 4222,
 "teamLSCofficial": 228,
-"the_first_nautical": 67559,
+"the_first_nautical": 67570,
 "truemalina_offshore": 932,
 "ukrcrewing_chat": 2541,
 "ukrcrewing_official": 2431,
 "ukrcrewingsgroup": 46302,
 "ultramarinvacancies": 371,
 "univis_crewing": 5097,
-"vacanciess_at_sea": 151179,
+"vacanciess_at_sea": 151189,
 "vak261": 4280,
 "vesselsea": 3223,
 "viramaritime": 245,
