@@ -1,6 +1,14 @@
 {
- "ok": "2026-12-24T22:11:46.899533+00:00",
+ "ok": "2026-12-24T23:10:00.576993+00:00",
  "jobs": [
+  {
+   "id": "linkedin-4506311417",
+   "title": "2nd Officer - ERRV/MRV · North Star · Aberdeen, Scotland, United Kingdom",
+   "url": "https://www.linkedin.com/jobs/view/4506311417",
+   "company": "North Star",
+   "place": "Aberdeen, Scotland, United Kingdom",
+   "found_at": "2026-12-24T23:10:00.576993+00:00"
+  },
   {
    "id": "linkedin-4506146720",
    "title": "Dynamic Positioning Operator (DPO) · WWS Energies · Luanda Province, Angola",
@@ -206,12 +214,19 @@
    "title": "Dynamic Positioning Operator (DPO)",
    "place": "Luanda Province, Angola",
    "link": "https://mu.linkedin.com/company/worldwide-services-energies"
+  },
+  {
+   "id": "4506311417",
+   "company": "North Star",
+   "title": "2nd Officer - ERRV/MRV",
+   "place": "Aberdeen, Scotland, United Kingdom",
+   "link": "https://uk.linkedin.com/company/north-star-uk"
   }
  ],
  "last": {
-  "time": "2026-12-24T22:11:46.899533+00:00",
-  "answered": 24,
+  "time": "2026-12-24T23:10:00.576993+00:00",
+  "answered": 29,
   "total": 41
  },
- "start": 56
+ "start": 44
 }
