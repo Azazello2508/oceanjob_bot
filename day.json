@@ -13592,7 +13592,7 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": false,
 "time": "2026-12-24T14:17:59.701779+00:00",
 "entry_seen": true,
@@ -13625,7 +13625,7 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": true,
 "time": "2026-12-24T13:59:28+00:00",
 "entry_seen": true,
@@ -13656,7 +13656,7 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": false,
 "time": "2026-12-24T14:03:02+00:00",
 "entry_seen": true,
@@ -13664,25 +13664,56 @@
 "dp_officer": false,
 "non_dp": false,
 "dp_hours": false
+},
+{
+"full": "https://jobatsea.online/job/628460/2nd-officer-dpo-fwp-mid-end-feb-psv-dp2-at-select-offshore/ 2nd Officer DPO - FWP - Mid/ End Feb - PSV DP2 at Select Offshore",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-24",
+"uk": "",
+"title": "https://jobatsea.online/job/628460/2nd-officer-dpo-fwp-mid-end-feb-psv-dp2-at-select-offshore/",
+"url": "https://t.me/offshorevacancies/48146",
+"source": "Telegram: @offshorevacancies",
+"found": [
+"2nd officer",
+"dpo",
+"2nd off"
+],
+"fp": null,
+"offshore": true,
+"info": {
+"rank": "2nd Officer / DPO",
+"vessel": "PSV"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-24T14:33:54+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": true,
+"non_dp": false,
+"dp_hours": false
 }
 ],
 "msg_ids": [
-16278,
-16279,
-16280,
-16281,
-16282,
-16283,
-16284,
-16285,
-16286,
-16287,
-16288,
-16289
+16290,
+16291,
+16292,
+16293,
+16294,
+16295,
+16296,
+16297,
+16298,
+16299,
+16300,
+16301
 ],
-"last_list": "2026-12-24T14:00:46.131952+00:00",
+"last_list": "2026-12-24T14:40:08.252979+00:00",
 "uk_prev": 21,
-"cleared_upto": 16277,
+"cleared_upto": 16289,
 "last_full": "2026-12-24T13:56:59.588285+00:00",
 "alert_ids": [
 16124,
@@ -13693,5 +13724,5 @@
 16264,
 16277
 ],
-"last_msg_id": 16289
+"last_msg_id": 16301
 }
