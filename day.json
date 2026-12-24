@@ -914,15 +914,43 @@
 "dp_officer": false,
 "non_dp": false,
 "dp_hours": false
+},
+{
+"full": "Master DPO Job on DP2 AHTS Vessel Found 24 Dec — A Master DPO position is available on a DP2 AHTS vessel. This role requires a qualified individual to manage dynamic positioning operations. Further details regarding joining date, contract duration, and specific requirements can be found via the application link.",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-25",
+"uk": "",
+"title": "Master DPO Job on DP2 AHTS Vessel Found 24 Dec",
+"url": "https://maritime-union.com/job/267186",
+"source": "maritime-union.com",
+"found": [],
+"fp": null,
+"offshore": true,
+"info": {
+"rank": "DPO",
+"vessel": "AHTS"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-24T22:16:25.423239+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": false
 }
 ],
 "msg_ids": [
-16392,
-16393
+16394,
+16395,
+16396
 ],
-"last_list": "2026-12-24T21:22:16.851771+00:00",
+"last_list": "2026-12-24T22:18:34.033780+00:00",
 "uk_prev": 18,
-"cleared_upto": 16391,
+"cleared_upto": 16393,
 "last_full": "2026-12-24T21:57:07.960629+00:00",
-"last_msg_id": 16393
+"last_msg_id": 16396
 }
