@@ -4604,7 +4604,7 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": true,
 "time": "2026-12-24T05:50:05+00:00",
 "entry_seen": true,
@@ -4641,7 +4641,7 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": false,
 "time": "2026-12-24T06:05:10+00:00",
 "also": [
@@ -4677,7 +4677,7 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": true,
 "time": "2026-12-24T06:00:29+00:00",
 "also": [
@@ -4712,7 +4712,7 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": true,
 "time": "2026-12-24T06:01:28+00:00",
 "also": [
@@ -4725,23 +4725,416 @@
 "dp_officer": false,
 "non_dp": false,
 "dp_hours": false
+},
+{
+"full": "2nd Officer — AHTS/Supply — Iqrewing 2nd Officer — AHTS/Supply 2nd Officer AHTS Joining 1 Jan 2027 Posted 24 Dec 2026 Views 69 Share Job description Join a non-DP offshore fleet operating in the Persian Gulf as 2nd Officer aboard an AHTS supply vessel. This position is based in the UAE/ADNOC operating area and offers a contract starting in January 2027. Requirements 24 months of experience in 2nd Officer rank on offshore vessels At least 12 months of experience on a similar vessel type National Certificate of Competency (unlimited) Previous experience in the GCC region (UAE/KSA) is a strong advantage Apply for this Position How to apply — step by step Never pay for a job, medical, certificates or a contract — a request for money is a scam. Crewing agency contacts E-mail crewing@agency-mail.com Sign in to apply. Each week one vacancy is free — the agency's e-mail and phone, and applying; a subscription removes the limit. A free vacancy and sending your CV through the portal need a profile with a first name, last name, phone and rank. Sign in Create a free account How this salary compares Second Officer · Offshore Range across live vacancies on SeaJobs.pro $3 000 – $12 750 /mo This p",
+"req": [
+{
+"kind": "exp",
+"need": 2,
+"text": "in January 2027. Requirements 24 months of experience in 2nd Officer rank on offsho"
+}
+],
+"flags": [],
+"first_seen": "2026-12-24",
+"uk": "",
+"title": "2nd Officer — AHTS/Supply",
+"url": "https://seajobs.pro/jobs/2nd-officer-ahts-supply-449a3bd7-c335-49e8-881c-6bb6cd6293f5",
+"source": "seajobs.pro",
+"found": [],
+"fp": null,
+"offshore": true,
+"info": {
+"rank": "2nd Officer",
+"vessel": "AHTS"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-24T06:27:13.725583+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": true,
+"dp_hours": false
+},
+{
+"full": "2nd Officer — LCT — Iqrewing 2nd Officer — LCT 2nd Officer Joining 1 Jan 2027 Posted 24 Dec 2026 Views 0 Share Job description Join a non-DP offshore fleet operating in the Persian Gulf as 2nd Officer aboard a Lifting Crane Tender (LCT). This position is based in the UAE/ADNOC operating area and offers a contract starting in January 2027. Requirements 24 months of experience in 2nd Officer rank on offshore vessels At least 12 months of experience on a similar vessel type National Certificate of Competency (unlimited) Previous experience in the GCC region (UAE/KSA) is a strong advantage Apply for this Position How to apply — step by step Never pay for a job, medical, certificates or a contract — a request for money is a scam. Crewing agency contacts E-mail crewing@agency-mail.com Sign in to apply. Each week one vacancy is free — the agency's e-mail and phone, and applying; a subscription removes the limit. A free vacancy and sending your CV through the portal need a profile with a first name, last name, phone and rank. Sign in Create a free account About this rank : 2nd Officer The Second Officer is the navigation officer, responsible for passage planning, charts and bridge watchkee",
+"req": [
+{
+"kind": "exp",
+"need": 2,
+"text": "in January 2027. Requirements 24 months of experience in 2nd Officer rank on offsho"
+}
+],
+"flags": [],
+"first_seen": "2026-12-24",
+"uk": "",
+"title": "2nd Officer — LCT",
+"url": "https://seajobs.pro/jobs/2nd-officer-lct-460ac179-ac32-42b6-88be-dca691ca809f",
+"source": "seajobs.pro",
+"found": [],
+"fp": null,
+"offshore": true,
+"info": {
+"rank": "2nd Officer"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-24T06:27:14.148923+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": true,
+"dp_hours": false
+},
+{
+"full": "✅ 🚢 PARVRAJ | SUPRAMAX BULK CARRIER ✅ 🇺🇦 Запрошуємо українських моряків на дві посади з посадкою в порту Какінада, Індія. ✅ Chief Officer — 7 500 USD ✅ Chief Engineer — 10 500 USD Судно: балкер типу Supramax, 2006 року побудови Дедвейт (DWT): 55 863 т Прапор: Маршаллові Острови. ⚙️ Головний двигун: MAN B&W 6S50MC-C, двотактний дизель. 📅 Дату посадки- ASAP тривалість контракту уточнюємо- 5+-1 📩 Надсилайте CV на companyUkraine@ukr.net . У темі листа вкажіть CO – PARVRAJ або CE – PARVRAJ, а в листі — дату готовності до посадки.",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-21",
+"uk": "",
+"title": "PARVRAJ | SUPRAMAX BULK CARRIER",
+"url": "https://t.me/maritimeforum/265823",
+"source": "Telegram: @maritimeforum",
+"found": [
+"chief officer"
+],
+"fp": "fp-2220de786ee9b1a2",
+"offshore": false,
+"info": {
+"rank": "Chief Officer",
+"vessel": "Bulk carrier",
+"contract": "у уточнюємо- 5+-1",
+"salary": "7 500 USD",
+"email": "companyUkraine@ukr.net"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": true,
+"time": "2026-12-24T06:15:43+00:00",
+"also": [
+"Telegram: @vak261"
+],
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": false
+},
+{
+"full": "🚨 ТЕРМІНОВО | SUPRAMAX BULK CARRIER | CE • 2/E • 2/O 🇺🇦 Запрошуємо українських моряків на балкер MV RISHABH . 📍 Посадка в Акабі, Йорданія, до 28 грудня 2026 року. Відкриті вакансії та зарплати • Chief Engineer (CE) — 9 500–9 800 USD/міс. • Second Engineer (2/E) — 6 500–7 000 USD/міс. • Second Officer (2/O) — 3 000–3 500 USD/міс. 🚢 Судно — Supramax Bulk Carrier, 2006 рік побудови, дедвейт 55 803 т, прапор Сан-Марино. ⚙️ Головний двигун — Kawasaki Heavy Industries 6S50MC-C Mk VII. ⚓ За інформацією компанії, наступний порт — Порт-Судан, де очікується тривала стоянка на якорі. 📄 Тривалість контракту уточнюється. 📩 Надсилайте CV на companyUkraine@ukr.net У темі листа вкажіть посаду та назву судна, наприклад 2/E – RISHABH . У листі зазначте дату готовності до посадки та поточне місцезнаходження.",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-22",
+"uk": "",
+"title": "ТЕРМІНОВО | SUPRAMAX BULK CARRIER | CE • 2/E • 2/O",
+"url": "https://t.me/maritimeforum/265824",
+"source": "Telegram: @maritimeforum",
+"found": [
+"second officer",
+"2/o"
+],
+"fp": "fp-247e1efaf3cf375b",
+"offshore": false,
+"info": {
+"rank": "2nd Officer",
+"vessel": "Bulk carrier",
+"joining": "в Акабі, Йорданія, до 28 грудн",
+"contract": "у уточнюється",
+"salary": "9 500–9 800 USD",
+"email": "companyUkraine@ukr.net"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": true,
+"time": "2026-12-24T06:15:43+00:00",
+"also": [
+"Telegram: @vak261"
+],
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": false
+},
+{
+"full": "🚢 ⚓ 2nd Officer (Second Assistant) required for a container ship (deadweight 11424 t) sailing St. Petersburg – Rotterdam – St. Petersburg 💰 Salary: 3700 euro / month 📅 Joining date: January 2027 📜 Contract: 3+1 🗣 Language: advanced English ✅ Requirements: proven experience, relevant certificates, willingness to travel. 📞 Contact: Siberian Maritime Agency – +79994592707, +79960742915, +79230476167, +79236747271, +79236747473, +79230352261, +79673059455, +79236771571 #MaritimeJobs #ShippingIndustry #SeafarerLife ⚠️ Photo for illustrative purposes only",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-24",
+"uk": "",
+"title": "2nd Officer (Second Assistant)",
+"url": "https://t.me/marinejobs/45523",
+"source": "Telegram: @marinejobs",
+"found": [
+"2nd officer",
+"2nd off"
+],
+"fp": "fp-0d746e3c52ebe7cd",
+"offshore": false,
+"info": {
+"rank": "2nd Officer",
+"vessel": "Container",
+"salary": "3700 euro / month",
+"joining": "January 2027",
+"contract": "3+1"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-24T06:11:39+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": false
+},
+{
+"full": "🚢 ⚓ 2nd Officer Wanted – Container Ship 💰 Salary: 3,700 EUR per month 📅 Joining: February 2027 📋 Contract: 3+1 months 🛳 Vessel: Container ship, 11,424 DWT 🗺 Route: St. Petersburg – Rotterdam – St. Petersburg 📄 Requirements: 2nd Officer experience on container vessels; advanced English. 📞 Contact: Siberian Maritime Agency +73812510054 , +79994592707 , +79960742915 , +79230476167 , +79236747271 , +79236747473 , +79230352261 , +79673059455 , +79236771571 #MaritimeJobs #ContainerShip #SeafarerJobs",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-24",
+"uk": "",
+"title": "2nd Officer Wanted – Container Ship",
+"url": "https://t.me/marinejobs/45524",
+"source": "Telegram: @marinejobs",
+"found": [
+"2nd officer",
+"2nd off"
+],
+"fp": "fp-24744e0d520f494b",
+"offshore": false,
+"info": {
+"rank": "2nd Officer",
+"vessel": "Container",
+"salary": "3,700 EUR per month",
+"joining": "February 2027",
+"contract": "3+1 months"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-24T06:14:47+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": false
+},
+{
+"full": "⚓️ ООО «Строительная дноуглубительная компания» приглашает на работу: 🚢 На грунтовоз/шаланда \"Скрунда\" ✅ Капитан с СОЛП ❗ ⚠️ Требования: Рассматриваем кандидатов с опытом работы на дноуглубительных шаландах Приоритет с Северо-Западного региона ❗ ⚠️ Прочее: Контракт: 2 месяца ✅ Старший помощник капитана ✅ Матрос 1 класса ⚠️ Прочее: Посадка: 12 января 2027г Контракт: 2 месяца 🚢 На караван дноуглубительных судов ✅ Групповой электромеханик ❗ Рассматриваем кандидатов из Санкт-Петербурга ❗ 🚢 На одночерпаковый земснаряд ✅ Старший механик ⚠️ Требования: Опыт работы с либхер ❗ ⚠️ Прочее: Посадка: 12 января 2027г Контракт: 2 месяца ⚠️ Условия: Район работ: Усть-Луга В компании предусмотрена надбавка за выслугу лет и возвратный бонус Официальное трудоустройство Зарплата на руки ежемесячно Спецодежда за счет работодателя Оплата мед.комиссии и проезда Обеспечение СИЗ ☎️ Телефон: 8 (921) 782-56-77 📩 Анкеты направлять в МАХ по номеру телефона или на электронную почту: personal@cdc.business 📢 Уважаемые соискатели, пожалуйста, сообщайте работодателю, что увидели вакансию на рекаморе.су ID:WePnW6dGep",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-23",
+"uk": "",
+"title": "ООО «Строительная дноуглубительная компания» приглашает на работу:",
+"url": "https://t.me/rekamore_su/168492",
+"source": "Telegram: @rekamore_su",
+"found": [
+"старший помощник"
+],
+"fp": "fp-88e89065803b249b",
+"offshore": false,
+"info": {
+"rank": "Chief Officer / AB",
+"vessel": "Dredger",
+"salary": "на руки ежемесячно",
+"joining": "12 января 2027г",
+"contract": "2 месяца",
+"email": "personal@cdc.business",
+"company": "cdc.business"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": true,
+"time": "2026-12-24T06:14:05+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": false
+},
+{
+"full": "NEED TEAM ONBOARD RO-RO PASSENGER VESSEL 💫 Apply Now! https://oceancrew.org/vacancies/cruises-yahts/full-crew/open-positions-for-ro-ro-passenger-vessel-2_23-12-2026?code=311552 Master Chief Officer Chief Engineer 2nd Engineer Electrical Engineer Bosun Able Seaman Oiler Steward 🔹 🔹 🔹 🔹 🔹 🔹 🔹 🔹 🔹 🔹 🔹 🔹 🔹 #apply #cv #jobs #jobalert #merchant #tanker #bulk #ferry #cruise #maritime #jobatsea #marineindustry #vacancies #marine #yacht #jobseekers Note: the picture doesn’t coincide the job offer",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-24",
+"uk": "",
+"title": "NEED TEAM ONBOARD RO-RO PASSENGER VESSEL",
+"url": "https://t.me/oceancrewjobs/33464",
+"source": "Telegram: @oceancrewjobs",
+"found": [
+"chief officer"
+],
+"fp": "fp-a429c8d40ae35cbb",
+"offshore": false,
+"info": {
+"rank": "Chief Officer / AB",
+"vessel": "Bulk carrier, Ro-Ro",
+"company": "https://oceancrew.org/vacancies/cru…"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-24T06:21:37+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": false
+},
+{
+"full": "OPEN POSITIONS FOR OIL TANKER & VLCC VESSEL https://oceancrew.org/vacancies/merchant/full-crew/full-crew-for-oil-tankervlcc-vessels_22-12-2026?code=311552 ✅ To send your resume follow this link↑ Master Chief Officer 2nd Officer 3rd Officer Chief Engineer 2nd Engineer 3rd Engineer 4th Engineer ETO / ETR Pumpman Bosun AB OS Oiler Fitter Motorman Wiper Cadet Chief Cook Cook Assistant Cook Messman General Steward ‼️ ‼️ ‼️ ‼️ ‼️ ‼️ ‼️ ‼️ ‼️ ‼️ ‼️ ‼️ #apply #cv #jobs #jobalert #merchant #tanker #bulk #ferry #cruise #maritime #jobatsea #marineindustry #vacancies #marine #yacht #jobseekers #vessel #work ‼️ Note: the picture doesn’t coincide the job offer ‼️",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-24",
+"uk": "",
+"title": "OPEN POSITIONS FOR OIL TANKER & VLCC VESSEL",
+"url": "https://t.me/oceancrewjobs/33465",
+"source": "Telegram: @oceancrewjobs",
+"found": [
+"chief officer",
+"2nd officer",
+"2nd off"
+],
+"fp": "fp-ea9bcd9c363b1bee",
+"offshore": false,
+"info": {
+"rank": "Chief Officer / 2nd Officer / 3rd Officer",
+"vessel": "VLCC, Bulk carrier",
+"company": "https://oceancrew.org/vacancies/mer…"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-24T06:21:41+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": false
+},
+{
+"full": "WE ARE HIRING CREW FOR ERRV https://oceancrew.org/vacancies/offshore/full-crew/set-crew-for-errv-2_22-12-2026?code=311552 How to SEND YOUR RESUME ❓ Follow this link ⬆️ Master Chief Officer 2nd Officer Chief Engineer 2nd Engineer 3rd Engineer AB – 3 vacancies Cook ⬆️ ⬆️ ⬆️ ⬆️ ⬆️ ⬆️ ⬆️ ⬆️ ⬆️ ⬆️ ⬆️ #offshore #offshorejob #seafarers #offshorecrew #ahtvessels #tugboat #seaman #jackup #bargejob #ab #fitter #deckhand #vacancies #apply #cv #job #jobalert ⚡️ Note: the picture doesn’t coincide the job offer",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-24",
+"uk": "",
+"title": "WE ARE HIRING CREW FOR ERRV",
+"url": "https://t.me/oceancrewjobs/33466",
+"source": "Telegram: @oceancrewjobs",
+"found": [
+"chief officer",
+"2nd officer",
+"2nd off"
+],
+"fp": "fp-8c640780930b7b2e",
+"offshore": true,
+"info": {
+"rank": "Chief Officer / 2nd Officer / AB",
+"vessel": "ERRV, Jack-up / liftboat",
+"company": "WE ARE HIRING CREW FOR ERRV"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-24T06:21:45+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": false
+},
+{
+"full": "Open Positions for Bulk Carrier Vessel 👇 👇 👇 https://oceancrew.org/vacancies/merchant/full-crew/open-positions-for-bulk-carrier-vessel-13_21-12-2026?code=378247 ❗️ APPLY NOW ❗️ C/O × 2 | 6,200 | 6 months C/CK | 1,777 | 9 months C/E | 6,650 | 10 months 1/E × 3 | 6,300 | 6 months 1/E | 6,200 | 6 months 2/E x 2 | 3,756 | 6 months A/B | 1,606 | 9 months OLR.1 × 2 | 1,750 | 9 months OLR | 1,605 | 9 months x3 WPR | 1,243 | 9 months WPR × 2 | 1,243 | 9 months #marine #seaman #seafarer #jobatsea #maritime #cv #merchant #international This picture does not relevant to this job offer.",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-24",
+"uk": "",
+"title": "Open Positions for Bulk Carrier Vessel",
+"url": "https://t.me/oceancrewjobs/33467",
+"source": "Telegram: @oceancrewjobs",
+"found": [
+"c/o"
+],
+"fp": "fp-38787838cb207128",
+"offshore": false,
+"info": {
+"rank": "Chief Officer / AB",
+"vessel": "Bulk carrier",
+"company": "https://oceancrew.org/vacancies/mer…"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-24T06:24:16+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": false
+},
+{
+"full": "❗ ❗ ❗ ❗ ❗ ❗ ❗ ❗ ❗ ❗ 🚢 Position: Master; Chief Officer; 2nd Officer; Chief Engineer; 2nd Engineer; 3rd Engineer; AB – 3 vacancies; Cook ⚓ Vessel type: ERRV (Emergency Response and Rescue Vessel) 📩 Contacts: Apply via link: https://oceancrew.org/vacancies/offshore/full-crew/set-crew-for-errv-2_22-12-2026?code=311552 📝 Notes: Full crew required for ERRV. To send your resume, follow the link above. Note: the picture does not coincide with the job offer. 🔗 Source: https://oceancrew.org/vacancies/offshore/full-crew/set-crew-for-errv-2_22-12-2026?code=311552 #Master #ChiefOfficer #2ndOfficer #ChiefEngineer #2ndEngineer #3rdEngineer",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-24",
+"uk": "",
+"title": "Position: Master; Chief Officer; 2nd Officer; Chief Engineer; 2nd Engineer; 3rd Engineer; AB – 3 vacancies; Cook",
+"url": "https://t.me/offshorejobatsea/13697",
+"source": "Telegram: @offshorejobatsea",
+"found": [
+"chief officer",
+"2nd officer",
+"2nd off"
+],
+"fp": "fp-3de46fd065abdf2e",
+"offshore": true,
+"info": {
+"rank": "Chief Officer / 2nd Officer / AB",
+"vessel": "ERRV"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-24T06:25:04+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": false
 }
 ],
 "msg_ids": [
-16175,
-16176,
-16177,
-16178,
-16179
+16180,
+16181,
+16182,
+16183,
+16184,
+16185
 ],
-"last_list": "2026-12-24T05:48:43.157235+00:00",
+"last_list": "2026-12-24T06:31:12.477496+00:00",
 "uk_prev": 21,
-"cleared_upto": 16174,
+"cleared_upto": 16179,
 "last_full": "2026-12-24T06:04:50.974347+00:00",
 "alert_ids": [
 16124,
 16133,
 16154
 ],
-"last_msg_id": 16179
+"last_msg_id": 16185
 }
