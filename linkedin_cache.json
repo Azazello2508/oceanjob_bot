@@ -1,6 +1,14 @@
 {
- "ok": "2026-12-24T09:12:10.030726+00:00",
+ "ok": "2026-12-24T10:16:02.083265+00:00",
  "jobs": [
+  {
+   "id": "linkedin-4506146720",
+   "title": "Dynamic Positioning Operator (DPO) · WWS Energies · Luanda Province, Angola",
+   "url": "https://www.linkedin.com/jobs/view/4506146720",
+   "company": "WWS Energies",
+   "place": "Luanda Province, Angola",
+   "found_at": "2026-12-24T10:16:02.083265+00:00"
+  },
   {
    "id": "linkedin-4505684470",
    "title": "1st Officer · Subsea7 · Singapore",
@@ -199,12 +207,19 @@
    "title": "1st Officer",
    "place": "Singapore",
    "link": "https://uk.linkedin.com/company/subsea7"
+  },
+  {
+   "id": "4506146720",
+   "company": "WWS Energies",
+   "title": "Dynamic Positioning Operator (DPO)",
+   "place": "Luanda Province, Angola",
+   "link": "https://mu.linkedin.com/company/worldwide-services-energies"
   }
  ],
  "last": {
-  "time": "2026-12-24T09:12:10.030726+00:00",
-  "answered": 31,
+  "time": "2026-12-24T10:16:02.083265+00:00",
+  "answered": 29,
   "total": 41
  },
- "start": 35
+ "start": 64
 }
