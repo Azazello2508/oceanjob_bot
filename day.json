@@ -708,7 +708,7 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": false,
 "time": "2026-12-24T20:06:20+00:00",
 "entry_seen": true,
@@ -740,7 +740,7 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": false,
 "time": "2026-12-24T20:09:38+00:00",
 "entry_seen": true,
@@ -770,7 +770,7 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": false,
 "time": "2026-12-24T20:12:18+00:00",
 "entry_seen": true,
@@ -806,7 +806,7 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": true,
 "time": "2026-12-24T20:11:01+00:00",
 "entry_seen": true,
@@ -817,11 +817,12 @@
 }
 ],
 "msg_ids": [
-16389
+16390,
+16391
 ],
-"last_list": "2026-12-24T20:06:00.640639+00:00",
+"last_list": "2026-12-24T20:43:43.468314+00:00",
 "uk_prev": 18,
-"cleared_upto": 16388,
+"cleared_upto": 16389,
 "last_full": "2026-12-24T20:03:01.077649+00:00",
-"last_msg_id": 16389
+"last_msg_id": 16391
 }
