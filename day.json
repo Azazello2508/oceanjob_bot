@@ -2648,22 +2648,51 @@
 "dp_officer": false,
 "non_dp": false,
 "dp_hours": false
+},
+{
+"full": "🖼 С картинки: SEAMAN GROUP INFO | MARINE EDUCATION & OFFSHORE TRAINING 🛟 SEAMAN GROUP INFO PROGRAM PENDIDIKAN & PELATIHAN PELAUT DP DOCUMENTATION ONBOARD A DPO’s Practical Checklist & Handbook Ilustrasi: DP Documentation Onboard – enam kelompok utama dokumentasi DP. Penyusun Materi TRILAKSANA BUDI SUSANTO Marine Professional | Educator | Trainer | Writer Train Today, Excel Tomorrow Bersama Memajukan Bangsa Pelaut Indonesia DP DOCUMENTATION ONBOARD – DPO PRACTICAL HANDBOOK SEAMAN GROUP INFO | MARINE EDUCATION & OFFSHORE TRAINING KATA PENGANTAR Dokumen DP Documentation Onboard – A DPO’s Practical Checklist & Handbook disusun sebagai bahan pembelajaran dan referensi praktis bagi personel kapal yang terlibat dalam pengoperasian, pemeliharaan, pemeriksaan, serta pengawasan sistem Dynamic Positioning (DP). Dokumentasi DP bukan sekadar kumpulan arsip. Dokumen tersebut menjadi dasar untuk memahami konfigurasi kapal, kemampuan dan keterbatasan sistem, status pemeliharaan, prosedur operasional, serta kompetensi personel. Ketersediaan dan pengendalian dokumen yang baik mendukung keselamatan operasi offshore. Materi ini disusun berdasarkan enam kelompok dokumentasi yang ditampilkan pada gambar",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-24",
+"uk": "",
+"title": "🖼 С картинки:",
+"url": "https://t.me/seamans_groupinfo/25325",
+"source": "Telegram: @seamans_groupinfo",
+"found": [
+"dpo"
+],
+"fp": "fp-a72c19d906c73ce2",
+"offshore": true,
+"info": {
+"rank": "DPO",
+"company": "SEAMAN GROUP INFO | MARINE EDUCATIO…"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-24T02:09:01+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": false
 }
 ],
 "msg_ids": [
-16144,
-16145,
-16146,
-16147,
-16148
+16149,
+16150,
+16151,
+16152,
+16153
 ],
-"last_list": "2026-12-24T00:14:13.845642+00:00",
+"last_list": "2026-12-24T02:11:45.275150+00:00",
 "uk_prev": 21,
-"cleared_upto": 16143,
+"cleared_upto": 16148,
 "last_full": "2026-12-24T01:40:17.889328+00:00",
 "alert_ids": [
 16124,
 16133
 ],
-"last_msg_id": 16148
+"last_msg_id": 16153
 }
