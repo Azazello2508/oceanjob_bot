@@ -13877,6 +13877,98 @@
 "dp_officer": false,
 "non_dp": false,
 "dp_hours": false
+},
+{
+"full": "Chief Officer — Red Sea Coast, Saudi Arabia — MENA Support Service Limited · Red Sea Coast, Saudi Arabia Chief Officer — Red Sea Coast, Saudi Arabia Chief Officer (Chief Mate) Contract One year, renewable Posted 25 Dec 2026 Views 0 Share Job description A chief officer is required for a marine operations project on Saudi Arabia's Red Sea Coast, recruited by MENA Support Service Limited. The engagement is a one-year contract, renewable. How to apply Apply by e-mail: your mail app opens a ready letter to the crewing manager; just attach your CV. Apply for this Position How to apply — step by step Never pay for a job, medical, certificates or a contract — a request for money is a scam. Crewing agency contacts E-mail crewing@agency-mail.com Sign in to apply. Each week one vacancy is free — the agency's e-mail and phone, and applying; a subscription removes the limit. A free vacancy and sending your CV through the portal need a profile with a first name, last name, phone and rank. Sign in Create a free account About this rank : Chief Officer (Chief Mate) The Chief Officer is second in command on deck, running cargo operations, stability and the deck crew. All vacancies for this rank → P",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-25",
+"uk": "",
+"title": "Chief Officer — Red Sea Coast, Saudi Arabia",
+"url": "https://seajobs.pro/jobs/chief-officer-red-sea-coast-saudi-arabia-33bce18f-4e98-492c-ad17-42f03693bc2c",
+"source": "seajobs.pro",
+"found": [],
+"fp": null,
+"offshore": false,
+"info": {
+"rank": "Chief Officer"
+},
+"company": "",
+"place": "",
+"new": true,
+"repeat": false,
+"time": "2026-12-25T15:06:17.006584+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": false
+},
+{
+"full": "SECOND OFFICER · Oil tanker 💵 Wage not stated 📅 Joining urgently 👥 Only RU 📍 Employer in Asia 🏢 vrmaritime.net 🇮🇳 ✉️ resume@vrmaritime.net · 📞 +918657496806 🔗 vrmaritime.net ↗ Open or share this berth 🔎 Your rank, vessel, region and wage: @crewjoin_bot",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-25",
+"uk": "",
+"title": "SECOND OFFICER",
+"url": "https://t.me/crewjoin/5285",
+"source": "Telegram: @crewjoin",
+"found": [
+"second officer"
+],
+"fp": "fp-f08468e255c4b250",
+"offshore": false,
+"info": {
+"rank": "2nd Officer",
+"vessel": "Tanker",
+"salary": "not stated",
+"joining": "urgently",
+"email": "resume@vrmaritime.net",
+"company": "vrmaritime.net"
+},
+"company": "",
+"place": "",
+"new": true,
+"repeat": false,
+"time": "2026-12-25T15:03:02+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": false
+},
+{
+"full": "⚓ Master (and multiple ranks) — AHTS DP2 👨‍✈️ Rank: Master, 2nd Officer, 3rd Officer, Chief Engineer, 2nd Engineer, ETO, AB (Able Seaman), Motorman / Oiler, Cook, Fitter / 🚢 Vessel: AHTS 💰 Salary: Captain FULLDP 12,000 USD; Chief Off FULLDP 8,450 USD; 2nd Off DPBASIC 4,750 USD 🗓 Posted: 25.12.2026 📅 Joining: ASAP ✅ Контакт менеджера проверен · Verified recruiter contact 📩 Отклик в 1 клик через бота · Apply in 1 click via the bot 🔥 Хочешь больше вакансий? В боте — все свежие вакансии под твою должность и тип судна, каждый день. 🔥 Want more jobs? The bot sends you every new vacancy for your rank and vessel type, daily. #Offshore #Ahts #Master",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-25",
+"uk": "",
+"title": "Master (and multiple ranks) — AHTS DP2",
+"url": "https://t.me/maritimejobcv/246",
+"source": "Telegram: @maritimejobcv",
+"found": [
+"2nd officer",
+"2nd off"
+],
+"fp": "fp-713f25c03090813c",
+"offshore": true,
+"info": {
+"rank": "Chief Officer / 2nd Officer / 3rd Officer",
+"vessel": "AHTS",
+"salary": "Captain FULLDP 12,000 USD; Chi…",
+"joining": "ASAP"
+},
+"company": "",
+"place": "",
+"new": true,
+"repeat": false,
+"time": "2026-12-25T14:56:21+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": true,
+"non_dp": false,
+"dp_hours": true,
+"alerted": true
 }
 ],
 "msg_ids": [
@@ -13894,8 +13986,9 @@
 "uk_prev": 18,
 "cleared_upto": 16543,
 "last_full": "2026-12-25T14:45:47.577070+00:00",
-"last_msg_id": 16552,
+"last_msg_id": 16553,
 "alert_ids": [
-16455
+16455,
+16553
 ]
 }
