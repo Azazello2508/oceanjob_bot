@@ -3145,9 +3145,9 @@
   "teamlscofficial": 228,
   "danicacrewing": 1801,
   "official_ssa": 20567,
-  "crewjoin": 5327,
+  "crewjoin": 5333,
   "vak261": 4326,
-  "offshorejobatsea": 13773,
+  "offshorejobatsea": 13774,
   "lng_seafarer_jobs_channel": 233,
   "marinemaneuseafarers": 15018,
   "mca_7_seas": 3604,
@@ -3176,10 +3176,10 @@
   "crewingservices": 42533,
   "ukrcrewingsgroup": 46322,
   "seavacancies": 25533,
-  "off23_vacancy": 46832,
+  "off23_vacancy": 46842,
   "shipcrewing": 14975,
   "seamans_groupinfo": 25344,
-  "jobspelaut": 15214,
+  "jobspelaut": 15217,
   "marinemanwetfleet": 8069,
   "marinemanindia": 859,
   "marinemanindonesia": 9055,
@@ -3196,7 +3196,7 @@
   "ultramarinvacancies": 371,
   "asapcrewing": 607,
   "vshipsoffshoreopenings": 330,
-  "the_first_nautical": 67706,
+  "the_first_nautical": 67717,
   "ukrcrewing_chat": 2544,
   "skcrewing1": 13102,
   "tankerjobatsea": 4259,
@@ -5891,7 +5891,7 @@
    "2026-12-23": 8,
    "2026-12-24": 1,
    "2026-12-25": 8,
-   "2026-12-26": 5
+   "2026-12-26": 6
   },
   "vak261": {
    "2026-12-09": 1,
@@ -5928,7 +5928,8 @@
    "2026-12-22": 46,
    "2026-12-23": 31,
    "2026-12-24": 24,
-   "2026-12-25": 5
+   "2026-12-25": 5,
+   "2026-12-26": 0
   },
   "lng_seafarer_jobs_channel": {
    "2026-12-09": 6,
@@ -6372,7 +6373,8 @@
    "2026-12-22": 27,
    "2026-12-23": 31,
    "2026-12-24": 11,
-   "2026-12-25": 13
+   "2026-12-25": 13,
+   "2026-12-26": 5
   },
   "shipcrewing": {
    "2026-12-14": 1,
@@ -6417,7 +6419,8 @@
    "2026-12-21": 7,
    "2026-12-22": 12,
    "2026-12-23": 8,
-   "2026-12-24": 3
+   "2026-12-24": 3,
+   "2026-12-26": 3
   },
   "marinemanwetfleet": {
    "2026-12-16": 4,
@@ -6544,7 +6547,8 @@
    "2026-12-22": 9,
    "2026-12-23": 5,
    "2026-12-24": 7,
-   "2026-12-25": 8
+   "2026-12-25": 8,
+   "2026-12-26": 0
   },
   "ukrcrewing_chat": {
    "2026-12-21": 1,
@@ -6605,9 +6609,9 @@
  },
  "dir_day": "2026-12-26",
  "search_cnt": {
-  "2026-12-26": 4
+  "2026-12-26": 5
  },
- "search_i": 48,
+ "search_i": 49,
  "user_chans": [
   "vak261",
   "vacanciess_at_sea",
