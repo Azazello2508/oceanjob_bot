@@ -1,6 +1,14 @@
 {
- "ok": "2026-12-25T16:43:07.860478+00:00",
+ "ok": "2026-12-25T17:59:07.348165+00:00",
  "jobs": [
+  {
+   "id": "linkedin-4478658321",
+   "title": "2nd Mate · Transocean · Greater Las Palmas Metropolitan Area",
+   "url": "https://www.linkedin.com/jobs/view/4478658321",
+   "company": "Transocean",
+   "place": "Greater Las Palmas Metropolitan Area",
+   "found_at": "2026-12-25T17:59:07.348165+00:00"
+  },
   {
    "id": "linkedin-4506311417",
    "title": "2nd Officer - ERRV/MRV · North Star · Aberdeen, Scotland, United Kingdom",
@@ -189,12 +197,19 @@
    "title": "2nd Officer - ERRV/MRV",
    "place": "Aberdeen, Scotland, United Kingdom",
    "link": "https://uk.linkedin.com/company/north-star-uk"
+  },
+  {
+   "id": "4478658321",
+   "company": "Transocean",
+   "title": "2nd Mate",
+   "place": "Greater Las Palmas Metropolitan Area",
+   "link": "https://ch.linkedin.com/company/transocean"
   }
  ],
  "last": {
-  "time": "2026-12-25T16:43:07.860478+00:00",
-  "answered": 33,
+  "time": "2026-12-25T17:59:07.348165+00:00",
+  "answered": 29,
   "total": 41
  },
- "start": 67
+ "start": 55
 }
