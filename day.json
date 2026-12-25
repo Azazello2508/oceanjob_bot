@@ -3106,7 +3106,7 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": false,
 "time": "2026-12-25T22:07:10+00:00",
 "entry_seen": true,
@@ -3114,20 +3114,47 @@
 "dp_officer": false,
 "non_dp": false,
 "dp_hours": false
+},
+{
+"full": "📩 Send CV FAST RESPON 👇🏻 📱 WhatsApp (Click to Chat for send CV) 👉🏻 081216669645 👉🏻 081649518429 #jobpelaut #marine #LowonganPelaut #InfoPelaut #LokerPelaut #PelautIndonesia #LokerKapal #InfoKapal #SeafarerJobs #SeafarerVacancy #CrewRecruitment #MarineJobs #ShipJobs #JoinOurCrew ⚓ *FOLLOW OUR WHATSAPP CHANNEL* For more seafarer vacancies and recruitment updates. #lowonganPelaut #InfoPelaut #PelautIndonesia #SeafarerJobs #SecondOfficer #GeneralCargo #BulkCarrier #ChemicalTanker #OilTanker #Passanger #AHTS #OffShore #TowingTug #CrewBoat #LCT",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-24",
+"uk": "",
+"title": "Send CV",
+"url": "https://t.me/jobspelaut/15215",
+"source": "Telegram: @jobspelaut",
+"found": [],
+"fp": "fp-364e67580fbed1ac",
+"offshore": true,
+"info": {
+"rank": "2nd Officer",
+"vessel": "AHTS, Crew boat / FSV"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": true,
+"time": "2026-12-25T22:24:59+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": true,
+"dp_hours": false
 }
 ],
 "msg_ids": [
-16643,
-16644,
-16645,
-16646,
-16647
+16648,
+16649,
+16650,
+16651,
+16652
 ],
-"last_list": "2026-12-25T21:58:12.539277+00:00",
+"last_list": "2026-12-25T22:33:27.535234+00:00",
 "uk_prev": 7,
-"cleared_upto": 16642,
+"cleared_upto": 16647,
 "last_full": "2026-12-25T22:10:48.298694+00:00",
-"last_msg_id": 16647,
+"last_msg_id": 16652,
 "alert_ids": [
 16642
 ]
