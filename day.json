@@ -3083,6 +3083,37 @@
 "dp_officer": false,
 "non_dp": false,
 "dp_hours": false
+},
+{
+"full": "CHIEF OFFICER · General cargo 💵 €6,500 / month 📅 Joining 25 Dec · 8 months 🔗 t.me/balticcareer/6765 ↗ Open or share this berth 🔎 Your rank, vessel, region and wage: @crewjoin_bot",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-26",
+"uk": "",
+"title": "CHIEF OFFICER",
+"url": "https://t.me/crewjoin/5327",
+"source": "Telegram: @crewjoin",
+"found": [
+"chief officer"
+],
+"fp": "fp-65307c6374198e2e",
+"offshore": false,
+"info": {
+"rank": "Chief Officer",
+"vessel": "General cargo",
+"salary": "@crewjoinbot 5327",
+"joining": "25 Dec · 8 months"
+},
+"company": "",
+"place": "",
+"new": true,
+"repeat": false,
+"time": "2026-12-25T22:07:10+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": false
 }
 ],
 "msg_ids": [
@@ -3095,7 +3126,7 @@
 "last_list": "2026-12-25T21:58:12.539277+00:00",
 "uk_prev": 7,
 "cleared_upto": 16642,
-"last_full": "2026-12-25T21:17:26.687180+00:00",
+"last_full": "2026-12-25T22:10:48.298694+00:00",
 "last_msg_id": 16647,
 "alert_ids": [
 16642
