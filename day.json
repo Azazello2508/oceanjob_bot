@@ -3875,20 +3875,83 @@
 "dp_officer": false,
 "non_dp": false,
 "dp_hours": false
+},
+{
+"full": "CHIEF OFFICER · Offshore / supply 💵 Wage not stated 🏢 servizipolaris.it ✉️ equipaggi@servizipolaris.it 🔗 t.me/marinejobs/45005 ↗ Open or share this berth 🔎 Your rank, vessel, region and wage: @crewjoin_bot",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-26",
+"uk": "",
+"title": "CHIEF OFFICER",
+"url": "https://t.me/crewjoin/5336",
+"source": "Telegram: @crewjoin",
+"found": [
+"chief officer"
+],
+"fp": "fp-b9e7786912457bda",
+"offshore": true,
+"info": {
+"rank": "Chief Officer",
+"salary": "not stated",
+"email": "equipaggi@servizipolaris.it",
+"company": "servizipolaris.it"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-25T23:37:52+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": false
+},
+{
+"full": "CHIEF OFFICER · Yacht 💵 Wage not stated 📅 Joining 1 Jan 2027 🏢 seadainerecruitment.com ✉️ chris@seadainerecruitment.com 🔗 t.me/marinejobs/45008 ↗ Open or share this berth 🔎 Your rank, vessel, region and wage: @crewjoin_bot",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-26",
+"uk": "",
+"title": "CHIEF OFFICER",
+"url": "https://t.me/crewjoin/5337",
+"source": "Telegram: @crewjoin",
+"found": [
+"chief officer"
+],
+"fp": "fp-fcef0a8f765fabbf",
+"offshore": false,
+"info": {
+"rank": "Chief Officer",
+"salary": "not stated",
+"joining": "1 Jan 2027",
+"email": "chris@seadainerecruitment.com",
+"company": "seadainerecruitment.com"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-25T23:47:56+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": false
 }
 ],
 "msg_ids": [
-16653,
-16654,
-16655,
-16656,
-16657
+16658,
+16659,
+16660,
+16661,
+16662
 ],
-"last_list": "2026-12-25T23:11:28.361836+00:00",
+"last_list": "2026-12-25T23:49:39.901649+00:00",
 "uk_prev": 7,
-"cleared_upto": 16652,
+"cleared_upto": 16657,
 "last_full": "2026-12-25T23:08:26.975288+00:00",
-"last_msg_id": 16657,
+"last_msg_id": 16662,
 "alert_ids": [
 16642
 ]
