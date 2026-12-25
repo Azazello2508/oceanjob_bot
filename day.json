@@ -17160,6 +17160,69 @@
 "dp_officer": false,
 "non_dp": false,
 "dp_hours": false
+},
+{
+"full": "CHIEF OFFICER · General cargo 💵 Wage not stated 📅 Joining ASAP 📍 Employer in Asia 🏢 bsicrew.com 🇮🇩 🔗 bsicrew.com/jobs ↗ Open or share this berth 🔎 Your rank, vessel, region and wage: @crewjoin_bot",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-25",
+"uk": "",
+"title": "CHIEF OFFICER",
+"url": "https://t.me/crewjoin/5300",
+"source": "Telegram: @crewjoin",
+"found": [
+"chief officer"
+],
+"fp": "fp-b63a44a4d93eebf6",
+"offshore": false,
+"info": {
+"rank": "Chief Officer",
+"vessel": "General cargo",
+"salary": "not stated",
+"joining": "ASAP"
+},
+"company": "",
+"place": "",
+"new": true,
+"repeat": false,
+"time": "2026-12-25T17:34:46+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": false
+},
+{
+"full": "⚓ 2nd Officer — PSV 👨‍✈️ Rank: 2nd Officer 🚢 Vessel: PSV 💰 Salary: 300–320 $/day 🗓 Posted: 24.12.2026 📅 Joining: 29.12.2026 ✅ Контакт менеджера проверен · Verified recruiter contact 📩 Отклик в 1 клик через бота · Apply in 1 click via the bot 🔥 Хочешь больше вакансий? В боте — все свежие вакансии под твою должность и тип судна, каждый день. 🔥 Want more jobs? The bot sends you every new vacancy for your rank and vessel type, daily. #Offshore #Psv #2NdOfficer",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-25",
+"uk": "",
+"title": "2nd Officer — PSV",
+"url": "https://t.me/maritimejobcv/249",
+"source": "Telegram: @maritimejobcv",
+"found": [
+"2nd officer",
+"2nd off"
+],
+"fp": "fp-edf383feb81de314",
+"offshore": true,
+"info": {
+"rank": "2nd Officer",
+"vessel": "PSV",
+"salary": "300–320 $/day",
+"joining": "29.12.2026"
+},
+"company": "",
+"place": "",
+"new": true,
+"repeat": false,
+"time": "2026-12-25T17:40:21+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": false
 }
 ],
 "msg_ids": [
@@ -17178,7 +17241,7 @@
 "last_list": "2026-12-25T17:27:01.646357+00:00",
 "uk_prev": 18,
 "cleared_upto": 16584,
-"last_full": "2026-12-25T16:42:23.265987+00:00",
+"last_full": "2026-12-25T17:43:09.157214+00:00",
 "last_msg_id": 16595,
 "alert_ids": [
 16455,
