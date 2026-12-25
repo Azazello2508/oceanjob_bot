@@ -13548,6 +13548,80 @@
 "dp_officer": false,
 "non_dp": false,
 "dp_hours": false
+},
+{
+"full": "🎄 🚨 HOT MARITIME JOBS — CHRISTMAS EDITION! 💰 $18,500/MONTH — LNG! 🌊 DSV DP2/DP3 & MPSV — FULL CREW RECRUITMENT! ⛽ LNG / LPG / VLGC — MASS RECRUITMENT! 💎 TODAY’S TOP SALARIES 🔥 2nd Engineer | LNG — $16,500–18,500 🔥 Chief Engineer | VLCC — $15,500–16,500 🔥 2nd Officer | LPG — $4,500–6,000 🌊 OFFSHORE — 16 RANKS ACROSS TWO PROJECTS! 🇸🇦 DSV DP2/DP3 — Saudi Aramco 🇳🇱 MPSV — Netherlands | 8 weeks ON/OFF Master • Chief Officer • 2nd Officer • Chief Engineer • 2nd Engineer • 3rd Engineer • ETO • Crane Operator • AB • Cook 🇦🇪 ASD TUG — 5 AB OPENINGS! ⭐ DON’T MISS YOUR NEXT CONTRACT! 🤖 https://t.me/SeaformatBot 🌐 https://seaformat.app ⛽ GAS FLEET — MULTIPLE RECRUITMENT CAMPAIGNS! 🚢 LNG / LPG / VLGC ⚓ Deck Officers ⚙️ Marine Engineers ⚡ ETO / Gas Engineers 🔧 Ratings & Catering 💎 Modern vessels, family medical insurance, onboard internet and long-term employment opportunities. 🚨 STUCK IN YOUR RANK? 🚨 WANT TO MOVE INTO OFFSHORE? 🚨 DREAMING OF JOINING THE LNG FLEET? MAKE YOUR NEXT CAREER MOVE BEFORE 2027! ⭐ Explore SeaFormat Selected 🌍 3,200+ active maritime opportunities ✅ Complete your profile & discover matching vacancies 🚀 Start in Rank 🔄 Career Transition 🌊 Offshore Entry 🎁 Your first full S",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-25",
+"uk": "",
+"title": "HOT MARITIME JOBS — CHRISTMAS EDITION!",
+"url": "https://t.me/Sea_format/12391",
+"source": "Telegram: @Sea_format",
+"found": [
+"chief officer",
+"2nd officer",
+"2nd off"
+],
+"fp": "fp-e58b6d30382d8311",
+"offshore": true,
+"info": {
+"rank": "Chief Officer / 2nd Officer / AB",
+"vessel": "MPSV, DSV",
+"joining": "THE LNG FLEET?",
+"contract": "!",
+"salary": "$18,500",
+"company": "HOT MARITIME JOBS — CHRISTMAS EDITI…"
+},
+"company": "",
+"place": "",
+"new": true,
+"repeat": false,
+"time": "2026-12-25T13:49:12+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": true
+},
+{
+"full": "🧭 SECOND OFFICER Vessel Chemical Tanker DWT 50000 Company BGI Astrakhan Salary Negotiable Joining 09 Jan 📋 Vacancy details • Chem docs mandatory. • 12 months in rank mandatory. ✉️ recrgeo@baltic-crew.com #2ndOfficer #ChemicalTanker #Tanker 🔗 www.wayatsea.com 📢 @cvsenderseaman",
+"req": [
+{
+"kind": "exp",
+"need": 1,
+"text": "ails • Chem docs mandatory. • 12 months in rank mandatory. ✉️ recrgeo@baltic"
+}
+],
+"flags": [],
+"first_seen": "2026-12-25",
+"uk": "",
+"title": "🧭 SECOND OFFICER",
+"url": "https://t.me/tankerjobatsea/4259",
+"source": "Telegram: @tankerjobatsea",
+"found": [
+"second officer"
+],
+"fp": "fp-a8677968b4571dd2",
+"offshore": false,
+"info": {
+"rank": "2nd Officer",
+"vessel": "Chemical tanker",
+"salary": "Negotiable",
+"joining": "09 Jan",
+"email": "recrgeo@baltic-crew.com",
+"company": "baltic-crew.com"
+},
+"company": "",
+"place": "",
+"new": true,
+"repeat": false,
+"time": "2026-12-25T13:34:49+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": false
 }
 ],
 "msg_ids": [
@@ -13564,7 +13638,7 @@
 "last_list": "2026-12-25T13:32:09.277066+00:00",
 "uk_prev": 18,
 "cleared_upto": 16525,
-"last_full": "2026-12-25T12:49:58.708933+00:00",
+"last_full": "2026-12-25T13:48:15.914530+00:00",
 "last_msg_id": 16534,
 "alert_ids": [
 16455
