@@ -3133,13 +3133,13 @@
   "merchant_fleet": 754,
   "navis_ncm": 5556,
   "ariesnav": 5384,
-  "rabota_v_more4": 14439,
+  "rabota_v_more4": 14441,
   "denmax_ua": 375,
   "mariscrew_jobs": 140,
   "offshoreoffer": 10301,
   "sealander_crewing": 29549,
   "raymarinecrewing": 3450,
-  "shiprecruitelegram": 7335,
+  "shiprecruitelegram": 7336,
   "crewingservices": 42495,
   "ukrcrewingsgroup": 46317,
   "seavacancies": 25527,
@@ -3993,7 +3993,7 @@
    "off": 0,
    "posts": 0,
    "via": "user",
-   "date": "2026-12-10"
+   "date": "2026-12-25"
   },
   "gemsismaritime": {
    "jobs": 0,
@@ -4021,7 +4021,7 @@
    "jdpo": 0,
    "off": 0,
    "posts": 0,
-   "date": "2026-12-10"
+   "date": "2026-12-25"
   },
   "vacancy_mjs": {
    "jobs": 0,
@@ -4092,7 +4092,7 @@
    "jdpo": 0,
    "off": 0,
    "posts": 0,
-   "date": "2026-12-10"
+   "date": "2026-12-25"
   },
   "seaman_vacancy": {
    "jobs": 0,
@@ -6142,7 +6142,8 @@
    "2026-12-21": 4,
    "2026-12-22": 4,
    "2026-12-23": 1,
-   "2026-12-24": 2
+   "2026-12-24": 2,
+   "2026-12-25": 0
   },
   "denmax_ua": {
    "2026-12-12": 9,
@@ -6207,7 +6208,8 @@
    "2026-12-21": 5,
    "2026-12-22": 5,
    "2026-12-23": 4,
-   "2026-12-24": 3
+   "2026-12-24": 3,
+   "2026-12-25": 1
   },
   "crewingservices": {
    "2026-12-12": 3,
@@ -6479,9 +6481,9 @@
  },
  "dir_day": "2026-12-25",
  "search_cnt": {
-  "2026-12-25": 6
+  "2026-12-25": 7
  },
- "search_i": 38,
+ "search_i": 39,
  "user_chans": [
   "vak261",
   "vacanciess_at_sea",
