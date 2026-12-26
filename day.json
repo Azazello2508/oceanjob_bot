@@ -9405,22 +9405,51 @@
 "dp_officer": false,
 "non_dp": false,
 "dp_hours": false
+},
+{
+"full": "Position publishing service was stopped for the night. Next 43 position(s) were not posted in main channel: 1. 2nd Engineer on General Cargo 2. 2nd Engineer on Bulk Carrier 3. Chief Officer on Bulk Carrier 4. 3rd Officer on VLGC - Very Large Gas Carrier 5. ETO on VLGC - Very Large Gas Carrier 6. ETO on Crude Oil Tanker 7. 3rd Engineer on VLCC - Very Large Crude Oil Carrier 8. Chief Engineer on VLCC - Very Large Crude Oil Carrier 9. ETO on Chemical Tanker 10. Fitter on Chemical Tanker and more 33 positions... If you dont want to miss any intresting position, join our bot @MarineCareerOfficialBot for free mailing service about new jobs in database. See you tomorrow.",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-26",
+"uk": "",
+"title": "Position publishing service was stopped for the night.",
+"url": "https://t.me/marinecareerorg/17806",
+"source": "Telegram: @marinecareerorg",
+"found": [
+"chief officer"
+],
+"fp": "fp-71ca6c310ec06ce2",
+"offshore": false,
+"info": {
+"rank": "Chief Officer / 3rd Officer",
+"vessel": "VLCC, Chemical tanker"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-26T19:00:50+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": false
 }
 ],
 "msg_ids": [
-16848,
-16849,
-16850,
-16851,
-16852,
-16853,
-16854
+16855,
+16856,
+16857,
+16858,
+16859,
+16860,
+16861
 ],
-"last_list": "2026-12-26T18:32:42.490098+00:00",
+"last_list": "2026-12-26T19:12:21.076440+00:00",
 "uk_prev": 7,
-"cleared_upto": 16847,
+"cleared_upto": 16854,
 "last_full": "2026-12-26T18:48:50.100659+00:00",
-"last_msg_id": 16854,
+"last_msg_id": 16861,
 "alert_ids": [
 16642,
 16678,
