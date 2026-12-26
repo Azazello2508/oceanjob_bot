@@ -5186,9 +5186,77 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": false,
 "time": "2026-12-26T05:20:55+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": false
+},
+{
+"full": "SECOND OFFICER · Offshore / supply 💵 Wage not stated 📅 Joining URGENT · 3 months 🏢 selectoffshore.com ✉️ elbek.juraev@selectoffshore.com 🔗 t.me/help_seafarers/4954 ↗ Open or share this berth 🔎 Your rank, vessel, region and wage: @crewjoin_bot",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-26",
+"uk": "",
+"title": "SECOND OFFICER",
+"url": "https://t.me/crewjoin/5372",
+"source": "Telegram: @crewjoin",
+"found": [
+"second officer"
+],
+"fp": "fp-8ee4e48173b36be6",
+"offshore": true,
+"info": {
+"rank": "2nd Officer",
+"salary": "not stated",
+"joining": "URGENT · 3 months",
+"email": "elbek.juraev@selectoffshore.com",
+"company": "selectoffshore.com"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-26T05:41:07+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": false
+},
+{
+"full": "‼️‼️РАССМОТРИМ В СТАРТ, СРОЧНАЯ ПОСАДКА В ТЕЧЕНИИ НЕДЕЛИ🚨🚨 🛢 ТИП СУДНА:Crude Oil Tanker 100.000-150.000 DWT 👨‍✈️MASTER – 14.500-15.000$ 👨‍✈️ Chief Engineer—14.000-14.500$ 👨‍✈️ Chief Officer- на 2 месяца 11.000-11.500$ 🛢 ТИП СУДНА:Crude Oil Tanker 50.000 DWT 👨‍✈️ MASTER- 14.500-15.000$ Тип судно LNG 3 Engineer-6.500$ ETO-9.000$ 4 engineer-5.500$ Дата посадки: В течении недели и до конца декабря,также есть вакансии на январь 🚨🚨🚨 📌 Постоянный набор 📌 Рассматриваем кандидатов на старт Требуется соответствующий опыт работы на Oil / Crude Oil Tankers 📲 По вопросам трудоустройства: +79171938738 Krivonosoffi@yandex.ru",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-25",
+"uk": "",
+"title": "‼️‼️РАССМОТРИМ В СТАРТ,  СРОЧНАЯ ПОСАДКА В ТЕЧЕНИИ НЕДЕЛИ🚨🚨",
+"url": "https://t.me/vacanciess_at_sea/151487",
+"source": "Telegram: @vacanciess_at_sea",
+"found": [
+"chief officer"
+],
+"fp": "fp-cfee68976be27e31",
+"offshore": false,
+"info": {
+"rank": "Chief Officer",
+"vessel": "LNG, Crude oil tanker",
+"joining": "В ТЕЧЕНИИ НЕДЕЛИ🚨🚨",
+"salary": "14.500-15.000$",
+"email": "Krivonosoffi@yandex.ru"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": true,
+"time": "2026-12-26T05:52:51+00:00",
+"also": [
+"Telegram: @rabota_v_more2",
+"Telegram: @the_first_nautical"
+],
 "entry_seen": true,
 "junior_dp": false,
 "dp_officer": false,
@@ -5197,18 +5265,18 @@
 }
 ],
 "msg_ids": [
-16711,
-16712,
-16713,
-16714,
-16715,
-16716
+16717,
+16718,
+16719,
+16720,
+16721,
+16722
 ],
-"last_list": "2026-12-26T05:19:02.363342+00:00",
+"last_list": "2026-12-26T05:57:42.356768+00:00",
 "uk_prev": 7,
-"cleared_upto": 16710,
+"cleared_upto": 16716,
 "last_full": "2026-12-26T05:35:08.791754+00:00",
-"last_msg_id": 16716,
+"last_msg_id": 16722,
 "alert_ids": [
 16642,
 16678,
