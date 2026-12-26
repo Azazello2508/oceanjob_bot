@@ -1009,7 +1009,7 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": false,
 "time": "2026-12-26T23:10:15.381605+00:00",
 "entry_seen": true,
@@ -1038,9 +1038,41 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": false,
 "time": "2026-12-26T23:10:15.566356+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": false
+},
+{
+"full": "SECOND OFFICER · Ro-ro cargo 💵 Wage not stated 📍 Employer in Asia 🏢 ceyline.lk 🇱🇰 ✉️ supun@ceyline.lk 🔗 t.me/marinejobs/45105 ↗ Open or share this berth 🔎 Your rank, vessel, region and wage: @crewjoin_bot",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-27",
+"uk": "",
+"title": "SECOND OFFICER",
+"url": "https://t.me/crewjoin/5478",
+"source": "Telegram: @crewjoin",
+"found": [
+"second officer"
+],
+"fp": "fp-bc082479079312e7",
+"offshore": false,
+"info": {
+"rank": "2nd Officer",
+"vessel": "Ro-Ro",
+"salary": "not stated",
+"email": "supun@ceyline.lk",
+"company": "ceyline.lk"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-26T23:31:21+00:00",
 "entry_seen": true,
 "junior_dp": false,
 "dp_officer": false,
@@ -1049,16 +1081,16 @@
 }
 ],
 "msg_ids": [
-16882,
-16883,
-16884,
-16885
+16886,
+16887,
+16888,
+16889
 ],
-"last_list": "2026-12-26T22:53:14.734347+00:00",
+"last_list": "2026-12-26T23:34:23.088332+00:00",
 "uk_prev": 6,
-"cleared_upto": 16881,
-"last_full": "2026-12-26T22:48:51.664420+00:00",
-"last_msg_id": 16885,
+"cleared_upto": 16885,
+"last_full": "2026-12-26T23:29:50.585270+00:00",
+"last_msg_id": 16889,
 "alert_ids": [
 16870
 ]
