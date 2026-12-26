@@ -5099,7 +5099,8 @@
 "dp_hours": false,
 "also": [
 "Telegram: @onboard_su",
-"Telegram: @rekamore_su"
+"Telegram: @rekamore_su",
+"Telegram: @morehod_ru"
 ]
 },
 {
@@ -6694,7 +6695,7 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": false,
 "time": "2026-12-26T10:06:41.056223+00:00",
 "entry_seen": true,
@@ -6724,7 +6725,7 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": true,
 "time": "2026-12-26T10:00:03+00:00",
 "entry_seen": true,
@@ -6756,7 +6757,7 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": false,
 "time": "2026-12-26T10:04:22+00:00",
 "entry_seen": true,
@@ -6786,7 +6787,7 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": false,
 "time": "2026-12-26T10:04:46+00:00",
 "entry_seen": true,
@@ -6820,9 +6821,260 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": false,
 "time": "2026-12-26T10:05:07+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": true,
+"non_dp": false,
+"dp_hours": false
+},
+{
+"full": "https://jobatsea.online/job/628475/hiring-2nd-officer-dpo-psv-at-select-offshore/#google_vignette HIRING: 2ND OFFICER DPO | PSV at Select Offshore",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-26",
+"uk": "",
+"title": "https://jobatsea.online/job/628475/hiring-2nd-officer-dpo-psv-at-select-offshore/#google_vignette",
+"url": "https://t.me/offshorevacancies/48151",
+"source": "Telegram: @offshorevacancies",
+"found": [
+"2nd officer",
+"dpo",
+"2nd off"
+],
+"fp": null,
+"offshore": true,
+"info": {
+"rank": "2nd Officer / DPO",
+"vessel": "PSV"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-26T10:09:03+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": true,
+"non_dp": false,
+"dp_hours": false
+},
+{
+"full": "⚓ Master 🚢 Vessel: DSV DP2/DP3 vessels 🌍 Region: Saudi Arabia 💰 Salary: Day rate to be discussed at interview 📄 Documents/Certificates: • COC • GMDSS • STCW • Medical Certificate ✅ Requirements: • Minimum 2 years as Master on DP DSV vessels • DSV experience on DP2/DP3 vessels • Previous Saudi Aramco experience ℹ️ 1 position; Saudi Aramco project; candidate should provide current availability/readiness date and expected salary (USD per day) with CV 📩 Contact: jobs@aavishka.com #MasterSDPO #DSV #OffshoreFleet 🔗 @EasyWayAtSea_bot",
+"req": [
+{
+"kind": "exp",
+"need": 2,
+"text": "Certificate ✅ Requirements: • Minimum 2 years as Master on DP DSV vessels • DSV"
+}
+],
+"flags": [],
+"first_seen": "2026-12-18",
+"uk": "",
+"title": "Master",
+"url": "https://t.me/offshoreatsea/27455",
+"source": "Telegram: @offshoreatsea",
+"found": [
+"sdpo",
+"dpo"
+],
+"fp": "fp-ebd6a618a9aa9af8",
+"offshore": true,
+"info": {
+"rank": "SDPO",
+"vessel": "DSV",
+"salary": "Day rate to be discussed at in…",
+"email": "jobs@aavishka.com",
+"company": "aavishka.com"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": true,
+"time": "2026-12-26T10:25:35+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": false
+},
+{
+"full": "⚓ Chief Officer 🚢 Vessel: DSV DP2/DP3 vessels 🌍 Region: Saudi Arabia 💰 Salary: Day rate to be discussed at interview 📄 Documents/Certificates: • COC • GMDSS • STCW • Medical Certificate ✅ Requirements: • Minimum 2 years as Chief Officer on DP DSV vessels • DSV experience on DP2/DP3 vessels • Previous Saudi Aramco experience ℹ️ 2 positions; Saudi Aramco project; candidate should provide current availability/readiness date and expected salary (USD per day) with CV 📩 Contact: jobs@aavishka.com #ChiefOfficerSDPO #DSV #OffshoreFleet 🔗 @EasyWayAtSea_bot",
+"req": [
+{
+"kind": "exp",
+"need": 2,
+"text": "Certificate ✅ Requirements: • Minimum 2 years as Chief Officer on DP DSV vessel"
+}
+],
+"flags": [],
+"first_seen": "2026-12-18",
+"uk": "",
+"title": "Chief Officer",
+"url": "https://t.me/offshoreatsea/27456",
+"source": "Telegram: @offshoreatsea",
+"found": [
+"chief officer",
+"sdpo",
+"dpo"
+],
+"fp": "fp-10301b7bcedd1165",
+"offshore": true,
+"info": {
+"rank": "Chief Officer / SDPO",
+"vessel": "DSV",
+"salary": "Day rate to be discussed at in…",
+"email": "jobs@aavishka.com",
+"company": "aavishka.com"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": true,
+"time": "2026-12-26T10:25:36+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": false
+},
+{
+"full": "⚓ Second Officer 🚢 Vessel: DSV DP2/DP3 vessels 🌍 Region: Saudi Arabia 💰 Salary: Day rate to be discussed at interview 📄 Documents/Certificates: • COC • GMDSS • STCW • Medical Certificate ✅ Requirements: • Minimum 1 year of DP DSV vessel experience • DSV experience on DP2/DP3 vessels • Previous Saudi Aramco experience ℹ️ 2 positions; Saudi Aramco project; candidate should provide current availability/readiness date and expected salary (USD per day) with CV 📩 Contact: jobs@aavishka.com #SecondOfficerJDPO #DSV #OffshoreFleet 🔗 @EasyWayAtSea_bot",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-18",
+"uk": "",
+"title": "Second Officer",
+"url": "https://t.me/offshoreatsea/27457",
+"source": "Telegram: @offshoreatsea",
+"found": [
+"jdpo",
+"second officer",
+"dpo",
+"jdpo"
+],
+"fp": "fp-c7de37185a347b3b",
+"offshore": true,
+"info": {
+"rank": "2nd Officer / JDPO",
+"vessel": "DSV",
+"salary": "Day rate to be discussed at in…",
+"email": "jobs@aavishka.com",
+"company": "aavishka.com"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": true,
+"time": "2026-12-26T10:25:38+00:00",
+"entry_seen": true,
+"junior_dp": true,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": true
+},
+{
+"full": "⚓ Chief Officer – SDPO 🚢 Vessel: DP3 cable-laying vessel 🌍 Region: Middle East 🔄 Rotation: 56 days ON / 52 days OFF 💰 Salary: Competitive USD day rates 📄 Documents/Certificates: • CoC • STCW • DP certification ✅ Requirements: • Proven DP3 cable-laying vessel experience • Unlimited DP certification • Previous ADNOC or Aramco approvals advantageous ℹ️ DP3 cable-laying vessel operating in Middle East 📩 Contact: ibrahim.alsouss@aathena-holdings.com #ChiefOfficerSDPO #CLV #OffshoreFleet 🔗 @EasyWayAtSea_bot",
+"req": [
+{
+"kind": "dp",
+"need": "unlimited",
+"text": "le-laying vessel experience • Unlimited DP certification • Previous ADNO"
+}
+],
+"flags": [],
+"first_seen": "2026-12-26",
+"uk": "",
+"title": "Chief Officer – SDPO",
+"url": "https://t.me/offshoreatsea/27463",
+"source": "Telegram: @offshoreatsea",
+"found": [
+"chief officer",
+"sdpo",
+"dpo"
+],
+"fp": "fp-0097c05c6aa06249",
+"offshore": true,
+"info": {
+"rank": "Chief Officer / SDPO",
+"vessel": "Cable layer",
+"salary": "Competitive USD day rates",
+"contract": "56 days ON / 52 days OFF",
+"email": "ibrahim.alsouss@aathena-holdings.com",
+"company": "aathena-holdings.com"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-26T10:26:06+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": false
+},
+{
+"full": "⚓ Second Officer – DPO 🚢 Vessel: DP3 cable-laying vessel 🌍 Region: Middle East 🔄 Rotation: 56 days ON / 52 days OFF 💰 Salary: Competitive USD day rates 📄 Documents/Certificates: • CoC • STCW • DP certification ✅ Requirements: • Proven DP3 cable-laying vessel experience • DP certification ℹ️ DP3 cable-laying vessel operating in Middle East 📩 Contact: ibrahim.alsouss@aathena-holdings.com #SecondOfficerDPO #CLV #OffshoreFleet 🔗 @EasyWayAtSea_bot",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-26",
+"uk": "",
+"title": "Second Officer – DPO",
+"url": "https://t.me/offshoreatsea/27464",
+"source": "Telegram: @offshoreatsea",
+"found": [
+"second officer",
+"dpo"
+],
+"fp": "fp-c13052cfa1222e47",
+"offshore": true,
+"info": {
+"rank": "2nd Officer / DPO",
+"vessel": "Cable layer",
+"salary": "Competitive USD day rates",
+"contract": "56 days ON / 52 days OFF",
+"email": "ibrahim.alsouss@aathena-holdings.com",
+"company": "aathena-holdings.com"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-26T10:26:08+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": true,
+"non_dp": false,
+"dp_hours": false
+},
+{
+"full": "❗ ❗ ❗ ❗ ❗ ❗ ❗ ❗ ❗ ❗ 🚢 Position: 2nd Officer DPO ⚓ Vessel type: PSV 📩 Contacts: Select Offshore 🔗 Source: https://jobatsea.online/job/628475/hiring-2nd-officer-dpo-psv-at-select-offshore/#google_vignette #2ndOfficerDPO #PSV",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-26",
+"uk": "",
+"title": "Position: 2nd Officer DPO",
+"url": "https://t.me/offshorejobatsea/13778",
+"source": "Telegram: @offshorejobatsea",
+"found": [
+"2nd officer",
+"dpo",
+"2nd off"
+],
+"fp": "fp-d8618e968e500e7d",
+"offshore": true,
+"info": {
+"rank": "2nd Officer / DPO",
+"vessel": "PSV"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-26T10:11:33+00:00",
 "entry_seen": true,
 "junior_dp": false,
 "dp_officer": true,
@@ -6831,19 +7083,19 @@
 }
 ],
 "msg_ids": [
-16756,
-16757,
-16758,
-16759,
-16760,
-16761,
-16762
+16763,
+16764,
+16765,
+16766,
+16767,
+16768,
+16769
 ],
-"last_list": "2026-12-26T09:49:59.971624+00:00",
+"last_list": "2026-12-26T10:29:22.765694+00:00",
 "uk_prev": 7,
-"cleared_upto": 16755,
-"last_full": "2026-12-26T09:26:52.525985+00:00",
-"last_msg_id": 16762,
+"cleared_upto": 16762,
+"last_full": "2026-12-26T10:25:48.102251+00:00",
+"last_msg_id": 16769,
 "alert_ids": [
 16642,
 16678,
