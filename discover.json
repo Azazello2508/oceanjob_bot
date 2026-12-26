@@ -2172,8 +2172,8 @@
   },
   "dm_elexusdtool": {
    "name": "DM_ELEXUSDTOOL",
-   "n": 31,
-   "last": "2026-12-26",
+   "n": 32,
+   "last": "2026-12-27",
    "how": [
     "упоминание"
    ]
@@ -3103,6 +3103,14 @@
    "how": [
     "упоминание"
    ]
+  },
+  "fleet_offshore": {
+   "name": "fleet_offshore",
+   "n": 1,
+   "last": "2026-12-27",
+   "how": [
+    "упоминание"
+   ]
   }
  },
  "upto": {
@@ -3157,7 +3165,7 @@
   "cvcrewcom": 12932,
   "vesselsea": 3234,
   "cvsenderseaman": 19476,
-  "oceancrewjobs": 33536,
+  "oceancrewjobs": 33539,
   "crs_vacancies": 3626,
   "pervoemorskoe": 4581,
   "ecrewing": 3349,
@@ -3170,9 +3178,9 @@
   "teamlscofficial": 228,
   "danicacrewing": 1801,
   "official_ssa": 20574,
-  "crewjoin": 5461,
+  "crewjoin": 5466,
   "vak261": 4343,
-  "offshorejobatsea": 13787,
+  "offshorejobatsea": 13789,
   "lng_seafarer_jobs_channel": 233,
   "marinemaneuseafarers": 15018,
   "mca_7_seas": 3604,
@@ -3202,7 +3210,7 @@
   "ukrcrewingsgroup": 46322,
   "seavacancies": 25542,
   "off23_vacancy": 46847,
-  "shipcrewing": 14987,
+  "shipcrewing": 14991,
   "seamans_groupinfo": 25364,
   "jobspelaut": 15217,
   "marinemanwetfleet": 8069,
@@ -5368,7 +5376,8 @@
    "2026-12-23": 14,
    "2026-12-24": 20,
    "2026-12-25": 14,
-   "2026-12-26": 15
+   "2026-12-26": 15,
+   "2026-12-27": 2
   },
   "hotoffshorejobs": {
    "2026-12-08": 2,
@@ -5947,7 +5956,7 @@
    "2026-12-24": 1,
    "2026-12-25": 8,
    "2026-12-26": 38,
-   "2026-12-27": 1
+   "2026-12-27": 3
   },
   "vak261": {
    "2026-12-09": 1,
@@ -5987,7 +5996,8 @@
    "2026-12-23": 31,
    "2026-12-24": 24,
    "2026-12-25": 5,
-   "2026-12-26": 8
+   "2026-12-26": 8,
+   "2026-12-27": 1
   },
   "lng_seafarer_jobs_channel": {
    "2026-12-09": 6,
@@ -6457,7 +6467,8 @@
    "2026-12-23": 1,
    "2026-12-24": 2,
    "2026-12-25": 0,
-   "2026-12-26": 0
+   "2026-12-26": 0,
+   "2026-12-27": 0
   },
   "help_seafarers": {
    "2026-12-14": 2,
@@ -6692,9 +6703,9 @@
  },
  "dir_day": "2026-12-27",
  "search_cnt": {
-  "2026-12-27": 2
+  "2026-12-27": 3
  },
- "search_i": 58,
+ "search_i": 59,
  "user_chans": [
   "vak261",
   "vacanciess_at_sea",

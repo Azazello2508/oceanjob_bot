@@ -760,7 +760,7 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": false,
 "time": "2026-12-26T20:49:56+00:00",
 "entry_seen": true,
@@ -792,7 +792,7 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": false,
 "time": "2026-12-26T20:50:14+00:00",
 "entry_seen": true,
@@ -823,7 +823,7 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": false,
 "time": "2026-12-26T20:59:59+00:00",
 "entry_seen": true,
@@ -852,7 +852,7 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": false,
 "time": "2026-12-26T20:52:53+00:00",
 "entry_seen": true,
@@ -860,18 +860,52 @@
 "dp_officer": false,
 "non_dp": false,
 "dp_hours": false
+},
+{
+"full": "CHIEF OFFICER · Tug / salvage 💵 Wage not stated 📅 Joining Urgent 🏢 bsc-odessa.com.ua 🇺🇦 ✉️ crewing@bsc-odessa.com.ua · 📞 +380487373381 🔗 t.me/marinejobs/45095 ↗ Open or share this berth 🔎 Your rank, vessel, region and wage: @crewjoin_bot",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-27",
+"uk": "",
+"title": "CHIEF OFFICER",
+"url": "https://t.me/crewjoin/5466",
+"source": "Telegram: @crewjoin",
+"found": [
+"chief officer"
+],
+"fp": "fp-e6f834ec8b0a69be",
+"offshore": true,
+"info": {
+"rank": "Chief Officer",
+"vessel": "Tug",
+"salary": "not stated",
+"joining": "Urgent",
+"email": "crewing@bsc-odessa.com.ua",
+"company": "bsc-odessa.com.ua"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-26T21:30:17+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": true,
+"dp_hours": false
 }
 ],
 "msg_ids": [
-16871,
-16872,
-16873
+16874,
+16875,
+16876,
+16877
 ],
-"last_list": "2026-12-26T20:49:56.926309+00:00",
+"last_list": "2026-12-26T21:30:55.742199+00:00",
 "uk_prev": 6,
-"cleared_upto": 16870,
-"last_full": "2026-12-26T20:45:30.047495+00:00",
-"last_msg_id": 16873,
+"cleared_upto": 16873,
+"last_full": "2026-12-26T21:26:33.808089+00:00",
+"last_msg_id": 16877,
 "alert_ids": [
 16870
 ]
