@@ -9141,6 +9141,115 @@
 "dp_officer": false,
 "non_dp": false,
 "dp_hours": false
+},
+{
+"full": "Open Vacancies for Tug Boat https://oceancrew.org/vacancies/offshore/full-crew/positions-for-asd-tug-boat-3_22-12-2026?code=311660 ✔️ ✔️ TO SEND YOUR RESUME - FOLLOW THE LINK ↑ 2x Master 2x Chief Officer 2x Skipper 4x Chief Engineer 2x 2nd Engineer 3x 3rd Engineer 3x AB 2x Cook #apply #cv #jobs #jobalert #maritime #oceancrew #offshore Photo: Illustration, doesn’t coincide the vacancy",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-26",
+"uk": "",
+"title": "Open Vacancies for Tug Boat",
+"url": "https://t.me/oceancrewjobs/33533",
+"source": "Telegram: @oceancrewjobs",
+"found": [
+"chief officer"
+],
+"fp": "fp-51d2fa39775bf958",
+"offshore": true,
+"info": {
+"rank": "Chief Officer / AB",
+"vessel": "Tug",
+"company": "https://oceancrew.org/vacancies/off…"
+},
+"company": "",
+"place": "",
+"new": true,
+"repeat": false,
+"time": "2026-12-26T16:40:33+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": true,
+"dp_hours": false
+},
+{
+"full": "🚢 Position: 2O DPO 💰 Salary: $250-280/day ⚓ Vessel type: PSV DP2 📄 Contract: 90/90 rotation, back-to-back 📅 Joining date: ASAP 🌍 Region: Africa ✅ Requirements: 24 months experience in rank on similar vessels; ASD experience is a plus; DP Full License; DP Log Book 📩 Contacts: info@crew-rs.com, alex.crewrs@gmail.com, valeria.crewrs@gmail.com 📝 Notes: Company: CrewRS. Interested candidates please send updated CVs to all emails above. 🔗 Source: http://jobatsea.online/job/628579/2o-dpo-for-psv-dp2-in-africa-250-270day-at-crewrs/ #2ODPO #PSVDP2",
+"req": [
+{
+"kind": "dp",
+"need": "unlimited",
+"text": "ls; ASD experience is a plus; DP Full License; DP Log Book 📩 Contac"
+},
+{
+"kind": "exp",
+"need": 2,
+"text": "egion: Africa ✅ Requirements: 24 months experience in rank on similar vessels; ASD exper"
+}
+],
+"flags": [],
+"first_seen": "2026-12-26",
+"uk": "",
+"title": "Position: 2O DPO",
+"url": "https://t.me/offshorejobatsea/13786",
+"source": "Telegram: @offshorejobatsea",
+"found": [
+"dpo"
+],
+"fp": "fp-9b3100ba0803518d",
+"offshore": true,
+"info": {
+"rank": "2nd Officer / DPO",
+"vessel": "PSV",
+"salary": "$250-280/day",
+"joining": "ASAP",
+"contract": "90/90 rotation, back-to-b",
+"email": "info@crew-rs.com",
+"company": "crew-rs.com"
+},
+"company": "",
+"place": "",
+"new": true,
+"repeat": false,
+"time": "2026-12-26T16:38:28+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": true,
+"non_dp": false,
+"dp_hours": true
+},
+{
+"full": "⚓ 2nd Officer / DPO — PSV DP2, Africa 👨‍✈️ Rank: DPO, 2nd Officer 🚢 Vessel: PSV 💰 Salary: $250-280/day 🗓 Posted: 26.12.2026 📅 Joining: ASAP ✅ Контакт менеджера проверен · Verified recruiter contact 📩 Отклик в 1 клик через бота · Apply in 1 click via the bot 🔥 Хочешь больше вакансий? В боте — все свежие вакансии под твою должность и тип судна, каждый день. 🔥 Want more jobs? The bot sends you every new vacancy for your rank and vessel type, daily. #Offshore #Psv #Dpo",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-26",
+"uk": "",
+"title": "2nd Officer / DPO — PSV DP2, Africa",
+"url": "https://t.me/maritimejobcv/264",
+"source": "Telegram: @maritimejobcv",
+"found": [
+"2nd officer",
+"dpo",
+"2nd off"
+],
+"fp": "fp-e27fd8d451e25063",
+"offshore": true,
+"info": {
+"rank": "2nd Officer / DPO",
+"vessel": "PSV",
+"salary": "$250-280/day",
+"joining": "ASAP"
+},
+"company": "",
+"place": "",
+"new": true,
+"repeat": false,
+"time": "2026-12-26T16:44:07+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": true,
+"non_dp": false,
+"dp_hours": false,
+"alerted": true
 }
 ],
 "msg_ids": [
@@ -9155,12 +9264,13 @@
 "last_list": "2026-12-26T16:35:32.308449+00:00",
 "uk_prev": 7,
 "cleared_upto": 16825,
-"last_full": "2026-12-26T15:52:40.767759+00:00",
-"last_msg_id": 16832,
+"last_full": "2026-12-26T16:51:39.924438+00:00",
+"last_msg_id": 16833,
 "alert_ids": [
 16642,
 16678,
 16691,
-16735
+16735,
+16833
 ]
 }
