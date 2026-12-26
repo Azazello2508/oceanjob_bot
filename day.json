@@ -634,6 +634,44 @@
 "dp_officer": false,
 "non_dp": false,
 "dp_hours": false
+},
+{
+"full": "2Nd Officer — ASAP 2nd Officer CrewRS Crewing agency Posted today Salary $250 – $270 Per day Joining and contract Joining date ASAP Contract 90/90 Trading area Africa Vessel DP2 Vessel type PSV Requirements 24 months experience in the position on similar vessels ASD experience is a plus DP Full License DP Log Book Apply Similar jobs Second Officer €3,700 Monthly Siberian Maritime Agency LLC Crewing agency Posted 27 Nov Joining date 5 Jan 2027 Contract 3±1 months Citizenship Any Vessel Container Ship · 11,271 DWT Second Officer ≈ $2,438 Monthly Arkhrechport JSC Direct employer Posted 10 Dec Joining date 11–15 Jan 2027 Contract 4±1 months Citizenship Russia only Vessel Nadezhda Car Carrier/Ro-Ro · 1,745 DWT Second Officer $4,200 Monthly KT Ship Ltd Crewing agency Posted yesterday Joining date 15 Jan 2027 Contract 4±1 months Citizenship Any Vessel Reefer Ship · 16,950 DWT 2nd Officer Negotiable Select Offshore Ltd Crewing agency Posted 23 Dec Joining date 28 Feb 2027 Contract 4 weeks Vessel PSV 2nd Officer Negotiable TOS Netherlands B.V. Crewing agency Posted 22 Dec Joining date 14 Jan 2027 Joining port Yegipet Contract 8 weeks Vessel PSV 2nd Officer Negotiable TIDEWATER Posted 18 Dec",
+"req": [
+{
+"kind": "dp",
+"need": "unlimited",
+"text": "sels ASD experience is a plus DP Full License DP Log Book Apply Sim"
+},
+{
+"kind": "exp",
+"need": 2,
+"text": "Vessel type PSV Requirements 24 months experience in the position on similar ve"
+}
+],
+"flags": [],
+"first_seen": "2026-12-27",
+"uk": "",
+"title": "2Nd Officer",
+"url": "https://crewing.rynda.io/en/jobs/2nd-officer-ext-57370",
+"source": "crewing.rynda.io",
+"found": [],
+"fp": null,
+"offshore": false,
+"info": {
+"rank": "2nd Officer"
+},
+"company": "",
+"place": "",
+"new": true,
+"repeat": false,
+"time": "2026-12-26T20:26:32.298479+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": true,
+"alerted": true
 }
 ],
 "msg_ids": [
@@ -643,5 +681,8 @@
 "uk_prev": 6,
 "cleared_upto": 16868,
 "last_full": "2026-12-26T20:04:01.852415+00:00",
-"last_msg_id": 16869
+"last_msg_id": 16870,
+"alert_ids": [
+16870
+]
 }
