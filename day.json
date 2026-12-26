@@ -916,9 +916,42 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": false,
 "time": "2026-12-26T21:40:22+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": false
+},
+{
+"full": "Chief Mate Job on Self-Propelled Jack-Up Barge Found 26 Dec — A Chief Mate position is available on a self-propelled jack-up barge operating in the Qatar region offshore. Applicants must possess a valid STCW II/2 certificate (unlimited) and have a minimum of 3 years of experience in rank. Experience with jack-up barges and DP systems is mandatory for this role.",
+"req": [
+{
+"kind": "exp",
+"need": 3,
+"text": "imited) and have a minimum of 3 years of experience in rank. Experience with jack"
+}
+],
+"flags": [],
+"first_seen": "2026-12-27",
+"uk": "",
+"title": "Chief Mate Job on Self-Propelled Jack-Up Barge Found 26 Dec",
+"url": "https://maritime-union.com/job/267307",
+"source": "maritime-union.com",
+"found": [],
+"fp": null,
+"offshore": true,
+"info": {
+"rank": "Chief Officer",
+"vessel": "Jack-up / liftboat, Barge"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-26T22:08:11.924193+00:00",
 "entry_seen": true,
 "junior_dp": false,
 "dp_officer": false,
@@ -927,16 +960,16 @@
 }
 ],
 "msg_ids": [
-16874,
-16875,
-16876,
-16877
+16878,
+16879,
+16880,
+16881
 ],
-"last_list": "2026-12-26T21:30:55.742199+00:00",
+"last_list": "2026-12-26T22:12:11.298268+00:00",
 "uk_prev": 6,
-"cleared_upto": 16873,
-"last_full": "2026-12-26T21:26:33.808089+00:00",
-"last_msg_id": 16877,
+"cleared_upto": 16877,
+"last_full": "2026-12-26T22:07:40.097066+00:00",
+"last_msg_id": 16881,
 "alert_ids": [
 16870
 ]
