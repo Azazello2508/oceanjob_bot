@@ -893,6 +893,37 @@
 "dp_officer": false,
 "non_dp": true,
 "dp_hours": false
+},
+{
+"full": "CHIEF OFFICER · General cargo 💵 Wage not stated 📅 Joining ASAP · 4 months 🔗 t.me/balticcareer/6833 ↗ Open or share this berth 🔎 Your rank, vessel, region and wage: @crewjoin_bot",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-27",
+"uk": "",
+"title": "CHIEF OFFICER",
+"url": "https://t.me/crewjoin/5467",
+"source": "Telegram: @crewjoin",
+"found": [
+"chief officer"
+],
+"fp": "fp-c94009074d108f06",
+"offshore": false,
+"info": {
+"rank": "Chief Officer",
+"vessel": "General cargo",
+"salary": "not stated",
+"joining": "ASAP · 4 months"
+},
+"company": "",
+"place": "",
+"new": true,
+"repeat": false,
+"time": "2026-12-26T21:40:22+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": false
 }
 ],
 "msg_ids": [
