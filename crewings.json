@@ -30224,6 +30224,32 @@
 "vessels": [],
 "website": "lubeca-management.com"
 },
+"lynk.id": {
+"address": "",
+"city": "",
+"co": 0,
+"country": "",
+"emails": [],
+"first": "2026-12-26",
+"last": "2026-12-26",
+"links": {},
+"name": "",
+"off": 1,
+"offshore_hint": false,
+"phones": [
+"+6281319550813"
+],
+"so": 0,
+"sources": [
+"@seamans_groupinfo"
+],
+"telegram": [],
+"total": 2,
+"vessels": [
+"Offshore"
+],
+"website": "lynk.id"
+},
 "machtransshipping.com": {
 "address": "SECTOR 15, BELAPUR NAVI MUMBAI",
 "city": "NAVI MUMBAI",
@@ -43913,6 +43939,31 @@
 "vessels": [],
 "website": ""
 },
+"name:pelaut trilaksana budi susanto marine": {
+"address": "",
+"city": "",
+"co": 0,
+"country": "",
+"emails": [],
+"first": "2026-12-26",
+"last": "2026-12-26",
+"links": {},
+"name": "Pelaut Trilaksana Budi Susanto Marine",
+"off": 1,
+"offshore_hint": false,
+"phones": [],
+"so": 0,
+"sources": [
+"@seamans_groupinfo"
+],
+"telegram": [],
+"total": 1,
+"vessels": [
+"Offshore",
+"Tanker"
+],
+"website": ""
+},
 "name:performar 11 09 2026 isle of man member since: sep 2026 no active vacancies crewing specializing in bunkering and oil/chemical tanker fleets view profile": {
 "address": "",
 "city": "",
@@ -45160,6 +45211,30 @@
 "telegram": [],
 "total": 0,
 "vessels": [],
+"website": ""
+},
+"name:seaman group info marine": {
+"address": "",
+"city": "",
+"co": 0,
+"country": "",
+"emails": [],
+"first": "2026-12-26",
+"last": "2026-12-26",
+"links": {},
+"name": "SEAMAN GROUP INFO Marine",
+"off": 0,
+"offshore_hint": false,
+"phones": [],
+"so": 0,
+"sources": [
+"@seamans_groupinfo"
+],
+"telegram": [],
+"total": 2,
+"vessels": [
+"Tug"
+],
 "website": ""
 },
 "name:seaman service offline russian federation member since: jan 2022 no active vacancies view profile": {
@@ -58020,7 +58095,7 @@
 "raymarinecrewing.com": {
 "address": "",
 "city": "Odessa",
-"co": 291,
+"co": 292,
 "country": "Ukraine",
 "emails": [
 "crew@raymarinecrewing.com",
@@ -58032,7 +58107,7 @@
 "ukraine@uniteammarine.com"
 ],
 "first": "2026-11-03",
-"last": "2026-12-25",
+"last": "2026-12-26",
 "links": {
 "crewell": "https://crewell.net/en/companies/374687/"
 },
@@ -58073,7 +58148,7 @@
 "@igorraymarine",
 "@tankerjobatsea"
 ],
-"total": 1267,
+"total": 1271,
 "vessels": [
 "Bulk",
 "Chemical",
@@ -75939,6 +76014,7 @@
 "pearl pacific services private": "pearlpacific.org",
 "pegasus navigation": "pegasusnavigation.com",
 "pegasus shipmanagement": "pegasusmanagement.net",
+"pelaut trilaksana budi susanto marine": "name:pelaut trilaksana budi susanto marine",
 "pelican marine services": "pelicanmarine.ch",
 "performar": "performar.ltd",
 "performar 11 09 2026 isle of man member since: sep 2026 no active vacancies crewing specializing in bunkering and oil/chemical tanker fleets view profile": "name:performar 11 09 2026 isle of man member since: sep 2026 no active vacancies crewing specializing in bunkering and oil/chemical tanker fleets view profile",
@@ -76187,6 +76263,7 @@
 "seagull maritime security": "seagullmaritimeltd.com",
 "sealander crewing agency": "sealander.agency",
 "seaman astrakhan centre offline russian federation member since: nov 2016 no active vacancies трудоустройство моряков обучение моряков подбор экипажа для морских судов полный менеджмент судов агентирование crewing for seamen teaching for seamen crewing for view profile": "name:seaman astrakhan centre offline russian federation member since: nov 2016 no active vacancies трудоустройство моряков обучение моряков подбор экипажа для морских судов полный менеджмент судов агентирование crewing for seamen teaching for seamen crewing for view profile",
+"seaman group info marine": "name:seaman group info marine",
 "seaman service offline russian federation member since: jan 2022 no active vacancies view profile": "name:seaman service offline russian federation member since: jan 2022 no active vacancies view profile",
 "seamaster marine agency": "seamasteragency.com.ua",
 "seamploy": "seamploy.com",
@@ -77014,7 +77091,7 @@
 "TSMexp": 899,
 "Tanker_Vacancies": 602,
 "Ukrainianseafarers": 5722,
-"Vesselwork1": 59369,
+"Vesselwork1": 59373,
 "VshipsOffshoreOpenings": 330,
 "Yacht_Vacancies": 371,
 "alla_mariner_vacancies": 1512,
@@ -77026,7 +77103,7 @@
 "balticcareer": 7078,
 "crewingservices": 42533,
 "crewingua": 45682,
-"crewjoin": 5344,
+"crewjoin": 5350,
 "crewtrud": 15226,
 "crs_vacancies": 3626,
 "cruiseshipjobs": 25,
@@ -77087,7 +77164,7 @@
 "sea111work": 358,
 "seajobfinder": 43256,
 "sealander_crewing": 29560,
-"seamans_groupinfo": 25344,
+"seamans_groupinfo": 25357,
 "seamenjob": 107642,
 "seamenvacancy": 1450,
 "seavacancies": 25533,
