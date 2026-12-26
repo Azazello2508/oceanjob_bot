@@ -5287,7 +5287,7 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": true,
 "time": "2026-12-26T06:01:36+00:00",
 "also": [
@@ -5322,9 +5322,76 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": false,
 "time": "2026-12-26T06:11:43+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": false
+},
+{
+"full": "SECOND OFFICER · Heavy lift / project cargo, NO flag 💵 Wage not stated 📅 Joining 28 Jan 2027 🏢 ultramarin.lv 🇱🇻 📞 +37167383938 🔗 ultramarin.lv/vacancies ↗ Open or share this berth 🔎 Your rank, vessel, region and wage: @crewjoin_bot",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-26",
+"uk": "",
+"title": "SECOND OFFICER",
+"url": "https://t.me/crewjoin/5377",
+"source": "Telegram: @crewjoin",
+"found": [
+"second officer"
+],
+"fp": "fp-f134b9f41fc9432c",
+"offshore": false,
+"info": {
+"rank": "2nd Officer",
+"salary": "not stated",
+"joining": "28 Jan 2027"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-26T06:31:53+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": false
+},
+{
+"full": "Вакансия: набор экипажа на танкера Хочешь стабильную работу и реальные бонусы? Присоединяйся к экипажу танкеров Открытые позиции: • MST (капитан) • CHOFF (старший помощник) • 2OFF, 3OFF (второй и третий помощники) • 2ENG, 3ENG, 4ENG, JENG (машинное отделение) • ETO (электромеханик) • AB3, OS2 (палубная команда) • PMP, MTM2, WPR (машинное отделение) • COOK, MESS (кухня и обслуживание) Ключевые условия: • Место посадки экипажа: EOPL, Сингапур. • Планируемая дата посадки: 23–30 декабря. • Готовность к HRA в Чёрном море. • Бонус: +1 оклад за каждый заход судна в Чёрное море — это реальная прибавка к зарплате. Если ты профессионал, собран и готов к работе в море — присылай резюме. Будем рады рассмотреть твою кандидатуру! +7 (989) 245 87 67📱",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-26",
+"uk": "",
+"title": "Вакансия: набор экипажа на танкера",
+"url": "https://t.me/crewingservices/42539",
+"source": "Telegram: @crewingservices",
+"found": [
+"2off",
+"choff",
+"старший помощник"
+],
+"fp": "fp-a47bf964b64d0236",
+"offshore": false,
+"info": {
+"rank": "Chief Officer / 2nd Officer / 3rd Officer",
+"vessel": "Tanker",
+"salary": "за каждый заход судна в Чёрное…",
+"joining": "23–30 декабря"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-26T06:30:52+00:00",
+"also": [
+"Telegram: @vacanciess_at_sea",
+"Telegram: @the_first_nautical"
+],
 "entry_seen": true,
 "junior_dp": false,
 "dp_officer": false,
@@ -5333,18 +5400,18 @@
 }
 ],
 "msg_ids": [
-16717,
-16718,
-16719,
-16720,
-16721,
-16722
+16723,
+16724,
+16725,
+16726,
+16727,
+16728
 ],
-"last_list": "2026-12-26T05:57:42.356768+00:00",
+"last_list": "2026-12-26T06:36:34.957514+00:00",
 "uk_prev": 7,
-"cleared_upto": 16716,
-"last_full": "2026-12-26T05:35:08.791754+00:00",
-"last_msg_id": 16722,
+"cleared_upto": 16722,
+"last_full": "2026-12-26T06:33:13.473018+00:00",
+"last_msg_id": 16728,
 "alert_ids": [
 16642,
 16678,
