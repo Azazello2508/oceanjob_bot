@@ -1326,6 +1326,12 @@ def get_websearch():
 SITEMAPS = {
     "osmthome": {"url": "https://jobs.osmthome.com/sitemap.xml", "company": "OSM Thome", "days": 3,
                  "slug": r"/jobs/\d+/([^/?#]+)"},
+    # 26.12.2026: Marine Insight 360 — доска вакансий крюингов (Marine Man, Eurocrew, Armator…; похоже на crewell).
+    # Страницы вакансий закрыты Cloudflare, карта сайта открыта (robots.txt разрешает), ~1500 вакансий, ~40 в день
+    # на CO/2O — почти все торговые и без зарплаты в названии, поэтому берём только оффшорные (`offshore_only`):
+    # «second officer on offshore support vessel», «chief officer on aht» (~1 в день)
+    "marineinsight360": {"url": "https://marineinsight360.com/sitemaps/jobs.xml", "company": "Marine Insight 360",
+                         "days": 2, "slug": r"/careers/([^/?#]+)", "offshore_only": True},
 }
 
 
@@ -1349,6 +1355,8 @@ def get_sitemap(name):
         # «ablebody seafarer ab offshore psv united kingdom» — AB на британском судне (нужно право работать в UK):
         # «UK» в названии → вакансия попадает в блок UK (владелец 15.12.2026: AB с UK permit — тщательнее)
         title = re.sub(r"\bunited kingdom\b", "UK", re.sub(r"\bablebody\b", "Able body", title))
+        if sm.get("offshore_only") and not is_offshore(title):
+            continue
         if wanted(title):
             jid = re.sub(r"\W+", "-", url.split("//", 1)[-1])[-80:]
             jobs.append({"id": f"{name}-{jid}", "title": title[:1].upper() + title[1:], "url": url,
