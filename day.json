@@ -5098,7 +5098,8 @@
 "non_dp": false,
 "dp_hours": false,
 "also": [
-"Telegram: @onboard_su"
+"Telegram: @onboard_su",
+"Telegram: @rekamore_su"
 ]
 },
 {
@@ -6673,6 +6674,159 @@
 "junior_dp": false,
 "dp_officer": false,
 "non_dp": true,
+"dp_hours": false
+},
+{
+"full": "Chief Officer Vacancy on LNG Tanker Found 26 Dec — A vacancy for a Chief Officer position has been collected from an external source. This role is intended for an LNG Tanker vessel. Rank: Chief Officer Vessel type: LNG Tanker",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-26",
+"uk": "",
+"title": "Chief Officer Vacancy on LNG Tanker Found 26 Dec",
+"url": "https://maritime-union.com/job/267282",
+"source": "maritime-union.com",
+"found": [],
+"fp": null,
+"offshore": false,
+"info": {
+"rank": "Chief Officer",
+"vessel": "LNG"
+},
+"company": "",
+"place": "",
+"new": true,
+"repeat": false,
+"time": "2026-12-26T10:06:41.056223+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": false
+},
+{
+"full": "🔹 DECK OFFICERS (7) 🔹 ✅ Master (2) Chemical/Oil Products Tanker (1) General Cargo Ship (1) ✅ Chief Officer (2) Bulk Carrier (1) General Cargo Ship (1) ✅ Second Officer (1) Chemical/Oil Products Tanker (1) ✅ Third Officer (2) Chemical/Oil Products Tanker (1) General Cargo Ship (1)",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-17",
+"uk": "",
+"title": "DECK OFFICERS (7)",
+"url": "https://t.me/marinemanindia/861",
+"source": "Telegram: @marinemanindia",
+"found": [
+"chief officer",
+"second officer"
+],
+"fp": "fp-23056f5e958a150a",
+"offshore": false,
+"info": {
+"rank": "Chief Officer / 2nd Officer / 3rd Officer",
+"vessel": "Chemical tanker, Bulk carrier"
+},
+"company": "",
+"place": "",
+"new": true,
+"repeat": true,
+"time": "2026-12-26T10:00:03+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": false
+},
+{
+"full": "⚓ Chief Officer — LNG/FSRU 🚢 Vessel: LNG/FSRU 💰 Salary: To be offered 📅 Contract: Not specified 🛫 Joining: Not specified 🏢 Crewing Company: SeaFormat 🌐 Source: CrewRadar — Maritime Jobs Platform 🔗 View Vacancy & Apply #CrewRadar #ChiefOfficer",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-22",
+"uk": "",
+"title": "Chief Officer — LNG/FSRU",
+"url": "https://t.me/Crew_Radar/4551",
+"source": "Telegram: @Crew_Radar",
+"found": [
+"chief officer"
+],
+"fp": "fp-f807d79750632f2e",
+"offshore": true,
+"info": {
+"rank": "Chief Officer",
+"vessel": "LNG",
+"salary": "To be offered",
+"joining": "Not specified",
+"contract": "Not specified"
+},
+"company": "",
+"place": "",
+"new": true,
+"repeat": false,
+"time": "2026-12-26T10:04:22+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": false
+},
+{
+"full": "⚓ 3rd Officer — LNG 🚢 Vessel: LNG 💰 Salary: $3,200-4,200/month 📅 Contract: Not specified 🛫 Joining: Not specified 🏢 Crewing Company: Various 🌐 Source: CrewRadar — Maritime Jobs Platform 🔗 View Vacancy & Apply #CrewRadar #3rdOfficer",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-26",
+"uk": "",
+"title": "3rd Officer — LNG",
+"url": "https://t.me/Crew_Radar/4553",
+"source": "Telegram: @Crew_Radar",
+"found": [],
+"fp": "fp-7ae7acf53f09e1ad",
+"offshore": true,
+"info": {
+"rank": "3rd Officer",
+"vessel": "LNG",
+"salary": "$3,200-4,200/month",
+"joining": "Not specified",
+"contract": "Not specified"
+},
+"company": "",
+"place": "",
+"new": true,
+"repeat": false,
+"time": "2026-12-26T10:04:46+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": false
+},
+{
+"full": "⚓ 2nd Officer DPO — AHTS DP2 🚢 Vessel: AHTS DP2 💰 Salary: To be offered 📅 Contract: Not specified 🛫 Joining: Not specified 🏢 Crewing Company: Baltic Career 🌐 Source: CrewRadar — Maritime Jobs Platform 🔗 View Vacancy & Apply #CrewRadar #2ndOfficerDPO",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-26",
+"uk": "",
+"title": "2nd Officer DPO — AHTS DP2",
+"url": "https://t.me/Crew_Radar/4555",
+"source": "Telegram: @Crew_Radar",
+"found": [
+"2nd officer",
+"dpo",
+"2nd off"
+],
+"fp": "fp-4587375b78b73ce3",
+"offshore": true,
+"info": {
+"rank": "2nd Officer / DPO",
+"vessel": "AHTS",
+"salary": "To be offered",
+"joining": "Not specified",
+"contract": "Not specified"
+},
+"company": "",
+"place": "",
+"new": true,
+"repeat": false,
+"time": "2026-12-26T10:05:07+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": true,
+"non_dp": false,
 "dp_hours": false
 }
 ],
