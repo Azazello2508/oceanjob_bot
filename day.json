@@ -4965,21 +4965,83 @@
 "dp_officer": false,
 "non_dp": false,
 "dp_hours": false
+},
+{
+"full": "🎄 Happy Holidays, seafarers! Safe and calm watch to those at sea, and warm days off to those ashore. Working offshore or preparing for your first contract? Keep your skills sharp right from your laptop browser with @OffshoreVerse — no downloads or sign-up required: ⚓ DP console: from basic lessons to failure scenarios & ASOG 🏗️ Offshore crane: operating from the cab in a swell 🧭 Navigation: COLREGs rules in plain English Try the free demo right now 👉 https://offshoreverse.com/r/crew Are you spending the holidays at sea or ashore this year? #Offshore #Maritime #DPO #DynamicPositioning #OffshoreCrane #Seafarers",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-26",
+"uk": "",
+"title": "Happy Holidays, seafarers! Safe and calm watch to those at sea, and warm days off to those ashore.",
+"url": "https://t.me/hotoffshorejobs/1284",
+"source": "Telegram: @hotoffshorejobs",
+"found": [
+"dpo"
+],
+"fp": "fp-05036ec338e16ac8",
+"offshore": true,
+"info": {
+"rank": "DPO",
+"contract": "? Keep your skills sharp",
+"tg": "OffshoreVerse"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-26T03:54:57+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": false
+},
+{
+"full": "SECOND OFFICER · LPG carrier, Norway flag 💵 $6,000 / month 📅 Joining 30 Jan 2027 · 3 months 🔗 t.me/balticcareer/6788 ↗ Open or share this berth 🔎 Your rank, vessel, region and wage: @crewjoin_bot",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-26",
+"uk": "",
+"title": "SECOND OFFICER",
+"url": "https://t.me/crewjoin/5362",
+"source": "Telegram: @crewjoin",
+"found": [
+"second officer"
+],
+"fp": "fp-544bdf12fc7d14c9",
+"offshore": false,
+"info": {
+"rank": "2nd Officer",
+"vessel": "LPG",
+"salary": "@crewjoinbot 5362",
+"joining": "30 Jan 2027 · 3 months"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-26T04:00:02+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": false
 }
 ],
 "msg_ids": [
-16692,
-16693,
-16694,
-16695,
-16696,
-16697
+16698,
+16699,
+16700,
+16701,
+16702,
+16703,
+16704
 ],
-"last_list": "2026-12-26T03:41:57.348878+00:00",
+"last_list": "2026-12-26T04:01:36.111230+00:00",
 "uk_prev": 7,
-"cleared_upto": 16691,
+"cleared_upto": 16697,
 "last_full": "2026-12-26T03:38:24.836101+00:00",
-"last_msg_id": 16697,
+"last_msg_id": 16704,
 "alert_ids": [
 16642,
 16678,
