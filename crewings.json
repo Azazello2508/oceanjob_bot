@@ -12281,15 +12281,16 @@
 "stakeholder.recruitment@ncdmb.gov.ng"
 ],
 "first": "2026-12-16",
-"last": "2026-12-18",
+"last": "2026-12-27",
 "links": {},
 "name": "Blue Phoenix Deepwater Limited",
-"off": 16,
+"off": 17,
 "offshore_hint": false,
 "phones": [],
 "so": 0,
 "sources": [
 "@OnlyOffshore",
+"@crewjoin",
 "@marine_vacancy",
 "@marinejobs",
 "@maritimeforum",
@@ -12298,7 +12299,7 @@
 "@seamenjob"
 ],
 "telegram": [],
-"total": 16,
+"total": 17,
 "vessels": [
 "Offshore"
 ],
@@ -32494,6 +32495,32 @@
 "vessels": [],
 "website": "maru-crewing.com"
 },
+"marvectresourcing.com": {
+"address": "",
+"city": "",
+"co": 1,
+"country": "",
+"emails": [
+"recruitment@marvectresourcing.com"
+],
+"first": "2026-12-27",
+"last": "2026-12-27",
+"links": {},
+"name": "",
+"off": 1,
+"offshore_hint": false,
+"phones": [],
+"so": 0,
+"sources": [
+"@offshoreoffer"
+],
+"telegram": [],
+"total": 1,
+"vessels": [
+"Offshore"
+],
+"website": ""
+},
 "marvellagencies.com": {
 "address": "Suite 45 Old Rally Building Talpur Road",
 "city": "Karachi",
@@ -34665,7 +34692,7 @@
 "@merchantFleetJob"
 ],
 "telegram": [],
-"total": 47,
+"total": 48,
 "vessels": [
 "Bulk",
 "Chemical",
@@ -38772,6 +38799,31 @@
 "total": 0,
 "vessels": [
 "Tug"
+],
+"website": ""
+},
+"name:crowley supports future maritime": {
+"address": "",
+"city": "",
+"co": 0,
+"country": "",
+"emails": [],
+"first": "2026-12-27",
+"last": "2026-12-27",
+"links": {},
+"name": "Crowley Supports Future Maritime",
+"off": 0,
+"offshore_hint": false,
+"phones": [],
+"so": 0,
+"sources": [
+"@seamenjob"
+],
+"telegram": [],
+"total": 1,
+"vessels": [
+"LPG/LNG",
+"Tanker"
 ],
 "website": ""
 },
@@ -56596,12 +56648,12 @@
 "joel.dihan@selectoffshore.com"
 ],
 "first": "2026-11-03",
-"last": "2026-12-26",
+"last": "2026-12-27",
 "links": {
 "crewell": "https://crewell.net/en/companies/37890/"
 },
 "name": "PG Global Ltd",
-"off": 188,
+"off": 189,
 "offshore_hint": false,
 "phones": [],
 "so": 5,
@@ -56620,7 +56672,7 @@
 "@offshoreatsea"
 ],
 "telegram": [],
-"total": 202,
+"total": 203,
 "uk": 15,
 "vessels": [
 "Offshore"
@@ -75251,6 +75303,7 @@
 "crewtide maritime": "crew-tide.com",
 "crossworld marine services": "crossworldmarine.com",
 "crowley": "name:crowley",
+"crowley supports future maritime": "name:crowley supports future maritime",
 "crs": "crs-marine.com",
 "crs marine": "crs-marine.com",
 "cruise liner msc crewing services": "msccs.com",
@@ -77303,7 +77356,7 @@
 "ALPHACREW": 3655,
 "BSMCSCUKRAINE": 4708,
 "CREW_ARIA": 14561,
-"Crew_Radar": 4598,
+"Crew_Radar": 4599,
 "JobForMariners": 1233,
 "MCA_7_SEAS": 3604,
 "MarineOdessa": 6419,
@@ -77323,7 +77376,7 @@
 "TSMexp": 899,
 "Tanker_Vacancies": 602,
 "Ukrainianseafarers": 5763,
-"Vesselwork1": 59492,
+"Vesselwork1": 59510,
 "VshipsOffshoreOpenings": 330,
 "Yacht_Vacancies": 371,
 "alla_mariner_vacancies": 1513,
@@ -77335,7 +77388,7 @@
 "balticcareer": 7078,
 "crewingservices": 42560,
 "crewingua": 45684,
-"crewjoin": 5565,
+"crewjoin": 5569,
 "crewtrud": 15236,
 "crs_vacancies": 3626,
 "cruiseshipjobs": 25,
@@ -77350,7 +77403,7 @@
 "galaxymaritimeua": 1250,
 "gm_seaman_cv": 2898,
 "help_seafarers": 4970,
-"hotoffshorejobs": 1286,
+"hotoffshorejobs": 1288,
 "id2144892448": 2619,
 "iqrew_management": 8352,
 "ismira_agency": 440,
@@ -77368,7 +77421,7 @@
 "marinemanindonesia": 9067,
 "marinemanwetfleet": 8089,
 "mariscrew_jobs": 140,
-"maritimeforum": 266324,
+"maritimeforum": 266333,
 "maritimejobcv": 281,
 "merchantFleetJob": 80555,
 "merchantNavyrealjob": 269,
@@ -77380,7 +77433,7 @@
 "offshoreatsea": 27487,
 "offshorecv": 1661,
 "offshorejobatsea": 13804,
-"offshoreoffer": 10301,
+"offshoreoffer": 10307,
 "offshorevacancies": 48153,
 "oilrigs": 778,
 "olive_crew": 3105,
@@ -77398,7 +77451,7 @@
 "seajobfinder": 43258,
 "sealander_crewing": 29577,
 "seamans_groupinfo": 25365,
-"seamenjob": 107645,
+"seamenjob": 107646,
 "seamenvacancy": 1450,
 "seavacancies": 25545,
 "shipcrewing": 15003,
