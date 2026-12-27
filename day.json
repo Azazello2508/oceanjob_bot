@@ -4248,7 +4248,7 @@
 },
 "company": "ShipStar Marine Crewing Company",
 "place": "United Arab Emirates",
-"new": true,
+"new": false,
 "repeat": false,
 "time": "2026-12-27T13:52:02.273221+00:00",
 "entry_seen": true,
@@ -4276,9 +4276,73 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": false,
 "time": "2026-12-27T13:43:00+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": false
+},
+{
+"full": "2Nd Officer — Second Officer ASAP Newly promoted considered $5,000 – $5,200 Monthly Armator LLC Crewing agency Posted 21 Dec Joining date changed today Joining date 11 Jan 2027 Contract 4±1 months Citizenship Russia only Vessel Crude Oil Tanker 104,808 DWT",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-27",
+"uk": "",
+"title": "2Nd Officer",
+"url": "https://crewing.rynda.io/en/jobs/2nd-officer-ext-57401",
+"source": "crewing.rynda.io",
+"found": [],
+"fp": null,
+"offshore": false,
+"info": {
+"rank": "2nd Officer"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-27T14:12:02.300210+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": false
+},
+{
+"full": "📋 VACANCY: CHIEF OFFICER 💰 Salary: 7750$ ⠀ 📋 VACANCY: MASTER 💰 Salary: 9000 ⠀ 🚢 Vessel: Crude Oil Tanker ⚓ DWT: 105000 ⠀ CONDITIONS: 📆 Contract: 6 🕓 Joining: 25.12.2026 ⠀ REQUIREMENTS: ✅ English: Good working level ✅ Documents: Valid for at least 1 year ⠀ 📩 CONTACTS: Telegram: @ArtemRayMarine Email: crew@raymarinecrewing.com Vacancies: https://t.me/Ukrainianseafarers ⠀ Отправить Вашу анкету: @RayMarineBot",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-17",
+"uk": "",
+"title": "VACANCY: CHIEF OFFICER",
+"url": "https://t.me/raymarinecrewing/3510",
+"source": "Telegram: @raymarinecrewing",
+"found": [
+"chief officer"
+],
+"fp": "fp-fcc35942502a52e4",
+"offshore": false,
+"info": {
+"rank": "Chief Officer",
+"vessel": "Crude oil tanker",
+"salary": "7750$",
+"joining": "25.12.2026",
+"contract": "6",
+"email": "crew@raymarinecrewing.com",
+"tg": "ArtemRayMarine",
+"company": "raymarinecrewing.com"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": true,
+"time": "2026-12-27T14:08:54+00:00",
+"also": [
+"Telegram: @Ukrainianseafarers"
+],
 "entry_seen": true,
 "junior_dp": false,
 "dp_officer": false,
@@ -4287,18 +4351,19 @@
 }
 ],
 "msg_ids": [
-16972,
-16973,
-16974,
-16975,
-16976,
-16977
+16978,
+16979,
+16980,
+16981,
+16982,
+16983,
+16984
 ],
-"last_list": "2026-12-27T13:33:24.876300+00:00",
+"last_list": "2026-12-27T14:14:49.635960+00:00",
 "uk_prev": 6,
-"cleared_upto": 16971,
-"last_full": "2026-12-27T13:29:04.831438+00:00",
-"last_msg_id": 16977,
+"cleared_upto": 16977,
+"last_full": "2026-12-27T14:09:23.461276+00:00",
+"last_msg_id": 16984,
 "alert_ids": [
 16870
 ]

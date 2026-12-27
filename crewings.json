@@ -28225,7 +28225,7 @@
 "manningall@keylines.co.in"
 ],
 "first": "2026-11-03",
-"last": "2026-12-16",
+"last": "2026-12-27",
 "links": {},
 "name": "",
 "off": 1,
@@ -28233,6 +28233,7 @@
 "phones": [],
 "so": 0,
 "sources": [
+"@crewjoin",
 "@cvsenderseaman",
 "@findseajobs",
 "@marinejobs",
@@ -28240,7 +28241,7 @@
 "@seamenjob"
 ],
 "telegram": [],
-"total": 6,
+"total": 7,
 "vessels": [
 "Bulk",
 "Offshore",
@@ -45658,6 +45659,31 @@
 "vessels": [],
 "website": ""
 },
+"name:shipstar marine crewing": {
+"address": "",
+"city": "",
+"co": 0,
+"country": "",
+"emails": [],
+"first": "2026-12-27",
+"last": "2026-12-27",
+"li": 1,
+"links": {
+"linkedin": "https://ae.linkedin.com/company/shipstar-marine-crewing-company"
+},
+"name": "ShipStar Marine Crewing Company",
+"off": 0,
+"offshore_hint": false,
+"phones": [],
+"so": 0,
+"sources": [
+"LinkedIn"
+],
+"telegram": [],
+"total": 0,
+"vessels": [],
+"website": ""
+},
 "name:shoreline services": {
 "address": "",
 "city": "",
@@ -58260,7 +58286,7 @@
 "raymarinecrewing.com": {
 "address": "",
 "city": "Odessa",
-"co": 300,
+"co": 302,
 "country": "Ukraine",
 "emails": [
 "crew@raymarinecrewing.com",
@@ -58313,7 +58339,7 @@
 "@igorraymarine",
 "@tankerjobatsea"
 ],
-"total": 1328,
+"total": 1331,
 "vessels": [
 "Bulk",
 "Chemical",
@@ -74609,7 +74635,8 @@
 "4505167324",
 "4505684470",
 "4506146720",
-"4506311417"
+"4506311417",
+"4504734528"
 ],
 "names": {
 "-tech solutions": "as-tech.pl",
@@ -76517,6 +76544,7 @@
 "shipping hkl": "kimhock.com.sg",
 "shipping management": "shipmangmnt.com",
 "shipstar marine": "shipstarmarine.com",
+"shipstar marine crewing": "name:shipstar marine crewing",
 "shipstarline": "shipstarline.com.ua",
 "shipworkz": "shipworkz.com",
 "shoreline services": "name:shoreline services",
@@ -77293,7 +77321,7 @@
 "Seamanwork": 37723,
 "TSMexp": 899,
 "Tanker_Vacancies": 602,
-"Ukrainianseafarers": 5761,
+"Ukrainianseafarers": 5763,
 "Vesselwork1": 59432,
 "VshipsOffshoreOpenings": 330,
 "Yacht_Vacancies": 371,
@@ -77306,7 +77334,7 @@
 "balticcareer": 7078,
 "crewingservices": 42560,
 "crewingua": 45683,
-"crewjoin": 5531,
+"crewjoin": 5535,
 "crewtrud": 15236,
 "crs_vacancies": 3626,
 "cruiseshipjobs": 25,
@@ -77340,7 +77368,7 @@
 "marinemanwetfleet": 8089,
 "mariscrew_jobs": 140,
 "maritimeforum": 266285,
-"maritimejobcv": 276,
+"maritimejobcv": 277,
 "merchantFleetJob": 80555,
 "merchantNavyrealjob": 269,
 "morehod_ru": 32133,
@@ -77361,9 +77389,9 @@
 "pervoemorskoe": 4581,
 "rabota_v_more2": 137170,
 "rabota_v_more4": 14453,
-"rabota_v_more_russia": 18430,
-"raymarinecrewing": 3508,
-"rekamore_su": 168667,
+"rabota_v_more_russia": 18432,
+"raymarinecrewing": 3510,
+"rekamore_su": 168669,
 "roster_marine": 1765,
 "sea111work": 358,
 "seajobfinder": 43258,
@@ -77382,7 +77410,7 @@
 "supermariner_ua": 4097,
 "tankerjobatsea": 4263,
 "teamLSCofficial": 228,
-"the_first_nautical": 67773,
+"the_first_nautical": 67777,
 "truemalina_offshore": 939,
 "ukrcrewing_chat": 2548,
 "ukrcrewing_official": 2435,
