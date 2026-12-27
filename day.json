@@ -5336,7 +5336,7 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": false,
 "time": "2026-12-27T16:44:30+00:00",
 "entry_seen": true,
@@ -5365,9 +5365,40 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": false,
 "time": "2026-12-27T16:43:54+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": false
+},
+{
+"full": "SECOND OFFICER · LPG carrier 💵 $5,500–5,700 / month 📅 Joining 25 Jan 2027 · 4 months 🔗 t.me/balticcareer/6890 ↗ Open or share this berth 🔎 Your rank, vessel, region and wage: @crewjoin_bot",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-26",
+"uk": "",
+"title": "SECOND OFFICER",
+"url": "https://t.me/crewjoin/5554",
+"source": "Telegram: @crewjoin",
+"found": [
+"second officer"
+],
+"fp": "fp-63c6a72e220eb36f",
+"offshore": false,
+"info": {
+"rank": "2nd Officer",
+"vessel": "LPG",
+"salary": "@crewjoinbot 5554",
+"joining": "25 Jan 2027 · 4 months"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-27T17:14:46+00:00",
 "entry_seen": true,
 "junior_dp": false,
 "dp_officer": false,
@@ -5376,19 +5407,19 @@
 }
 ],
 "msg_ids": [
-16999,
-17000,
-17001,
-17002,
-17003,
-17004,
-17005
+17006,
+17007,
+17008,
+17009,
+17010,
+17011,
+17012
 ],
-"last_list": "2026-12-27T16:37:53.805843+00:00",
+"last_list": "2026-12-27T17:18:51.302671+00:00",
 "uk_prev": 6,
-"cleared_upto": 16998,
+"cleared_upto": 17005,
 "last_full": "2026-12-27T16:53:59.994961+00:00",
-"last_msg_id": 17005,
+"last_msg_id": 17012,
 "alert_ids": [
 16870
 ]
