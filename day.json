@@ -3036,9 +3036,69 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": true,
 "time": "2026-12-27T09:36:25+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": false
+},
+{
+"full": "🔹 DECK OFFICERS (7) 🔹 ✅ Master (2) Chemical/Oil Products Tanker (1) General Cargo Ship (1) ✅ Chief Officer (2) Bulk Carrier (1) General Cargo Ship (1) ✅ Second Officer (1) Chemical/Oil Products Tanker (1) ✅ Third Officer (2) Chemical/Oil Products Tanker (1) General Cargo Ship (1)",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-17",
+"uk": "",
+"title": "DECK OFFICERS (7)",
+"url": "https://t.me/marinemanindia/866",
+"source": "Telegram: @marinemanindia",
+"found": [
+"chief officer",
+"second officer"
+],
+"fp": "fp-23056f5e958a150a",
+"offshore": false,
+"info": {
+"rank": "Chief Officer / 2nd Officer / 3rd Officer",
+"vessel": "Chemical tanker, Bulk carrier"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": true,
+"time": "2026-12-27T10:00:02+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": false
+},
+{
+"full": "🚢 URGENTLY REQUIRED – OIL TANKER FLEET 🌍 Nationalities: Ukrainian / Georgian / Azerbaijani VESSEL PARTICULARS: • Vessel types: Suezmax / VLCC • DWT: approx. 150,000–320,000 MT • Year built: 2010–2019 • Main Engine: MAN B&W • Main Engine Power: approx. 24,500–31,600 kW (depending on vessel) • SOH & Non-SOH vessels available OPEN POSITIONS – 15 VACANCIES ⚓ MASTER • 1 vacancy • Rank experience: 2 years • Relief: 06 February 2027 ⚓ CHIEF OFFICER • 1 vacancy • Rank experience: 1 year • Relief: 27 January 2027 ⚓ SECOND OFFICER • 1 vacancy • Rank experience: 6–12 months • Relief: 10 February 2027 ⚙️ CHIEF ENGINEER • 4 vacancies • Rank experience: 2 years (one position requires 32 months) • Relief: 20 January – 27 February 2027 ⚙️ SECOND ENGINEER • 4 vacancies • Rank experience: 1 year • Relief: 14 January – 09 February 2027 ⚡ ELECTRO TECHNICAL OFFICER • 4 vacancies • Rank experience: 1 year • Relief: 06–27 February 2027 📅 Relief period: January–February 2027 📩 Send your CV for consideration. 📞 Contact: +380969062937 #TankerJobs #VLCC #Suezmax #Master #ChiefOfficer #SecondOfficer #ChiefEngineer #SecondEngineer #ETO #Seafarers #Crewing",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-25",
+"uk": "",
+"title": "URGENTLY REQUIRED – OIL TANKER FLEET",
+"url": "https://t.me/crewingservices/42551",
+"source": "Telegram: @crewingservices",
+"found": [
+"chief officer",
+"second officer"
+],
+"fp": "fp-eaaaa0015e153472",
+"offshore": false,
+"info": {
+"rank": "Chief Officer / 2nd Officer",
+"vessel": "VLCC, Suezmax"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": true,
+"time": "2026-12-27T10:08:44+00:00",
 "entry_seen": true,
 "junior_dp": false,
 "dp_officer": false,
@@ -3047,17 +3107,17 @@
 }
 ],
 "msg_ids": [
-16942,
-16943,
-16944,
-16945,
-16946
+16947,
+16948,
+16949,
+16950,
+16951
 ],
-"last_list": "2026-12-27T09:28:33.244266+00:00",
+"last_list": "2026-12-27T10:10:48.358309+00:00",
 "uk_prev": 6,
-"cleared_upto": 16941,
+"cleared_upto": 16946,
 "last_full": "2026-12-27T09:44:40.157799+00:00",
-"last_msg_id": 16946,
+"last_msg_id": 16951,
 "alert_ids": [
 16870
 ]
