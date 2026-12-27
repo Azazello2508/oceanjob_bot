@@ -18700,7 +18700,7 @@
 "dpship.com": {
 "address": "",
 "city": "",
-"co": 10,
+"co": 15,
 "country": "",
 "emails": [
 "cv@dpship.com",
@@ -18710,15 +18710,18 @@
 "tanushree@dpship.com"
 ],
 "first": "2026-11-03",
-"last": "2026-12-17",
+"last": "2026-12-27",
 "links": {},
 "name": "",
-"off": 17,
+"off": 22,
 "offshore_hint": false,
-"phones": [],
-"so": 2,
+"phones": [
+"+919861114118"
+],
+"so": 7,
 "sources": [
 "@CREW_ARIA",
+"@MaritimeUkraine",
 "@Offshore_Vacancies",
 "@Sea_format",
 "@cvsenderseaman",
@@ -18728,11 +18731,10 @@
 "@offshoreatsea",
 "@offshorejobatsea",
 "@seajobfinder",
-"@seamenjob",
-"@shipscreweu"
+"@seamenjob"
 ],
 "telegram": [],
-"total": 17,
+"total": 22,
 "vessels": [
 "Offshore",
 "Tug"
@@ -73183,12 +73185,12 @@
 "joel.dihan@selectoffshore.com"
 ],
 "first": "2026-11-03",
-"last": "2026-12-26",
+"last": "2026-12-27",
 "links": {
 "crewell": "https://crewell.net/en/companies/54631/"
 },
 "name": "Worldwide Recruitment Solutions",
-"off": 593,
+"off": 598,
 "offshore_hint": false,
 "phones": [],
 "so": 59,
@@ -73207,7 +73209,7 @@
 "@help_seafarers"
 ],
 "telegram": [],
-"total": 772,
+"total": 777,
 "uk": 66,
 "vessels": [
 "Dredger",
@@ -77152,7 +77154,7 @@
 "JobForMariners": 1233,
 "MCA_7_SEAS": 3604,
 "MarineOdessa": 6416,
-"MaritimeUkraine": 348799,
+"MaritimeUkraine": 348831,
 "Merchant_Fleet": 754,
 "Navis_NCM": 5557,
 "Official_SSA": 20574,
@@ -77168,7 +77170,7 @@
 "TSMexp": 899,
 "Tanker_Vacancies": 602,
 "Ukrainianseafarers": 5740,
-"Vesselwork1": 59419,
+"Vesselwork1": 59421,
 "VshipsOffshoreOpenings": 330,
 "Yacht_Vacancies": 371,
 "alla_mariner_vacancies": 1513,
@@ -77180,7 +77182,7 @@
 "balticcareer": 7078,
 "crewingservices": 42539,
 "crewingua": 45683,
-"crewjoin": 5496,
+"crewjoin": 5500,
 "crewtrud": 15226,
 "crs_vacancies": 3626,
 "cruiseshipjobs": 25,
@@ -77224,7 +77226,7 @@
 "off23_vacancy": 46848,
 "offshoreatsea": 27472,
 "offshorecv": 1661,
-"offshorejobatsea": 13789,
+"offshorejobatsea": 13791,
 "offshoreoffer": 10301,
 "offshorevacancies": 48153,
 "oilrigs": 778,
@@ -77240,16 +77242,16 @@
 "rekamore_su": 168656,
 "roster_marine": 1765,
 "sea111work": 358,
-"seajobfinder": 43256,
+"seajobfinder": 43258,
 "sealander_crewing": 29566,
 "seamans_groupinfo": 25364,
 "seamenjob": 107643,
 "seamenvacancy": 1450,
 "seavacancies": 25542,
-"shipcrewing": 14991,
+"shipcrewing": 14993,
 "shipjobsindia": 420,
 "shiprecruitelegram": 7349,
-"shipscreweu": 16857,
+"shipscreweu": 16859,
 "sidantey": 399,
 "skcrewing1": 13102,
 "stellamarine_public": 444,
