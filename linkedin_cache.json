@@ -1,6 +1,14 @@
 {
- "ok": "2026-12-27T12:45:04.045973+00:00",
+ "ok": "2026-12-27T13:46:04.929834+00:00",
  "jobs": [
+  {
+   "id": "linkedin-4504734528",
+   "title": "Master Dynamic Positioning Officer · ShipStar Marine Crewing Company · United Arab Emirates",
+   "url": "https://www.linkedin.com/jobs/view/4504734528",
+   "company": "ShipStar Marine Crewing Company",
+   "place": "United Arab Emirates",
+   "found_at": "2026-12-27T13:46:04.929834+00:00"
+  },
   {
    "id": "linkedin-4478658321",
    "title": "2nd Mate · Transocean · Greater Las Palmas Metropolitan Area",
@@ -196,12 +204,19 @@
    "title": "2nd Mate",
    "place": "Greater Las Palmas Metropolitan Area",
    "link": "https://ch.linkedin.com/company/transocean"
+  },
+  {
+   "id": "4504734528",
+   "company": "ShipStar Marine Crewing Company",
+   "title": "Master Dynamic Positioning Officer",
+   "place": "United Arab Emirates",
+   "link": "https://ae.linkedin.com/company/shipstar-marine-crewing-company"
   }
  ],
  "last": {
-  "time": "2026-12-27T12:45:04.045973+00:00",
-  "answered": 28,
+  "time": "2026-12-27T13:46:04.929834+00:00",
+  "answered": 27,
   "total": 41
  },
- "start": 53
+ "start": 39
 }
