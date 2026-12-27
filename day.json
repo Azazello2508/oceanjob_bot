@@ -1663,6 +1663,38 @@
 "dp_officer": true,
 "non_dp": false,
 "dp_hours": true
+},
+{
+"full": "CHIEF OFFICER · Tug / salvage 💵 $220 / day 📅 3 months 🏢 bsc-odessa.com.ua 🇺🇦 ✉️ crewing@bsc-odessa.com.ua · 📞 +380487373381 🔗 t.me/marinejobs/45135 ↗ Open or share this berth 🔎 Your rank, vessel, region and wage: @crewjoin_bot",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-27",
+"uk": "",
+"title": "CHIEF OFFICER",
+"url": "https://t.me/crewjoin/5514",
+"source": "Telegram: @crewjoin",
+"found": [
+"chief officer"
+],
+"fp": "fp-0a5199e089be03c8",
+"offshore": true,
+"info": {
+"rank": "Chief Officer",
+"vessel": "Tug",
+"salary": "@crewjoinbot 5514",
+"email": "crewing@bsc-odessa.com.ua",
+"company": "bsc-odessa.com.ua"
+},
+"company": "",
+"place": "",
+"new": true,
+"repeat": false,
+"time": "2026-12-27T06:37:42+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": true,
+"dp_hours": false
 }
 ],
 "msg_ids": [
@@ -1675,7 +1707,7 @@
 "last_list": "2026-12-27T06:36:48.782639+00:00",
 "uk_prev": 6,
 "cleared_upto": 16921,
-"last_full": "2026-12-27T06:09:55.423266+00:00",
+"last_full": "2026-12-27T06:52:56.908786+00:00",
 "last_msg_id": 16926,
 "alert_ids": [
 16870
