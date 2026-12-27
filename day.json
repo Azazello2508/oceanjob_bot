@@ -2584,17 +2584,101 @@
 "dp_officer": false,
 "non_dp": false,
 "dp_hours": false
+},
+{
+"full": "Chief Mate / SDPO Job on Offshore Vessel in Qatar Found 27 Dec — A Chief Mate / Senior Dynamic Positioning Operator (SDPO) is required for an offshore project in Qatar. The role involves operating DP-equipped offshore vessels with a 1-year contract and a rotation of 60 days offshore followed by 7 days paid field break. Candidates must possess a valid Chief Mate CoC, SDPO qualification, and proven offshore Oil & Gas experience. Strong leadership and safety management skills are essential.",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-28",
+"uk": "",
+"title": "Chief Mate / SDPO Job on Offshore Vessel in Qatar Found 27 Dec",
+"url": "https://maritime-union.com/job/267386",
+"source": "maritime-union.com",
+"found": [],
+"fp": null,
+"offshore": true,
+"info": {
+"rank": "Chief Officer / SDPO"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-27T22:09:34.395619+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": false
+},
+{
+"full": "Chief Mate / SDPO Job - Offshore Project in Qatar Found 27 Dec — A Chief Mate / Senior Dynamic Positioning Operator (SDPO) is required for an offshore project in Qatar. Candidates must possess a valid Chief Mate CoC and SDPO qualification, with proven experience on DP-equipped offshore vessels and in the Oil & Gas sector. The contract is for 1 year with a rotation of 60 days offshore followed by a 7-day paid field break in Qatar. Strong leadership and safety management skills are essential.",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-28",
+"uk": "",
+"title": "Chief Mate / SDPO Job - Offshore Project in Qatar Found 27 Dec",
+"url": "https://maritime-union.com/job/267387",
+"source": "maritime-union.com",
+"found": [],
+"fp": null,
+"offshore": true,
+"info": {
+"rank": "Chief Officer / SDPO"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-27T22:09:35.024516+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": false
+},
+{
+"full": "CHIEF OFFICER · Bulk carrier, 50,772 dwt 💵 $7,500 / month 📅 Joining 15 Jan 2027 · 6 months 👥 Only EU 🏢 🇺🇦 ✉️ dandcrewing@gmail.com · 📞 +380686845597 🔗 t.me/marinejobs/45178 ↗ Open or share this berth 🔎 Your rank, vessel, region and wage: @crewjoin_bot",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-28",
+"uk": "",
+"title": "CHIEF OFFICER",
+"url": "https://t.me/crewjoin/5583",
+"source": "Telegram: @crewjoin",
+"found": [
+"chief officer"
+],
+"fp": "fp-8b3d61981e8c573f",
+"offshore": false,
+"info": {
+"rank": "Chief Officer",
+"vessel": "Bulk carrier",
+"salary": "@crewjoinbot 5583",
+"joining": "15 Jan 2027 · 6 months",
+"email": "dandcrewing@gmail.com"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-27T22:07:20+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": false
 }
 ],
 "msg_ids": [
-17040,
-17041
+17042,
+17043
 ],
-"last_list": "2026-12-27T21:31:11.065201+00:00",
+"last_list": "2026-12-27T22:14:25.852046+00:00",
 "uk_prev": 4,
-"cleared_upto": 17039,
+"cleared_upto": 17041,
 "last_full": "2026-12-27T21:47:19.390122+00:00",
-"last_msg_id": 17041,
+"last_msg_id": 17043,
 "alert_ids": [
 17039
 ]
