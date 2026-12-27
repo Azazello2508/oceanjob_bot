@@ -1187,19 +1187,107 @@
 "dp_officer": false,
 "non_dp": false,
 "dp_hours": false
+},
+{
+"full": "SECOND OFFICER · Offshore / supply, 4,000 dwt 💵 $350 / day 📅 Joining 6 Jan 2027 · 5 months 📍 Work in Asia 🏢 vships.com 🇺🇦 ✉️ kateryna.hadiatska@vships.com · 📞 +380754672735 🔗 t.me/marinejobs/45116 ↗ Open or share this berth 🔎 Your rank, vessel, region and wage: @crewjoin_bot",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-27",
+"uk": "",
+"title": "SECOND OFFICER",
+"url": "https://t.me/crewjoin/5485",
+"source": "Telegram: @crewjoin",
+"found": [
+"second officer"
+],
+"fp": "fp-d7d306c6303a6e56",
+"offshore": true,
+"info": {
+"rank": "2nd Officer",
+"salary": "@crewjoinbot 5485",
+"joining": "6 Jan 2027 · 5 months",
+"email": "kateryna.hadiatska@vships.com",
+"company": "vships.com"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-27T00:41:56+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": false
+},
+{
+"full": "THIRD OFFICER · Offshore / supply 💵 Wage not stated 📅 Joining 1 Sept 2027 · 2 months 🏢 lowland.com 🇨🇾 🔗 lowland.com/careers-lowland ↗ Open or share this berth 🔎 Your rank, vessel, region and wage: @crewjoin_bot",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-27",
+"uk": "",
+"title": "THIRD OFFICER",
+"url": "https://t.me/crewjoin/5486",
+"source": "Telegram: @crewjoin",
+"found": [],
+"fp": "fp-2b360746352e351c",
+"offshore": true,
+"info": {
+"rank": "3rd Officer",
+"salary": "not stated",
+"joining": "1 Sept 2027 · 2 months"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-27T00:52:01+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": false
+},
+{
+"full": "На малыше- химике на маслах по Европе, это просто медище , у старпома замывки 40ка часовые, а если под пищевой груз...3 месяца 6 через 6 штурмана вахту несут..",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-27",
+"uk": "",
+"title": "На малыше- химике на маслах по Европе, это просто медище , у старпома  замывки 40ка часовые, а если под пищевой груз...3 месяца 6 через 6 штурмана вахту несут..",
+"url": "https://t.me/Vesselwork1/59419",
+"source": "Telegram: @Vesselwork1",
+"found": [
+"старпом"
+],
+"fp": "fp-d8ce17ecd24c379d",
+"offshore": false,
+"info": {
+"rank": "Chief Officer"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-27T00:49:07+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": false
 }
 ],
 "msg_ids": [
-16890,
-16891,
-16892,
-16893
+16894,
+16895,
+16896,
+16897
 ],
-"last_list": "2026-12-27T00:15:37.675900+00:00",
+"last_list": "2026-12-27T00:56:47.652453+00:00",
 "uk_prev": 6,
-"cleared_upto": 16889,
-"last_full": "2026-12-27T00:10:56.851236+00:00",
-"last_msg_id": 16893,
+"cleared_upto": 16893,
+"last_full": "2026-12-27T00:52:20.559057+00:00",
+"last_msg_id": 16897,
 "alert_ids": [
 16870
 ]
