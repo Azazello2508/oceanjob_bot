@@ -3177,7 +3177,7 @@
   "galaxymaritimeua": 1250,
   "oilrigs": 778,
   "vshipsoffshore": 1070,
-  "onlyyacht": 2427,
+  "onlyyacht": 2428,
   "truemalina_offshore": 940,
   "crew_radar": 4599,
   "sea_format": 12393,
@@ -3211,18 +3211,18 @@
   "teamlscofficial": 228,
   "danicacrewing": 1801,
   "official_ssa": 20574,
-  "crewjoin": 5571,
+  "crewjoin": 5576,
   "vak261": 4359,
-  "offshorejobatsea": 13804,
+  "offshorejobatsea": 13805,
   "lng_seafarer_jobs_channel": 233,
   "marinemaneuseafarers": 15064,
   "mca_7_seas": 3604,
-  "vacanciess_at_sea": 151593,
+  "vacanciess_at_sea": 151612,
   "rabota_v_more2": 137181,
   "crewtrud": 15236,
   "sea111work": 358,
-  "crew_aria": 14561,
-  "offshore_vacancies": 1168,
+  "crew_aria": 14562,
+  "offshore_vacancies": 1169,
   "marineodessa": 6419,
   "seamanwork": 37723,
   "maritimeukraine": 348835,
@@ -3262,11 +3262,11 @@
   "ultramarinvacancies": 371,
   "asapcrewing": 607,
   "vshipsoffshoreopenings": 330,
-  "the_first_nautical": 67779,
+  "the_first_nautical": 67782,
   "ukrcrewing_chat": 2548,
   "skcrewing1": 13104,
   "tankerjobatsea": 4263,
-  "morskievakansiitop": 1645,
+  "morskievakansiitop": 1650,
   "ukrainianseafarers": 5763,
   "maritimejobcv": 281,
   "o7czvp1_df0znwu0": 11246
@@ -4395,7 +4395,7 @@
    "jdpo": 0,
    "off": 0,
    "posts": 0,
-   "date": "2026-12-13"
+   "date": "2026-12-28"
   },
   "rb_ru": {
    "jobs": 0,
@@ -4423,8 +4423,8 @@
    "jobs": 0,
    "jdpo": 0,
    "off": 0,
-   "posts": 17,
-   "date": "2026-12-13"
+   "posts": 11,
+   "date": "2026-12-28"
   },
   "gloapnet": {
    "jobs": 0,
@@ -5558,7 +5558,8 @@
    "2026-12-21": 0,
    "2026-12-22": 0,
    "2026-12-23": 0,
-   "2026-12-26": 0
+   "2026-12-26": 0,
+   "2026-12-28": 0
   },
   "vesselsea": {
    "2026-12-09": 1,
@@ -6051,7 +6052,8 @@
    "2026-12-24": 24,
    "2026-12-25": 5,
    "2026-12-26": 8,
-   "2026-12-27": 7
+   "2026-12-27": 7,
+   "2026-12-28": 1
   },
   "lng_seafarer_jobs_channel": {
    "2026-12-09": 6,
@@ -6110,7 +6112,8 @@
    "2026-12-24": 5,
    "2026-12-25": 9,
    "2026-12-26": 6,
-   "2026-12-27": 0
+   "2026-12-27": 0,
+   "2026-12-28": 0
   },
   "rabota_v_more2": {
    "2026-12-10": 7,
@@ -6214,7 +6217,8 @@
    "2026-12-22": 2,
    "2026-12-24": 0,
    "2026-12-26": 0,
-   "2026-12-27": 1
+   "2026-12-27": 1,
+   "2026-12-28": 1
   },
   "offshore_vacancies": {
    "2026-12-10": 1,
@@ -6225,7 +6229,8 @@
    "2026-12-21": 3,
    "2026-12-22": 2,
    "2026-12-26": 0,
-   "2026-12-27": 1
+   "2026-12-27": 1,
+   "2026-12-28": 1
   },
   "marineodessa": {
    "2026-12-10": 0,
@@ -6718,7 +6723,8 @@
    "2026-12-24": 7,
    "2026-12-25": 8,
    "2026-12-26": 4,
-   "2026-12-27": 2
+   "2026-12-27": 2,
+   "2026-12-28": 0
   },
   "ukrcrewing_chat": {
    "2026-12-21": 1,
@@ -6744,7 +6750,8 @@
    "2026-12-24": 5,
    "2026-12-25": 6,
    "2026-12-26": 2,
-   "2026-12-27": 1
+   "2026-12-27": 1,
+   "2026-12-28": 0
   },
   "ukrainianseafarers": {
    "2026-12-23": 0,
@@ -6791,9 +6798,9 @@
  },
  "dir_day": "2026-12-28",
  "search_cnt": {
-  "2026-12-28": 1
+  "2026-12-28": 2
  },
- "search_i": 69,
+ "search_i": 70,
  "user_chans": [
   "vak261",
   "vacanciess_at_sea",
