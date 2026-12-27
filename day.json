@@ -3129,7 +3129,7 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": false,
 "time": "2026-12-27T10:29:42+00:00",
 "entry_seen": true,
@@ -3167,7 +3167,7 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": false,
 "time": "2026-12-27T10:30:04+00:00",
 "entry_seen": true,
@@ -3175,20 +3175,160 @@
 "dp_officer": true,
 "non_dp": false,
 "dp_hours": false
+},
+{
+"full": "⚓ Chief Mate 🚢 Vessel: Self-Propelled Jack-Up Barge 🌍 Region: Qatar 📄 Documents/Certificates: • STCW II/2 certificate (unlimited) ✅ Requirements: • Minimum 3 years in rank • Jack-up barge experience • DP experience ℹ️ Direct company job with Gulf Marine Services (GMS). Subject line: Chief Mate for QATAR region. 📩 Contact: offshorecareers@gmsplc.com #ChiefOfficerSDPO #JackUp #OffshoreFleet 🔗 @EasyWayAtSea_bot",
+"req": [
+{
+"kind": "exp",
+"need": 3,
+"text": "(unlimited) ✅ Requirements: • Minimum 3 years in rank • Jack-up barge experience •"
+}
+],
+"flags": [],
+"first_seen": "2026-12-27",
+"uk": "",
+"title": "Chief Mate",
+"url": "https://t.me/offshoreatsea/27486",
+"source": "Telegram: @offshoreatsea",
+"found": [
+"chief mate",
+"sdpo",
+"dpo"
+],
+"fp": "fp-aaf24eef4ef016b0",
+"offshore": true,
+"info": {
+"rank": "Chief Officer / SDPO",
+"vessel": "Jack-up / liftboat, Barge",
+"email": "offshorecareers@gmsplc.com",
+"company": "gmsplc.com"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-27T10:30:45+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": false
+},
+{
+"full": "🧭 OPEN POSITIONS • Chief Officer — 300–400 USD/day (3 months on / 1 month off) • Master — 350–400 USD/day (3 months on / 1 month off) Vessel ASD Tug Company Ukmaritimeservices Joining ASAP 📋 Vacancy details Documents and certificates: • STCW certification Requirements: • Relevant experience • Aramco or ADNOC approval Positions: 2 available. Preferred candidates: Ukrainian and Filipino. ✉️ info@ukmaritimeservices.com #ChiefOfficer #Master #Tug #Offshore 🔗 www.wayatsea.com 📢 @cvsenderseaman",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-27",
+"uk": "",
+"title": "OPEN POSITIONS",
+"url": "https://t.me/cvsenderseaman/19480",
+"source": "Telegram: @cvsenderseaman",
+"found": [
+"chief officer"
+],
+"fp": "fp-eb01bc98f6a235a7",
+"offshore": true,
+"info": {
+"rank": "Chief Officer",
+"vessel": "Tug",
+"joining": "ASAP",
+"salary": "300–400 USD/day",
+"email": "info@ukmaritimeservices.com",
+"company": "ukmaritimeservices.com"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-27T10:40:19+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": true,
+"dp_hours": false
+},
+{
+"full": "🧭 SECOND OFFICER DPO Vessel AHTS Company Jesseena Marine Services Pvt. Salary Negotiable Joining ASAP 📋 Vacancy details • Certificate: COC III/6 • Minimum 2 years of experience on a similar-class vessel • Non-DP vessel • Direct recruitment ✉️ seafarer@jesseena.com #2ndOfficer #AHTS #Offshore 🔗 www.wayatsea.com 📢 @cvsenderseaman",
+"req": [
+{
+"kind": "exp",
+"need": 2,
+"text": "ls • Certificate: COC III/6 • Minimum 2 years of experience on a similar-class vessel • N"
+}
+],
+"flags": [],
+"first_seen": "2026-12-27",
+"uk": "",
+"title": "SECOND OFFICER DPO",
+"url": "https://t.me/cvsenderseaman/19484",
+"source": "Telegram: @cvsenderseaman",
+"found": [
+"second officer",
+"dpo"
+],
+"fp": "fp-f4cc858df23bdd50",
+"offshore": true,
+"info": {
+"rank": "2nd Officer / DPO",
+"vessel": "AHTS",
+"salary": "Negotiable",
+"joining": "ASAP",
+"email": "seafarer@jesseena.com",
+"company": "jesseena.com"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-27T10:45:41+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": true,
+"non_dp": true,
+"dp_hours": false
+},
+{
+"full": "Рахчеев Сергей Алексеевич Желаемая должность: Второй помощник капитана (Вахтенный помощник капитана) Опыт работы:Танкера, Балкера Уровень знания Английского языка: Средний Наличие визы:Нет P.S. Опыт работы на балкерах и на танкерах, небольшой опыт работы на судах обеспечения Готов к работе с 03.01.2027 Номер телефона: +79064587790 Почта: Rakhcheev17352@bk.ru",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-27",
+"uk": "",
+"title": "Рахчеев Сергей Алексеевич",
+"url": "https://t.me/shiprecruitelegram/7354",
+"source": "Telegram: @shiprecruitelegram",
+"found": [],
+"fp": "fp-2076122d179625ba",
+"offshore": false,
+"info": {
+"rank": "2nd Officer",
+"vessel": "Bulk carrier",
+"email": "Rakhcheev17352@bk.ru"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-27T10:38:43+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": false
 }
 ],
 "msg_ids": [
-16947,
-16948,
-16949,
-16950,
-16951
+16952,
+16953,
+16954,
+16955,
+16956
 ],
-"last_list": "2026-12-27T10:10:48.358309+00:00",
+"last_list": "2026-12-27T10:51:25.855059+00:00",
 "uk_prev": 6,
-"cleared_upto": 16946,
+"cleared_upto": 16951,
 "last_full": "2026-12-27T10:26:54.720795+00:00",
-"last_msg_id": 16951,
+"last_msg_id": 16956,
 "alert_ids": [
 16870
 ]
