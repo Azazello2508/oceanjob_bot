@@ -67291,7 +67291,7 @@
 "polaris_odessa@te.net.ua"
 ],
 "first": "2026-11-03",
-"last": "2026-12-25",
+"last": "2026-12-27",
 "links": {},
 "name": "Polaris Marine",
 "off": 3,
@@ -67306,6 +67306,7 @@
 "sources": [
 "@OffshoreFleetJob",
 "@SM_job_center",
+"@crewjoin",
 "@cvsenderseaman",
 "@findseajobs",
 "@id2144892448",
@@ -67316,7 +67317,7 @@
 "@merchantFleetJob"
 ],
 "telegram": [],
-"total": 123,
+"total": 124,
 "vessels": [
 "Bulk",
 "Chemical",
@@ -77182,7 +77183,7 @@
 "balticcareer": 7078,
 "crewingservices": 42539,
 "crewingua": 45683,
-"crewjoin": 5500,
+"crewjoin": 5504,
 "crewtrud": 15226,
 "crs_vacancies": 3626,
 "cruiseshipjobs": 25,
