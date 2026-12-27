@@ -1025,8 +1025,8 @@
   },
   "sailor_on_board": {
    "name": "sailor_on_board",
-   "n": 346,
-   "last": "2026-12-27",
+   "n": 360,
+   "last": "2026-12-28",
    "how": [
     "пересылка"
    ]
@@ -3122,10 +3122,11 @@
   },
   "armatorcrewi": {
    "name": "armatorcrewi",
-   "n": 1,
-   "last": "2026-12-27",
+   "n": 2,
+   "last": "2026-12-28",
    "how": [
-    "упоминание"
+    "упоминание",
+    "справочник"
    ]
   },
   "residence_permit_gr": {
@@ -3197,7 +3198,7 @@
   "cvcrewcom": 12932,
   "vesselsea": 3234,
   "cvsenderseaman": 19488,
-  "oceancrewjobs": 33558,
+  "oceancrewjobs": 33560,
   "crs_vacancies": 3626,
   "pervoemorskoe": 4581,
   "ecrewing": 3349,
@@ -3210,8 +3211,8 @@
   "teamlscofficial": 228,
   "danicacrewing": 1801,
   "official_ssa": 20574,
-  "crewjoin": 5569,
-  "vak261": 4352,
+  "crewjoin": 5571,
+  "vak261": 4359,
   "offshorejobatsea": 13804,
   "lng_seafarer_jobs_channel": 233,
   "marinemaneuseafarers": 15064,
@@ -4343,7 +4344,7 @@
    "off": 0,
    "posts": 0,
    "via": "user",
-   "date": "2026-12-13"
+   "date": "2026-12-28"
   },
   "rulesdpc": {
    "jobs": 0,
@@ -4400,8 +4401,8 @@
    "jobs": 0,
    "jdpo": 0,
    "off": 0,
-   "posts": 37,
-   "date": "2026-12-13"
+   "posts": 39,
+   "date": "2026-12-28"
   },
   "gyroteam": {
    "jobs": 0,
@@ -4416,7 +4417,7 @@
    "off": 0,
    "posts": 0,
    "via": "user",
-   "date": "2026-12-13"
+   "date": "2026-12-28"
   },
   "sailors_squad": {
    "jobs": 0,
@@ -5414,7 +5415,8 @@
    "2026-12-24": 20,
    "2026-12-25": 14,
    "2026-12-26": 15,
-   "2026-12-27": 14
+   "2026-12-27": 14,
+   "2026-12-28": 1
   },
   "hotoffshorejobs": {
    "2026-12-08": 2,
@@ -6006,7 +6008,8 @@
    "2026-12-24": 1,
    "2026-12-25": 8,
    "2026-12-26": 38,
-   "2026-12-27": 26
+   "2026-12-27": 26,
+   "2026-12-28": 0
   },
   "vak261": {
    "2026-12-09": 1,
@@ -6026,7 +6029,8 @@
    "2026-12-24": 6,
    "2026-12-25": 6,
    "2026-12-26": 3,
-   "2026-12-27": 4
+   "2026-12-27": 4,
+   "2026-12-28": 2
   },
   "offshorejobatsea": {
    "2026-12-09": 9,
@@ -6785,11 +6789,11 @@
   "elena_danica_crewing": "2026-12-09",
   "sonia_olivecrew": "2026-12-09"
  },
- "dir_day": "2026-12-27",
+ "dir_day": "2026-12-28",
  "search_cnt": {
-  "2026-12-27": 12
+  "2026-12-28": 1
  },
- "search_i": 68,
+ "search_i": 69,
  "user_chans": [
   "vak261",
   "vacanciess_at_sea",
@@ -6934,7 +6938,7 @@
   "maritimejobcv": "2026-12-25",
   "o7czvp1_df0znwu0": "2026-12-26"
  },
- "off_day": "2026-12-27",
+ "off_day": "2026-12-28",
  "invites": {
   "9vVPYYA6PGE0ODUy": {
    "n": 34,
