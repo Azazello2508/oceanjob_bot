@@ -4008,6 +4008,96 @@
 "dp_officer": false,
 "non_dp": false,
 "dp_hours": false
+},
+{
+"full": "SECOND OFFICER · General cargo 💵 €4,321 / month 📅 Joining 1 Jan 2027 · 3 months 🔗 t.me/balticcareer/6869 ↗ Open or share this berth 🔎 Your rank, vessel, region and wage: @crewjoin_bot",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-20",
+"uk": "",
+"title": "SECOND OFFICER",
+"url": "https://t.me/crewjoin/5529",
+"source": "Telegram: @crewjoin",
+"found": [
+"second officer"
+],
+"fp": "fp-58ae6fd76c8ec71b",
+"offshore": false,
+"info": {
+"rank": "2nd Officer",
+"vessel": "General cargo",
+"salary": "@crewjoinbot 5529",
+"joining": "1 Jan 2027 · 3 months"
+},
+"company": "",
+"place": "",
+"new": true,
+"repeat": false,
+"time": "2026-12-27T13:02:45+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": false
+},
+{
+"full": "⚓ Chief Officer & Master — ASD Tug 👨‍✈️ Rank: Chief Officer, Master 🚢 Vessel: ASD Tug 💰 Salary: 300–400 USD/day 🗓 Posted: 27.12.2026 📅 Joining: ASAP ✅ Контакт менеджера проверен · Verified recruiter contact 📩 Отклик в 1 клик через бота · Apply in 1 click via the bot 🔥 Хочешь больше вакансий? В боте — все свежие вакансии под твою должность и тип судна, каждый день. 🔥 Want more jobs? The bot sends you every new vacancy for your rank and vessel type, daily. #Offshore #Asd #ChiefOfficer",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-27",
+"uk": "",
+"title": "Chief Officer & Master — ASD Tug",
+"url": "https://t.me/maritimejobcv/276",
+"source": "Telegram: @maritimejobcv",
+"found": [
+"chief officer"
+],
+"fp": "fp-515b34a157387e4c",
+"offshore": true,
+"info": {
+"rank": "Chief Officer",
+"vessel": "Tug",
+"salary": "300–400 USD/day",
+"joining": "ASAP"
+},
+"company": "",
+"place": "",
+"new": true,
+"repeat": false,
+"time": "2026-12-27T13:07:52+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": true,
+"dp_hours": false
+},
+{
+"full": "Чёт мало, на таких химарях у старпома больше, 13к",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-27",
+"uk": "",
+"title": "Чёт мало, на таких химарях у старпома больше, 13к",
+"url": "https://t.me/Vesselwork1/59431",
+"source": "Telegram: @Vesselwork1",
+"found": [
+"старпом"
+],
+"fp": null,
+"offshore": false,
+"info": {
+"rank": "Chief Officer"
+},
+"company": "",
+"place": "",
+"new": true,
+"repeat": false,
+"time": "2026-12-27T13:12:03+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": false
 }
 ],
 "msg_ids": [
