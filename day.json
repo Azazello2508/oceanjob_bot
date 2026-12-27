@@ -5311,6 +5311,68 @@
 "dp_officer": true,
 "non_dp": false,
 "dp_hours": false
+},
+{
+"full": "SECOND OFFICER · Container ship 💵 Wage not stated 📅 Joining 20 Dec 🏢 thalpis-crs.com 🇬🇷 ✉️ info@thalpis-crs.com · 📞 +306970091426 🔗 t.me/marinejobs/45157 ↗ Open or share this berth 🔎 Your rank, vessel, region and wage: @crewjoin_bot",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-27",
+"uk": "",
+"title": "SECOND OFFICER",
+"url": "https://t.me/crewjoin/5551",
+"source": "Telegram: @crewjoin",
+"found": [
+"second officer"
+],
+"fp": "fp-1105aaa787f35235",
+"offshore": false,
+"info": {
+"rank": "2nd Officer",
+"vessel": "Container",
+"salary": "not stated",
+"joining": "20 Dec",
+"email": "info@thalpis-crs.com",
+"company": "thalpis-crs.com"
+},
+"company": "",
+"place": "",
+"new": true,
+"repeat": false,
+"time": "2026-12-27T16:44:30+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": false
+},
+{
+"full": "⚓ Deckhand — Jack-Up Barge, UK 👨‍✈️ Rank: AB (Able Seaman) 🚢 Vessel: Jack-up barge 💰 Salary: 250–270 EUR per day net 🗓 Posted: 24.12.2026 📅 Joining: 29.12.2026 ✅ Контакт менеджера проверен · Verified recruiter contact 📩 Отклик в 1 клик через бота · Apply in 1 click via the bot 🔥 Хочешь больше вакансий? В боте — все свежие вакансии под твою должность и тип судна, каждый день. 🔥 Want more jobs? The bot sends you every new vacancy for your rank and vessel type, daily. #Offshore #JackUp #AbAbleSeaman",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-27",
+"uk": "",
+"title": "Deckhand — Jack-Up Barge, UK",
+"url": "https://t.me/maritimejobcv/280",
+"source": "Telegram: @maritimejobcv",
+"found": [],
+"fp": "fp-91524311705a21c1",
+"offshore": true,
+"info": {
+"rank": "AB",
+"vessel": "Jack-up / liftboat, Barge",
+"salary": "250–270 EUR per day net",
+"joining": "29.12.2026"
+},
+"company": "",
+"place": "",
+"new": true,
+"repeat": false,
+"time": "2026-12-27T16:43:54+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": false
 }
 ],
 "msg_ids": [
@@ -5325,7 +5387,7 @@
 "last_list": "2026-12-27T16:37:53.805843+00:00",
 "uk_prev": 6,
 "cleared_upto": 16998,
-"last_full": "2026-12-27T16:11:58.717216+00:00",
+"last_full": "2026-12-27T16:53:59.994961+00:00",
 "last_msg_id": 17005,
 "alert_ids": [
 16870
