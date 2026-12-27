@@ -3104,6 +3104,77 @@
 "dp_officer": false,
 "non_dp": false,
 "dp_hours": false
+},
+{
+"full": "⚓ Chief Officer 🚢 Vessel: ASD Tug and VSP Mooring vessel 🌍 Region: UAE 📅 Date: ASAP 🔄 Rotation: 3 months on / 1 month off 💰 Salary: 300–400 USD/day 📄 Documents/Certificates: • STCW certification ✅ Requirements: • Relevant experience • Aramco or ADNOC approval ℹ️ 2 positions available; Ukrainian and Filipino candidates preferred. 📩 Contact: info@ukmaritimeservices.com #ChiefOfficer #Tug #OffshoreFleet 🔗 @EasyWayAtSea_bot",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-27",
+"uk": "",
+"title": "Chief Officer",
+"url": "https://t.me/offshoreatsea/27476",
+"source": "Telegram: @offshoreatsea",
+"found": [
+"chief officer"
+],
+"fp": "fp-46028e44ec7c6af9",
+"offshore": true,
+"info": {
+"rank": "Chief Officer",
+"vessel": "Tug",
+"salary": "300–400 USD/day",
+"contract": "3 months on / 1 month off",
+"email": "info@ukmaritimeservices.com",
+"company": "ukmaritimeservices.com"
+},
+"company": "",
+"place": "",
+"new": true,
+"repeat": false,
+"time": "2026-12-27T10:29:42+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": true,
+"dp_hours": false
+},
+{
+"full": "⚓ Second Mate DPO 🚢 Vessel: AHTS / PSV DP2 🌍 Region: Qatar 📄 Documents/Certificates: • CoC II/2 ✅ Requirements: • Minimum 1 year of experience on a similar-class vessel ℹ️ DP2 vessel; direct recruitment 📩 Contact: seafarer@jesseena.com #SecondOfficerDPO #AHTS #OffshoreFleet 🔗 @EasyWayAtSea_bot",
+"req": [
+{
+"kind": "exp",
+"need": 1,
+"text": "• CoC II/2 ✅ Requirements: • Minimum 1 year of experience on a similar-class vessel ℹ️"
+}
+],
+"flags": [],
+"first_seen": "2026-12-27",
+"uk": "",
+"title": "Second Mate DPO",
+"url": "https://t.me/offshoreatsea/27481",
+"source": "Telegram: @offshoreatsea",
+"found": [
+"second mate",
+"dpo"
+],
+"fp": "fp-4c5d92f3f6547ec1",
+"offshore": true,
+"info": {
+"rank": "2nd Officer / DPO",
+"vessel": "AHTS, PSV",
+"email": "seafarer@jesseena.com",
+"company": "jesseena.com"
+},
+"company": "",
+"place": "",
+"new": true,
+"repeat": false,
+"time": "2026-12-27T10:30:04+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": true,
+"non_dp": false,
+"dp_hours": false
 }
 ],
 "msg_ids": [
@@ -3116,7 +3187,7 @@
 "last_list": "2026-12-27T10:10:48.358309+00:00",
 "uk_prev": 6,
 "cleared_upto": 16946,
-"last_full": "2026-12-27T09:44:40.157799+00:00",
+"last_full": "2026-12-27T10:26:54.720795+00:00",
 "last_msg_id": 16951,
 "alert_ids": [
 16870
