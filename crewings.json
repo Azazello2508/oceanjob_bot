@@ -8260,6 +8260,7 @@
 "co": 13,
 "country": "Russia",
 "emails": [
+"bdm@armatorcrew.com",
 "cv@armatorcrew.com"
 ],
 "first": "2026-11-03",
@@ -8268,14 +8269,15 @@
 "crewell": "https://crewell.net/en/companies/59253/"
 },
 "name": "ARMATOR",
-"off": 0,
+"off": 1,
 "offshore_hint": true,
 "phones": [
 "+7906176611",
 "+7906177661",
 "+79061776611",
 "+79061776665",
-"+79061776668"
+"+79061776668",
+"+971507178246"
 ],
 "so": 5,
 "sources": [
@@ -8286,9 +8288,10 @@
 "crewell.net"
 ],
 "telegram": [
-"@armator"
+"@armator",
+"@armatorcrewi"
 ],
-"total": 86,
+"total": 87,
 "vessels": [
 "Bulk",
 "Chemical",
@@ -17450,7 +17453,7 @@
 "crewell": "https://crewell.net/en/companies/229425/"
 },
 "name": "Danica Crewing",
-"off": 5,
+"off": 6,
 "offshore_hint": false,
 "phones": [
 "+380504924364",
@@ -17465,6 +17468,7 @@
 "sources": [
 "@OnlyOffshore",
 "@SM_job_center",
+"@crewjoin",
 "@cvsenderseaman",
 "@danicacrewing",
 "@gm_seaman_cv",
@@ -17473,15 +17477,14 @@
 "@jobfor_seamen",
 "@marine_vacancy",
 "@marinejobs",
-"@maritimeforum",
-"@merchantFleetJob"
+"@maritimeforum"
 ],
 "telegram": [
 "@Elena_Danica_Crewing",
 "@Karina_Danica_Crewing",
 "@Serhii_Danica_Crewing"
 ],
-"total": 88,
+"total": 89,
 "vessels": [
 "Bulk",
 "Chemical",
@@ -29037,7 +29040,7 @@
 "crewell.net"
 ],
 "telegram": [],
-"total": 63,
+"total": 64,
 "vessels": [
 "Bulk",
 "Chemical",
@@ -36554,6 +36557,32 @@
 "telegram": [],
 "total": 0,
 "vessels": [],
+"website": ""
+},
+"name:arcadia shipping": {
+"address": "",
+"city": "",
+"co": 0,
+"country": "",
+"emails": [],
+"first": "2026-12-27",
+"last": "2026-12-27",
+"links": {},
+"name": "Arcadia Shipping",
+"off": 1,
+"offshore_hint": false,
+"phones": [],
+"so": 1,
+"sources": [
+"@Crew_Radar"
+],
+"telegram": [],
+"total": 3,
+"vessels": [
+"LPG/LNG",
+"Offshore",
+"Tanker"
+],
 "website": ""
 },
 "name:arctic manning": {
@@ -58283,7 +58312,7 @@
 "@igorraymarine",
 "@tankerjobatsea"
 ],
-"total": 1322,
+"total": 1325,
 "vessels": [
 "Bulk",
 "Chemical",
@@ -72152,22 +72181,23 @@
 "wearenavigators.com": {
 "address": "",
 "city": "",
-"co": 6,
+"co": 7,
 "country": "",
 "emails": [
 "crewing@wearenavigators.com"
 ],
 "first": "2026-12-01",
-"last": "2026-12-23",
+"last": "2026-12-27",
 "links": {},
 "name": "",
-"off": 18,
+"off": 19,
 "offshore_hint": false,
 "phones": [],
 "so": 6,
 "sources": [
 "@MaritimeUkraine",
 "@OnlyOffshore",
+"@crewjoin",
 "@cvsenderseaman",
 "@marine_vacancy",
 "@marinejobs",
@@ -72178,7 +72208,7 @@
 "@seamenjob"
 ],
 "telegram": [],
-"total": 19,
+"total": 20,
 "vessels": [
 "Offshore",
 "Tug"
@@ -74808,6 +74838,7 @@
 "aras": "name:aras",
 "arc ship management": "arcship.ae",
 "arc ship management and chartering": "arcship.ae",
+"arcadia shipping": "name:arcadia shipping",
 "arcship management & chartering": "arcship.ae",
 "arctic manning": "name:arctic manning",
 "arctic northern sea route shipping": "name:arctic northern sea route shipping",
@@ -77242,7 +77273,7 @@
 "ALPHACREW": 3655,
 "BSMCSCUKRAINE": 4708,
 "CREW_ARIA": 14553,
-"Crew_Radar": 4578,
+"Crew_Radar": 4598,
 "JobForMariners": 1233,
 "MCA_7_SEAS": 3604,
 "MarineOdessa": 6418,
@@ -77261,7 +77292,7 @@
 "Seamanwork": 37723,
 "TSMexp": 899,
 "Tanker_Vacancies": 602,
-"Ukrainianseafarers": 5757,
+"Ukrainianseafarers": 5759,
 "Vesselwork1": 59424,
 "VshipsOffshoreOpenings": 330,
 "Yacht_Vacancies": 371,
@@ -77269,12 +77300,12 @@
 "allcrewing": 3868,
 "andreeyVstart": 1519,
 "ariesnav": 5397,
-"armatorcrewing": 4581,
+"armatorcrewing": 4582,
 "asapcrewing": 607,
 "balticcareer": 7078,
 "crewingservices": 42556,
 "crewingua": 45683,
-"crewjoin": 5521,
+"crewjoin": 5525,
 "crewtrud": 15236,
 "crs_vacancies": 3626,
 "cruiseshipjobs": 25,
@@ -77299,7 +77330,7 @@
 "lng_seafarer_jobs_channel": 233,
 "marine_vacancy": 6072,
 "marinecareerorg": 17806,
-"marinejobs": 45586,
+"marinejobs": 45587,
 "marinejobz": 194160,
 "marineman_ltd": 48750,
 "marinemaneuseafarers": 15064,
@@ -77308,7 +77339,7 @@
 "marinemanwetfleet": 8089,
 "mariscrew_jobs": 140,
 "maritimeforum": 266285,
-"maritimejobcv": 274,
+"maritimejobcv": 275,
 "merchantFleetJob": 80555,
 "merchantNavyrealjob": 269,
 "morehod_ru": 32132,
@@ -77330,7 +77361,7 @@
 "rabota_v_more2": 137170,
 "rabota_v_more4": 14453,
 "rabota_v_more_russia": 18430,
-"raymarinecrewing": 3504,
+"raymarinecrewing": 3506,
 "rekamore_su": 168667,
 "roster_marine": 1765,
 "sea111work": 358,
