@@ -5462,6 +5462,64 @@
 "dp_officer": false,
 "non_dp": false,
 "dp_hours": false
+},
+{
+"full": "Position publishing service was stopped for the night. Next 19 position(s) were not posted in main channel: 1. Chief Officer on VLGC - Very Large Gas Carrier 2. AB-Fitter on General Cargo 3. Electrical Engineer on LNG Tanker 4. Electrical Engineer on LNG Tanker 5. Electrician on Ro-Ro 6. Electrician on Bulk Carrier 7. 2nd Engineer on Bulk Carrier 8. Chief Officer on Bulk Carrier 9. Chief Officer on General Cargo 10. Able Seaman on Container and more 9 positions... If you dont want to miss any intresting position, join our bot @MarineCareerOfficialBot for free mailing service about new jobs in database. See you tomorrow.",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-27",
+"uk": "",
+"title": "Position publishing service was stopped for the night.",
+"url": "https://t.me/marinecareerorg/17807",
+"source": "Telegram: @marinecareerorg",
+"found": [
+"chief officer"
+],
+"fp": "fp-7b32e2a24b3c9243",
+"offshore": false,
+"info": {
+"rank": "Chief Officer / AB",
+"vessel": "LNG, Bulk carrier"
+},
+"company": "",
+"place": "",
+"new": true,
+"repeat": false,
+"time": "2026-12-27T19:00:26+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": false
+},
+{
+"full": "К чему эти бессмысленные понты? Как твоя работа поменялась от того что ты был боцманом на танкере и теперь на газовозе? Чё там старпом к тебе ходит консультироваться , как change of grade делать?",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-27",
+"uk": "",
+"title": "К чему эти бессмысленные понты? Как твоя работа поменялась от того что ты был боцманом на танкере и теперь на газовозе?",
+"url": "https://t.me/Vesselwork1/59480",
+"source": "Telegram: @Vesselwork1",
+"found": [
+"старпом"
+],
+"fp": "fp-53df4cbbb78e4b4b",
+"offshore": false,
+"info": {
+"rank": "Chief Officer",
+"vessel": "Tanker"
+},
+"company": "",
+"place": "",
+"new": true,
+"repeat": false,
+"time": "2026-12-27T18:53:35+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": false
 }
 ],
 "msg_ids": [
@@ -5476,7 +5534,7 @@
 "last_list": "2026-12-27T18:46:59.856554+00:00",
 "uk_prev": 6,
 "cleared_upto": 17019,
-"last_full": "2026-12-27T18:18:05.192071+00:00",
+"last_full": "2026-12-27T19:03:17.043117+00:00",
 "last_msg_id": 17026,
 "alert_ids": [
 16870
