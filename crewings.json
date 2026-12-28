@@ -5706,7 +5706,7 @@
 "@Olga_Alpha_Crew",
 "@irina_alpha"
 ],
-"total": 1378,
+"total": 1379,
 "uk": 65,
 "vessels": [
 "Bulk",
@@ -13062,7 +13062,7 @@
 "@marine_vacancy"
 ],
 "telegram": [],
-"total": 1343,
+"total": 1347,
 "vessels": [
 "Bulk",
 "Chemical",
@@ -13765,7 +13765,7 @@
 "seajobs@campbellshipping.com"
 ],
 "first": "2026-12-18",
-"last": "2026-12-18",
+"last": "2026-12-28",
 "links": {},
 "name": "Campbell Shipping Pvt. Ltd",
 "off": 0,
@@ -13773,12 +13773,13 @@
 "phones": [],
 "so": 0,
 "sources": [
+"@crewjoin",
 "@marine_vacancy",
 "@marinejobs",
 "@seamenjob"
 ],
 "telegram": [],
-"total": 4,
+"total": 5,
 "vessels": [
 "Passenger"
 ],
@@ -47462,6 +47463,33 @@
 ],
 "website": ""
 },
+"name:us shipping": {
+"address": "",
+"city": "",
+"co": 0,
+"country": "",
+"emails": [],
+"first": "2026-12-28",
+"last": "2026-12-28",
+"links": {},
+"name": "US Shipping",
+"off": 1,
+"offshore_hint": false,
+"phones": [],
+"so": 0,
+"sources": [
+"@seamenjob"
+],
+"telegram": [],
+"total": 1,
+"vessels": [
+"Bulk",
+"LPG/LNG",
+"Offshore",
+"Tanker"
+],
+"website": ""
+},
 "name:v ships offline poland member since: mar 2024 no active vacancies v ships poland launched in 1990 and became one of first companies in country to provide foreign flag vessels with crews with a headquarters in gdynia - a city steeped in view profile": {
 "address": "",
 "city": "",
@@ -52775,7 +52803,7 @@
 "nikolaevmaritimeagency@gmail.com"
 ],
 "first": "2026-11-03",
-"last": "2026-12-22",
+"last": "2026-12-28",
 "links": {},
 "name": "",
 "off": 0,
@@ -52795,7 +52823,7 @@
 "@marinejobs"
 ],
 "telegram": [],
-"total": 33,
+"total": 34,
 "vessels": [
 "Bulk",
 "Chemical",
@@ -53762,7 +53790,7 @@
 "dandcrewing@gmail.com"
 ],
 "first": "2026-11-03",
-"last": "2026-12-24",
+"last": "2026-12-28",
 "links": {
 "crewell": "https://crewell.net/en/companies/264054/"
 },
@@ -53782,6 +53810,7 @@
 "so": 1,
 "sources": [
 "@SM_job_center",
+"@crewjoin",
 "@cvsenderseaman",
 "@job_for_seaman",
 "@marine_vacancy",
@@ -53791,7 +53820,7 @@
 "crewell.net"
 ],
 "telegram": [],
-"total": 23,
+"total": 24,
 "vessels": [
 "Bulk",
 "Container",
@@ -53945,7 +53974,7 @@
 "ocean-armada.com": {
 "address": "33, Zhukovskogo street, floor 3, office 303",
 "city": "Odessa",
-"co": 23,
+"co": 24,
 "country": "Ukraine",
 "emails": [
 "cv@ocean-armada.com"
@@ -53956,7 +53985,7 @@
 "crewell": "https://crewell.net/en/companies/165572/"
 },
 "name": "Ocean Armada",
-"off": 72,
+"off": 73,
 "offshore_hint": false,
 "phones": [
 "+380735343111",
@@ -53979,7 +54008,7 @@
 "@maritimeforum"
 ],
 "telegram": [],
-"total": 76,
+"total": 77,
 "vessels": [
 "Offshore",
 "Tug"
@@ -55114,7 +55143,7 @@
 "telegram": [
 "@tankerjobatsea"
 ],
-"total": 506,
+"total": 507,
 "uk": 18,
 "vessels": [
 "Bulk",
@@ -55213,7 +55242,7 @@
 "@Sofia_OliveCrew",
 "@Svetlana_OliveCrew"
 ],
-"total": 808,
+"total": 809,
 "vessels": [
 "Bulk",
 "Chemical",
@@ -77481,6 +77510,7 @@
 "urgent marine": "ocean-armada.com",
 "urgent vacancy at alpha crew": "jobatsea.online",
 "urgent vacancy at offshore operations": "jobatsea.online",
+"us shipping": "name:us shipping",
 "usa at offshorecrew": "jobatsea.online",
 "usd ulysses crewing agency": "ulysses-agency.com",
 "usv vessel marpo crewing": "marpocrew.com.ua",
@@ -77994,7 +78024,7 @@
 "balticcareer": 7115,
 "crewingservices": 42587,
 "crewingua": 45701,
-"crewjoin": 5704,
+"crewjoin": 5710,
 "crewtrud": 15240,
 "crs_vacancies": 3626,
 "cruiseshipjobs": 25,
@@ -78018,8 +78048,8 @@
 "jobspelaut": 15225,
 "lng_seafarer_jobs_channel": 233,
 "marine_vacancy": 6072,
-"marinecareerorg": 17807,
-"marinejobs": 45645,
+"marinecareerorg": 17808,
+"marinejobs": 45650,
 "marinejobz": 194160,
 "marineman_ltd": 48764,
 "marinemaneuseafarers": 15112,
@@ -78058,10 +78088,10 @@
 "seajobfinder": 43262,
 "sealander_crewing": 29582,
 "seamans_groupinfo": 25370,
-"seamenjob": 107674,
+"seamenjob": 107675,
 "seamenvacancy": 1450,
 "seavacancies": 25551,
-"shipcrewing": 15011,
+"shipcrewing": 15023,
 "shipjobsindia": 420,
 "shiprecruitelegram": 7369,
 "shipscreweu": 16863,
