@@ -415,6 +415,34 @@
 "vessels": [],
 "website": ""
 },
+"@averonmaritim": {
+"address": "",
+"city": "",
+"co": 0,
+"country": "",
+"emails": [],
+"first": "2026-12-29",
+"last": "2026-12-29",
+"links": {},
+"name": "",
+"off": 1,
+"offshore_hint": false,
+"phones": [
+"+6281227222364"
+],
+"so": 0,
+"sources": [
+"@jobspelaut"
+],
+"telegram": [
+"@averonmaritim"
+],
+"total": 1,
+"vessels": [
+"Offshore"
+],
+"website": ""
+},
 "@azzhra_luvv": {
 "address": "",
 "city": "",
@@ -30079,6 +30107,32 @@
 "vessels": [],
 "website": "libramaritime.com"
 },
+"lidergemi.net": {
+"address": "",
+"city": "",
+"co": 0,
+"country": "",
+"emails": [
+"crew@lidergemi.net"
+],
+"first": "2026-12-29",
+"last": "2026-12-29",
+"links": {},
+"name": "",
+"off": 0,
+"offshore_hint": false,
+"phones": [],
+"so": 0,
+"sources": [
+"@elektroteknikofficer"
+],
+"telegram": [],
+"total": 1,
+"vessels": [
+"General cargo"
+],
+"website": ""
+},
 "lighthaus-marine.eu": {
 "address": "",
 "city": "",
@@ -34846,7 +34900,7 @@
 "ua001-mhr@msc.com"
 ],
 "first": "2026-11-03",
-"last": "2026-12-28",
+"last": "2026-12-29",
 "links": {
 "crewell": "https://crewell.net/en/companies/342755/"
 },
@@ -34860,6 +34914,7 @@
 "so": 0,
 "sources": [
 "@SM_job_center",
+"@crewjoin",
 "@cvsenderseaman",
 "@findseajobs",
 "@marine_vacancy",
@@ -34872,7 +34927,7 @@
 "crewell.net"
 ],
 "telegram": [],
-"total": 56,
+"total": 60,
 "vessels": [
 "Container",
 "Passenger",
@@ -78025,7 +78080,7 @@
 "balticcareer": 7115,
 "crewingservices": 42593,
 "crewingua": 45702,
-"crewjoin": 5724,
+"crewjoin": 5730,
 "crewtrud": 15240,
 "crs_vacancies": 3626,
 "cruiseshipjobs": 25,
@@ -78035,7 +78090,7 @@
 "denizcilim": 3896,
 "denmax_ua": 375,
 "ecrewing": 3349,
-"elektroteknikofficer": 9014,
+"elektroteknikofficer": 9015,
 "findseajobs": 32590,
 "galaxymaritimeua": 1250,
 "gm_seaman_cv": 2903,
@@ -78046,7 +78101,7 @@
 "ismira_agency": 440,
 "job_for_seaman": 17339,
 "jobfor_seamen": 13090,
-"jobspelaut": 15225,
+"jobspelaut": 15226,
 "lng_seafarer_jobs_channel": 233,
 "marine_vacancy": 6072,
 "marinecareerorg": 17808,
@@ -78109,7 +78164,7 @@
 "ukrcrewingsgroup": 46337,
 "ultramarinvacancies": 374,
 "univis_crewing": 5101,
-"vacanciess_at_sea": 151730,
+"vacanciess_at_sea": 151773,
 "vak261": 4373,
 "vesselsea": 3234,
 "viramaritime": 245,
