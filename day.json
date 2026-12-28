@@ -805,7 +805,7 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": false,
 "time": "2026-12-28T20:37:23+00:00",
 "entry_seen": true,
@@ -835,7 +835,7 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": false,
 "time": "2026-12-28T20:39:48+00:00",
 "entry_seen": true,
@@ -868,9 +868,66 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": false,
 "time": "2026-12-28T20:37:29+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": false
+},
+{
+"full": "SHANGHAI NORTH SEA SHPG CO LTD - Fleet, Contacts & Sanctions - MagicPort — # SHANGHAI NORTH SEA SHPG CO LTD SHANGHAI NORTH SEA SHPG CO LTD is a registered ship owner, commercial ship manager and ISM manager based in China. The company owns and manages a fleet of 16 vessels with a combined capacity of 1,138,625 DWT. The fleet primarily consists of Tanker vessels. SHANGHAI NORTH SEA SHPG CO LTD's fleet is active across 137 ports and regions worldwide, including Zhoushan and Dongying. [...] ## FAQ about SHANGHAI NORTH SEA SHPG CO LTD company ### What is SHANGHAI NORTH SEA SHPG CO LTD? ### Contacts ### Compliance Status SHANGHAI NORTH SEA SHPG CO LTD is a registered ship",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-29",
+"uk": "",
+"title": "SHANGHAI NORTH SEA SHPG CO LTD - Fleet, Contacts & Sanctions - MagicPort",
+"url": "https://magicport.ai/owners-managers/china/shanghai-north-sea-shpg-co-ltd",
+"source": "Поиск в интернете",
+"found": [],
+"fp": null,
+"offshore": false,
+"info": {
+"rank": "Chief Officer",
+"company": "SHANGHAI NORTH SEA SHPG CO LTD - Fl…"
+},
+"company": "magicport.ai",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-28T21:05:17.151924+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": false
+},
+{
+"full": "SECOND OFFICER 💵 Wage not stated 📅 Joining 15 Jan 2027 · 2 months 🔗 t.me/balticcareer/6932 ↗ Open or share this berth 🔎 Your rank, vessel, region and wage: @crewjoin_bot",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-29",
+"uk": "",
+"title": "SECOND OFFICER",
+"url": "https://t.me/crewjoin/5719",
+"source": "Telegram: @crewjoin",
+"found": [
+"second officer"
+],
+"fp": "fp-46003de9009299fe",
+"offshore": false,
+"info": {
+"rank": "2nd Officer",
+"salary": "not stated",
+"joining": "15 Jan 2027 · 2 months"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-28T20:49:52+00:00",
 "entry_seen": true,
 "junior_dp": false,
 "dp_officer": false,
@@ -879,14 +936,14 @@
 }
 ],
 "msg_ids": [
-17299,
-17300,
-17301,
-17302
+17303,
+17304,
+17305,
+17306
 ],
-"last_list": "2026-12-28T20:27:39.678509+00:00",
+"last_list": "2026-12-28T21:06:23.915519+00:00",
 "uk_prev": 11,
-"cleared_upto": 17298,
-"last_full": "2026-12-28T20:04:37.354160+00:00",
-"last_msg_id": 17302
+"cleared_upto": 17302,
+"last_full": "2026-12-28T21:02:57.003987+00:00",
+"last_msg_id": 17306
 }

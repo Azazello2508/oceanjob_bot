@@ -140,8 +140,8 @@
   },
   "rudomyotova": {
    "name": "rudomyotova",
-   "n": 44,
-   "last": "2026-12-28",
+   "n": 48,
+   "last": "2026-12-29",
    "how": [
     "справочник",
     "упоминание"
@@ -149,7 +149,7 @@
   },
   "kotobanmarineman": {
    "name": "kotobanMarineMAN",
-   "n": 60,
+   "n": 68,
    "last": "2026-12-29",
    "how": [
     "справочник",
@@ -2173,8 +2173,8 @@
   },
   "dm_elexusdtool": {
    "name": "DM_ELEXUSDTOOL",
-   "n": 38,
-   "last": "2026-12-28",
+   "n": 39,
+   "last": "2026-12-29",
    "how": [
     "упоминание"
    ]
@@ -3192,7 +3192,7 @@
   "seajobfinder": 43262,
   "onboard_su": 21121,
   "marinejobs": 45651,
-  "crewingua": 45701,
+  "crewingua": 45702,
   "jobfor_seamen": 13090,
   "seamenjob": 107675,
   "andreeyvstart": 1522,
@@ -3245,18 +3245,18 @@
   "ecrewing": 3349,
   "seaseaworks": 3934,
   "seaviewmaritime": 607,
-  "hotoffshorejobs": 1290,
+  "hotoffshorejobs": 1291,
   "alla_mariner_vacancies": 1532,
   "rabota_v_more_russia": 18464,
   "marine_vacancy": 6072,
   "teamlscofficial": 228,
   "danicacrewing": 1803,
-  "official_ssa": 20584,
-  "crewjoin": 5714,
+  "official_ssa": 20585,
+  "crewjoin": 5720,
   "vak261": 4373,
-  "offshorejobatsea": 13919,
+  "offshorejobatsea": 13924,
   "lng_seafarer_jobs_channel": 233,
-  "marinemaneuseafarers": 15112,
+  "marinemaneuseafarers": 15123,
   "mca_7_seas": 3609,
   "vacanciess_at_sea": 151730,
   "rabota_v_more2": 137221,
@@ -3280,14 +3280,14 @@
   "sealander_crewing": 29582,
   "raymarinecrewing": 3527,
   "shiprecruitelegram": 7369,
-  "crewingservices": 42587,
+  "crewingservices": 42593,
   "ukrcrewingsgroup": 46337,
   "seavacancies": 25551,
   "off23_vacancy": 46870,
-  "shipcrewing": 15023,
+  "shipcrewing": 15024,
   "seamans_groupinfo": 25370,
   "jobspelaut": 15225,
-  "marinemanwetfleet": 8110,
+  "marinemanwetfleet": 8111,
   "marinemanindia": 877,
   "marinemanindonesia": 9073,
   "vesselwork1": 59531,
@@ -3297,7 +3297,7 @@
   "yacht_vacancies": 378,
   "tanker_vacancies": 611,
   "id2144892448": 2619,
-  "armatorcrewing": 4591,
+  "armatorcrewing": 4592,
   "iqrew_management": 8355,
   "osg_sm": 1431,
   "ultramarinvacancies": 374,
@@ -4561,11 +4561,11 @@
    "date": "2026-12-14"
   },
   "tbc_crew": {
-   "jobs": 3,
+   "jobs": 0,
    "jdpo": 0,
    "off": 0,
-   "posts": 3,
-   "date": "2026-12-14"
+   "posts": 2,
+   "date": "2026-12-29"
   },
   "shiprecruite": {
    "jobs": 0,
@@ -5503,7 +5503,8 @@
    "2026-12-24": 2,
    "2026-12-26": 1,
    "2026-12-27": 1,
-   "2026-12-28": 1
+   "2026-12-28": 1,
+   "2026-12-29": 1
   },
   "rabota_v_more_russia": {
    "2026-12-08": 0,
@@ -5755,7 +5756,8 @@
    "2026-12-25": 5,
    "2026-12-26": 0,
    "2026-12-27": 0,
-   "2026-12-28": 3
+   "2026-12-28": 3,
+   "2026-12-29": 0
   },
   "job_for_seaman": {
    "2026-12-09": 2,
@@ -6040,7 +6042,8 @@
    "2026-12-24": 4,
    "2026-12-25": 3,
    "2026-12-26": 1,
-   "2026-12-28": 1
+   "2026-12-28": 1,
+   "2026-12-29": 0
   },
   "marineman_ltd": {
    "2026-12-09": 1,
@@ -6106,7 +6109,7 @@
    "2026-12-26": 38,
    "2026-12-27": 26,
    "2026-12-28": 21,
-   "2026-12-29": 2
+   "2026-12-29": 4
   },
   "vak261": {
    "2026-12-09": 1,
@@ -6150,7 +6153,7 @@
    "2026-12-26": 8,
    "2026-12-27": 7,
    "2026-12-28": 39,
-   "2026-12-29": 0
+   "2026-12-29": 1
   },
   "lng_seafarer_jobs_channel": {
    "2026-12-09": 6,
@@ -6177,7 +6180,8 @@
    "2026-12-24": 0,
    "2026-12-25": 5,
    "2026-12-27": 5,
-   "2026-12-28": 5
+   "2026-12-28": 5,
+   "2026-12-29": 1
   },
   "mca_7_seas": {
    "2026-12-10": 4,
@@ -6594,7 +6598,8 @@
    "2026-12-25": 6,
    "2026-12-26": 1,
    "2026-12-27": 1,
-   "2026-12-28": 2
+   "2026-12-28": 2,
+   "2026-12-29": 0
   },
   "ukrcrewingsgroup": {
    "2026-12-12": 0,
@@ -6663,7 +6668,8 @@
    "2026-12-25": 0,
    "2026-12-26": 0,
    "2026-12-27": 0,
-   "2026-12-28": 1
+   "2026-12-28": 1,
+   "2026-12-29": 0
   },
   "help_seafarers": {
    "2026-12-14": 2,
@@ -6818,7 +6824,8 @@
    "2026-12-25": 3,
    "2026-12-26": 2,
    "2026-12-27": 0,
-   "2026-12-28": 3
+   "2026-12-28": 3,
+   "2026-12-29": 0
   },
   "iqrew_management": {
    "2026-12-21": 5,
@@ -6938,9 +6945,9 @@
  },
  "dir_day": "2026-12-29",
  "search_cnt": {
-  "2026-12-29": 1
+  "2026-12-29": 2
  },
- "search_i": 81,
+ "search_i": 82,
  "user_chans": [
   "vak261",
   "vacanciess_at_sea",
