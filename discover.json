@@ -3218,7 +3218,7 @@
   "galaxymaritimeua": 1250,
   "oilrigs": 778,
   "vshipsoffshore": 1070,
-  "onlyyacht": 2429,
+  "onlyyacht": 2430,
   "truemalina_offshore": 943,
   "crew_radar": 4649,
   "sea_format": 12394,
@@ -3252,7 +3252,7 @@
   "teamlscofficial": 228,
   "danicacrewing": 1803,
   "official_ssa": 20585,
-  "crewjoin": 5720,
+  "crewjoin": 5724,
   "vak261": 4373,
   "offshorejobatsea": 13924,
   "lng_seafarer_jobs_channel": 233,
@@ -3277,7 +3277,7 @@
   "denmax_ua": 375,
   "mariscrew_jobs": 140,
   "offshoreoffer": 10307,
-  "sealander_crewing": 29582,
+  "sealander_crewing": 29583,
   "raymarinecrewing": 3527,
   "shiprecruitelegram": 7369,
   "crewingservices": 42593,
@@ -4504,7 +4504,7 @@
    "jdpo": 0,
    "off": 0,
    "posts": 0,
-   "date": "2026-12-14"
+   "date": "2026-12-29"
   },
   "offshorecrewing": {
    "jobs": 0,
@@ -5632,7 +5632,8 @@
    "2026-12-22": 0,
    "2026-12-23": 0,
    "2026-12-26": 0,
-   "2026-12-28": 0
+   "2026-12-28": 0,
+   "2026-12-29": 0
   },
   "vesselsea": {
    "2026-12-09": 1,
@@ -6542,7 +6543,8 @@
    "2026-12-25": 1,
    "2026-12-26": 0,
    "2026-12-27": 0,
-   "2026-12-28": 1
+   "2026-12-28": 1,
+   "2026-12-29": 0
   },
   "raymarinecrewing": {
    "2026-12-12": 6,
@@ -6945,9 +6947,9 @@
  },
  "dir_day": "2026-12-29",
  "search_cnt": {
-  "2026-12-29": 2
+  "2026-12-29": 3
  },
- "search_i": 82,
+ "search_i": 83,
  "user_chans": [
   "vak261",
   "vacanciess_at_sea",
