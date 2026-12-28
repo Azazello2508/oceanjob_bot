@@ -1,5 +1,5 @@
 {
-"pos": 20,
+"pos": 35,
 "sites": {
 "anthonyveder.com": {
 "added": "2026-12-11",
@@ -81,27 +81,6 @@
 "last_hit": "2026-12-28",
 "name": "Marie Shipping Ltd",
 "page": "https://crewradar.net/"
-},
-"csm-georgia.com": {
-"added": "2026-12-12",
-"base": [
-"ag-bc511b31bca3",
-"ag-ee3c65aa62bc"
-],
-"fails": 5,
-"last_hit": "2026-12-28",
-"name": "Columbia shipmanagement georgia",
-"page": "https://csm-georgia.com/job-vacancies/"
-},
-"csmlv.com": {
-"added": "2026-12-09",
-"base": [
-"ag-07d4f2c9caa3"
-],
-"fails": 5,
-"last_hit": "2026-12-28",
-"name": "CSM Baltija",
-"page": "https://csmlv.com/en/job-vacancies/"
 },
 "csmru.com": {
 "added": "2026-12-12",
@@ -827,9 +806,9 @@
 "crewships.com": "2026-12-10",
 "crossworldmarine.com": "2026-12-09",
 "crs-marine.com": "2026-12-09",
-"csm-georgia.com": "2026-12-12",
+"csm-georgia.com": "2026-12-28",
 "csm-ua.com": "2026-12-08",
-"csmlv.com": "2026-12-09",
+"csmlv.com": "2026-12-28",
 "csmru.com": "2026-12-12",
 "cyansentinel.com": "2026-12-12",
 "cymare.com": "2026-12-09",
