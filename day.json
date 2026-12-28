@@ -10103,7 +10103,7 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": true,
 "time": "2026-12-28T04:44:07+00:00",
 "entry_seen": true,
@@ -10134,7 +10134,7 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": false,
 "time": "2026-12-28T04:48:02+00:00",
 "entry_seen": true,
@@ -10168,7 +10168,7 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": false,
 "time": "2026-12-28T04:50:13+00:00",
 "entry_seen": true,
@@ -10200,7 +10200,7 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": true,
 "time": "2026-12-28T05:12:03+00:00",
 "entry_seen": true,
@@ -10208,18 +10208,52 @@
 "dp_officer": false,
 "non_dp": true,
 "dp_hours": false
+},
+{
+"full": "⚓️ Компания АО \"Конаро-Шиппинг\" приглашает на работу: 🚢 На танкер (2013 г.п., 6614 DWT) ✅ Старший помощник капитана Зарплата: 365 000 рублей (на руки) Посадка: 20-30 января 2027г. ⚠️ Условия: Официальное оформление по ТК РФ Льготный стаж Стабильная и своевременная «белая» заработная плата Контракт 4+1 Судовладелец, прямой работодатель, посадка бесплатная ❗️ ☎️ Телефон: 8 (928) 178-00-37 Ольга Николаевна ✉️ Почта: crew.dep@conaro.com 📢 Уважаемые соискатели, пожалуйста, сообщайте работодателю, что увидели вакансию на рекаморе.су ID:Uyj3r1bH23",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-23",
+"uk": "",
+"title": "Компания АО \"Конаро-Шиппинг\" приглашает на работу:",
+"url": "https://t.me/rekamore_su/168701",
+"source": "Telegram: @rekamore_su",
+"found": [
+"старший помощник"
+],
+"fp": "fp-c4dc5c011f52fe85",
+"offshore": false,
+"info": {
+"rank": "Chief Officer",
+"vessel": "Tanker",
+"salary": "365 000 рублей (на руки)",
+"joining": "20-30 января 2027г",
+"contract": "4+1",
+"email": "crew.dep@conaro.com",
+"company": "conaro.com"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": true,
+"time": "2026-12-28T05:18:04+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": false
 }
 ],
 "msg_ids": [
-17064,
-17065,
-17066
+17070,
+17071,
+17072
 ],
-"last_list": "2026-12-28T04:43:06.267319+00:00",
+"last_list": "2026-12-28T05:34:07.928557+00:00",
 "uk_prev": 4,
-"cleared_upto": 17063,
-"last_full": "2026-12-28T04:39:46.206481+00:00",
-"last_msg_id": 17069,
+"cleared_upto": 17069,
+"last_full": "2026-12-28T05:30:33.847527+00:00",
+"last_msg_id": 17072,
 "alert_ids": [
 17039
 ]
