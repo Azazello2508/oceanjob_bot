@@ -5191,6 +5191,37 @@
 "dp_officer": false,
 "non_dp": false,
 "dp_hours": false
+},
+{
+"full": "CHIEF OFFICER · Oil tanker 💵 $12,312 / month 📅 Joining 1 Jan 2027 · 4 months 📍 Work in the Middle East 🔗 t.me/balticcareer/6895 ↗ Open or share this berth 🔎 Your rank, vessel, region and wage: @crewjoin_bot",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-28",
+"uk": "",
+"title": "CHIEF OFFICER",
+"url": "https://t.me/crewjoin/5594",
+"source": "Telegram: @crewjoin",
+"found": [
+"chief officer"
+],
+"fp": "fp-6cb7e68c212d6bd4",
+"offshore": false,
+"info": {
+"rank": "Chief Officer",
+"vessel": "Tanker",
+"salary": "@crewjoinbot 5594",
+"joining": "1 Jan 2027 · 4 months"
+},
+"company": "",
+"place": "",
+"new": true,
+"repeat": false,
+"time": "2026-12-27T23:58:17+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": false
 }
 ],
 "msg_ids": [
@@ -5200,7 +5231,7 @@
 "last_list": "2026-12-27T23:48:14.720070+00:00",
 "uk_prev": 4,
 "cleared_upto": 17045,
-"last_full": "2026-12-27T23:13:54.278724+00:00",
+"last_full": "2026-12-28T00:04:21.278948+00:00",
 "last_msg_id": 17047,
 "alert_ids": [
 17039
