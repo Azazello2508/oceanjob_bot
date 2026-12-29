@@ -1,6 +1,14 @@
 {
- "ok": "2026-12-29T08:22:14.669226+00:00",
+ "ok": "2026-12-29T09:49:05.893961+00:00",
  "jobs": [
+  {
+   "id": "linkedin-4507012808",
+   "title": "2nd Offshore Construction Shift Supervisor · Saipem · Baku, Baku Ekonomic Zone, Azerbaijan",
+   "url": "https://www.linkedin.com/jobs/view/4507012808",
+   "company": "Saipem",
+   "place": "Baku, Baku Ekonomic Zone, Azerbaijan",
+   "found_at": "2026-12-29T09:49:05.893961+00:00"
+  },
   {
    "id": "linkedin-4506681767",
    "title": "Skandi Acergy Chief Officer 03.03.2027 · DOF · Storebø, Vestland, Norway",
@@ -48,14 +56,6 @@
    "company": "Subsea7",
    "place": "Singapore",
    "found_at": "2026-12-23T07:53:52.458428+00:00"
-  },
-  {
-   "id": "linkedin-4505167324",
-   "title": "Skandi Launcher, 2nd Officer, 20/01/2027 · DOF · Aberdeen, Scotland, United Kingdom",
-   "url": "https://www.linkedin.com/jobs/view/4505167324",
-   "company": "DOF",
-   "place": "Aberdeen, Scotland, United Kingdom",
-   "found_at": "2026-12-22T08:47:21.452096+00:00"
   }
  ],
  "cards": [
@@ -226,12 +226,19 @@
    "title": "Skandi Acergy Chief Officer 03.03.2027",
    "place": "Storebø, Vestland, Norway",
    "link": "https://no.linkedin.com/company/dof-group-official"
+  },
+  {
+   "id": "4507012808",
+   "company": "Saipem",
+   "title": "2nd Offshore Construction Shift Supervisor",
+   "place": "Baku, Baku Ekonomic Zone, Azerbaijan",
+   "link": "https://it.linkedin.com/company/saipem"
   }
  ],
  "last": {
-  "time": "2026-12-29T08:22:14.669226+00:00",
-  "answered": 25,
+  "time": "2026-12-29T09:49:05.893961+00:00",
+  "answered": 28,
   "total": 41
  },
- "start": 56
+ "start": 43
 }
