@@ -3217,7 +3217,7 @@
   "maritimeforum": 266771,
   "seajobfinder": 43265,
   "onboard_su": 21126,
-  "marinejobs": 45697,
+  "marinejobs": 45701,
   "crewingua": 45727,
   "jobfor_seamen": 13101,
   "seamenjob": 107711,
@@ -3278,7 +3278,7 @@
   "teamlscofficial": 228,
   "danicacrewing": 1803,
   "official_ssa": 20596,
-  "crewjoin": 5861,
+  "crewjoin": 5866,
   "vak261": 4400,
   "offshorejobatsea": 14042,
   "lng_seafarer_jobs_channel": 233,
@@ -3335,7 +3335,7 @@
   "tankerjobatsea": 4329,
   "morskievakansiitop": 1703,
   "ukrainianseafarers": 5796,
-  "maritimejobcv": 314,
+  "maritimejobcv": 315,
   "o7czvp1_df0znwu0": 11276,
   "ocean_armada": 1128,
   "worldwidecrewing1": 52666
@@ -4637,8 +4637,8 @@
    "jobs": 0,
    "jdpo": 0,
    "off": 0,
-   "posts": 1,
-   "date": "2026-12-15"
+   "posts": 0,
+   "date": "2026-12-30"
   },
   "the_marytime_english": {
    "jobs": 0,
@@ -5401,7 +5401,8 @@
    "2026-12-26": 0,
    "2026-12-27": 1,
    "2026-12-28": 14,
-   "2026-12-29": 12
+   "2026-12-29": 12,
+   "2026-12-30": 0
   },
   "offshorevacancies": {
    "2026-12-08": 0,
@@ -7037,7 +7038,8 @@
    "2026-12-26": 4,
    "2026-12-27": 5,
    "2026-12-28": 5,
-   "2026-12-29": 7
+   "2026-12-29": 7,
+   "2026-12-30": 0
   },
   "o7czvp1_df0znwu0": {
    "2026-12-26": 0,
@@ -7081,9 +7083,9 @@
  },
  "dir_day": "2026-12-30",
  "search_cnt": {
-  "2026-12-30": 2
+  "2026-12-30": 3
  },
- "search_i": 94,
+ "search_i": 95,
  "user_chans": [
   "vak261",
   "vacanciess_at_sea",
