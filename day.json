@@ -23599,6 +23599,138 @@
 "dp_officer": false,
 "non_dp": false,
 "dp_hours": false
+},
+{
+"full": "Position publishing service was stopped for the night. Next 65 position(s) were not posted in main channel: 1. 2nd Officer on Container 2. 2nd Officer on Container 3. ETO on LNG Tanker 4. 4th Engineer on LNG Tanker 5. 3rd Engineer on LNG Tanker 6. 3rd Officer on LPG Tanker 7. 2nd Engineer on Drilling Ship 8. Chief Engineer on Accommodation Barge 9. Master on Accommodation Barge 10. 2nd Officer on Crude Oil Tanker and more 55 positions... If you dont want to miss any intresting position, join our bot @MarineCareerOfficialBot for free mailing service about new jobs in database. See you tomorrow.",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-29",
+"uk": "",
+"title": "Position publishing service was stopped for the night.",
+"url": "https://t.me/marinecareerorg/17809",
+"source": "Telegram: @marinecareerorg",
+"found": [
+"2nd officer",
+"2nd off"
+],
+"fp": "fp-39b210566ad77d7a",
+"offshore": true,
+"info": {
+"rank": "2nd Officer / 3rd Officer",
+"vessel": "Flotel, LPG"
+},
+"company": "",
+"place": "",
+"new": true,
+"repeat": false,
+"time": "2026-12-29T19:00:05+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": false
+},
+{
+"full": "Need Candidates for General Cargo Vessel https://oceancrew.org/vacancies/merchant/full-crew/ranks-for-general-cargo-vessel_28-12-2026?code=311660 CLICK HERE TO APPLY 🔺 🔺 SEND YOUR RESUME 🔺 🔺 Chief Officer 2nd Officer Chief Engineer Second Engineer Third Engineer ETR Bosun AB OS Fitter AB Excavator AB Cook Oiler Chief Cook #apply #cv #jobs #jobalert #maritime #oceancrew #merchant Photo: Illustration, doesn’t coincide the vacancy",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-29",
+"uk": "",
+"title": "Need Candidates for General Cargo Vessel",
+"url": "https://t.me/oceancrewjobs/33595",
+"source": "Telegram: @oceancrewjobs",
+"found": [
+"chief officer",
+"2nd officer",
+"2nd off"
+],
+"fp": "fp-7c215f537ca63d45",
+"offshore": false,
+"info": {
+"rank": "Chief Officer / 2nd Officer / AB",
+"vessel": "General cargo",
+"company": "https://oceancrew.org/vacancies/mer…"
+},
+"company": "",
+"place": "",
+"new": true,
+"repeat": false,
+"time": "2026-12-29T18:45:31+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": false
+},
+{
+"full": "Open Positions for Offshore & Dredging Fleet https://oceancrew.org/vacancies/offshore/full-crew/open-positions-for-offshore-and-dredging-fleet_28-12-2026?code=311660 CLICK HERE TO APPLY 🔺 🔺 SEND YOUR RESUME 🔺 🔺 2x Second Officer Bosun Deckhand 3x Second Engineer Second Backhoe Engineer 2x Shipselectronic Engineer Backhoe Operator Crane Operator Superintendent #apply #cv #jobs #jobalert #maritime #oceancrew #offshore Photo: Illustration, doesn’t coincide the vacancy",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-29",
+"uk": "",
+"title": "Open Positions for Offshore & Dredging Fleet",
+"url": "https://t.me/oceancrewjobs/33596",
+"source": "Telegram: @oceancrewjobs",
+"found": [
+"second officer"
+],
+"fp": "fp-28cbd76ddabc79d6",
+"offshore": true,
+"info": {
+"rank": "2nd Officer",
+"vessel": "Dredger",
+"company": "https://oceancrew.org/vacancies/off…"
+},
+"company": "",
+"place": "",
+"new": true,
+"repeat": false,
+"time": "2026-12-29T18:45:56+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": false
+},
+{
+"full": "Если нужно CV , можно сделать не выходя из Телеграм 🌊 При желании всегда можно редактировать и изменять цвет (тему) PDF. Доступно 4 варианта 💥💥💥 🌊 jobatsea.com 🖼 С картинки: TOP URGENT влые > AHTS orem any 4 $10,604 за м!сяць $250 за день Chief Officer SDPO 2nd Officer DPO 04 листопада 2025 04 листопада 2025 CV SENDING тое > OFFSHORE x2 eocco5e sending your CV two times to database of mo! more than 2000 emails emails",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-14",
+"uk": "",
+"title": "Если нужно CV , можно сделать не выходя из Телеграм 🌊",
+"url": "https://t.me/CREW_ARIA/14604",
+"source": "Telegram: @CREW_ARIA",
+"found": [
+"chief officer",
+"2nd officer",
+"sdpo",
+"dpo",
+"2nd off"
+],
+"fp": "fp-52f0a75bf3b1cd19",
+"offshore": true,
+"info": {
+"rank": "Chief Officer / 2nd Officer / SDPO",
+"vessel": "AHTS",
+"salary": "$10,604"
+},
+"company": "",
+"place": "",
+"new": true,
+"repeat": true,
+"time": "2026-12-29T18:43:56+00:00",
+"also": [
+"Telegram: @Merchant_Fleet",
+"Telegram: @Offshore_Vacancies",
+"Telegram: @Yacht_Vacancies",
+"Telegram: @Tanker_Vacancies"
+],
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": true,
+"non_dp": false,
+"dp_hours": false
 }
 ],
 "msg_ids": [
