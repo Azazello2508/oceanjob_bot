@@ -3399,7 +3399,7 @@
 "jobs@admsuae.com"
 ],
 "first": "2026-12-21",
-"last": "2026-12-22",
+"last": "2026-12-29",
 "links": {},
 "name": "",
 "off": 5,
@@ -3409,13 +3409,14 @@
 ],
 "so": 0,
 "sources": [
+"@crewjoin",
 "@marine_vacancy",
 "@marinejobs",
 "@offshorejobatsea",
 "@seamenjob"
 ],
 "telegram": [],
-"total": 7,
+"total": 8,
 "vessels": [
 "Offshore"
 ],
@@ -6904,6 +6905,32 @@
 "vessels": [],
 "website": "andromeda-shipping.com"
 },
+"andrsokol1@gmail.com": {
+"address": "",
+"city": "",
+"co": 1,
+"country": "",
+"emails": [
+"andrsokol1@gmail.com"
+],
+"first": "2026-12-29",
+"last": "2026-12-29",
+"links": {},
+"name": "",
+"off": 0,
+"offshore_hint": false,
+"phones": [],
+"so": 0,
+"sources": [
+"@marinejobs"
+],
+"telegram": [],
+"total": 1,
+"vessels": [
+"Tanker"
+],
+"website": ""
+},
 "andy523@ukr.net": {
 "address": "",
 "city": "",
@@ -8135,7 +8162,7 @@
 "@seamenjob"
 ],
 "telegram": [],
-"total": 90,
+"total": 92,
 "vessels": [
 "General cargo",
 "Offshore",
@@ -9735,19 +9762,20 @@
 "last": "2026-12-29",
 "links": {},
 "name": "",
-"off": 12,
+"off": 13,
 "offshore_hint": false,
 "phones": [],
 "so": 0,
 "sources": [
 "@cvsenderseaman",
 "@marine_vacancy",
+"@marinejobs",
 "@offshoreatsea",
 "@offshorejobatsea",
 "@seamenjob"
 ],
 "telegram": [],
-"total": 12,
+"total": 13,
 "vessels": [
 "Offshore"
 ],
@@ -13619,7 +13647,7 @@
 "recruitment@burgessyachts.com"
 ],
 "first": "2026-11-03",
-"last": "2026-12-21",
+"last": "2026-12-29",
 "links": {},
 "name": "",
 "off": 1,
@@ -13627,13 +13655,14 @@
 "phones": [],
 "so": 0,
 "sources": [
+"@crewjoin",
 "@findseajobs",
 "@marine_vacancy",
 "@marinejobs",
 "@seamenjob"
 ],
 "telegram": [],
-"total": 7,
+"total": 8,
 "vessels": [
 "Offshore"
 ],
@@ -15217,14 +15246,14 @@
 "companyukraine@ukr.net": {
 "address": "",
 "city": "",
-"co": 94,
+"co": 96,
 "country": "",
 "emails": [
 "companyukraine@ukr.net",
 "rossmarine.info@ukr.net"
 ],
 "first": "2026-11-18",
-"last": "2026-12-28",
+"last": "2026-12-29",
 "links": {},
 "name": "",
 "off": 9,
@@ -15236,7 +15265,7 @@
 "@vak261"
 ],
 "telegram": [],
-"total": 423,
+"total": 427,
 "vessels": [
 "Bulk",
 "Chemical",
@@ -17588,7 +17617,7 @@
 "@ukrcrewingsgroup"
 ],
 "telegram": [],
-"total": 51,
+"total": 52,
 "vessels": [
 "Bulk",
 "Dredger",
@@ -21299,7 +21328,7 @@
 "@seamenjob"
 ],
 "telegram": [],
-"total": 25,
+"total": 26,
 "vessels": [],
 "website": ""
 },
@@ -22522,7 +22551,7 @@
 "globalcrewing.ph": {
 "address": "",
 "city": "",
-"co": 1,
+"co": 2,
 "country": "",
 "emails": [
 "info@globalcrewing.ph"
@@ -22534,12 +22563,13 @@
 "off": 0,
 "offshore_hint": false,
 "phones": [],
-"so": 1,
+"so": 2,
 "sources": [
+"@marinejobs",
 "@seamenjob"
 ],
 "telegram": [],
-"total": 1,
+"total": 2,
 "vessels": [
 "Bulk"
 ],
@@ -28405,7 +28435,7 @@
 "@rekamore_su"
 ],
 "telegram": [],
-"total": 128,
+"total": 131,
 "vessels": [
 "Tug"
 ],
@@ -30545,7 +30575,7 @@
 "crewell": "https://crewell.net/en/companies/60385/"
 },
 "name": "LOWLAND INTERNATIONAL",
-"off": 53,
+"off": 54,
 "offshore_hint": false,
 "phones": [
 "+78124565902"
@@ -30566,7 +30596,7 @@
 "@marinejobs"
 ],
 "telegram": [],
-"total": 57,
+"total": 58,
 "uk": 1,
 "vessels": [
 "Bulk",
@@ -32073,12 +32103,12 @@
 "application@marisrecruitment.eu"
 ],
 "first": "2026-11-03",
-"last": "2026-12-21",
+"last": "2026-12-29",
 "links": {
 "crewell": "https://crewell.net/en/companies/139686/"
 },
 "name": "Maris Recruitment RO Group SRL",
-"off": 5,
+"off": 6,
 "offshore_hint": false,
 "phones": [],
 "so": 0,
@@ -32089,7 +32119,7 @@
 "crewell.net"
 ],
 "telegram": [],
-"total": 11,
+"total": 12,
 "vessels": [
 "Bulk",
 "Chemical",
@@ -34105,7 +34135,7 @@
 "@seamenjob"
 ],
 "telegram": [],
-"total": 25,
+"total": 26,
 "vessels": [
 "Ro-Ro/PCTC"
 ],
@@ -52334,7 +52364,7 @@
 "crewell": "https://crewell.net/en/companies/58901/"
 },
 "name": "Navis Crew Management",
-"off": 397,
+"off": 398,
 "offshore_hint": false,
 "phones": [
 "+380507055005",
@@ -52358,7 +52388,7 @@
 "@job_for_seaman"
 ],
 "telegram": [],
-"total": 414,
+"total": 415,
 "uk": 5,
 "vessels": [
 "Bulk",
@@ -52467,18 +52497,19 @@
 "nvms-ro-crew@navmar.eu"
 ],
 "first": "2026-11-04",
-"last": "2026-12-09",
+"last": "2026-12-29",
 "links": {},
 "name": "",
-"off": 6,
+"off": 8,
 "offshore_hint": false,
 "phones": [],
 "so": 3,
 "sources": [
-"@cvsenderseaman"
+"@cvsenderseaman",
+"@offshorejobatsea"
 ],
 "telegram": [],
-"total": 6,
+"total": 8,
 "vessels": [
 "Offshore",
 "Tug"
@@ -54377,7 +54408,7 @@
 "@vacanciess_at_sea"
 ],
 "telegram": [],
-"total": 10,
+"total": 11,
 "vessels": [
 "Bulk",
 "Container",
@@ -55320,7 +55351,7 @@
 "crewell": "https://crewell.net/en/companies/296784/"
 },
 "name": "OJ Crew Poland",
-"off": 336,
+"off": 337,
 "offshore_hint": false,
 "phones": [],
 "so": 58,
@@ -55341,7 +55372,7 @@
 "telegram": [
 "@tankerjobatsea"
 ],
-"total": 514,
+"total": 515,
 "uk": 20,
 "vessels": [
 "Bulk",
@@ -55743,7 +55774,7 @@
 "orca-crew.com": {
 "address": "Stefan Mihaileanu",
 "city": "Constanta",
-"co": 97,
+"co": 98,
 "country": "Romania",
 "emails": [
 "career@orca-crew.com",
@@ -55761,7 +55792,7 @@
 "crewell": "https://crewell.net/en/companies/168202/"
 },
 "name": "ORCA Crew Services",
-"off": 461,
+"off": 464,
 "offshore_hint": false,
 "phones": [
 "+38551336497"
@@ -55782,7 +55813,7 @@
 "@marine_vacancy"
 ],
 "telegram": [],
-"total": 683,
+"total": 687,
 "uk": 39,
 "vessels": [
 "Dredger",
@@ -58999,7 +59030,7 @@
 "@igorraymarine",
 "@tankerjobatsea"
 ],
-"total": 1402,
+"total": 1405,
 "vessels": [
 "Bulk",
 "Chemical",
@@ -59045,7 +59076,7 @@
 "re.crew@mail.ru"
 ],
 "first": "2026-12-14",
-"last": "2026-12-24",
+"last": "2026-12-29",
 "links": {},
 "name": "",
 "off": 0,
@@ -59060,7 +59091,7 @@
 "@the_first_nautical"
 ],
 "telegram": [],
-"total": 13,
+"total": 16,
 "vessels": [
 "Bulk",
 "General cargo",
@@ -60400,7 +60431,7 @@
 "crewell": "https://crewell.net/en/companies/265326/"
 },
 "name": "Ryan Ship Management Pvt. Ltd",
-"off": 310,
+"off": 311,
 "offshore_hint": true,
 "phones": [
 "+40750898682",
@@ -60428,7 +60459,7 @@
 "@gm_seaman_cv"
 ],
 "telegram": [],
-"total": 322,
+"total": 323,
 "uk": 5,
 "vessels": [
 "Bulk",
@@ -64195,7 +64226,7 @@
 "selectoffshore.com": {
 "address": "68 Lombard Street",
 "city": "London",
-"co": 228,
+"co": 229,
 "country": "United Kingdom",
 "emails": [
 "aaliyah.thurkettle@selectoffshore.com",
@@ -64213,7 +64244,7 @@
 "crewell": "https://crewell.net/en/companies/64960/"
 },
 "name": "Advance Global Recruitment Ltd",
-"off": 1411,
+"off": 1414,
 "offshore_hint": false,
 "phones": [
 "+4402037457901",
@@ -64222,7 +64253,7 @@
 "+971585312348",
 "+971585497792"
 ],
-"so": 202,
+"so": 203,
 "sources": [
 "@CREW_ARIA",
 "@MaritimeUkraine",
@@ -64240,8 +64271,8 @@
 "telegram": [
 "@cvpro_mailing"
 ],
-"total": 1412,
-"uk": 208,
+"total": 1415,
+"uk": 209,
 "vessels": [
 "Bulk",
 "Chemical",
@@ -64658,7 +64689,7 @@
 "country": "",
 "emails": [],
 "first": "2026-11-05",
-"last": "2026-12-28",
+"last": "2026-12-29",
 "links": {},
 "name": "",
 "off": 3,
@@ -64672,7 +64703,7 @@
 "@maritimeforum"
 ],
 "telegram": [],
-"total": 59,
+"total": 60,
 "vessels": [
 "Bulk",
 "Chemical",
@@ -66500,7 +66531,7 @@
 "+380937800894",
 "+380979435590"
 ],
-"so": 135,
+"so": 136,
 "sources": [
 "@CREW_ARIA",
 "@Merchant_Fleet",
@@ -66516,7 +66547,7 @@
 "@supermariner_ua"
 ],
 "telegram": [],
-"total": 671,
+"total": 673,
 "vessels": [
 "Bulk",
 "Chemical",
@@ -66726,7 +66757,7 @@
 "office@stargate-crewing.ro"
 ],
 "first": "2026-11-05",
-"last": "2026-12-24",
+"last": "2026-12-29",
 "links": {},
 "name": "Vessel Ro-Ro Company Stargate Crewing Agency",
 "off": 3,
@@ -66745,7 +66776,7 @@
 "telegram": [
 "@tankerjobatsea"
 ],
-"total": 16,
+"total": 17,
 "vessels": [
 "Bulk",
 "Chemical",
@@ -67505,7 +67536,7 @@
 "crew@success-services.ru"
 ],
 "first": "2026-11-03",
-"last": "2026-12-26",
+"last": "2026-12-29",
 "links": {
 "crewell": "https://crewell.net/en/companies/290317/"
 },
@@ -67526,7 +67557,7 @@
 "crewell.net"
 ],
 "telegram": [],
-"total": 45,
+"total": 47,
 "vessels": [
 "Bulk",
 "Chemical",
@@ -69272,12 +69303,12 @@
 "crewell": "https://crewell.net/en/companies/194804/"
 },
 "name": "Transport & Offshore Services Ukraine",
-"off": 817,
+"off": 818,
 "offshore_hint": false,
 "phones": [
 "+380672802995"
 ],
-"so": 179,
+"so": 180,
 "sources": [
 "@MaritimeUkraine",
 "@OffshoreFleetJob",
@@ -69293,7 +69324,7 @@
 "@help_seafarers"
 ],
 "telegram": [],
-"total": 894,
+"total": 895,
 "uk": 30,
 "vessels": [
 "Bulk",
@@ -72752,7 +72783,7 @@
 "@elektroteknikofficer"
 ],
 "telegram": [],
-"total": 686,
+"total": 687,
 "uk": 17,
 "vessels": [
 "Bulk",
@@ -73789,7 +73820,7 @@
 "crewing@winot-ou.com"
 ],
 "first": "2026-11-03",
-"last": "2026-12-21",
+"last": "2026-12-29",
 "links": {
 "crewell": "https://crewell.net/en/companies/364112/"
 },
@@ -73806,16 +73837,16 @@
 "@Offshore_Vacancies",
 "@OnlyOffshore",
 "@SM_job_center",
+"@crewjoin",
 "@crewtrud",
 "@cvsenderseaman",
 "@job_for_seaman",
 "@marine_vacancy",
 "@marinejobs",
-"@maritimeforum",
-"@offshorejobatsea"
+"@maritimeforum"
 ],
 "telegram": [],
-"total": 38,
+"total": 39,
 "vessels": [
 "Offshore"
 ],
@@ -78272,7 +78303,7 @@
 "ALPHACREW": 3665,
 "BSMCSCUKRAINE": 4724,
 "CREW_ARIA": 14588,
-"Crew_Radar": 4673,
+"Crew_Radar": 4697,
 "JobForMariners": 1233,
 "MCA_7_SEAS": 3616,
 "MarineOdessa": 6419,
@@ -78291,10 +78322,10 @@
 "Seamanwork": 37723,
 "TSMexp": 900,
 "Tanker_Vacancies": 611,
-"Ukrainianseafarers": 5793,
+"Ukrainianseafarers": 5795,
 "Vesselwork1": 59577,
 "VshipsOffshoreOpenings": 331,
-"WORLDWIDECREWING1": 52655,
+"WORLDWIDECREWING1": 52657,
 "Yacht_Vacancies": 378,
 "alla_mariner_vacancies": 1548,
 "allcrewing": 3871,
@@ -78302,15 +78333,15 @@
 "ariesnav": 5410,
 "armatorcrewing": 4593,
 "asapcrewing": 607,
-"balticcareer": 7130,
+"balticcareer": 7131,
 "crewingservices": 42610,
 "crewingua": 45719,
-"crewjoin": 5804,
-"crewtrud": 15240,
+"crewjoin": 5808,
+"crewtrud": 15246,
 "crs_vacancies": 3626,
 "cruiseshipjobs": 25,
 "cvcrewcom": 12935,
-"cvsenderseaman": 19600,
+"cvsenderseaman": 19611,
 "danicacrewing": 1803,
 "denizcilim": 3906,
 "denmax_ua": 375,
@@ -78330,7 +78361,7 @@
 "lng_seafarer_jobs_channel": 233,
 "marine_vacancy": 6072,
 "marinecareerorg": 17808,
-"marinejobs": 45686,
+"marinejobs": 45694,
 "marinejobz": 194160,
 "marineman_ltd": 48765,
 "marinemaneuseafarers": 15123,
@@ -78338,51 +78369,51 @@
 "marinemanindonesia": 9073,
 "marinemanwetfleet": 8111,
 "mariscrew_jobs": 140,
-"maritimeforum": 266671,
+"maritimeforum": 266688,
 "maritimejobcv": 307,
 "merchantFleetJob": 80555,
 "merchantNavyrealjob": 269,
-"morehod_ru": 32176,
-"morskievakansiitop": 1696,
+"morehod_ru": 32178,
+"morskievakansiitop": 1697,
 "o7czVP1_Df0zNWU0": 11276,
 "ocean_armada": 1128,
 "oceancrewjobs": 33590,
 "off23_vacancy": 46922,
 "offshoreatsea": 27582,
 "offshorecv": 1663,
-"offshorejobatsea": 13980,
+"offshorejobatsea": 13983,
 "offshoreoffer": 10307,
-"offshorevacancies": 48194,
+"offshorevacancies": 48197,
 "oilrigs": 778,
 "olive_crew": 3108,
 "onboard_su": 21125,
 "osg_sm": 1433,
 "passengerFleetJob": 3303,
 "pervoemorskoe": 4581,
-"rabota_v_more2": 137251,
+"rabota_v_more2": 137253,
 "rabota_v_more4": 14459,
-"rabota_v_more_russia": 18477,
-"raymarinecrewing": 3540,
-"rekamore_su": 168833,
-"roster_marine": 1767,
+"rabota_v_more_russia": 18479,
+"raymarinecrewing": 3542,
+"rekamore_su": 168834,
+"roster_marine": 1768,
 "sea111work": 358,
 "seajobfinder": 43262,
 "sealander_crewing": 29583,
-"seamans_groupinfo": 25380,
-"seamenjob": 107694,
+"seamans_groupinfo": 25383,
+"seamenjob": 107695,
 "seamenvacancy": 1450,
-"seavacancies": 25551,
+"seavacancies": 25558,
 "shipcrewing": 15033,
 "shipjobsindia": 420,
-"shiprecruitelegram": 7374,
+"shiprecruitelegram": 7376,
 "shipscreweu": 16863,
 "sidantey": 399,
 "skcrewing1": 13104,
 "stellamarine_public": 444,
 "supermariner_ua": 4103,
-"tankerjobatsea": 4306,
+"tankerjobatsea": 4310,
 "teamLSCofficial": 228,
-"the_first_nautical": 67892,
+"the_first_nautical": 67900,
 "truemalina_offshore": 946,
 "ukrcrewing_chat": 2548,
 "ukrcrewing_official": 2437,
@@ -78390,7 +78421,7 @@
 "ultramarinvacancies": 382,
 "univis_crewing": 5102,
 "vacanciess_at_sea": 151821,
-"vak261": 4390,
+"vak261": 4393,
 "vesselsea": 3240,
 "viramaritime": 245,
 "vshipsoffshore": 1070
