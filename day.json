@@ -6865,7 +6865,7 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": false,
 "time": "2026-12-29T06:30:20.553877+00:00",
 "entry_seen": true,
@@ -6899,7 +6899,7 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": true,
 "time": "2026-12-29T06:14:05+00:00",
 "entry_seen": true,
@@ -6929,9 +6929,73 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": false,
 "time": "2026-12-29T06:17:59+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": false
+},
+{
+"full": "Chief Officer — LPG Carrier (VLGC) — Denmax-ua Chief Officer — LPG Carrier (VLGC) Chief Officer LPG Carrier Salary 12 700–13 500 USD per month Contract 3 months Joining 31 Dec 2026 Posted 29 Dec 2026 Views 0 Compare contract pay Share Job description We are looking for a Chief Officer for a Very Large Gas Carrier (VLGC) on a 3-month contract. The monthly salary is 12,700–13,500 USD, and joining is planned for 31 December 2026. Vessel particulars Type: Very Large Gas Carrier (VLGC) Year built: 2023 Deadweight: 58,666 DWT Crew: mixed Requirements Good command of English. How to apply Apply by e-mail: your mail app opens a ready letter to the crewing manager; just attach your CV. Apply for this Position How to apply — step by step Never pay for a job, medical, certificates or a contract — a request for money is a scam. Crewing agency contacts E-mail crewing@agency-mail.com Phone +00 000 000 00 00 Sign in to apply. Each week one vacancy is free — the agency's e-mail and phone, and applying; a subscription removes the limit. A free vacancy and sending your CV through the portal need a profile with a first name, last name, phone and rank. Sign in Create a free account How this salary com",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-29",
+"uk": "",
+"title": "Chief Officer — LPG Carrier (VLGC)",
+"url": "https://seajobs.pro/jobs/chief-officer-lpg-carrier-vlgc-7736a631-51f0-4fdc-a09a-f9411c05f97c",
+"source": "seajobs.pro",
+"found": [],
+"fp": null,
+"offshore": false,
+"info": {
+"rank": "Chief Officer",
+"vessel": "LPG"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-29T06:50:50.708157+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": false
+},
+{
+"full": "ASAP: Chief Officer — VLGC (Jernas) — BSM Crewing Service Centre Ukraine · UK ASAP: Chief Officer — VLGC (Jernas) Chief Officer LPG Carrier Contract 4 months Posted 29 Dec 2026 Views 0 Share Job description BSM Crewing Service Centre Ukraine urgently needs a Chief Officer ASAP for the VLGC Jernas. The contract runs for 4 months, and employment is free of charge for the seafarer. Vacancy is open to Ukrainian nationals only. Requirements VLGC experience is required. Minimum 1 year of experience in this vessel type. Ukrainian citizenship only. Note that all vessels in this trade pass through the HRA (High Risk Area). How to apply Apply by e-mail: your mail app opens a ready letter to the crewing manager; just attach your CV. Apply for this Position How to apply — step by step Never pay for a job, medical, certificates or a contract — a request for money is a scam. Crewing agency contacts E-mail crewing@agency-mail.com Phone +00 000 000 00 00 Sign in to apply. Each week one vacancy is free — the agency's e-mail and phone, and applying; a subscription removes the limit. A free vacancy and sending your CV through the portal need a profile with a first name, last name, phone and rank. Sig",
+"req": [
+{
+"kind": "nation",
+"need": "nationals only",
+"text": "Vacancy is open to Ukrainian nationals only. Requirements VLGC experience"
+},
+{
+"kind": "exp",
+"need": 1,
+"text": "VLGC experience is required. Minimum 1 year of experience in this vessel type. Ukrainia"
+}
+],
+"flags": [],
+"first_seen": "2026-12-29",
+"uk": "",
+"title": "ASAP: Chief Officer — VLGC (Jernas)",
+"url": "https://seajobs.pro/jobs/asap-chief-officer-vlgc-jernas-a4adc5de-8955-4b8b-b968-9da6e9663c62",
+"source": "seajobs.pro",
+"found": [],
+"fp": null,
+"offshore": false,
+"info": {
+"rank": "Chief Officer"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-29T06:50:50.900572+00:00",
 "entry_seen": true,
 "junior_dp": false,
 "dp_officer": false,
@@ -6940,19 +7004,19 @@
 }
 ],
 "msg_ids": [
-17364,
-17365,
-17366,
-17367,
-17368,
-17369,
-17370
+17371,
+17372,
+17373,
+17374,
+17375,
+17376,
+17377
 ],
-"last_list": "2026-12-29T06:11:46.628671+00:00",
+"last_list": "2026-12-29T06:55:06.233858+00:00",
 "uk_prev": 11,
-"cleared_upto": 17363,
+"cleared_upto": 17370,
 "last_full": "2026-12-29T06:27:53.557688+00:00",
-"last_msg_id": 17370,
+"last_msg_id": 17377,
 "alert_ids": [
 17363
 ]
