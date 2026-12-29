@@ -2174,8 +2174,8 @@
   },
   "dm_elexusdtool": {
    "name": "DM_ELEXUSDTOOL",
-   "n": 41,
-   "last": "2026-12-29",
+   "n": 42,
+   "last": "2026-12-30",
    "how": [
     "упоминание"
    ]
@@ -3217,7 +3217,7 @@
   "maritimeforum": 266771,
   "seajobfinder": 43265,
   "onboard_su": 21126,
-  "marinejobs": 45701,
+  "marinejobs": 45704,
   "crewingua": 45727,
   "jobfor_seamen": 13101,
   "seamenjob": 107711,
@@ -3278,7 +3278,7 @@
   "teamlscofficial": 228,
   "danicacrewing": 1803,
   "official_ssa": 20596,
-  "crewjoin": 5866,
+  "crewjoin": 5872,
   "vak261": 4400,
   "offshorejobatsea": 14042,
   "lng_seafarer_jobs_channel": 233,
@@ -3288,7 +3288,7 @@
   "rabota_v_more2": 137259,
   "crewtrud": 15246,
   "sea111work": 358,
-  "crew_aria": 14609,
+  "crew_aria": 14611,
   "offshore_vacancies": 1202,
   "marineodessa": 6419,
   "seamanwork": 37723,
@@ -3309,8 +3309,8 @@
   "crewingservices": 42618,
   "ukrcrewingsgroup": 46345,
   "seavacancies": 25561,
-  "off23_vacancy": 46926,
-  "shipcrewing": 15033,
+  "off23_vacancy": 46939,
+  "shipcrewing": 15038,
   "seamans_groupinfo": 25383,
   "jobspelaut": 15235,
   "marinemanwetfleet": 8118,
@@ -3321,7 +3321,7 @@
   "elektroteknikofficer": 9017,
   "viramaritime": 245,
   "yacht_vacancies": 381,
-  "tanker_vacancies": 614,
+  "tanker_vacancies": 623,
   "id2144892448": 2624,
   "armatorcrewing": 4593,
   "iqrew_management": 8357,
@@ -5402,7 +5402,7 @@
    "2026-12-27": 1,
    "2026-12-28": 14,
    "2026-12-29": 12,
-   "2026-12-30": 0
+   "2026-12-30": 1
   },
   "offshorevacancies": {
    "2026-12-08": 0,
@@ -6762,7 +6762,8 @@
    "2026-12-26": 5,
    "2026-12-27": 0,
    "2026-12-28": 10,
-   "2026-12-29": 27
+   "2026-12-29": 27,
+   "2026-12-30": 4
   },
   "shipcrewing": {
    "2026-12-14": 1,
@@ -6780,7 +6781,8 @@
    "2026-12-26": 0,
    "2026-12-27": 0,
    "2026-12-28": 1,
-   "2026-12-29": 1
+   "2026-12-29": 1,
+   "2026-12-30": 0
   },
   "help_seafarers": {
    "2026-12-14": 2,
@@ -6931,7 +6933,8 @@
    "2026-12-20": 0,
    "2026-12-21": 0,
    "2026-12-28": 0,
-   "2026-12-29": 1
+   "2026-12-29": 1,
+   "2026-12-30": 0
   },
   "id2144892448": {
    "2026-12-21": 2,
@@ -7083,9 +7086,9 @@
  },
  "dir_day": "2026-12-30",
  "search_cnt": {
-  "2026-12-30": 3
+  "2026-12-30": 4
  },
- "search_i": 95,
+ "search_i": 96,
  "user_chans": [
   "vak261",
   "vacanciess_at_sea",
