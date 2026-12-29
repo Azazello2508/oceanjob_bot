@@ -12633,6 +12633,879 @@
 "dp_officer": false,
 "non_dp": false,
 "dp_hours": false
+},
+{
+"full": "Chief Officer — Crude Oil Tanker 115 338 DWT 2006 г. постройки Russian Federation Посадка через 11 дней, 9 янв 2027 Chief Officer Зарплата 11 000 – 11 500 USD в месяц · контракт 4 месяца OceanStaff Crew Management Проверенная компания 5 мин. назад Batumi 0 просмотров Опубликовано 29 дек 2026 · 4 минуты назад",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-29",
+"uk": "",
+"title": "Chief Officer",
+"url": "https://seajobs.ru/ru/vacancy/19210/chief-officer-crude-oil-tanker",
+"source": "seajobs.ru",
+"found": [],
+"fp": null,
+"offshore": false,
+"info": {
+"rank": "Chief Officer",
+"vessel": "Crude oil tanker"
+},
+"company": "",
+"place": "",
+"new": true,
+"repeat": false,
+"time": "2026-12-29T10:33:41.407955+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": false
+},
+{
+"full": "Offshore Crew Vacancies on ERRV (UK Flag) Found 29 Dec — Multiple offshore positions are available for an ERRV vessel under the UK flag, joining in Den Helder, Netherlands. Open roles include Master, Chief Officer, 2nd Officer, Chief Engineer, 2nd Engineer, 3rd Engineer, Able Seaman, and Cook. The rotation is 8 weeks on and 8 weeks off, with the contract extending until June 2027, potentially including a delivery voyage to Spain.",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-29",
+"uk": "UK в названии вакансии",
+"title": "Offshore Crew Vacancies on ERRV (UK Flag) Found 29 Dec",
+"url": "https://maritime-union.com/job/267484",
+"source": "maritime-union.com",
+"found": [],
+"fp": null,
+"offshore": true,
+"info": {
+"vessel": "ERRV",
+"company": "Offshore Crew Vacancies on ERRV (UK…"
+},
+"company": "",
+"place": "",
+"new": true,
+"repeat": false,
+"time": "2026-12-29T10:34:01.487881+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": false
+},
+{
+"full": "Master, Chief Officer, Engineer, ETO Jobs on Bulk Carrier Found 29 Dec — Vacancies are available for Master, Chief Officer, Chief Engineer, 2nd Engineer, and ETO positions on Panamax and Handy size Bulk Carriers. Qualified candidates are encouraged to apply.",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-29",
+"uk": "",
+"title": "Master, Chief Officer, Engineer, ETO Jobs on Bulk Carrier Found 29 Dec",
+"url": "https://maritime-union.com/job/267493",
+"source": "maritime-union.com",
+"found": [],
+"fp": null,
+"offshore": false,
+"info": {
+"rank": "Chief Officer",
+"vessel": "Bulk carrier"
+},
+"company": "",
+"place": "",
+"new": true,
+"repeat": false,
+"time": "2026-12-29T10:34:01.938514+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": false
+},
+{
+"full": "2nd Officer Job on AHTS DP2 Vessel Found 29 Dec — A 2nd Officer is needed for an AHTS DP2 vessel for a short-term relief job, approximately 1-2 weeks, with joining at the end of January. The role involves a salvage operation in the Strait of Hormuz. Candidates require at least 1 year of experience as a DPO on AHTS DP vessels, a valid QE medical and approval, OMF card, OPITO-approved H2S and BOSIET certificates, and all valid documents. Salary is 300 USD per day, with a bonus structure during towage periods.",
+"req": [
+{
+"kind": "exp",
+"need": 1,
+"text": "Candidates require at least 1 year of experience as a DPO on AHTS DP vessels"
+}
+],
+"flags": [],
+"first_seen": "2026-12-29",
+"uk": "",
+"title": "2nd Officer Job on AHTS DP2 Vessel Found 29 Dec",
+"url": "https://maritime-union.com/job/267499",
+"source": "maritime-union.com",
+"found": [],
+"fp": null,
+"offshore": true,
+"info": {
+"rank": "2nd Officer",
+"vessel": "AHTS"
+},
+"company": "",
+"place": "",
+"new": true,
+"repeat": false,
+"time": "2026-12-29T10:34:02.424776+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": true,
+"non_dp": false,
+"dp_hours": true
+},
+{
+"full": "Offshore Crew Vacancy: Chief Officer (DPO), ETO, AB on PSV DP2 Found 29 Dec — Experienced seafarers are sought for a PSV DP2 vessel, with joining scheduled for mid-January. Open positions include Chief Officer with DPO certification, an ETO holding an NI DPVM, and an Able Seaman. Candidates should possess the necessary qualifications for these offshore roles.",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-29",
+"uk": "",
+"title": "Offshore Crew Vacancy: Chief Officer (DPO), ETO, AB on PSV DP2 Found 29 Dec",
+"url": "https://maritime-union.com/job/267503",
+"source": "maritime-union.com",
+"found": [],
+"fp": null,
+"offshore": true,
+"info": {
+"rank": "Chief Officer / DPO / AB",
+"vessel": "PSV",
+"company": "Offshore Crew Vacancy: Chief Office…"
+},
+"company": "",
+"place": "",
+"new": true,
+"repeat": false,
+"time": "2026-12-29T10:34:02.899190+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": false
+},
+{
+"full": "Chief Mate Job on AHTS DP2 Vessel Found 29 Dec — A Chief Mate position is available on an AHTS DP2 vessel operating in Europe. The role requires experience on similar vessels and specifically rig move experience. Joining is expected at the end of January for a 6-week contract. Interested candidates should apply via the jobs portal or by sending their CV to the recruitment email.",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-29",
+"uk": "",
+"title": "Chief Mate Job on AHTS DP2 Vessel Found 29 Dec",
+"url": "https://maritime-union.com/job/267504",
+"source": "maritime-union.com",
+"found": [],
+"fp": null,
+"offshore": true,
+"info": {
+"rank": "Chief Officer",
+"vessel": "AHTS"
+},
+"company": "",
+"place": "",
+"new": true,
+"repeat": false,
+"time": "2026-12-29T10:34:03.334353+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": false
+},
+{
+"full": "Chief Officer on Container 7500-8000 $ at Vita Maritime Ltd — Location: Description: Chief Officer on Container 7500-8000 $ Vessel type:Container Year of vessel's construction:2019 DWT:38598 We are currently looking for candidates with the following requirements: • Minimum 12 months of experience on the same type of vessel, similar size, and in the same rank. • Only candidates with stable sea service will be considered *JOB AT SEA | All Vacancies | https://t.me/jobatseamerchant* Apply to this job",
+"req": [
+{
+"kind": "nation",
+"need": "Only candidates",
+"text": "size, and in the same rank. • Only candidates with stable sea service will"
+},
+{
+"kind": "exp",
+"need": 1,
+"text": "owing requirements: • Minimum 12 months of experience on the same type of vessel, s"
+}
+],
+"flags": [],
+"first_seen": "2026-12-21",
+"uk": "",
+"title": "Chief Officer on Container 7500-8000 $ at Vita Maritime Ltd",
+"url": "http://jobatsea.online/job/628776/chief-officer-on-container-7500-8000-at-vita-maritime-ltd/",
+"source": "jobatsea.online",
+"found": [],
+"fp": null,
+"offshore": false,
+"info": {
+"rank": "Chief Officer",
+"vessel": "Container",
+"salary": "7500-8000 $",
+"company": "Chief Officer on Container 7500-800…"
+},
+"company": "",
+"place": "",
+"new": true,
+"repeat": false,
+"time": "2026-12-29T10:34:05.528296+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": false
+},
+{
+"full": "2nd Officer on the ship Container Citizenship: Russia, Ukraine Duration: 4 months Landing date: 11.01.2027 Ch. engine: Mak DWT: 11 500 Year of construction: 2 004 4 000 $ per month — *** › *** › *** Position *** on vessel *** *** *** *** Salary *** *** Citizenship *** Contract duration *** Joining date *** Main engine *** DWT *** Year built *** *** Company *** Company *** *** Vessel Vessel type *** Year built *** DWT *** Sign in or register to open this vacancy",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-29",
+"uk": "",
+"title": "2nd Officer on the ship Container Citizenship: Russia, Ukraine Duration: 4 months Landing date: 11.01.2027 Ch. engine: Mak DWT: 11 500 Year of construction: 2 0…",
+"url": "https://gloap.net/en/vacancy/item/443443/",
+"source": "gloap.net",
+"found": [],
+"fp": null,
+"offshore": false,
+"info": {
+"rank": "2nd Officer",
+"vessel": "Container",
+"contract": "4 months Landing date: 11",
+"salary": "2 004 4 000 $"
+},
+"company": "",
+"place": "",
+"new": true,
+"repeat": false,
+"time": "2026-12-29T10:34:22.150972+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": false
+},
+{
+"full": "Chief Officer — Chief Officer Helios Nautical Crewing Ltd Crewing agency Posted today Salary $9,000 Monthly Joining and contract Contract 3+2 months Requirements Citizenship Any English B2 Medical national STCW certificate Vessel Vessel type Crude Oil Tanker DWT 120,000 t Year built 2006 Flag Liberia Apply Similar jobs Chief Officer $7,500 Monthly Siberian Maritime Agency LLC Crewing agency Posted 25 Nov Joining date 1–31 Dec 2026 Contract 4±1 months Citizenship Any Vessel Bulk Carrier · 35,248 DWT Chief Officer €6,000 Monthly Siberian Maritime Agency LLC Crewing agency Posted 19 Nov Joining date 15 Jan 2027 Contract 3±1 months Citizenship Any Vessel Dry Cargo · 5,223 DWT Chief Officer $8,000 Monthly Siberian Maritime Agency LLC Crewing agency Posted 19 Nov Joining date 1–31 Dec 2026 Contract 5±1 months Citizenship Any Vessel Bulk Carrier · 93,759 DWT Chief Officer $12,654 Monthly Danica Crewing Specialists Crewing agency Joining date 15 Jan 2027 Contract 4 months Vessel Underway Habari Crude Oil Tanker · 317,663 DWT Singapore SG SIN Kiire JP KII ATD 27 Dec 29% sailed draught 19.5 m Chief Officer Negotiable UNAONE SHIP MANAGEMENT PVT LTD Crewing agency Posted 30 Nov Contract - Vess",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-29",
+"uk": "",
+"title": "Chief Officer",
+"url": "https://crewing.rynda.io/en/jobs/chief-officer-ext-61619",
+"source": "crewing.rynda.io",
+"found": [],
+"fp": null,
+"offshore": false,
+"info": {
+"rank": "Chief Officer"
+},
+"company": "",
+"place": "",
+"new": true,
+"repeat": false,
+"time": "2026-12-29T10:35:23.483497+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": false
+},
+{
+"full": "Chief Officer — Chief Officer Epsilon Hellas (Overseas) Ltd Crewing agency Posted today Salary $8,000 – $14,000 Monthly Joining and contract Joining date 15 Jan 2027 Contract 1 month Requirements Citizenship Ukraine Vessel Vessel type Jack-Up Rig Apply Similar jobs Chief Officer $9,000 Monthly KT Ship Ltd Crewing agency Posted 22 Oct Joining date 1 Feb 2027 Contract 4 months Citizenship Any Vessel Heavy Lift Vessel · 32,279 DWT Chief Officer $9,000 Monthly KT Ship Ltd Crewing agency Posted 22 Oct Joining date 15 Feb 2027 Contract 4 months Citizenship Any Vessel Heavy Lift Vessel · 32,134 DWT Chief Officer $7,900 Monthly KT Ship Ltd Crewing agency Posted 2 Nov Joining date 1–31 Dec 2026 Contract 4±1 months Citizenship Any Vessel Container Ship Chief Officer Negotiable Jesseena Marine Services Pvt. Ltd. Crewing agency Posted 3 Dec Contract - Vessel Jack-Up Rig Chief Officer Negotiable AAVISHKA SHIPPING PVT LTD. Crewing agency Posted 7 Dec Contract 3-6 months Vessel Jack-Up Rig Chief Officer ASAP $550 Per day Navis Crew Management Crewing agency Joining date 29 Dec 2026 Contract 60 days Vessel Jack-Up Rig Good to know Card Chief officer duties and responsibilities on ship Card Ship st",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-29",
+"uk": "",
+"title": "Chief Officer",
+"url": "https://crewing.rynda.io/en/jobs/chief-officer-ext-61625",
+"source": "crewing.rynda.io",
+"found": [],
+"fp": null,
+"offshore": false,
+"info": {
+"rank": "Chief Officer"
+},
+"company": "",
+"place": "",
+"new": true,
+"repeat": false,
+"time": "2026-12-29T10:35:24.011292+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": false
+},
+{
+"full": "2Nd Officer — 2nd Officer Epsilon Hellas (Overseas) Ltd Crewing agency Posted today Salary $4,500 – $7,000 Monthly Joining and contract Joining date 15 Jan 2027 Contract 1 month Requirements Citizenship Ukraine Vessel Vessel type Jack-Up Rig Apply Similar jobs Second Officer $4,600 – $5,500 Monthly Fleet Movement Group LLC Crewing agency Posted 11 Dec Joining date 5–10 Jan 2027 Contract 6 months Citizenship Any Vessel Oil Tanker · 105,188 DWT Second Officer $3,700 Monthly Siberian Maritime Agency LLC Crewing agency Posted 4 Dec Joining date 10 Feb 2027 Contract 3±1 months Citizenship Russia only Vessel Container Ship · 11,424 DWT Second Officer €3,700 Monthly Siberian Maritime Agency LLC Crewing agency Posted 4 Dec Joining date 10 Jan 2027 Contract 3±1 months Citizenship Russia only Vessel Container Ship · 11,424 DWT 2nd Officer Negotiable Jesseena Marine Services Pvt. Ltd. Crewing agency Posted 3 Dec Contract - Vessel Jack-Up Rig 2nd Officer Negotiable AAVISHKA SHIPPING PVT LTD. Crewing agency Posted 7 Dec Contract 3-6 months Vessel Jack-Up Rig 2nd Officer ASAP $4,000 Monthly Ocean Armada Crewing agency Posted 7 Dec Contract 4 months Vessel Jack-Up Rig Good to know Card OOW handov",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-29",
+"uk": "",
+"title": "2Nd Officer",
+"url": "https://crewing.rynda.io/en/jobs/2nd-officer-ext-61626",
+"source": "crewing.rynda.io",
+"found": [],
+"fp": null,
+"offshore": false,
+"info": {
+"rank": "2nd Officer"
+},
+"company": "",
+"place": "",
+"new": true,
+"repeat": false,
+"time": "2026-12-29T10:35:24.600560+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": false
+},
+{
+"full": "Second Officer Vessel type LPG Carrier Contract 2+2 Salary $5,200 Joining 04.01.2027 — Company Ray Marine Crewing — Second Officer LPG Carrier Vacancy #1723 · Posted 29.12.2026 Salary $5,200 per month Joining 04.01.2027 Contract 2+2 Ray Marine Crewing is hiring a Second Officer for an LPG Carrier. Vessel Vessel type LPG Carrier Built 2007 Deadweight 26,000 DWT Requirements Good working English Documents and certificates valid for at least 1 year About Ray Marine Ray Marine is a crewing agency based in Odesa, Ukraine, certified to ISO 9001:2015 and MLC 2006. We provide officers and ratings for the international merchant fleet. Similar vacancies All vacancies → LPG Carrier Second Officer Salary $5,200 Contract 2+2 Joining 04.01.2027 Details LPG Carrier Chief Engineer Salary $12,500 Joining ASAP Details LPG Carrier Second Engineer Salary $8,500 Joining ASAP Details",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-29",
+"uk": "",
+"title": "Second Officer Vessel type LPG Carrier Contract 2+2 Salary $5,200 Joining 04.01.2027 — Company Ray Marine Crewing",
+"url": "https://raymarinecrewing.com/vacancies/second-officer-lpg-carrier-1723/",
+"source": "Сайты агентств",
+"found": [],
+"fp": null,
+"offshore": true,
+"info": {
+"rank": "2nd Officer",
+"vessel": "LPG",
+"salary": "$5,200 Joining 04.01.2027 — Co…",
+"joining": "04.01.2027 — Company Ray Marin",
+"contract": "2+2 Salary $5,200 Joining",
+"company": "Second Officer Vessel type LPG Carr…"
+},
+"company": "Company Ray Marine Crewing",
+"place": "",
+"new": true,
+"repeat": false,
+"time": "2026-12-29T10:35:49.444076+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": false
+},
+{
+"full": "🚢 Вакансия №1 — LPG Tanker (Новое судно 2025 г.) Рассмотрим в старт с чистым паспортом моряка Only Ukrainian 🇺🇦 • Должность: 2nd Officer (2-й помощник капитана) • Тип судна: LPG Tanker • Год постройки: 2025 • DWT: 34 000 • Зарплата: 5 200 USD / мес. • Контракт: 2+2 месяца • Посадка: 04.01.2027 (в Европе) • Район работы: Безопасный регион (вне зоны HRA, судно без санкций) 🚢 Вакансия №2 — LPG Tanker (2007 г.) Рассмотрим в страт с чистым паспортом моряка Only Ukrainian 🇺🇦 • Должность: 2nd Officer (2-й помощник капитана) • Тип судна: LPG Tanker • Год постройки: 2007 • DWT: 27 000 • Зарплата: 5 200 USD / мес. • Контракт: 2+2 месяца • Посадка: 04.01.2027 • Требования: Возраст до 40 лет • Телефон / WhatsApp / Telegram: +380635287905",
+"req": [
+{
+"kind": "age",
+"need": 40,
+"text": "дка: 04.01.2027 • Требования: Возраст до 40 лет • Телефон / WhatsApp / Te"
+}
+],
+"flags": [],
+"first_seen": "2026-12-29",
+"uk": "",
+"title": "Вакансия №1 — LPG Tanker (Новое судно 2025 г.)",
+"url": "https://t.me/maritimeforum/266668",
+"source": "Telegram: @maritimeforum",
+"found": [
+"2nd officer",
+"2nd off"
+],
+"fp": "fp-2508be6b7c9494f8",
+"offshore": false,
+"info": {
+"rank": "2nd Officer",
+"vessel": "LPG",
+"salary": "5 200 USD / мес",
+"joining": "04.01.2027 (в Европе)",
+"contract": "2+2 месяца"
+},
+"company": "",
+"place": "",
+"new": true,
+"repeat": false,
+"time": "2026-12-29T10:32:31+00:00",
+"also": [
+"Telegram: @Official_SSA"
+],
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": false
+},
+{
+"full": "🚢 💼 YOA Crew is hiring experienced yacht crew for Motor & Sailing Yachts! 🛳️ Deck Department: • Captain – USD 14,000 • 2nd Officer – USD 7,500 • Bosun – USD 5,300 • Deckhand/Mate – USD 5,500 • Deckhand – USD 5,000 ⚙️ Engineering Department: • Chief Engineer – EUR 8,000 • 2nd Engineer – USD 8,000 👨‍🍳 Galley Department: • Sole Chef – USD 8,500 • Sous Chef/2nd Chef – USD 8,500 🛋️ Interior Department: • Chief Steward(ess) – USD 7,500 • 2nd Steward(ess) – EUR 4,000 • Steward(ess) – EUR 150 per day • Cook/Steward(ess) – USD 4,500 • Service Steward(ess) – USD 4,000 ✉️ Contact: dre@yoacrew.com #YachtingJobs #CrewWanted #MaritimeJobs ⚠️ Photo for illustrative purposes only",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-29",
+"uk": "",
+"title": "YOA Crew is hiring experienced yacht crew for Motor & Sailing Yachts!",
+"url": "https://t.me/marinejobs/45678",
+"source": "Telegram: @marinejobs",
+"found": [
+"2nd officer",
+"2nd off"
+],
+"fp": "fp-28a52d9f1b107626",
+"offshore": true,
+"info": {
+"rank": "2nd Officer",
+"email": "dre@yoacrew.com",
+"company": "yoacrew.com"
+},
+"company": "",
+"place": "",
+"new": true,
+"repeat": false,
+"time": "2026-12-29T10:30:53+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": false
+},
+{
+"full": "https://jobatsea.online/job/628737/2nd-mate-ahts-united-arab-emirates-at-orca-crew-services/ 2nd Mate | AHTS | United Arab Emirates at ORCA Crew Services",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-29",
+"uk": "",
+"title": "https://jobatsea.online/job/628737/2nd-mate-ahts-united-arab-emirates-at-orca-crew-services/",
+"url": "https://t.me/offshorevacancies/48189",
+"source": "Telegram: @offshorevacancies",
+"found": [
+"2nd mate"
+],
+"fp": null,
+"offshore": true,
+"info": {
+"rank": "2nd Officer",
+"vessel": "AHTS",
+"company": "https://jobatsea.online/job/628737/…"
+},
+"company": "",
+"place": "",
+"new": true,
+"repeat": false,
+"time": "2026-12-29T10:21:32+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": true,
+"dp_hours": false
+},
+{
+"full": "🔘 C/E Required on Reefer vessel! Conditions: -> Salary: from 8500 USD netto (negotiable depending on experience) -> Joining: 06.01.2027 -> Contract duration: 4 months +/-1 Benefits: -> All seafarers certificates paid by the company and any additional training; -> World Wide projects/Europe Projects; -> Loyalty and performance bonus scheme; Requirements: -> Valid STCW certificates, Medical cert. -> Good command of English -> Experience in rank on similar fleet/similar engine type -> Only non-EU passport holders Kindly send your CV to: cv@ojcrew.com More details: https://lnkd.in/dZtAScZZ 🔘 2nd eng. (with uk work permit) to join a Split Hopper Barge Date: 12/01 Contract: Polish Duration : 6 weeks on //6 weeks off Requirements: - STCW III/2, - Basic Safety, - Medical, - SA or DSD, - Uk work permit. Region : Europe info.poland@tospeople.com 🔘 Chief Engineer | Jack-Up Vessel | Netherlands Are you an experienced Chief Engineer with a background in jack-up vessels or offshore rigs? We’re looking for a reliable professional for a long-term offshore opportunity in the Netherlands! Project Details: Vessel: Non-DP Jack-Up Start: February 2027 Rotation: 4 weeks on / 4 weeks off Duration: Long-t",
+"req": [
+{
+"kind": "nation",
+"need": "Only non-EU passport holders",
+"text": "fleet/similar engine type -> Only non-EU passport holders Kindly send your CV to: cv@oj"
+}
+],
+"flags": [],
+"first_seen": "2026-12-29",
+"uk": "…s: https://lnkd.in/dZtAScZZ 🔘 2nd eng. (with uk work permit) to join a Split Hopper Barge Date: 12/01 Co…",
+"title": "C/E Required on Reefer vessel!",
+"url": "https://t.me/gm_seaman_cv/2907",
+"source": "Telegram: @gm_seaman_cv",
+"found": [
+"second officer",
+"2/o"
+],
+"fp": "fp-61e39c9e0ecdb229",
+"offshore": true,
+"info": {
+"rank": "2nd Officer",
+"vessel": "Jack-up / liftboat, Reefer",
+"salary": "8500 USD netto (negotiable dep…",
+"joining": "06.01.2027",
+"contract": "4 months +/-1",
+"email": "cv@ojcrew.com",
+"company": "ojcrew.com"
+},
+"company": "",
+"place": "",
+"new": true,
+"repeat": false,
+"time": "2026-12-29T10:29:12+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": true,
+"dp_hours": false
+},
+{
+"full": "⚓ 2nd Officer 🚢 Vessel: Jack-Up 💰 Salary: 4500 - 7000 $ 📋 Requirements: • Only Ukraine 📝 Description: ONLY UKRAINIAN CITIZENS. Украинские моряки, которые находятся за границей, и морякам, которые на официальной основе могут пересечь границу. Epsilon Odessa Address: French Boulevard 54/23 Украина, Odessa 📩 Contacts: • +38 (048) 728-00-54 • +380950635357 • +380500105168 • +380958685418 👉 More maritime vacancies 🤖 Telegram Bot with Vacancies #SecondOfficer #2ndOfficer #SecondMate",
+"req": [
+{
+"kind": "nation",
+"need": "ONLY UKRAINIAN CITIZENS",
+"text": "• Only Ukraine 📝 Description: ONLY UKRAINIAN CITIZENS. Украинские моряки, которые н"
+}
+],
+"flags": [],
+"first_seen": "2026-12-29",
+"uk": "",
+"title": "2nd Officer",
+"url": "https://t.me/alla_mariner_vacancies/1539",
+"source": "Telegram: @alla_mariner_vacancies",
+"found": [
+"2nd officer",
+"2nd off"
+],
+"fp": "fp-1ae79eaa0a6ed174",
+"offshore": true,
+"info": {
+"rank": "2nd Officer",
+"vessel": "Jack-up / liftboat",
+"salary": "4500 - 7000 $"
+},
+"company": "",
+"place": "",
+"new": true,
+"repeat": false,
+"time": "2026-12-29T10:16:43+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": false
+},
+{
+"full": "⚓ Chief Officer 🚢 Vessel: Jack-Up 💰 Salary: 8000 - 14000 $ 📋 Requirements: • Only Ukraine 📝 Description: ONLY UKRAINIAN CITIZENS. Украинские моряки, которые находятся за границей, и морякам, которые на официальной основе могут пересечь границу. Epsilon Odessa Address: French Boulevard 54/23 Украина, Odessa 📩 Contacts: • +38 (048) 728-00-54 • +380950635357 • +380500105168 • +380958685418 👉 More maritime vacancies 🤖 Telegram Bot with Vacancies #ChiefOfficer #ChiefMate",
+"req": [
+{
+"kind": "nation",
+"need": "ONLY UKRAINIAN CITIZENS",
+"text": "• Only Ukraine 📝 Description: ONLY UKRAINIAN CITIZENS. Украинские моряки, которые н"
+}
+],
+"flags": [],
+"first_seen": "2026-12-29",
+"uk": "",
+"title": "Chief Officer",
+"url": "https://t.me/alla_mariner_vacancies/1540",
+"source": "Telegram: @alla_mariner_vacancies",
+"found": [
+"chief officer"
+],
+"fp": "fp-9c8e532b33c7c8af",
+"offshore": true,
+"info": {
+"rank": "Chief Officer",
+"vessel": "Jack-up / liftboat",
+"salary": "8000 - 14000 $"
+},
+"company": "",
+"place": "",
+"new": true,
+"repeat": false,
+"time": "2026-12-29T10:17:50+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": false
+},
+{
+"full": "⚓ 3rd Officer 🚢 Vessel: Jack-Up 💰 Salary: 4000 - 5500 $ 📋 Requirements: • Only Ukraine 📝 Description: ONLY UKRAINIAN CITIZENS. Украинские моряки, которые находятся за границей, и морякам, которые на официальной основе могут пересечь границу. Epsilon Odessa Address: French Boulevard 54/23 Украина, Odessa 📩 Contacts: • +38 (048) 728-00-54 • +380950635357 • +380500105168 • +380958685418 👉 More maritime vacancies 🤖 Telegram Bot with Vacancies #ThirdOfficer #3rdOfficer #ThirdMate",
+"req": [
+{
+"kind": "nation",
+"need": "ONLY UKRAINIAN CITIZENS",
+"text": "• Only Ukraine 📝 Description: ONLY UKRAINIAN CITIZENS. Украинские моряки, которые н"
+}
+],
+"flags": [],
+"first_seen": "2026-12-29",
+"uk": "",
+"title": "3rd Officer",
+"url": "https://t.me/alla_mariner_vacancies/1541",
+"source": "Telegram: @alla_mariner_vacancies",
+"found": [],
+"fp": "fp-c2a672272cdaaa3a",
+"offshore": true,
+"info": {
+"rank": "3rd Officer",
+"vessel": "Jack-up / liftboat",
+"salary": "4000 - 5500 $"
+},
+"company": "",
+"place": "",
+"new": true,
+"repeat": false,
+"time": "2026-12-29T10:18:57+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": false
+},
+{
+"full": "🚢 Position: ETO (Electro-Technical Officer) – AHTS non-DP 💰 Salary: $250/day ⚓ Vessel type: AHTS (Anchor Handling Tug Supply), non-DP; built 2014, Liberia flag, DWT 1328 t; engine MAK 4800 kW 📄 Contract: 3 months on / 3 months off 📅 Joining date: 10.01.2027 🌍 Region: Saudi Arabia (ARAMCO) ✅ Requirements: English – Fluent 📩 Contacts: seafactor51@gmail.com 📝 Notes: Citizenship: any. Mixed crew on board. Owner: UAE shipping company. Send seafarer application form to email. 🔗 Source: https://t.me/morjaki/90084 🚢 Position: ETO (Electro-Technical Officer) – MPSV DP2 💰 Salary: $300–350/day ⚓ Vessel type: MPSV DP2 (Multi-Purpose Support Vessel); built 2012, Liberia flag, DWT 1716 t; engine Wartsila 4880 kW 📄 Contract: 3 months on / 3 months off 📅 Joining date: 10.01.2027 🌍 Region: Saudi Arabia (ARAMCO) ✅ Requirements: English – Fluent. Mandatory experience: 730 days on DP2 type vessels. 📩 Contacts: seafactor51@gmail.com 📝 Notes: Citizenship: any. Mixed crew on board. Owner: UAE shipping company. Send seafarer application form to email. 🔗 Source: https://t.me/morjaki/90084 🚢 Position: DPO (Dynamic Positioning Operator) 💰 Salary: $250–300/day ⚓ Vessel type: MPSV DP2; built 2012, Liberia flag",
+"req": [
+{
+"kind": "dp",
+"need": "unlimited",
+"text": "English – Fluent. Must have FULL DP LICENSE and experience specif"
+}
+],
+"flags": [
+"«Aramco», а почта gmail.com"
+],
+"first_seen": "2026-12-29",
+"uk": "",
+"title": "Position: ETO (Electro-Technical Officer) – AHTS non-DP",
+"url": "https://t.me/offshorejobatsea/13952",
+"source": "Telegram: @offshorejobatsea",
+"found": [
+"dpo"
+],
+"fp": "fp-c7d8167f5c701d2e",
+"offshore": true,
+"info": {
+"rank": "DPO",
+"vessel": "AHTS, MPSV",
+"salary": "$250/day",
+"joining": "10.01.2027",
+"contract": "3 months on / 3 months of",
+"email": "seafactor51@gmail.com"
+},
+"company": "",
+"place": "",
+"new": true,
+"repeat": false,
+"time": "2026-12-29T10:17:33+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": true,
+"dp_hours": false
+},
+{
+"full": "❗ ❗ ❗ ❗ ❗ ❗ ❗ ❗ ❗ ❗ 🚢 Position: 2nd Mate ⚓ Vessel type: AHTS 🌍 Region: United Arab Emirates 📝 Notes: Vacancy posted by ORCA Crew Services. 🔗 Source: https://jobatsea.online/job/628737/2nd-mate-ahts-united-arab-emirates-at-orca-crew-services/ #2ndMate #AHTS",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-29",
+"uk": "",
+"title": "Position: 2nd Mate",
+"url": "https://t.me/offshorejobatsea/13953",
+"source": "Telegram: @offshorejobatsea",
+"found": [
+"2nd mate"
+],
+"fp": "fp-06a5cf9f1810258b",
+"offshore": true,
+"info": {
+"rank": "2nd Officer",
+"vessel": "AHTS"
+},
+"company": "",
+"place": "",
+"new": true,
+"repeat": false,
+"time": "2026-12-29T10:22:26+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": true,
+"dp_hours": false
+},
+{
+"full": "🚢 Position: 2nd Engineer DP, Chief Engineer DP, Chief Mate SDPO, 2nd Mate SDPO, Cook, GS 💰 Salary: 2nd Engineer DP: USD 150/day; Chief Engineer DP: USD 350/day; Chief Mate SDPO: USD 350–400/day; 2nd Mate SDPO: USD 150–200/day; Cook: USD 30/day; GS: USD 15/day. Salary is negotiable for candidates with ADNOC approval. ⚓ Vessel type: AHTS (DP) 📄 Contract: 3 months for DP positions; 6 months for Cook and GS 🌍 Region: ADNOC / UAE ✅ Requirements: 2nd Engineer DP: 1,000 hours AHTS DP experience; Chief Engineer DP: 2,000 hours AHTS DP experience; Chief Mate SDPO: 2,000 hours AHTS DP experience; 2nd Mate SDPO: 2,000 hours AHTS DP experience. ADNOC approval preferred. All candidates must be willing to attend ADNOC training and an interview. ONLY FOR INDONESIAN SEAFARERS. 📩 Contacts: +62 812-2722-2361 / +62 812-2722-2364; crewing@averonmaritim.com 📝 Notes: Placement: ADNOC / UAE. Employer/crewing: AVERON MARITIME. Open positions: 2nd Engineer DP, Chief Engineer DP, Chief Mate SDPO, 2nd Mate SDPO, Cook, GS. Salary is negotiable for candidates with ADNOC approval. All candidates must be willing to attend ADNOC training and an interview. ONLY FOR INDONESIAN SEAFARERS. APPLY NOW. 🔗 Source: https:",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-29",
+"uk": "",
+"title": "Position: 2nd Engineer DP, Chief Engineer DP, Chief Mate SDPO, 2nd Mate SDPO, Cook, GS",
+"url": "https://t.me/offshorejobatsea/13954",
+"source": "Telegram: @offshorejobatsea",
+"found": [
+"chief mate",
+"2nd mate",
+"sdpo",
+"dpo"
+],
+"fp": "fp-f5945f8f477043b2",
+"offshore": true,
+"info": {
+"rank": "Chief Officer / 2nd Officer / SDPO",
+"vessel": "AHTS",
+"salary": "2nd Engineer DP: USD 150/day;…",
+"contract": "3 months for DP positions",
+"email": "crewing@averonmaritim.com",
+"company": "averonmaritim.com"
+},
+"company": "",
+"place": "",
+"new": true,
+"repeat": false,
+"time": "2026-12-29T10:34:29+00:00",
+"also": [
+"Telegram: @jobspelaut"
+],
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": true,
+"non_dp": false,
+"dp_hours": false
+},
+{
+"full": "⚓ 2nd Officer to the ship Container ⚓ 11.01.2027 ⏳ 4 months 💰 from 4 000 $ per month 🌍 Preferred citizenship: Russia, Ukraine Подробнее о вакансии ⚓",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-23",
+"uk": "",
+"title": "2nd Officer to the ship Container",
+"url": "https://t.me/off23_vacancy/46920",
+"source": "Telegram: @off23_vacancy",
+"found": [
+"2nd officer",
+"2nd off"
+],
+"fp": "fp-09add6cb5c30a23b",
+"offshore": false,
+"info": {
+"rank": "2nd Officer",
+"vessel": "Container",
+"salary": "4 000 $"
+},
+"company": "",
+"place": "",
+"new": true,
+"repeat": false,
+"time": "2026-12-29T10:17:06+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": false
+},
+{
+"full": "PT. GRAND LINE SAMUDERA -------------------------------------------- NEED CANDIDATES ONLY INDONESIAN CREW We are currently looking crew member for a Bulk Carrier, General Cargo, Container and Tanker. Please check vacancy below and send ur CV 08950-2726-051 -------------------------------------------- ⛴ GOLDEN SUNRISE Need: OLR, 25AB、3O, 3E No war zone ⛴ SEACON OCEANIA Need 3E Join ASAP ⛴ MV WANFU Need 4E Join ASAP ⛴ LPG GT 5400+ need CAPT join soon salary can nego will pass war zone ⛴ Asphalt tanker GT7000+ need 3O join mid of JAN ⛴ Bulk GT30000+ need 3E will go to war zone,pursian gulf,have bonus join mid of JAN ⛴ Bulk GT30000+ need 3E have worked on old ships and salary is nego will go to war zone ⛴ Bulk GT30000+ need 4E Will go to the war zone, the Persian Gulf. can operate a crane join soon ⛴ GC GT9000+ need 3O/4E/ABII5*2/OLRIII5*2 no war zone join mid of FEB ⛴ GOLD AUTUMN Need: 3E, 4E as OLR Boarding in Oman ⛴ KAI HANG 5 - CONTAINER Need: 3O Join 15 Jan 2027 in Korea ⛴ TAIHAI 1 - Gen. Cargo Need: 3O Join 15 Jan 2027 in Singapore ⛴ TAIHAI 3 - Chem. Tanker Need: 3O, 3E Join 10 Jan 2027 in Singapore ⛴ Oil/Chemical Tanker, GRT 11515 Need : AB Join mid Jan in UAE ⛴ Oil/Chemical Tan",
+"req": [
+{
+"kind": "nation",
+"need": "ONLY INDONESIAN CREW",
+"text": "NEED CANDIDATES ONLY INDONESIAN CREW We are currently looking crew"
+}
+],
+"flags": [],
+"first_seen": "2026-12-29",
+"uk": "",
+"title": "PT. GRAND LINE SAMUDERA",
+"url": "https://t.me/jobspelaut/15231",
+"source": "Telegram: @jobspelaut",
+"found": [
+"2/o"
+],
+"fp": "fp-33b0ec99519ec9ce",
+"offshore": false,
+"info": {
+"rank": "2nd Officer / AB",
+"vessel": "LPG, Chemical tanker",
+"salary": "can nego will pass war zone",
+"company": "ONLY INDONESIAN CREW"
+},
+"company": "",
+"place": "",
+"new": true,
+"repeat": false,
+"time": "2026-12-29T10:29:08+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": false
+},
+{
+"full": "📩 Send CV FAST RESPON 👇🏻 📱 WhatsApp (Click to Chat for send CV) 👉🏻 081216669645 👉🏻 081649518429 *Saluran WA* : https://whatsapp.com/channel/0029Vb95BIPDOQIWMhfhDK0Y #jobpelaut #marine #LowonganPelaut #InfoPelaut #LokerPelaut #PelautIndonesia #LokerKapal #InfoKapal #SeafarerJobs #SeafarerVacancy #CrewRecruitment #MarineJobs #ShipJobs #JoinOurCrew ⚓ *FOLLOW OUR WHATSAPP CHANNEL* For more seafarer vacancies and recruitment updates. #lowonganPelaut #InfoPelaut #PelautIndonesia #SeafarerJobs #SecondOfficer #GeneralCargo #BulkCarrier #ChemicalTanker #OilTanker #Passanger #AHTS #OffShore #TowingTug #CrewBoat #LCT",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-29",
+"uk": "",
+"title": "Send CV",
+"url": "https://t.me/jobspelaut/15232",
+"source": "Telegram: @jobspelaut",
+"found": [],
+"fp": "fp-8a8aa47c6b2844d3",
+"offshore": true,
+"info": {
+"rank": "2nd Officer",
+"vessel": "AHTS, Crew boat / FSV"
+},
+"company": "",
+"place": "",
+"new": true,
+"repeat": false,
+"time": "2026-12-29T10:29:42+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": true,
+"dp_hours": false
+},
+{
+"full": "🖼 С картинки: 2ND ENGINEER DP Contract: 3-month contract Salary: USD 150/day xperience: 1,000 hours HTS DP experience PoE 0) CHIEF ENGINEER DP {© Contract: 3-month contract @ Salary: USD 350/day Experience: 2,000 hours AHTS DP experience CHIEF MATE SDPO ‘ontract: 3-month contract alary: USD 350-400/day Experience: 2,000 hours HTS DP experience 2ND MATE SDPO Contract: 3-month contract & Salary: USD 150-200/day Experience: 2,000 hours AHTS DP experience erie) Dos () & Salary: USD 30/day J |Gs (2) Contract: 6-month contract (© ADNOC /UAE @ Salary: USD 15/day @ ADNOC approval preferred. @ Salary negotiable for ADNOC-approved candidates. © Allcandidates willing to attend ADNOC training and interview. ONLY FOR INDONESIAN SEAFARERS APPLY NOW CONTACT: +62 812-2722-2361 / +62 81. i it",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-29",
+"uk": "",
+"title": "🖼 С картинки:",
+"url": "https://t.me/jobspelaut/15234",
+"source": "Telegram: @jobspelaut",
+"found": [
+"chief mate",
+"2nd mate",
+"sdpo",
+"dpo"
+],
+"fp": "fp-31af8989817f7294",
+"offshore": true,
+"info": {
+"rank": "Chief Officer / 2nd Officer / SDPO",
+"vessel": "AHTS",
+"salary": "USD 150/day",
+"contract": "3-month contract"
+},
+"company": "",
+"place": "",
+"new": true,
+"repeat": false,
+"time": "2026-12-29T10:30:10+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": true,
+"non_dp": false,
+"dp_hours": false
+},
+{
+"full": "⚓ Engineer/Mate — Sailing Yacht 👨‍✈️ Rank: Chief Engineer, 2nd Officer 🚢 Vessel: Superyacht 💰 Salary: €5,000 gross per month 🗓 Posted: 29.12.2026 📅 Joining: ASAP 🛂 Requirements: US visa (C1/D) ✅ Контакт менеджера проверен · Verified recruiter contact 📩 Отклик в 1 клик через бота · Apply in 1 click via the bot 🔥 Хочешь больше вакансий? В боте — все свежие вакансии под твою должность и тип судна, каждый день. 🔥 Want more jobs? The bot sends you every new vacancy for your rank and vessel type, daily. #Superyachts #Superyacht #ChiefEngineer",
+"req": [
+{
+"kind": "visa",
+"need": "US",
+"text": "Joining: ASAP 🛂 Requirements: US visa (C1/D) ✅ Контакт менеджера пр"
+}
+],
+"flags": [],
+"first_seen": "2026-12-29",
+"uk": "",
+"title": "Engineer/Mate — Sailing Yacht",
+"url": "https://t.me/maritimejobcv/305",
+"source": "Telegram: @maritimejobcv",
+"found": [
+"2nd officer",
+"2nd off"
+],
+"fp": "fp-7d9208931a53d7cb",
+"offshore": false,
+"info": {
+"rank": "2nd Officer",
+"salary": "€5,000 gross per month",
+"joining": "ASAP"
+},
+"company": "",
+"place": "",
+"new": true,
+"repeat": false,
+"time": "2026-12-29T10:29:07+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": false
 }
 ],
 "msg_ids": [
@@ -12651,7 +13524,7 @@
 "last_list": "2026-12-29T10:17:12.015404+00:00",
 "uk_prev": 11,
 "cleared_upto": 17409,
-"last_full": "2026-12-29T09:52:14.164247+00:00",
+"last_full": "2026-12-29T10:33:20.543981+00:00",
 "last_msg_id": 17420,
 "alert_ids": [
 17363,
