@@ -4267,7 +4267,7 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": false,
 "time": "2026-12-29T02:39:11.179216+00:00",
 "entry_seen": true,
@@ -4299,9 +4299,68 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": false,
 "time": "2026-12-29T02:42:29+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": false
+},
+{
+"full": "DYNAMIC POSITIONING OPERATOR · Offshore / supply 💵 Wage not stated 🏢 sa-world.com ✉️ personnel@sa-world.com 🔗 t.me/marinejobs/45307 ↗ Open or share this berth 🔎 Your rank, vessel, region and wage: @crewjoin_bot",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-29",
+"uk": "",
+"title": "DYNAMIC POSITIONING OPERATOR",
+"url": "https://t.me/crewjoin/5756",
+"source": "Telegram: @crewjoin",
+"found": [],
+"fp": "fp-db24d351a9c5b1b6",
+"offshore": true,
+"info": {
+"rank": "DPO",
+"salary": "not stated",
+"email": "personnel@sa-world.com",
+"company": "sa-world.com"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-29T03:02:35+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": false
+},
+{
+"full": "❗ ❗ ❗ PT ASIA MARINE TEMAS (TEMAS TBK) ❗ ❗ ❗ NEED CANDIDATES FOR CONTAINER VESSEL WITH POSITION : - Master - Chief Officer - Chief Engineer - Second Engineer EST JOIN ASAP FREE OF CHARGE Please send you best CV to Karir.temas.id 085790512511 (Arga)",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-16",
+"uk": "",
+"title": "PT ASIA MARINE TEMAS (TEMAS TBK)",
+"url": "https://t.me/jobspelaut/15227",
+"source": "Telegram: @jobspelaut",
+"found": [
+"chief officer"
+],
+"fp": "fp-3405febd34e93541",
+"offshore": false,
+"info": {
+"rank": "Chief Officer",
+"vessel": "Container",
+"company": "PT ASIA MARINE TEMAS (TEMAS TBK)"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": true,
+"time": "2026-12-29T03:06:12+00:00",
 "entry_seen": true,
 "junior_dp": false,
 "dp_officer": false,
@@ -4310,15 +4369,15 @@
 }
 ],
 "msg_ids": [
-17338,
-17339,
-17340,
-17341,
-17342
+17343,
+17344,
+17345,
+17346,
+17347
 ],
-"last_list": "2026-12-29T02:21:06.625103+00:00",
+"last_list": "2026-12-29T03:18:28.790615+00:00",
 "uk_prev": 11,
-"cleared_upto": 17337,
+"cleared_upto": 17342,
 "last_full": "2026-12-29T02:37:14.685561+00:00",
-"last_msg_id": 17342
+"last_msg_id": 17347
 }
