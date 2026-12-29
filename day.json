@@ -11718,7 +11718,7 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": false,
 "time": "2026-12-29T09:52:18.599998+00:00",
 "entry_seen": true,
@@ -11747,7 +11747,7 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": false,
 "time": "2026-12-29T09:53:08.383463+00:00",
 "entry_seen": true,
@@ -11776,7 +11776,7 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": false,
 "time": "2026-12-29T09:53:08.567007+00:00",
 "entry_seen": true,
@@ -11803,7 +11803,7 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": false,
 "time": "2026-12-29T09:53:14.494403+00:00",
 "entry_seen": true,
@@ -11830,7 +11830,7 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": false,
 "time": "2026-12-29T09:54:08.412395+00:00",
 "entry_seen": true,
@@ -11856,7 +11856,7 @@
 },
 "company": "Saipem",
 "place": "Baku, Baku Ekonomic Zone, Azerbaijan",
-"new": true,
+"new": false,
 "repeat": false,
 "time": "2026-12-29T09:54:15.533076+00:00",
 "entry_seen": true,
@@ -11886,7 +11886,7 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": false,
 "time": "2026-12-29T09:35:25+00:00",
 "entry_seen": true,
@@ -11918,7 +11918,7 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": true,
 "time": "2026-12-29T09:49:36+00:00",
 "entry_seen": true,
@@ -11952,7 +11952,7 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": true,
 "time": "2026-12-29T09:38:22+00:00",
 "also": [
@@ -11986,7 +11986,7 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": false,
 "time": "2026-12-29T09:51:03+00:00",
 "also": [
@@ -12028,7 +12028,7 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": false,
 "time": "2026-12-29T09:36:55+00:00",
 "entry_seen": true,
@@ -12060,7 +12060,7 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": false,
 "time": "2026-12-29T09:35:53+00:00",
 "entry_seen": true,
@@ -12095,7 +12095,7 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": false,
 "time": "2026-12-29T09:52:35+00:00",
 "also": [
@@ -12107,23 +12107,552 @@
 "dp_officer": false,
 "non_dp": false,
 "dp_hours": false
+},
+{
+"full": "3rd Officer for Jack-up Vessel 4000 - 5500 $ at Epsilon Maritime Services — Location: Only Ukraine Description: ONLY UKRAINIAN CITIZENS. Украинские моряки, которые находятся за границей, и морякам, которые на официальной основе могут пересечь границу. Epsilon Odessa +38 (048) 728-00-54, (048) 728-00-62 +380950635357(Viber) +380500105168 (Whatsapp) +380958685418 (Telegram) Address: French Boulevard 54/23 Украина, Odessa *More job vacancies https://t.me/offshorevacancies* Apply to this job",
+"req": [
+{
+"kind": "nation",
+"need": "Only Ukraine Description: ONLY UKRAINIAN CITIZENS",
+"text": "Maritime Services — Location: Only Ukraine Description: ONLY UKRAINIAN CITIZENS. Украинские моряки, которые н"
+}
+],
+"flags": [],
+"first_seen": "2026-12-29",
+"uk": "",
+"title": "3rd Officer for Jack-up Vessel 4000 - 5500 $ at Epsilon Maritime Services",
+"url": "http://jobatsea.online/job/628758/3rd-officer-for-jack-up-vessel-4000-5500-at-epsilon-maritime-services/",
+"source": "jobatsea.online",
+"found": [],
+"fp": null,
+"offshore": true,
+"info": {
+"rank": "3rd Officer",
+"vessel": "Jack-up / liftboat",
+"salary": "4000 - 5500 $",
+"company": "3rd Officer for Jack-up Vessel 4000…"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-29T10:13:58.753127+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": false
+},
+{
+"full": "Chief Officer for Jack-up Vessel 8000 - 14000 $ at Epsilon Maritime Services — Location: Only Ukraine Description: ONLY UKRAINIAN CITIZENS. Украинские моряки, которые находятся за границей, и морякам, которые на официальной основе могут пересечь границу. Epsilon Odessa +38 (048) 728-00-54, (048) 728-00-62 +380950635357(Viber) +380500105168 (Whatsapp) +380958685418 (Telegram) Address: French Boulevard 54/23 Украина, Odessa *More job vacancies https://t.me/offshorevacancies* Apply to this job",
+"req": [
+{
+"kind": "nation",
+"need": "Only Ukraine Description: ONLY UKRAINIAN CITIZENS",
+"text": "Maritime Services — Location: Only Ukraine Description: ONLY UKRAINIAN CITIZENS. Украинские моряки, которые н"
+}
+],
+"flags": [],
+"first_seen": "2026-12-29",
+"uk": "",
+"title": "Chief Officer for Jack-up Vessel 8000 - 14000 $ at Epsilon Maritime Services",
+"url": "http://jobatsea.online/job/628757/chief-officer-for-jack-up-vessel-8000-14000-at-epsilon-maritime-services/",
+"source": "jobatsea.online",
+"found": [],
+"fp": null,
+"offshore": true,
+"info": {
+"rank": "Chief Officer",
+"vessel": "Jack-up / liftboat",
+"salary": "8000 - 14000 $",
+"company": "Chief Officer for Jack-up Vessel 80…"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-29T10:13:58.757486+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": false
+},
+{
+"full": "2nd Officer for Jack-up Vessel 4500 - 7000 $ at Epsilon Maritime Services — Location: Only Ukraine Description: ONLY UKRAINIAN CITIZENS. Украинские моряки, которые находятся за границей, и морякам, которые на официальной основе могут пересечь границу. Epsilon Odessa +38 (048) 728-00-54, (048) 728-00-62 +380950635357(Viber) +380500105168 (Whatsapp) +380958685418 (Telegram) Address: French Boulevard 54/23 Украина, Odessa *More job vacancies https://t.me/offshorevacancies* Apply to this job",
+"req": [
+{
+"kind": "nation",
+"need": "Only Ukraine Description: ONLY UKRAINIAN CITIZENS",
+"text": "Maritime Services — Location: Only Ukraine Description: ONLY UKRAINIAN CITIZENS. Украинские моряки, которые н"
+}
+],
+"flags": [],
+"first_seen": "2026-12-29",
+"uk": "",
+"title": "2nd Officer for Jack-up Vessel 4500 - 7000 $ at Epsilon Maritime Services",
+"url": "http://jobatsea.online/job/628756/2nd-officer-for-jack-up-vessel-4500-7000-at-epsilon-maritime-services/",
+"source": "jobatsea.online",
+"found": [],
+"fp": null,
+"offshore": true,
+"info": {
+"rank": "2nd Officer",
+"vessel": "Jack-up / liftboat",
+"salary": "4500 - 7000 $",
+"company": "2nd Officer for Jack-up Vessel 4500…"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-29T10:13:58.759412+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": false
+},
+{
+"full": "Chief Officer for bulk carrier 7831 $ at Libra LLC — Location: Description: We are looking for a reliable and motivated Chief Officer with previous sea-going experience. The candidate should have a good command of the English language for effective communication on board and must hold a valid USA C1/D visa. Responsibility, teamwork, and the ability to work in an international crew are essential. Minimum requirements: For all candidates: National Passport (biometric) Seaman's book Photo ILO/MLC Health certificate Yellow fever vaccination Basic safety training Certificate of Competency USA C1/D visa *JOB AT SEA | All Vacancies | https://t.me/jobatseamerchant* Apply to this job",
+"req": [
+{
+"kind": "visa",
+"need": "US",
+"text": "ard and must hold a valid USA C1/D visa. Responsibility, teamwor"
+}
+],
+"flags": [],
+"first_seen": "2026-12-29",
+"uk": "",
+"title": "Chief Officer for bulk carrier 7831 $ at Libra LLC",
+"url": "http://jobatsea.online/job/628764/chief-officer-for-bulk-carrier-7831-at-libra-llc/",
+"source": "jobatsea.online",
+"found": [],
+"fp": null,
+"offshore": false,
+"info": {
+"rank": "Chief Officer",
+"vessel": "Bulk carrier",
+"salary": "7831 $",
+"company": "Chief Officer for bulk carrier 7831…"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-29T10:13:58.761279+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": false
+},
+{
+"full": "Ordinary Seaman for bulk carrier 2019 $ at Libra LLC — Location: Description: We are looking for a reliable and motivated Ordinary Seaman with previous sea-going experience. The candidate should have a good command of the English language for effective communication on board and must hold a valid USA C1/D visa. Responsibility, teamwork, and the ability to work in an international crew are essential. Minimum requirements: For all candidates: National Passport (biometric) Seaman's book Photo ILO/MLC Health certificate Yellow fever vaccination Basic safety training Certificate of Competency USA C1/D visa *JOB AT SEA | All Vacancies | https://t.me/jobatseamerchant* Apply to this job",
+"req": [
+{
+"kind": "visa",
+"need": "US",
+"text": "ard and must hold a valid USA C1/D visa. Responsibility, teamwor"
+}
+],
+"flags": [],
+"first_seen": "2026-12-29",
+"uk": "",
+"title": "Ordinary Seaman for bulk carrier 2019 $ at Libra LLC",
+"url": "http://jobatsea.online/job/628762/ordinary-seaman-for-bulk-carrier-2019-at-libra-llc/",
+"source": "jobatsea.online",
+"found": [],
+"fp": null,
+"offshore": false,
+"info": {
+"vessel": "Bulk carrier",
+"salary": "2019 $",
+"company": "Ordinary Seaman for bulk carrier 20…"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-29T10:13:58.763475+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": false
+},
+{
+"full": "CH OFF for ASD TUG/ asap/ 3 months/ KSA/ Minimum 1 year of experience as Chief Officer on ASD Tug/Tu at Black Sea Contractors — Location: Only Ukraine URL: http://www.bsc-odessa.com.ua Description: Urgently searching for CH OFF for ASD TUG. Start asap, duration 3 months, salary 220 usd pd. Location: KSA. Minimum 1 year of experience as Chief Officer on ASD Tug/Tug or AHTS vessels. Good English level. Please contact with us in any additional information. +38 (048) 737 33 81 +38 (098) 025 34 78 All applications forwarded as soon as possible to: crewing@bsc-odessa.com.ua Apply to this job",
+"req": [
+{
+"kind": "exp",
+"need": 1,
+"text": "ASD TUG/ asap/ 3 months/ KSA/ Minimum 1 year of experience as Chief Officer on ASD Tug/T"
+}
+],
+"flags": [],
+"first_seen": "2026-12-29",
+"uk": "",
+"title": "CH OFF for ASD TUG/ asap/ 3 months/ KSA/ Minimum 1 year of experience as Chief Officer on ASD Tug/Tu at Black Sea Contractors",
+"url": "http://jobatsea.online/job/628768/ch-off-for-asd-tug-asap-3-months-ksa-minimum-1-year-of-experience-as-chief-officer-on-asd-tugtu-at-black-sea-contractors/",
+"source": "jobatsea.online",
+"found": [],
+"fp": null,
+"offshore": true,
+"info": {
+"rank": "Chief Officer",
+"vessel": "Tug",
+"contract": "ors"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-29T10:13:58.765379+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": true,
+"dp_hours": false
+},
+{
+"full": "AB UK Work Permit - AHT - 19th January at Select Offshore — Location: Description: ** AB UK Work Permit ** - AHT - 19th January - 4-6 week rotations - UK Requirements: AHT / Shoalbuster experience AB COC UK Work Permit / FWP / British More job vacancies https://t.me/offshorevacancies Apply to this job",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-29",
+"uk": "AB UK Work Permit - AHT - 19th January at Select Offshore",
+"title": "AB UK Work Permit - AHT - 19th January at Select Offshore",
+"url": "http://jobatsea.online/job/628771/ab-uk-work-permit-aht-19th-january-at-select-offshore/",
+"source": "jobatsea.online",
+"found": [],
+"fp": null,
+"offshore": true,
+"info": {
+"rank": "AB",
+"vessel": "AHT"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-29T10:13:58.768548+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": true,
+"dp_hours": false
+},
+{
+"full": "SECOND OFFICER | OFFSHORE / COAST GUARD VESSEL at TOS - Energy & Maritime Crew — Location: Description: SECOND OFFICER | OFFSHORE / COAST GUARD VESSEL Position: Second Officer (2/O) Vessel Type: OFFSHORE / COAST GUARD VESSEL Joining Date: Around 14 January 2027 Duration: 4 weeks More job vacancies https://t.me/offshorevacancies Apply to this job",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-29",
+"uk": "",
+"title": "SECOND OFFICER | OFFSHORE / COAST GUARD VESSEL at TOS - Energy & Maritime Crew",
+"url": "http://jobatsea.online/job/628773/second-officer-offshore-coast-guard-vessel-at-tos-energy-maritime-crew/",
+"source": "jobatsea.online",
+"found": [],
+"fp": null,
+"offshore": true,
+"info": {
+"rank": "2nd Officer",
+"company": "SECOND OFFICER | OFFSHORE / COAST G…"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-29T10:13:58.769485+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": false
+},
+{
+"full": "Second Officer DPO on Accommodation Barge - Immediate Start — Alpha Crew Group Applications via Deckilo Second Officer DPO on Accommodation Barge - Immediate Start 2/O DPO Accommodation Vessel New offer Your salary Salary (Onboard) 240 - 250 USD Daily Rate Basis Net Contract duration Contract term A fixed-length contract or a single trip with a defined duration range. Contract structure Standard Work schedule Full-time Employment form MLC ITF Convention Contract duration 1 day Contract start time 31/01/2027 - 31/01/2027 Vessel details Accommodation Vessel Vessel details Vacancy description We are urgently looking for a Second Officer DPO to join an accommodation barge at the end of January 2027. The salary is USD 240 to 250 per day. You need good experience on DP2 and DP3 vessels, a DP Unlimited certificate, all valid documents, and good English. You will join a DP3 accommodation barge. About the employer Alpha Crew Group Crewing agency Odesa, Ukraine Alpha Crew Group is a marine manning agency based in Odesa, Ukraine, active since 2008, with manning offices also listed in Estonia and Singapore. It works with shipping companies to employ Ukrainian seafarers on their vessels and han",
+"req": [
+{
+"kind": "dp",
+"need": "unlimited",
+"text": "nce on DP2 and DP3 vessels, a DP Unlimited certificate, all valid docume"
+}
+],
+"flags": [],
+"first_seen": "2026-12-29",
+"uk": "",
+"title": "Second Officer DPO on Accommodation Barge - Immediate Start",
+"url": "https://www.deckilo.com/en/offer/a457647b-d44c-4873-8f38-a276c437658f",
+"source": "deckilo.com",
+"found": [],
+"fp": null,
+"offshore": true,
+"info": {
+"rank": "2nd Officer / DPO",
+"vessel": "Flotel, Barge"
+},
+"company": "Alpha Crew Group",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-29T10:15:04.651405+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": true,
+"non_dp": false,
+"dp_hours": false
+},
+{
+"full": "CREWING COMPANY SEA LANE ❗️ ⚡️ GENERAL CARGO ⚡️ DWD 4000 ⚡️ CH.OFF ⚡️ Salary: 4000-4500 СУДНО РАБОТАЕТ КИЛИЯ РУМЫНИЯ ❗️ ДЛЯ МОРЯКОВ 60+ ukrainakadry@ukr.net crewing@sealane.net +380675999731 Вакансии для моряков: 🔥 https://t.me/crewingua",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-29",
+"uk": "",
+"title": "CREWING COMPANY SEA LANE",
+"url": "https://t.me/crewingua/45714",
+"source": "Telegram: @crewingua",
+"found": [
+"ch.off"
+],
+"fp": "fp-f7beb0b8715c9c48",
+"offshore": false,
+"info": {
+"rank": "Chief Officer",
+"vessel": "General cargo",
+"salary": "4000-4500",
+"email": "ukrainakadry@ukr.net"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-29T09:59:02+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": false
+},
+{
+"full": "👤 Personnel for Motor & Sailing Yacht YOA Crew is currently recruiting qualified and experienced yacht crew members for various positions onboard Motor and Sailing Yachts. Applications are invited from experienced deck officers, engineering personnel, deck crew, chefs, and interior staff. Candidates with relevant yacht experience, strong professional skills, and the ability to maintain high standards of onboard service are encouraged to apply. Available Positions & Salaries Deck Department Captain – USD 14,000 2nd Officer – USD 7,500 Bosun – USD 5,300 Deckhand / Mate – USD 5,500 Deckhand – USD 5,000 Engineering Department Chief Engineer – EUR 8,000 2nd Engineer – USD 8,000 Galley Department Sole Chef – USD 8,500 Sous Chef / 2nd Chef – USD 8,500 Interior Department Chief Steward(ess) – USD 7,500 2nd Steward(ess) – EUR 4,000 Steward(ess) – EUR 150 per day Cook / Steward(ess) – USD 4,500 Service Steward(ess) – USD 4,000 📧 Email: dre@yoacrew.com",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-29",
+"uk": "",
+"title": "Personnel for Motor & Sailing Yacht",
+"url": "https://t.me/seamenjob/107690",
+"source": "Telegram: @seamenjob",
+"found": [
+"2nd officer",
+"2nd off"
+],
+"fp": "fp-6666f6a20e15e0fb",
+"offshore": true,
+"info": {
+"rank": "2nd Officer",
+"email": "dre@yoacrew.com",
+"company": "yoacrew.com"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-29T10:00:40+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": false
+},
+{
+"full": "🔹 DECK OFFICERS (10) 🔹 ✅ Master (2) Chemical/Oil Products Tanker (1) General Cargo Ship (1) ✅ Chief Officer (2) Bulk Carrier (1) General Cargo Ship (1) ✅ Second Officer (2) Container Ship (1) Chemical/Oil Products Tanker (1) ✅ Third Officer (4) Bulk Carrier (1) Container Ship (1) Chemical/Oil Products Tanker (1) General Cargo Ship (1)",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-29",
+"uk": "",
+"title": "DECK OFFICERS (10)",
+"url": "https://t.me/marinemanindia/879",
+"source": "Telegram: @marinemanindia",
+"found": [
+"chief officer",
+"second officer"
+],
+"fp": "fp-5be808d5d1eeb4fd",
+"offshore": false,
+"info": {
+"rank": "Chief Officer / 2nd Officer / 3rd Officer",
+"vessel": "Chemical tanker, Bulk carrier"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-29T10:00:02+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": false
+},
+{
+"full": "✅ 🤝 🤝 🤝 🤝 🤝 🤝 🤝 🤝 ❗ СЕВЕРНЫЙ АЛЬЯНС | НАБОР ЭКИПАЖА НА КРАНОВОЕ СУДНО «МАМОНТ» ОТКРЫТЫЕ ВАКАНСИИ Палубная служба: • Капитан / барж-мастер — от 700 000 ₽ • Старший помощник капитана — от 450 000 ₽ • Второй помощник капитана — от 300 000 ₽ • Третий помощник капитана — от 200 000 ₽ Машинная служба: • Старший механик — от 600 000 ₽ • Второй механик — от 450 000 ₽ • Третий механик — от 300 000 ₽ • Палубный механик — от 200 000 ₽ • Палубный моторист — от 170 000 ₽ • Моторист / сварщик — от 230 000 ₽ Заработная плата указана за месяц, на руки. ИНФОРМАЦИЯ О СУДНЕ • Название: «Мамонт». • Тип: несамоходное электрическое крановое судно. • Главный кран: 2 400 тонн. • Вспомогательные краны: 40 и 15 тонн. • Дизель-генераторы Weichai: 2 × 2 000 кВт и 2 × 300 кВт. УСЛОВИЯ • Район работы: Петропавловск-Камчатский. • Срочная посадка: середина — конец января 2027 года. • График: 2/2 месяца (+1 месяц). • Официальное трудоустройство по ТК РФ. • Медкомиссия и спецодежда за счёт работодателя. ТРЕБОВАНИЯ Капитан / барж-мастер: • Среднее профессиональное или высшее техническое образование. • Диплом капитана либо дополнительное образование капитана плавучего крана при наличии аналогичного опыта. • Опыт рабо",
+"req": [
+{
+"kind": "exp",
+"need": 3,
+"text": "наличии аналогичного опыта. • Опыт работы в должности от 3 лет. • Опыт работы в строительств"
+}
+],
+"flags": [],
+"first_seen": "2026-12-29",
+"uk": "",
+"title": "СЕВЕРНЫЙ АЛЬЯНС | НАБОР ЭКИПАЖА НА КРАНОВОЕ СУДНО «МАМОНТ»",
+"url": "https://t.me/vesselsea/3237",
+"source": "Telegram: @vesselsea",
+"found": [
+"старший помощник"
+],
+"fp": "fp-01dbd189202e5956",
+"offshore": false,
+"info": {
+"rank": "Chief Officer / 2nd Officer / 3rd Officer",
+"joining": "середина — конец января 2027 г",
+"salary": "700 000 ₽"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-29T10:01:28+00:00",
+"also": [
+"Telegram: @Vesselwork1"
+],
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": false
+},
+{
+"full": "✅ 🤝 🤝 🤝 🤝 🤝 🤝 🤝 🤝 ❗ СЕВЕРНЫЙ АЛЬЯНС | ВАКАНСИИ НА КРАНОВОЕ СУДНО «МАМОНТ» ОТКРЫТЫЕ ВАКАНСИИ • Кранмейстер — от 600 000 ₽ • Старший электромеханик — от 600 000 ₽ • Электромеханик — от 500 000 ₽ • Судовой электрик — от 300 000 ₽ • Матрос / крановщик — от 180 000 ₽ • Судовой повар — от 200 000 ₽ • Стюард / буфетчик — от 120 000 ₽ Заработная плата указана за месяц, на руки. ИНФОРМАЦИЯ О СУДНЕ • Название: «Мамонт». • Тип: несамоходное электрическое крановое судно. • Главный кран: 2 400 тонн. • Вспомогательные краны: 40 и 15 тонн. • Дизель-генераторы Weichai: 2 × 2 000 кВт и 2 × 300 кВт. УСЛОВИЯ • Район работы: Петропавловск-Камчатский. • Срочная посадка: середина — конец января 2027 года. • График: 2/2 месяца (+1 месяц). • Официальное трудоустройство по ТК РФ. • Медкомиссия и спецодежда за счёт работодателя. ТРЕБОВАНИЯ Кранмейстер: • Среднее профессиональное образование по судоводительской или технической специальности. • Диплом или квалификационное свидетельство на право управления кранами соответствующей грузоподъёмности. • Опыт работы на плавкранах или аналогичных судах от 3 лет. • Практические навыки управления электрическими кранами. • Знание схем строповки, сигналов и правил безоп",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-29",
+"uk": "",
+"title": "СЕВЕРНЫЙ АЛЬЯНС | ВАКАНСИИ НА КРАНОВОЕ СУДНО «МАМОНТ»",
+"url": "https://t.me/vesselsea/3238",
+"source": "Telegram: @vesselsea",
+"found": [],
+"fp": "fp-74cca0b4436b829f",
+"offshore": false,
+"info": {
+"rank": "AB",
+"joining": "середина — конец января 2027 г",
+"salary": "600 000 ₽"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-29T10:02:23+00:00",
+"also": [
+"Telegram: @Vesselwork1"
+],
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": false
+},
+{
+"full": "✅ 🤝 🤝 🤝 🤝 🤝 🤝 🤝 🤝 ❗ СЕВЕРНЫЙ АЛЬЯНС | НАБОР ЭКИПАЖЕЙ НА MPSV И БУКСИРНЫЙ ФЛОТ 1. MPSV «ИЗУМРУД» IMO: 9319715. Срочная посадка в Марокко. Матрос 1-го класса (AB) — 196 000 ₽ (98 000 ₽ в море / 98 000 ₽ дома). Требования: • Свидетельство матроса 1-го класса / квалифицированного матроса. • Опыт выполнения грузовых операций. • Опыт работы на судах MPSV, PSV, AHTS. Условия: • График 2/2 месяца (+1 месяц). • ДМС со второго контракта. • Проезд до судна и обратно за счёт работодателя. 2. БУКСИРЫ «ЛИПС», «СКИРОН», «ПЕРСЕЙ», «АТЛАС» Характеристики судов и сроки посадки: • «Липс», «Скирон» — GT 483, 3 676 кВт. Срочная посадка в первых числах января 2027 года. • «Персей», «Атлас» — GT 603, 5 000 кВт. Посадка в середине — конце января 2027 года. Место посадки: Владивосток / Петропавловск-Камчатский. Открытые вакансии: • Капитан — 396 900 ₽ • Старший помощник капитана — 330 750 ₽ • Старший механик — 352 800 ₽ • Второй механик — 308 700 ₽ • Электромеханик — 308 700 ₽ • Боцман — 178 500 ₽ • Матрос с обязанностями приготовления пищи — 165 375 ₽ Заработная плата указана на руки. Требования к капитану и старшему помощнику: • Соответствующий рабочий диплом. • Обязательный опыт управления буксирами ASD",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-29",
+"uk": "",
+"title": "СЕВЕРНЫЙ АЛЬЯНС | НАБОР ЭКИПАЖЕЙ НА MPSV И БУКСИРНЫЙ ФЛОТ",
+"url": "https://t.me/vesselsea/3239",
+"source": "Telegram: @vesselsea",
+"found": [
+"старший помощник"
+],
+"fp": "fp-0df481a215b34c75",
+"offshore": true,
+"info": {
+"rank": "Chief Officer / AB",
+"vessel": "AHTS, PSV",
+"joining": "в Марокко",
+"contract": "а",
+"salary": "196 000 ₽"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-29T10:12:07+00:00",
+"also": [
+"Telegram: @Vesselwork1"
+],
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": true,
+"dp_hours": false
+},
+{
+"full": "🔥‼️НУЖЕН СТАРМЕХ ТАНКЕР ОИЛ/КЕМ 13.000 ДВТ ✅ПОСАДКА 15 января Экипаж украинцы Ходит по Африке ✅Стармех - 10000-11500$/4м Так же на это судно требуется: 2O - 4000-4500 USD 3O - 3000-3500 USD 4O - 2000 USD AB - 2000 USD OS - 1500 USD WIPER - 1500 USD MESS - 1000 USD ____________________ Email: crewing3@spacesm.net +380935387808(WHATSAPP,TELEGRAM)",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-29",
+"uk": "",
+"title": "‼️НУЖЕН СТАРМЕХ ТАНКЕР",
+"url": "https://t.me/vak261/4391",
+"source": "Telegram: @vak261",
+"found": [],
+"fp": "fp-588f65b6c0272a51",
+"offshore": false,
+"info": {
+"rank": "2nd Officer / AB",
+"vessel": "Tanker",
+"joining": "15 января",
+"salary": "10000-11500$",
+"email": "crewing3@spacesm.net",
+"company": "spacesm.net"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-29T10:01:48+00:00",
+"also": [
+"Telegram: @WORLDWIDECREWING1"
+],
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": false
 }
 ],
 "msg_ids": [
-17402,
-17403,
-17404,
-17405,
-17406,
-17407,
-17408,
-17409
+17410,
+17411,
+17412,
+17413,
+17414,
+17415,
+17416,
+17417,
+17418,
+17419,
+17420
 ],
-"last_list": "2026-12-29T09:36:06.873929+00:00",
+"last_list": "2026-12-29T10:17:12.015404+00:00",
 "uk_prev": 11,
-"cleared_upto": 17401,
+"cleared_upto": 17409,
 "last_full": "2026-12-29T09:52:14.164247+00:00",
-"last_msg_id": 17409,
+"last_msg_id": 17420,
 "alert_ids": [
 17363,
 17385,
