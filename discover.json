@@ -270,8 +270,8 @@
   },
   "malynovsky_andriy": {
    "name": "Malynovsky_Andriy",
-   "n": 11,
-   "last": "2026-12-24",
+   "n": 12,
+   "last": "2026-12-30",
    "how": [
     "справочник",
     "упоминание"
@@ -3245,7 +3245,7 @@
   "oilrigs": 778,
   "vshipsoffshore": 1070,
   "onlyyacht": 2430,
-  "truemalina_offshore": 947,
+  "truemalina_offshore": 948,
   "crew_radar": 4697,
   "sea_format": 12395,
   "univis_crewing": 5108,
@@ -3265,7 +3265,7 @@
   "cvcrewcom": 12935,
   "vesselsea": 3240,
   "cvsenderseaman": 19634,
-  "oceancrewjobs": 33596,
+  "oceancrewjobs": 33598,
   "crs_vacancies": 3626,
   "pervoemorskoe": 4581,
   "ecrewing": 3349,
@@ -3278,7 +3278,7 @@
   "teamlscofficial": 228,
   "danicacrewing": 1803,
   "official_ssa": 20596,
-  "crewjoin": 5855,
+  "crewjoin": 5861,
   "vak261": 4400,
   "offshorejobatsea": 14042,
   "lng_seafarer_jobs_channel": 233,
@@ -3288,8 +3288,8 @@
   "rabota_v_more2": 137259,
   "crewtrud": 15246,
   "sea111work": 358,
-  "crew_aria": 14608,
-  "offshore_vacancies": 1201,
+  "crew_aria": 14609,
+  "offshore_vacancies": 1202,
   "marineodessa": 6419,
   "seamanwork": 37723,
   "maritimeukraine": 349762,
@@ -3316,7 +3316,7 @@
   "marinemanwetfleet": 8118,
   "marinemanindia": 883,
   "marinemanindonesia": 9079,
-  "vesselwork1": 59584,
+  "vesselwork1": 59608,
   "denizcilim": 3911,
   "elektroteknikofficer": 9017,
   "viramaritime": 245,
@@ -4651,8 +4651,9 @@
    "jobs": 0,
    "jdpo": 0,
    "off": 0,
-   "posts": 60,
-   "date": "2026-12-15"
+   "posts": 0,
+   "via": "user",
+   "date": "2026-12-30"
   },
   "vesselwork1": {
    "jobs": 6,
@@ -4667,7 +4668,7 @@
    "jdpo": 0,
    "off": 0,
    "posts": 0,
-   "date": "2026-12-15"
+   "date": "2026-12-30"
   },
   "theon_tidewater844": {
    "jobs": 0,
@@ -4675,7 +4676,7 @@
    "off": 0,
    "posts": 200,
    "via": "user",
-   "date": "2026-12-15"
+   "date": "2026-12-30"
   },
   "jobspelaut": {
    "jobs": 20,
@@ -5532,7 +5533,8 @@
    "2026-12-26": 15,
    "2026-12-27": 14,
    "2026-12-28": 14,
-   "2026-12-29": 8
+   "2026-12-29": 8,
+   "2026-12-30": 2
   },
   "hotoffshorejobs": {
    "2026-12-08": 2,
@@ -5752,7 +5754,8 @@
    "2026-12-26": 0,
    "2026-12-27": 0,
    "2026-12-28": 0,
-   "2026-12-29": 0
+   "2026-12-29": 0,
+   "2026-12-30": 0
   },
   "morehod_ru": {
    "2026-12-09": 4,
@@ -6187,7 +6190,7 @@
    "2026-12-27": 26,
    "2026-12-28": 21,
    "2026-12-29": 19,
-   "2026-12-30": 1
+   "2026-12-30": 3
   },
   "vak261": {
    "2026-12-09": 1,
@@ -6416,7 +6419,8 @@
    "2026-12-26": 0,
    "2026-12-27": 1,
    "2026-12-28": 2,
-   "2026-12-29": 2
+   "2026-12-29": 2,
+   "2026-12-30": 0
   },
   "offshore_vacancies": {
    "2026-12-10": 1,
@@ -6429,7 +6433,8 @@
    "2026-12-26": 0,
    "2026-12-27": 1,
    "2026-12-28": 2,
-   "2026-12-29": 1
+   "2026-12-29": 1,
+   "2026-12-30": 0
   },
   "marineodessa": {
    "2026-12-10": 0,
@@ -6873,7 +6878,8 @@
    "2026-12-26": 0,
    "2026-12-27": 2,
    "2026-12-28": 0,
-   "2026-12-29": 0
+   "2026-12-29": 0,
+   "2026-12-30": 0
   },
   "marinejobz": {
    "2026-12-17": 0
@@ -7075,9 +7081,9 @@
  },
  "dir_day": "2026-12-30",
  "search_cnt": {
-  "2026-12-30": 1
+  "2026-12-30": 2
  },
- "search_i": 93,
+ "search_i": 94,
  "user_chans": [
   "vak261",
   "vacanciess_at_sea",
