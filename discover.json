@@ -3200,10 +3200,10 @@
   "maritimeforum": 266567,
   "seajobfinder": 43262,
   "onboard_su": 21121,
-  "marinejobs": 45651,
+  "marinejobs": 45653,
   "crewingua": 45702,
   "jobfor_seamen": 13090,
-  "seamenjob": 107676,
+  "seamenjob": 107678,
   "andreeyvstart": 1522,
   "job_for_seaman": 17339,
   "marineman_ltd": 48764,
@@ -3215,8 +3215,8 @@
   "seamenvacancy": 1450,
   "merchantnavyrealjob": 269,
   "shipscreweu": 16863,
-  "supermariner_ua": 4100,
-  "sm_job_center": 2623,
+  "supermariner_ua": 4101,
+  "sm_job_center": 2624,
   "offshorecv": 1663,
   "offshorevacancies": 48180,
   "help_seafarers": 4970,
@@ -3236,7 +3236,7 @@
   "ismira_agency": 440,
   "cruiseshipjobs": 25,
   "marinejobz": 194160,
-  "rekamore_su": 168776,
+  "rekamore_su": 168789,
   "shipjobsindia": 1,
   "ukrcrewing_official": 2436,
   "tsmexp": 900,
@@ -3261,9 +3261,9 @@
   "teamlscofficial": 228,
   "danicacrewing": 1803,
   "official_ssa": 20585,
-  "crewjoin": 5763,
+  "crewjoin": 5768,
   "vak261": 4373,
-  "offshorejobatsea": 13925,
+  "offshorejobatsea": 13926,
   "lng_seafarer_jobs_channel": 233,
   "marinemaneuseafarers": 15123,
   "mca_7_seas": 3609,
@@ -3295,7 +3295,7 @@
   "off23_vacancy": 46909,
   "shipcrewing": 15027,
   "seamans_groupinfo": 25379,
-  "jobspelaut": 15228,
+  "jobspelaut": 15229,
   "marinemanwetfleet": 8111,
   "marinemanindia": 877,
   "marinemanindonesia": 9073,
@@ -3305,7 +3305,7 @@
   "viramaritime": 245,
   "yacht_vacancies": 378,
   "tanker_vacancies": 611,
-  "id2144892448": 2619,
+  "id2144892448": 2624,
   "armatorcrewing": 4592,
   "iqrew_management": 8355,
   "osg_sm": 1431,
@@ -3318,7 +3318,7 @@
   "tankerjobatsea": 4279,
   "morskievakansiitop": 1684,
   "ukrainianseafarers": 5779,
-  "maritimejobcv": 298,
+  "maritimejobcv": 299,
   "o7czvp1_df0znwu0": 11276,
   "ocean_armada": 1128
  },
@@ -5431,7 +5431,7 @@
    "2026-12-26": 5,
    "2026-12-27": 3,
    "2026-12-28": 35,
-   "2026-12-29": 3
+   "2026-12-29": 9
   },
   "alla_mariner_vacancies": {
    "2026-12-08": 1,
@@ -5615,7 +5615,8 @@
    "2026-12-25": 0,
    "2026-12-26": 0,
    "2026-12-27": 0,
-   "2026-12-28": 0
+   "2026-12-28": 0,
+   "2026-12-29": 0
   },
   "marinecareerorg": {
    "2026-12-08": 1,
@@ -5690,7 +5691,8 @@
    "2026-12-23": 3,
    "2026-12-24": 1,
    "2026-12-25": 0,
-   "2026-12-28": 1
+   "2026-12-28": 1,
+   "2026-12-29": 0
   },
   "truemalina_offshore": {
    "2026-12-09": 0,
@@ -6130,7 +6132,7 @@
    "2026-12-26": 38,
    "2026-12-27": 26,
    "2026-12-28": 21,
-   "2026-12-29": 10
+   "2026-12-29": 11
   },
   "vak261": {
    "2026-12-09": 1,
@@ -6733,7 +6735,7 @@
    "2026-12-26": 3,
    "2026-12-27": 1,
    "2026-12-28": 3,
-   "2026-12-29": 1
+   "2026-12-29": 2
   },
   "marinemanwetfleet": {
    "2026-12-16": 4,
@@ -6845,7 +6847,8 @@
    "2026-12-22": 2,
    "2026-12-23": 2,
    "2026-12-24": 0,
-   "2026-12-25": 0
+   "2026-12-25": 0,
+   "2026-12-29": 0
   },
   "armatorcrewing": {
    "2026-12-21": 9,
@@ -6937,7 +6940,8 @@
    "2026-12-25": 9,
    "2026-12-26": 4,
    "2026-12-27": 5,
-   "2026-12-28": 5
+   "2026-12-28": 5,
+   "2026-12-29": 0
   },
   "o7czvp1_df0znwu0": {
    "2026-12-26": 0,
@@ -6976,9 +6980,9 @@
  },
  "dir_day": "2026-12-29",
  "search_cnt": {
-  "2026-12-29": 10
+  "2026-12-29": 11
  },
- "search_i": 90,
+ "search_i": 91,
  "user_chans": [
   "vak261",
   "vacanciess_at_sea",
@@ -7127,29 +7131,29 @@
  "off_day": "2026-12-29",
  "invites": {
   "9vVPYYA6PGE0ODUy": {
-   "n": 37,
-   "ch": [
-    "supermariner_ua",
-    "sm_job_center",
-    "id2144892448"
-   ],
-   "last": "2026-12-28"
-  },
-  "jN3TmFXsSShmZTY6": {
    "n": 39,
    "ch": [
     "supermariner_ua",
     "sm_job_center",
     "id2144892448"
    ],
-   "last": "2026-12-28"
+   "last": "2026-12-29"
+  },
+  "jN3TmFXsSShmZTY6": {
+   "n": 41,
+   "ch": [
+    "supermariner_ua",
+    "sm_job_center",
+    "id2144892448"
+   ],
+   "last": "2026-12-29"
   },
   "BYbIZBwp46UyODhi": {
-   "n": 29,
+   "n": 30,
    "ch": [
     "supermariner_ua"
    ],
-   "last": "2026-12-28"
+   "last": "2026-12-29"
   },
   "o7czVP1_Df0zNWU0": {
    "n": 1,
