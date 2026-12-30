@@ -2174,7 +2174,7 @@
   },
   "dm_elexusdtool": {
    "name": "DM_ELEXUSDTOOL",
-   "n": 43,
+   "n": 44,
    "last": "2026-12-31",
    "how": [
     "упоминание"
@@ -3351,8 +3351,8 @@
   "crewingservices": 42635,
   "ukrcrewingsgroup": 46352,
   "seavacancies": 25568,
-  "off23_vacancy": 46968,
-  "shipcrewing": 15053,
+  "off23_vacancy": 46981,
+  "shipcrewing": 15055,
   "seamans_groupinfo": 25392,
   "jobspelaut": 15238,
   "marinemanwetfleet": 8138,
@@ -4800,7 +4800,7 @@
    "jdpo": 0,
    "off": 0,
    "posts": 0,
-   "date": "2026-12-16"
+   "date": "2026-12-31"
   },
   "crewjobsorg": {
    "jobs": 0,
@@ -6883,7 +6883,7 @@
    "2026-12-28": 10,
    "2026-12-29": 27,
    "2026-12-30": 16,
-   "2026-12-31": 1
+   "2026-12-31": 8
   },
   "shipcrewing": {
    "2026-12-14": 1,
@@ -7226,9 +7226,9 @@
  },
  "dir_day": "2026-12-31",
  "search_cnt": {
-  "2026-12-31": 4
+  "2026-12-31": 5
  },
- "search_i": 108,
+ "search_i": 109,
  "user_chans": [
   "vak261",
   "vacanciess_at_sea",
