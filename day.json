@@ -19269,6 +19269,68 @@
 "dp_officer": false,
 "non_dp": false,
 "dp_hours": false
+},
+{
+"full": "2nd Officer for cruise vessel Magellan Explorer — We are currently seeking an experienced 2nd Officer to join the expedition cruise vessel MAGELLAN EXPLORER . Embarkation Date: 11 January 2027 Contract Duration: 4 months ±1 Experience Required: Previous experience as a 2nd Officer, including proven experience navigating in polar waters. Certification: All valid STCW certificates and a Basic Polar Code Certificate are mandatory. Only candidates meeting the above requirements will be considered. Position Summary To maintain a safe navigational watch on the bridge whilst the vessel is at sea, at anchor and in port in accordance with Company Policies, any National or International standards and any other prescribed regulations. Assisting and supporting the Safety Officer and Navigation Officer in every respect according to the Master’s or Staff Captain’s instructions. Reporting Structure Reporting to the Captain, Staff Captain and Chief Navigator. Subordinates – Quarter Master, Fire Patrol and Security Guard on duty. Safety Duties: Participates in crew and passenger safety drills according to instructions. Always complies with the Company’s safety and pollution prevention regulations a",
+"req": [
+{
+"kind": "nation",
+"need": "Only candidates",
+"text": "de Certificate are mandatory. Only candidates meeting the above requirement"
+}
+],
+"flags": [],
+"first_seen": "2026-12-30",
+"uk": "",
+"title": "2nd Officer for cruise vessel Magellan Explorer",
+"url": "https://www.seacareer.com/i37809/2nd-officer-for-cruise-vessel-magellan-explorer/",
+"source": "seacareer.com",
+"found": [],
+"fp": null,
+"offshore": false,
+"info": {
+"rank": "2nd Officer",
+"vessel": "Cruise"
+},
+"company": "",
+"place": "",
+"new": true,
+"repeat": false,
+"time": "2026-12-30T19:09:42.256301+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": false
+},
+{
+"full": "Position publishing service was stopped for the night. Next 100 position(s) were not posted in main channel: 1. Chief Engineer on VLCC - Very Large Crude Oil Carrier 2. 4th Engineer on Bulk Carrier 3. Master on VLCC - Very Large Crude Oil Carrier 4. Chief Officer on VLCC - Very Large Crude Oil Carrier 5. Chief Officer on LPG Tanker 6. Chief Officer on LPG Tanker 7. Chief Engineer on LPG Tanker 8. Chief Engineer on LPG Tanker 9. 2nd Engineer on LPG Tanker 10. 2nd Engineer on LPG Tanker and more 90 positions... If you dont want to miss any intresting position, join our bot @MarineCareerOfficialBot for free mailing service about new jobs in database. See you tomorrow.",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-30",
+"uk": "",
+"title": "Position publishing service was stopped for the night.",
+"url": "https://t.me/marinecareerorg/17810",
+"source": "Telegram: @marinecareerorg",
+"found": [
+"chief officer"
+],
+"fp": "fp-9fb221a8fc687ced",
+"offshore": false,
+"info": {
+"rank": "Chief Officer",
+"vessel": "VLCC, LPG"
+},
+"company": "",
+"place": "",
+"new": true,
+"repeat": false,
+"time": "2026-12-30T19:00:31+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": false
 }
 ],
 "msg_ids": [
