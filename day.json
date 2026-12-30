@@ -2388,6 +2388,35 @@
 "dp_officer": false,
 "non_dp": false,
 "dp_hours": false
+},
+{
+"full": "URGENT ‼️ FULL SET AHTS / PSV DP CHARTER ( Harus Pengalaman yang sesuai ) - Master / CO / 2O DPO - CE / 2E / 3E DPVM - Bosun - AB (4) - Oiler (2) - Cook Kirim CV Sekarang : +62 813-1955-0813",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-30",
+"uk": "",
+"title": "URGENT ‼",
+"url": "https://t.me/seamans_groupinfo/25387",
+"source": "Telegram: @seamans_groupinfo",
+"found": [
+"dpo"
+],
+"fp": "fp-f309235b1bc6e3b3",
+"offshore": true,
+"info": {
+"rank": "Chief Officer / 2nd Officer / DPO",
+"vessel": "AHTS, PSV"
+},
+"company": "",
+"place": "",
+"new": true,
+"repeat": false,
+"time": "2026-12-30T01:58:25+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": true,
+"non_dp": false,
+"dp_hours": false
 }
 ],
 "msg_ids": [
@@ -2400,7 +2429,7 @@
 "last_list": "2026-12-30T01:41:46.238686+00:00",
 "uk_prev": 18,
 "cleared_upto": 17685,
-"last_full": "2026-12-30T00:59:53.154248+00:00",
+"last_full": "2026-12-30T01:57:54.499798+00:00",
 "alert_ids": [
 17650
 ],
