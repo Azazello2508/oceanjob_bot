@@ -641,16 +641,101 @@
 "dp_officer": false,
 "non_dp": false,
 "dp_hours": false
+},
+{
+"full": "2nd Officer on the ship Cruise Liner Duration: 4 months Landing date: 11.01.2027 — *** › *** › *** Position *** on vessel *** *** *** *** Salary *** *** Citizenship *** Contract duration *** Joining date *** Main engine *** DWT *** Year built *** *** Company *** Company *** *** Vessel Vessel type *** Year built *** DWT *** Sign in or register to open this vacancy",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-31",
+"uk": "",
+"title": "2nd Officer on the ship Cruise Liner Duration: 4 months Landing date: 11.01.2027",
+"url": "https://gloap.net/en/vacancy/item/443695/",
+"source": "gloap.net",
+"found": [],
+"fp": null,
+"offshore": false,
+"info": {
+"rank": "2nd Officer",
+"vessel": "Cruise",
+"contract": "4 months Landing date: 11"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-30T20:34:31.737391+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": false
+},
+{
+"full": "Chief Officer on Container Ship Worldwide - 5 Months Contract — Baltic Shipping Services Applications via Deckilo Chief Officer on Container Ship Worldwide - 5 Months Contract Chief Officer (C/O) Container Ship New offer Your salary Salary (Onboard) Unspecified Rate Basis Unspecified Contract duration Contract term A fixed-length contract or a single trip with a defined duration range. Contract structure Standard Work schedule Full-time Employment form MLC ITF Convention Contract duration 5 months Contract start time 30/01/2027 Vessel details Container Ship Vessel details Vacancy description We are looking for a Chief Officer to join a container ship on a 5-month contract, joining on 30 January 2027. You will trade worldwide. You will join the MSC Container Vessel, a 200,000 GT container ship built in 2015 and fitted with a MAN-B&W engine rated at 50,000 kW. About the employer Baltic Shipping Services Crewing agency Riga, Latvia Baltic Shipping Services supplies experienced, skilled highly trained and highly educated crews and provides crew management on almost any type of vessels (Gas carrier ships, LNG tankers, Tanker ships, Container ships, Car carrier ships, Bulk carrier ships,",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-31",
+"uk": "",
+"title": "Chief Officer on Container Ship Worldwide - 5 Months Contract",
+"url": "https://www.deckilo.com/en/offer/98ab55bc-6ee5-4f53-9534-82d9fa4147aa",
+"source": "deckilo.com",
+"found": [],
+"fp": null,
+"offshore": false,
+"info": {
+"rank": "Chief Officer",
+"vessel": "Container",
+"contract": "98ab55bc 6ee5 4f53 9534 8"
+},
+"company": "Baltic Shipping Services",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-30T20:35:16.192010+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": false
+},
+{
+"full": "⚓ 2nd Officer to the ship Cruise Liner ⚓ 11.01.2027 ⏳ 4 months Подробнее о вакансии ⚓",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-31",
+"uk": "",
+"title": "2nd Officer to the ship Cruise Liner",
+"url": "https://t.me/off23_vacancy/46968",
+"source": "Telegram: @off23_vacancy",
+"found": [
+"2nd officer",
+"2nd off"
+],
+"fp": "fp-ee890c670560b503",
+"offshore": false,
+"info": {
+"rank": "2nd Officer",
+"vessel": "Cruise"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-30T20:24:06+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": false
 }
 ],
 "msg_ids": [
-17936,
-17937
+17938,
+17939
 ],
-"last_list": "2026-12-30T20:17:32.140997+00:00",
+"last_list": "2026-12-30T20:38:09.022167+00:00",
 "uk_prev": 21,
-"cleared_upto": 17935,
-"force": true,
+"cleared_upto": 17937,
 "last_full": "2026-12-30T20:13:03.263289+00:00",
-"last_msg_id": 17937
+"last_msg_id": 17939
 }
