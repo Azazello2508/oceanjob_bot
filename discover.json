@@ -3256,7 +3256,7 @@
   }
  },
  "upto": {
-  "maritimeforum": 266958,
+  "maritimeforum": 266964,
   "seajobfinder": 43273,
   "onboard_su": 21130,
   "marinejobs": 45760,
@@ -3306,14 +3306,14 @@
   "gm_seaman_cv": 2914,
   "cvcrewcom": 12938,
   "vesselsea": 3240,
-  "cvsenderseaman": 19701,
+  "cvsenderseaman": 19702,
   "oceancrewjobs": 33616,
   "crs_vacancies": 3626,
   "pervoemorskoe": 4581,
   "ecrewing": 3349,
   "seaseaworks": 3934,
   "seaviewmaritime": 608,
-  "hotoffshorejobs": 1297,
+  "hotoffshorejobs": 1298,
   "alla_mariner_vacancies": 1553,
   "rabota_v_more_russia": 18519,
   "marine_vacancy": 6072,
@@ -3351,14 +3351,14 @@
   "crewingservices": 42635,
   "ukrcrewingsgroup": 46352,
   "seavacancies": 25568,
-  "off23_vacancy": 46967,
+  "off23_vacancy": 46968,
   "shipcrewing": 15051,
   "seamans_groupinfo": 25392,
   "jobspelaut": 15238,
   "marinemanwetfleet": 8138,
   "marinemanindia": 889,
   "marinemanindonesia": 9085,
-  "vesselwork1": 59749,
+  "vesselwork1": 59764,
   "denizcilim": 3924,
   "elektroteknikofficer": 9020,
   "viramaritime": 245,
@@ -3367,7 +3367,7 @@
   "id2144892448": 2624,
   "armatorcrewing": 4603,
   "iqrew_management": 8359,
-  "osg_sm": 1433,
+  "osg_sm": 1437,
   "ultramarinvacancies": 382,
   "asapcrewing": 609,
   "vshipsoffshoreopenings": 331,
@@ -4779,14 +4779,14 @@
    "jdpo": 0,
    "off": 0,
    "posts": 0,
-   "date": "2026-12-16"
+   "date": "2026-12-31"
   },
   "vsmriga": {
    "jobs": 0,
    "jdpo": 0,
    "off": 0,
    "posts": 0,
-   "date": "2026-12-16"
+   "date": "2026-12-31"
   },
   "jobpelautgls": {
    "jobs": 5,
@@ -6114,7 +6114,8 @@
    "2026-12-27": 4,
    "2026-12-28": 22,
    "2026-12-29": 20,
-   "2026-12-30": 15
+   "2026-12-30": 15,
+   "2026-12-31": 0
   },
   "allcrewing": {
    "2026-12-09": 1,
@@ -6871,7 +6872,8 @@
    "2026-12-27": 0,
    "2026-12-28": 10,
    "2026-12-29": 27,
-   "2026-12-30": 16
+   "2026-12-30": 16,
+   "2026-12-31": 1
   },
   "shipcrewing": {
    "2026-12-14": 1,
@@ -6996,7 +6998,8 @@
    "2026-12-27": 2,
    "2026-12-28": 0,
    "2026-12-29": 0,
-   "2026-12-30": 1
+   "2026-12-30": 1,
+   "2026-12-31": 0
   },
   "marinejobz": {
    "2026-12-17": 0
@@ -7088,7 +7091,8 @@
    "2026-12-25": 1,
    "2026-12-26": 0,
    "2026-12-28": 0,
-   "2026-12-29": 1
+   "2026-12-29": 1,
+   "2026-12-31": 1
   },
   "ultramarinvacancies": {
    "2026-12-21": 5,
@@ -7211,9 +7215,9 @@
  },
  "dir_day": "2026-12-31",
  "search_cnt": {
-  "2026-12-31": 1
+  "2026-12-31": 2
  },
- "search_i": 105,
+ "search_i": 106,
  "user_chans": [
   "vak261",
   "vacanciess_at_sea",

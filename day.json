@@ -727,6 +727,40 @@
 "dp_officer": false,
 "non_dp": false,
 "dp_hours": false
+},
+{
+"full": "Open vacancy ‼️ Required Chief Officer TAKEOVER (NEWBUILDING) Тип Судна: LNG DWT: 95000 MT LNG Capacity: 175 000 m3 🗓️ Дата посадки: 15.02.2027 💸 Зарплата: $17000-18200 ⌛ Продолжительность контракта: 3+1 month 🛳️ Тип двигателя: WinGD X-DF (iCER) Год постройки: 2026 Mix crew: 🇷🇺 🇮🇩 Requirements: Experience in rank from 18M. Experience on LNGc. Adv. Gas COP. Valid docs 10-12m, good English, exp. in mix crew. Контакты для связи: E-mail: info@orions-group.com Тел: + 7 (812) 919-19-51 / +7 931 620-50-10 / +7 931 626-50-10 / +7 952 359-81-09 Website | Telegram | VK | MAX",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-31",
+"uk": "",
+"title": "Open vacancy",
+"url": "https://t.me/osg_sm/1437",
+"source": "Telegram: @osg_sm",
+"found": [
+"chief officer"
+],
+"fp": "fp-e8f5d98f453ffc85",
+"offshore": false,
+"info": {
+"rank": "Chief Officer",
+"vessel": "LNG",
+"salary": "$17000-18200",
+"joining": "15.02.2027",
+"contract": "а: 3+1 month",
+"email": "info@orions-group.com",
+"company": "orions-group.com"
+},
+"company": "",
+"place": "",
+"new": true,
+"repeat": false,
+"time": "2026-12-30T20:39:12+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": false
 }
 ],
 "msg_ids": [
@@ -736,6 +770,6 @@
 "last_list": "2026-12-30T20:38:09.022167+00:00",
 "uk_prev": 21,
 "cleared_upto": 17937,
-"last_full": "2026-12-30T20:13:03.263289+00:00",
+"last_full": "2026-12-30T20:54:18.914055+00:00",
 "last_msg_id": 17939
 }
