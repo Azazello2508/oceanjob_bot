@@ -18845,7 +18845,7 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": false,
 "time": "2026-12-30T16:49:10+00:00",
 "entry_seen": true,
@@ -18875,9 +18875,97 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": false,
 "time": "2026-12-30T17:01:51+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": false
+},
+{
+"full": "Chief Officer — Chief Officer OSG Ship Management Crewing agency Posted today Salary $17,000 – $18,200 Monthly Joining and contract Joining date 15–25 Feb 2027 Contract 3+1 months Trading area Worldwide Requirements Citizenship Russia English B2 Vessel Vessel type LNG Carrier DWT 95,000 t Year built 2026 Main engine WinGD X-DF 25880 kW Apply Similar jobs Chief Officer $5,800 Monthly KT Ship Ltd Crewing agency Posted 10 Dec Joining date 10 Jan 2027 Contract 4 months Citizenship Any Vessel Dry Cargo Chief Officer $9,000 – $12,000 Monthly Fleet Movement Group LLC Crewing agency Posted 3 Dec Joining date 8–16 Jan 2027 Contract 4 months Citizenship Any Vessel Oil Tanker · 165,000 DWT Chief Officer $11,500 – $13,000 Monthly Akira Shipping LLC Crewing agency Posted 17 Dec Joining date 1–15 Jan 2027 Contract 4±1 months Citizenship Russia only Vessel Sonangol Rangel Crude Oil Tanker · 157,755 DWT Chief Officer $17,200 – $18,600 Monthly Eurotanker LLC Crewing agency Posted 14 Dec Joining date 5 Jan 2027 Contract 3 months Citizenship Russia only Vessel LNG Carrier · 100,000 DWT Chief Officer $17,500 Monthly Romor Crewing Agency Crewing agency Posted 8 Dec Contract 3 months Citizenship Russia ",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-30",
+"uk": "",
+"title": "Chief Officer",
+"url": "https://crewing.rynda.io/en/jobs/chief-officer-ext-62627",
+"source": "crewing.rynda.io",
+"found": [],
+"fp": null,
+"offshore": false,
+"info": {
+"rank": "Chief Officer"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-30T17:25:35.163897+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": false
+},
+{
+"full": "🖼 С картинки: УаБапс! bayrakli kuruyUk gemileri igin; YESIL PASAPORTLU TURK VATANDAS ADAYLAR VEYA GURCU УАТАМОАЗ! ADAYLAR UZAKYOL KAPTAN BASMUHENDIS ESUZAKYOL 2.KAPTAN 2.MAKINIST Tecrubeli ve referanli adaylar WhatsApp no: 0546 462 64 66",
+"req": [
+{
+"kind": "nation",
+"need": "TURK VATANDAS",
+"text": "mileri igin; YESIL PASAPORTLU TURK VATANDAS ADAYLAR VEYA GURCU УАТАМОАЗ!"
+}
+],
+"flags": [],
+"first_seen": "2026-12-30",
+"uk": "",
+"title": "🖼 С картинки:",
+"url": "https://t.me/denizcilim/3924",
+"source": "Telegram: @denizcilim",
+"found": [],
+"fp": "fp-322758b5c2c45db9",
+"offshore": false,
+"info": {
+"rank": "Chief Officer"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-30T17:10:29+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": false
+},
+{
+"full": "SECOND OFFICER · Offshore / supply 💵 $320 / day 📅 Joining ASAP 🏢 alphacrew.com 🇪🇪 🔗 alphacrew.com/vacancies ↗ Open or share this berth 🔎 Your rank, vessel, region and wage: @crewjoin_bot",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-30",
+"uk": "",
+"title": "SECOND OFFICER",
+"url": "https://t.me/crewjoin/5969",
+"source": "Telegram: @crewjoin",
+"found": [
+"second officer"
+],
+"fp": "fp-56e35f7e8612f499",
+"offshore": true,
+"info": {
+"rank": "2nd Officer",
+"salary": "@crewjoinbot 5969",
+"joining": "ASAP"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-30T17:27:21+00:00",
 "entry_seen": true,
 "junior_dp": false,
 "dp_officer": false,
@@ -18886,27 +18974,27 @@
 }
 ],
 "msg_ids": [
-17876,
-17877,
-17878,
-17879,
-17880,
-17881,
-17882,
-17883,
-17884,
-17885,
-17886,
-17887
+17888,
+17889,
+17890,
+17891,
+17892,
+17893,
+17894,
+17895,
+17896,
+17897,
+17898,
+17899
 ],
-"last_list": "2026-12-30T16:35:32.529945+00:00",
+"last_list": "2026-12-30T17:28:48.393870+00:00",
 "uk_prev": 18,
-"cleared_upto": 17875,
-"last_full": "2026-12-30T16:31:55.026979+00:00",
+"cleared_upto": 17887,
+"last_full": "2026-12-30T17:23:53.298231+00:00",
 "alert_ids": [
 17650,
 17760,
 17769
 ],
-"last_msg_id": 17887
+"last_msg_id": 17899
 }
