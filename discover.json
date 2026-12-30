@@ -3358,7 +3358,7 @@
   "marinemanwetfleet": 8138,
   "marinemanindia": 889,
   "marinemanindonesia": 9085,
-  "vesselwork1": 59769,
+  "vesselwork1": 59772,
   "denizcilim": 3924,
   "elektroteknikofficer": 9020,
   "viramaritime": 245,
@@ -5368,6 +5368,14 @@
    "off": 0,
    "posts": 4,
    "date": "2026-12-30"
+  },
+  "otcrewing": {
+   "jobs": 0,
+   "jdpo": 0,
+   "off": 0,
+   "posts": 0,
+   "via": "user",
+   "date": "2026-12-31"
   }
  },
  "suggested": {
@@ -7218,9 +7226,9 @@
  },
  "dir_day": "2026-12-31",
  "search_cnt": {
-  "2026-12-31": 3
+  "2026-12-31": 4
  },
- "search_i": 107,
+ "search_i": 108,
  "user_chans": [
   "vak261",
   "vacanciess_at_sea",
