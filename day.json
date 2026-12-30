@@ -2409,9 +2409,71 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": false,
 "time": "2026-12-30T01:58:25+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": true,
+"non_dp": false,
+"dp_hours": false
+},
+{
+"full": "CHIEF OFFICER · General cargo, 17,287 dwt 💵 $7,900 / month 📅 Joining 25 Dec 🏢 staff-centre.com 🇺🇦 ✉️ apply@staff-centre.com · 📞 +380504768786 🔗 t.me/job_for_seaman/17297 · t.me/marinejobs/45396 ↗ Open or share this berth 🔎 Your rank, vessel, region and wage: @crewjoin_bot",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-30",
+"uk": "",
+"title": "CHIEF OFFICER",
+"url": "https://t.me/crewjoin/5891",
+"source": "Telegram: @crewjoin",
+"found": [
+"chief officer"
+],
+"fp": "fp-b695b957b5bb1b11",
+"offshore": false,
+"info": {
+"rank": "Chief Officer",
+"vessel": "General cargo",
+"salary": "@crewjoinbot 5891",
+"joining": "25 Dec",
+"email": "apply@staff-centre.com",
+"company": "staff-centre.com"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-30T02:19:32+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": false
+},
+{
+"full": "❗ ❗ ❗ ❗ ❗ ❗ ❗ ❗ ❗ ❗ 🚢 Position: Master / CO / 2O DPO, CE / 2E / 3E DPVM, Bosun, AB (4), Oiler (2), Cook ⚓ Vessel type: AHTS / PSV DP (Dynamic Positioning) ✅ Requirements: Must have relevant experience (Harus Pengalaman yang sesuai) 📩 Contacts: +62 813-1955-0813 📝 Notes: URGENT. Full set charter. Send CV now. 🔗 Source: https://t.me/seamans_groupinfo/25387 #Master #CO #2ODPO #CE #2E #3EDPVM",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-30",
+"uk": "",
+"title": "Position: Master / CO / 2O DPO, CE / 2E / 3E DPVM, Bosun, AB (4), Oiler (2), Cook",
+"url": "https://t.me/offshorejobatsea/14044",
+"source": "Telegram: @offshorejobatsea",
+"found": [
+"dpo"
+],
+"fp": "fp-71ea22aceb051fc1",
+"offshore": true,
+"info": {
+"rank": "Chief Officer / 2nd Officer / DPO",
+"vessel": "AHTS, PSV"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-30T02:09:09+00:00",
 "entry_seen": true,
 "junior_dp": false,
 "dp_officer": true,
@@ -2420,18 +2482,19 @@
 }
 ],
 "msg_ids": [
-17686,
-17687,
-17688,
-17689,
-17690
+17691,
+17692,
+17693,
+17694,
+17695,
+17696
 ],
-"last_list": "2026-12-30T01:41:46.238686+00:00",
+"last_list": "2026-12-30T02:20:46.673340+00:00",
 "uk_prev": 18,
-"cleared_upto": 17685,
+"cleared_upto": 17690,
 "last_full": "2026-12-30T01:57:54.499798+00:00",
 "alert_ids": [
 17650
 ],
-"last_msg_id": 17690
+"last_msg_id": 17696
 }
