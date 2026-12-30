@@ -29,7 +29,7 @@
   },
   "artemraymarine": {
    "name": "ArtemRayMarine",
-   "n": 338,
+   "n": 339,
    "last": "2026-12-30",
    "how": [
     "справочник",
@@ -54,7 +54,7 @@
   },
   "igorraymarine": {
    "name": "igorraymarine",
-   "n": 194,
+   "n": 195,
    "last": "2026-12-30",
    "how": [
     "справочник",
@@ -2797,7 +2797,7 @@
   },
   "offshore_atsea": {
    "name": "Offshore_atsea",
-   "n": 20,
+   "n": 21,
    "last": "2026-12-30",
    "how": [
     "упоминание",
@@ -3235,16 +3235,24 @@
    "how": [
     "упоминание"
    ]
+  },
+  "otcrewing": {
+   "name": "OTcrewing",
+   "n": 1,
+   "last": "2026-12-30",
+   "how": [
+    "упоминание"
+   ]
   }
  },
  "upto": {
   "maritimeforum": 266831,
-  "seajobfinder": 43265,
+  "seajobfinder": 43270,
   "onboard_su": 21129,
-  "marinejobs": 45747,
+  "marinejobs": 45751,
   "crewingua": 45739,
   "jobfor_seamen": 13104,
-  "seamenjob": 107734,
+  "seamenjob": 107737,
   "andreeyvstart": 1526,
   "job_for_seaman": 17348,
   "marineman_ltd": 48776,
@@ -3255,11 +3263,11 @@
   "jobformariners": 1233,
   "seamenvacancy": 1450,
   "merchantnavyrealjob": 269,
-  "shipscreweu": 16866,
+  "shipscreweu": 16871,
   "supermariner_ua": 4106,
   "sm_job_center": 2629,
   "offshorecv": 1664,
-  "offshorevacancies": 48232,
+  "offshorevacancies": 48235,
   "help_seafarers": 4975,
   "offshorefleetjob": 11165,
   "alphacrew": 3666,
@@ -3271,7 +3279,7 @@
   "onlyyacht": 2430,
   "truemalina_offshore": 950,
   "crew_radar": 4745,
-  "sea_format": 12395,
+  "sea_format": 12396,
   "univis_crewing": 5108,
   "sidantey": 399,
   "ismira_agency": 440,
@@ -3280,16 +3288,16 @@
   "rekamore_su": 168931,
   "shipjobsindia": 1,
   "ukrcrewing_official": 2443,
-  "tsmexp": 900,
+  "tsmexp": 906,
   "marinecareerorg": 17809,
   "findseajobs": 32590,
   "morehod_ru": 32212,
-  "offshoreatsea": 27668,
+  "offshoreatsea": 27681,
   "gm_seaman_cv": 2914,
   "cvcrewcom": 12938,
   "vesselsea": 3240,
-  "cvsenderseaman": 19683,
-  "oceancrewjobs": 33607,
+  "cvsenderseaman": 19700,
+  "oceancrewjobs": 33610,
   "crs_vacancies": 3626,
   "pervoemorskoe": 4581,
   "ecrewing": 3349,
@@ -3302,9 +3310,9 @@
   "teamlscofficial": 228,
   "danicacrewing": 1803,
   "official_ssa": 20596,
-  "crewjoin": 5946,
+  "crewjoin": 5951,
   "vak261": 4405,
-  "offshorejobatsea": 14107,
+  "offshorejobatsea": 14126,
   "lng_seafarer_jobs_channel": 235,
   "marinemaneuseafarers": 15172,
   "mca_7_seas": 3624,
@@ -3324,11 +3332,11 @@
   "navis_ncm": 5566,
   "ariesnav": 5415,
   "rabota_v_more4": 14464,
-  "denmax_ua": 379,
+  "denmax_ua": 380,
   "mariscrew_jobs": 140,
   "offshoreoffer": 10307,
   "sealander_crewing": 29592,
-  "raymarinecrewing": 3564,
+  "raymarinecrewing": 3566,
   "shiprecruitelegram": 7383,
   "crewingservices": 42625,
   "ukrcrewingsgroup": 46349,
@@ -3340,9 +3348,9 @@
   "marinemanwetfleet": 8138,
   "marinemanindia": 889,
   "marinemanindonesia": 9079,
-  "vesselwork1": 59697,
+  "vesselwork1": 59704,
   "denizcilim": 3923,
-  "elektroteknikofficer": 9018,
+  "elektroteknikofficer": 9020,
   "viramaritime": 245,
   "yacht_vacancies": 381,
   "tanker_vacancies": 623,
@@ -3359,10 +3367,10 @@
   "tankerjobatsea": 4349,
   "morskievakansiitop": 1719,
   "ukrainianseafarers": 5816,
-  "maritimejobcv": 327,
+  "maritimejobcv": 328,
   "o7czvp1_df0znwu0": 11276,
   "ocean_armada": 1128,
-  "worldwidecrewing1": 52671
+  "worldwidecrewing1": 52676
  },
  "checked": {
   "univisltd": {
@@ -5384,7 +5392,7 @@
    "2026-12-27": 1,
    "2026-12-28": 3,
    "2026-12-29": 1,
-   "2026-12-30": 0
+   "2026-12-30": 3
   },
   "onboard_su": {
    "2026-12-08": 0,
@@ -5434,7 +5442,7 @@
    "2026-12-27": 1,
    "2026-12-28": 14,
    "2026-12-29": 12,
-   "2026-12-30": 9
+   "2026-12-30": 11
   },
   "offshorevacancies": {
    "2026-12-08": 0,
@@ -5571,7 +5579,7 @@
    "2026-12-27": 14,
    "2026-12-28": 14,
    "2026-12-29": 8,
-   "2026-12-30": 7
+   "2026-12-30": 10
   },
   "hotoffshorejobs": {
    "2026-12-08": 2,
@@ -5669,7 +5677,7 @@
    "2026-12-27": 0,
    "2026-12-28": 5,
    "2026-12-29": 10,
-   "2026-12-30": 5
+   "2026-12-30": 6
   },
   "supermariner_ua": {
    "2026-12-08": 0,
@@ -5842,7 +5850,7 @@
    "2026-12-27": 4,
    "2026-12-28": 13,
    "2026-12-29": 10,
-   "2026-12-30": 17
+   "2026-12-30": 20
   },
   "crewingua": {
    "2026-12-09": 9,
@@ -6084,7 +6092,7 @@
    "2026-12-27": 4,
    "2026-12-28": 22,
    "2026-12-29": 20,
-   "2026-12-30": 11
+   "2026-12-30": 15
   },
   "allcrewing": {
    "2026-12-09": 1,
@@ -6121,7 +6129,7 @@
    "2026-12-27": 1,
    "2026-12-28": 4,
    "2026-12-29": 1,
-   "2026-12-30": 0
+   "2026-12-30": 3
   },
   "marine_vacancy": {
    "2026-12-09": 33,
@@ -6156,7 +6164,8 @@
    "2026-12-17": 0,
    "2026-12-22": 0,
    "2026-12-24": 0,
-   "2026-12-28": 1
+   "2026-12-28": 1,
+   "2026-12-30": 2
   },
   "official_ssa": {
    "2026-12-09": 0,
@@ -6222,7 +6231,8 @@
    "2026-12-26": 1,
    "2026-12-27": 1,
    "2026-12-28": 1,
-   "2026-12-29": 1
+   "2026-12-29": 1,
+   "2026-12-30": 1
   },
   "crewjoin": {
    "2026-12-09": 1,
@@ -6246,7 +6256,7 @@
    "2026-12-27": 26,
    "2026-12-28": 21,
    "2026-12-29": 19,
-   "2026-12-30": 24
+   "2026-12-30": 26
   },
   "vak261": {
    "2026-12-09": 1,
@@ -6293,7 +6303,7 @@
    "2026-12-27": 7,
    "2026-12-28": 39,
    "2026-12-29": 36,
-   "2026-12-30": 16
+   "2026-12-30": 21
   },
   "lng_seafarer_jobs_channel": {
    "2026-12-09": 6,
@@ -6683,7 +6693,7 @@
    "2026-12-20": 1,
    "2026-12-21": 1,
    "2026-12-22": 0,
-   "2026-12-30": 1
+   "2026-12-30": 2
   },
   "mariscrew_jobs": {
    "2026-12-12": 19,
@@ -6991,7 +7001,7 @@
    "2026-12-26": 0,
    "2026-12-28": 1,
    "2026-12-29": 0,
-   "2026-12-30": 0
+   "2026-12-30": 1
   },
   "viramaritime": {
    "2026-12-17": 5,
@@ -7126,7 +7136,7 @@
    "2026-12-27": 5,
    "2026-12-28": 5,
    "2026-12-29": 7,
-   "2026-12-30": 1
+   "2026-12-30": 2
   },
   "o7czvp1_df0znwu0": {
    "2026-12-26": 0,
@@ -7137,7 +7147,7 @@
   },
   "worldwidecrewing1": {
    "2026-12-29": 3,
-   "2026-12-30": 0
+   "2026-12-30": 1
   }
  },
  "removed": {
