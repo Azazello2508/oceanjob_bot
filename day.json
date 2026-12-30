@@ -1182,9 +1182,70 @@
 },
 "company": "Baltic Shipping Services",
 "place": "",
-"new": true,
+"new": false,
 "repeat": false,
 "time": "2026-12-30T22:33:09.754691+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": false
+},
+{
+"full": "⚓ 2nd Officer to the ship Container ⚓ 30.01.2027 ⏳ 6 months Подробнее о вакансии ⚓",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-31",
+"uk": "",
+"title": "2nd Officer to the ship Container",
+"url": "https://t.me/off23_vacancy/46969",
+"source": "Telegram: @off23_vacancy",
+"found": [
+"2nd officer",
+"2nd off"
+],
+"fp": "fp-73018d63cc47ece5",
+"offshore": false,
+"info": {
+"rank": "2nd Officer",
+"vessel": "Container"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-30T22:53:10+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": false
+},
+{
+"full": "⚓ 2nd Officer to the ship LNG ⚓ 20.02.2027 ⏳ 3 months 💰 7 800 - 8 700 $ per month 🌍 Preferred citizenship: Russia Подробнее о вакансии ⚓",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-31",
+"uk": "",
+"title": "2nd Officer to the ship LNG",
+"url": "https://t.me/off23_vacancy/46971",
+"source": "Telegram: @off23_vacancy",
+"found": [
+"2nd officer",
+"2nd off"
+],
+"fp": "fp-07d470ae3bcdca4e",
+"offshore": false,
+"info": {
+"rank": "2nd Officer",
+"vessel": "LNG",
+"salary": "7 800 - 8 700 $"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-30T22:53:44+00:00",
 "entry_seen": true,
 "junior_dp": false,
 "dp_officer": false,
@@ -1193,13 +1254,13 @@
 }
 ],
 "msg_ids": [
-17943,
-17944,
-17945
+17946,
+17947,
+17948
 ],
-"last_list": "2026-12-30T22:01:34.748762+00:00",
+"last_list": "2026-12-30T22:54:25.040957+00:00",
 "uk_prev": 21,
-"cleared_upto": 17942,
+"cleared_upto": 17945,
 "last_full": "2026-12-30T22:17:42.767061+00:00",
-"last_msg_id": 17945
+"last_msg_id": 17948
 }
