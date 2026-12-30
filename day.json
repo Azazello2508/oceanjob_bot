@@ -3454,7 +3454,7 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": true,
 "time": "2026-12-30T05:12:05+00:00",
 "entry_seen": true,
@@ -3487,9 +3487,117 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": false,
 "time": "2026-12-30T05:00:40+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": false
+},
+{
+"full": "⚓️ Компания АО \"Конаро-Шиппинг\" приглашает на работу: 🚢 На танкер (2013 г.п., 6614 DWT) ✅ Старший помощник капитана Зарплата: 365 000 рублей (на руки) Посадка: 20-30 января 2027г. ⚠️ Условия: Официальное оформление по ТК РФ Льготный стаж Стабильная и своевременная «белая» заработная плата Контракт 4+1 Судовладелец, прямой работодатель, посадка бесплатная ❗️ ☎️ Телефон: 8 (928) 178-00-37 Ольга Николаевна ✉️ Почта: crew.dep@conaro.com 📢 Уважаемые соискатели, пожалуйста, сообщайте работодателю, что увидели вакансию на рекаморе.су ID:Uyj3r1bH23",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-23",
+"uk": "",
+"title": "Компания АО \"Конаро-Шиппинг\" приглашает на работу:",
+"url": "https://t.me/rekamore_su/168873",
+"source": "Telegram: @rekamore_su",
+"found": [
+"старший помощник"
+],
+"fp": "fp-c4dc5c011f52fe85",
+"offshore": false,
+"info": {
+"rank": "Chief Officer",
+"vessel": "Tanker",
+"salary": "365 000 рублей (на руки)",
+"joining": "20-30 января 2027г",
+"contract": "4+1",
+"email": "crew.dep@conaro.com",
+"company": "conaro.com"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": true,
+"time": "2026-12-30T05:20:24+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": false
+},
+{
+"full": "Position: 2nd Officer Salary: 3500 - 4200 $ Flag: Marshall Islands 🇲🇭 Vessel type: Bulk Carrier, 2013 DWT: 81712 Engine type: MAN B&W 5S60MC-C8, 9800 kw Joining date: ASAP Contract duration: 6+/-1 months Crew: mixed ❗️ For Russian citizen only Requirements: - English is required WhatsApp: 📱 📱 📱 +79061776611 📱 📱 📱 +79061776668 📱 📱 📱 +79061776665 CV-mail: cv@armatorcrew.com Put your name, last name, position and telephone number in the subject line of the mail. Or fill the form on our website ⤵️ https://armatorcrew.com/form",
+"req": [
+{
+"kind": "nation",
+"need": "citizen only",
+"text": "hs Crew: mixed ❗️ For Russian citizen only Requirements: - English is re"
+}
+],
+"flags": [],
+"first_seen": "2026-12-30",
+"uk": "",
+"title": "Position: 2nd Officer",
+"url": "https://t.me/ArmatorCrewing/4594",
+"source": "Telegram: @armatorcrewing",
+"found": [
+"2nd officer",
+"2nd off"
+],
+"fp": "fp-3e75fea3ee212d62",
+"offshore": false,
+"info": {
+"rank": "2nd Officer",
+"vessel": "Bulk carrier",
+"salary": "3500 - 4200 $",
+"joining": "ASAP",
+"contract": "6+/-1 months",
+"email": "cv@armatorcrew.com",
+"company": "armatorcrew.com"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-30T05:26:03+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": false
+},
+{
+"full": "CHIEF OFFICER · Oil tanker 💵 $7,750 / month 📅 Joining 25 Dec · 6 months 🏢 raymarinecrewing.com ✉️ crew@raymarinecrewing.com 🔗 t.me/marinejobs/45411 · t.me/marinejobs/45538 +1 ↗ Open or share this berth 🔎 Your rank, vessel, region and wage: @crewjoin_bot",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-30",
+"uk": "",
+"title": "CHIEF OFFICER",
+"url": "https://t.me/crewjoin/5909",
+"source": "Telegram: @crewjoin",
+"found": [
+"chief officer"
+],
+"fp": "fp-1db518483e9741a7",
+"offshore": false,
+"info": {
+"rank": "Chief Officer",
+"vessel": "Tanker",
+"salary": "@crewjoinbot 5909",
+"joining": "25 Dec · 6 months",
+"email": "crew@raymarinecrewing.com",
+"company": "raymarinecrewing.com"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-30T05:20:50+00:00",
 "entry_seen": true,
 "junior_dp": false,
 "dp_officer": false,
@@ -3498,20 +3606,20 @@
 }
 ],
 "msg_ids": [
-17715,
-17716,
-17717,
-17718,
-17719,
-17720,
-17721
+17722,
+17723,
+17724,
+17725,
+17726,
+17727,
+17728
 ],
-"last_list": "2026-12-30T04:55:10.517573+00:00",
+"last_list": "2026-12-30T05:33:38.842968+00:00",
 "uk_prev": 18,
-"cleared_upto": 17714,
+"cleared_upto": 17721,
 "last_full": "2026-12-30T04:51:52.280852+00:00",
 "alert_ids": [
 17650
 ],
-"last_msg_id": 17721
+"last_msg_id": 17728
 }
