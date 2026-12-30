@@ -2174,8 +2174,8 @@
   },
   "dm_elexusdtool": {
    "name": "DM_ELEXUSDTOOL",
-   "n": 42,
-   "last": "2026-12-30",
+   "n": 43,
+   "last": "2026-12-31",
    "how": [
     "упоминание"
    ]
@@ -3307,7 +3307,7 @@
   "cvcrewcom": 12938,
   "vesselsea": 3240,
   "cvsenderseaman": 19702,
-  "oceancrewjobs": 33616,
+  "oceancrewjobs": 33618,
   "crs_vacancies": 3626,
   "pervoemorskoe": 4581,
   "ecrewing": 3349,
@@ -3322,7 +3322,7 @@
   "official_ssa": 20596,
   "crewjoin": 5972,
   "vak261": 4416,
-  "offshorejobatsea": 14141,
+  "offshorejobatsea": 14142,
   "lng_seafarer_jobs_channel": 235,
   "marinemaneuseafarers": 15172,
   "mca_7_seas": 3624,
@@ -3352,13 +3352,13 @@
   "ukrcrewingsgroup": 46352,
   "seavacancies": 25568,
   "off23_vacancy": 46968,
-  "shipcrewing": 15051,
+  "shipcrewing": 15053,
   "seamans_groupinfo": 25392,
   "jobspelaut": 15238,
   "marinemanwetfleet": 8138,
   "marinemanindia": 889,
   "marinemanindonesia": 9085,
-  "vesselwork1": 59764,
+  "vesselwork1": 59769,
   "denizcilim": 3924,
   "elektroteknikofficer": 9020,
   "viramaritime": 245,
@@ -4772,7 +4772,7 @@
    "off": 0,
    "posts": 0,
    "via": "user",
-   "date": "2026-12-16"
+   "date": "2026-12-31"
   },
   "teamsenatortelegram": {
    "jobs": 0,
@@ -5597,7 +5597,8 @@
    "2026-12-27": 14,
    "2026-12-28": 14,
    "2026-12-29": 8,
-   "2026-12-30": 12
+   "2026-12-30": 12,
+   "2026-12-31": 1
   },
   "hotoffshorejobs": {
    "2026-12-08": 2,
@@ -6327,7 +6328,8 @@
    "2026-12-27": 7,
    "2026-12-28": 39,
    "2026-12-29": 36,
-   "2026-12-30": 28
+   "2026-12-30": 28,
+   "2026-12-31": 0
   },
   "lng_seafarer_jobs_channel": {
    "2026-12-09": 6,
@@ -6892,7 +6894,8 @@
    "2026-12-27": 0,
    "2026-12-28": 1,
    "2026-12-29": 1,
-   "2026-12-30": 0
+   "2026-12-30": 0,
+   "2026-12-31": 0
   },
   "help_seafarers": {
    "2026-12-14": 2,
@@ -7215,9 +7218,9 @@
  },
  "dir_day": "2026-12-31",
  "search_cnt": {
-  "2026-12-31": 2
+  "2026-12-31": 3
  },
- "search_i": 106,
+ "search_i": 107,
  "user_chans": [
   "vak261",
   "vacanciess_at_sea",
