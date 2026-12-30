@@ -4124,7 +4124,7 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": false,
 "time": "2026-12-30T06:30:44.268101+00:00",
 "entry_seen": true,
@@ -4150,7 +4150,7 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": false,
 "time": "2026-12-30T06:30:44.718866+00:00",
 "entry_seen": true,
@@ -4184,7 +4184,7 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": true,
 "time": "2026-12-30T06:14:07+00:00",
 "entry_seen": true,
@@ -4218,9 +4218,218 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": false,
 "time": "2026-12-30T06:30:04+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": false,
+"also": [
+"Telegram: @rekamore_su",
+"Telegram: @morehod_ru"
+]
+},
+{
+"full": "Chief Officer SDPO Vacancy on DP2 AHTS Vessel Found 30 Dec — An urgent opening for a Chief Officer SDPO has been posted for a DP2 AHTS vessel operating in Qatar and Saudi Arabia. This position requires immediate joining. Rank: Chief Officer SDPO (with Master COC) Vessel Type: AHTS DP2 Operation Area: Qatar / Saudi Arabia Joining: ASAP The following are the requirements for this position: Experience: Minimum 2 years of experience on AHTS DP2 vessels. Accepted COCs: Indian / UK / Singapore / Australia / New Zealand.",
+"req": [
+{
+"kind": "exp",
+"need": 2,
+"text": "or this position: Experience: Minimum 2 years of experience on AHTS DP2 vessels. Accepted"
+}
+],
+"flags": [],
+"first_seen": "2026-12-30",
+"uk": "",
+"title": "Chief Officer SDPO Vacancy on DP2 AHTS Vessel Found 30 Dec",
+"url": "https://maritime-union.com/job/267555",
+"source": "maritime-union.com",
+"found": [],
+"fp": null,
+"offshore": true,
+"info": {
+"rank": "Chief Officer / SDPO",
+"vessel": "AHTS"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-30T06:48:28.118228+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": false
+},
+{
+"full": "🚨 ВАКАНСІЯ | CHIEF OFFICER | M/V PARVRAJ 🚨 🇺🇦 Тільки для українських моряків! 👨‍✈️ Посада — старший помічник капітана (C/O) 💰 Зарплата — 7 500 USD/місяць 📍 Посадка — Індія 🌍 Район плавання — Worldwide, без проходу через Ормузьку протоку 🚢 ІНФОРМАЦІЯ ПРО СУДНО ▪️ Назва — M/V PARVRAJ ▪️ Тип — Supramax Bulk Carrier ▪️ Дедвейт — 55 863 т ▪️ Рік побудови — 2006 ▪️ Прапор — Маршаллові Острови ▪️ Країна судновласника — ОАЕ 📩 Company Ukraine Надсилайте CV на companyUkraine@ukr.net Тема листа — C/O PARVRAJ – [Прізвище] У листі вкажіть дату готовності до посадки та досвід роботи старпомом на балкерах.",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-29",
+"uk": "",
+"title": "ВАКАНСІЯ | CHIEF OFFICER | M/V PARVRAJ",
+"url": "https://t.me/maritimeforum/266801",
+"source": "Telegram: @maritimeforum",
+"found": [
+"chief officer",
+"c/o",
+"старпом"
+],
+"fp": "fp-1433564441f14302",
+"offshore": false,
+"info": {
+"rank": "Chief Officer",
+"vessel": "Bulk carrier",
+"salary": "— 7 500 USD/місяць",
+"joining": "— Індія",
+"email": "companyUkraine@ukr.net"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": true,
+"time": "2026-12-30T06:48:35+00:00",
+"also": [
+"Telegram: @vak261"
+],
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": false
+},
+{
+"full": "🚢 URGENT VACANCY – CHIEF OFFICER Vessel: HELLAS HERCULES (VLGC) 🔹 Minimum 12 months of experience in rank required. 📅 Takeover: 03 January 2027 📍 Joining: Sri Lanka Interested candidates, please send your CV for immediate consideration.",
+"req": [
+{
+"kind": "exp",
+"need": 1,
+"text": "LAS HERCULES (VLGC) 🔹 Minimum 12 months of experience in rank required. 📅 Takeover: 03 Janu"
+}
+],
+"flags": [],
+"first_seen": "2026-12-30",
+"uk": "",
+"title": "URGENT VACANCY – CHIEF OFFICER",
+"url": "https://t.me/denmax_ua/378",
+"source": "Telegram: @denmax_ua",
+"found": [
+"chief officer"
+],
+"fp": "fp-ea29e066d9056a4f",
+"offshore": false,
+"info": {
+"rank": "Chief Officer",
+"joining": "Sri Lanka"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-30T06:34:36+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": false
+},
+{
+"full": "SECOND OFFICER · Offshore / supply 💵 Wage not stated 📍 Work in the Middle East 🔗 t.me/balticcareer/7012 ↗ Open or share this berth 🔎 Your rank, vessel, region and wage: @crewjoin_bot",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-30",
+"uk": "",
+"title": "SECOND OFFICER",
+"url": "https://t.me/crewjoin/5916",
+"source": "Telegram: @crewjoin",
+"found": [
+"second officer"
+],
+"fp": "fp-62241219acbe6d97",
+"offshore": true,
+"info": {
+"rank": "2nd Officer",
+"salary": "not stated"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-30T06:31:31+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": false
+},
+{
+"full": "🌟 БЕСПЛАТНОЕ ТРУДОУСТРОЙСТВО — ВАКАНСИИ НА ТАНКЕР! ⚓ 🚢 ТР — 3056 ДВТ (2400 кВт) - Контракт: 4 мес. - Район: ДВ регион и АТР - 🗓️ Посадка: конец января 2027, Владивосток 💰 Вакансии и зарплаты: - 2-й помощник капитана (2ПКМ) — 200 000 ₽ (+ перегруз от 60 т.р.) - 3-й механик — 200 000 ₽ (+ перегруз от 60 т.р.) - Моторист — 125 000 ₽ (+ перегруз от 60 т.р.) — кандидат с ДВ! Ждём ваши резюме! 🌊 🚢 • 📱 Тел. / WhatsApp/MAX: +7 (967) 555-08-28 • 📧 Email: 7seasnov@mail.ru • 🌐 Сайт: crew7seas.com",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-30",
+"uk": "",
+"title": "БЕСПЛАТНОЕ ТРУДОУСТРОЙСТВО — ВАКАНСИИ НА ТАНКЕР!",
+"url": "https://t.me/MCA_7_SEAS/3618",
+"source": "Telegram: @MCA_7_SEAS",
+"found": [],
+"fp": "fp-b4e4f0598ad6c0a5",
+"offshore": false,
+"info": {
+"rank": "2nd Officer",
+"vessel": "Tanker",
+"joining": "конец января 2027, Владивосток",
+"contract": "4 мес",
+"salary": "200 000 ₽",
+"email": "7seasnov@mail.ru"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-30T06:34:41+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": false
+},
+{
+"full": "DANAOS SHIPPING LTD (UKRAINE) We are expanding our crew lists for Container and Bulk Carrier (Capesize) fleets with updated competitive salaries. ▪️ Who can apply: Ukrainian passport holders only 🇺🇦 ▪️ Crucial: Proven sea time in rank & English language skills ▪️ Duration: 4±1 mo (Officers) / 7±1 mo (Ratings) ▪️ Cost: Absolutely FREE employment 📊 WAGE LIST OVERVIEW: ⚓ Container Fleet: ▫️ Master: $9,900 – $10,550 ▫️ Ch. Off: $8,000 – $8,250 ▫️ 2nd Off: $4,000 | 3rd Off: $3,500 ▫️ Ch. Eng: $9,850 – $10,250 ▫️ 2nd Eng: $8,000 – $8,500 ▫️ 3rd Eng: $4,000 | 4th Eng: $3,500 ▫️ ETO: $6,500 – $7,000 | Asst. ETO: $1,272 – $2,295 ▫️ Fitter: $2,400 – $2,700 | Bosun: $2,017 ▫️ Cook: $2,120 | AB / Oiler: $1,740 | OS: $1,295 ⚓ Capesize Bulk Fleet: ▫️ Master: $9,500 | Ch. Eng: $9,450 ▫️ Ch. Off: $7,600 | 2nd Eng: $7,600 ▫️ 2nd Off: $3,800 | 3rd Eng: $3,800 ▫️ 3rd Off: $3,200 | 4th Eng: $3,200 ▫️ ETO: $6,200 📲 Direct Contact Details: 📩 CV Mail: danukr@danaos.od.ua 📱 Phone / Messenger: +380994853436 Telegram: @DanaosUkraine ПОДПИСАТЬСЯ НА ВАКАНСИИ👈",
+"req": [
+{
+"kind": "nation",
+"need": "passport holders only",
+"text": "▪️ Who can apply: Ukrainian passport holders only 🇺🇦 ▪️ Crucial: Proven sea tim"
+}
+],
+"flags": [],
+"first_seen": "2026-12-10",
+"uk": "",
+"title": "DANAOS SHIPPING LTD (UKRAINE)",
+"url": "https://t.me/ukrcrewingsgroup/46347",
+"source": "Telegram: @ukrcrewingsgroup",
+"found": [
+"2nd off"
+],
+"fp": "fp-2d0ae2cc7a6e43ec",
+"offshore": false,
+"info": {
+"rank": "Chief Officer / 2nd Officer / 3rd Officer",
+"vessel": "Bulk carrier, Container",
+"salary": "LIST OVERVIEW",
+"contract": "4±1 mo (Officers) / 7±1 m",
+"email": "danukr@danaos.od.ua",
+"tg": "DanaosUkraine",
+"company": "danaos.od.ua"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": true,
+"time": "2026-12-30T06:49:01+00:00",
 "entry_seen": true,
 "junior_dp": false,
 "dp_officer": false,
@@ -4229,20 +4438,20 @@
 }
 ],
 "msg_ids": [
-17732,
-17733,
-17734,
-17735,
-17736,
-17737,
-17738
+17739,
+17740,
+17741,
+17742,
+17743,
+17744,
+17745
 ],
-"last_list": "2026-12-30T06:12:47.063932+00:00",
+"last_list": "2026-12-30T06:51:06.993302+00:00",
 "uk_prev": 18,
-"cleared_upto": 17731,
-"last_full": "2026-12-30T05:49:45.698695+00:00",
+"cleared_upto": 17738,
+"last_full": "2026-12-30T06:47:55.315181+00:00",
 "alert_ids": [
 17650
 ],
-"last_msg_id": 17738
+"last_msg_id": 17745
 }
