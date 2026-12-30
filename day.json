@@ -2750,9 +2750,70 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": false,
 "time": "2026-12-30T03:40:00+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": false
+},
+{
+"full": "⚓️ Компания ООО “Угольный морской порт Шахтерск” (Сахалин) приглашает на работу: 🚢 На сухогруз: ✅ Старший помощник капитана Зарплата: 287 100 рублей (на руки) ✅ Вахтенный помощник капитана Зарплата: 226 200 рублей (на руки) ⚠️ Требования: Морское образование (ср./высш.) Рабочий диплом свыше 500 регистровых тонн Полный пакет морских документов ⚠️ Прочее: Посадка: 15 января Срочный договор на 4+1 месяц ❗️ ☎️ Телефон: +7 (914) 740 09 25 (время Мск) 📩 Почта: Sidorenkotv@eastmining.ru ✅ Электромеханик Зарплата: 278 000 рублей (на руки) ✅ Второй механик Зарплата: 269 000 рублей (на руки) ✅ Вахтенный механик Зарплата: 227 000 рублей (на руки) ⚠️ Требования: Морское образование (ср./высш.) Рабочий диплом по уровню Полный пакет морских документов ⚠️ Прочее: Посадка: 15 января Срочный договор на 4+1 месяц ❗️ ☎️ Телефон: +7 (913) 384 32 87 (время Иркутск) 📩 Почта: KhusainovaNV@eastmining.ru 📢 Уважаемые соискатели, пожалуйста, сообщайте работодателю, что увидели вакансию на рекаморе.су ID:zgw4QBJiK8",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-28",
+"uk": "",
+"title": "Компания ООО “Угольный морской порт Шахтерск” (Сахалин) приглашает на работу:",
+"url": "https://t.me/rekamore_su/168848",
+"source": "Telegram: @rekamore_su",
+"found": [
+"старший помощник"
+],
+"fp": "fp-3318b705349ec895",
+"offshore": false,
+"info": {
+"rank": "Chief Officer",
+"vessel": "General cargo",
+"salary": "287 100 рублей (на руки)",
+"joining": "15 января",
+"email": "Sidorenkotv@eastmining.ru",
+"company": "eastmining.ru"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": true,
+"time": "2026-12-30T04:10:04+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": false
+},
+{
+"full": "need rank 2E , 2O , OLR,, Join date : JAN.04th join port : in Singapore sailing route : SOUTHEAST ASIA ---------------------- IMO: 9172935 Ship Name: LCAW TANA Vessel Type : General Cargo Ship *REQUIREMENTS* • ALL DOC VALID 18 MONTH • GOOD COMUNICATION SKILLS IN ENGLISH • READY JOIN ANYTIME =========================== 📩 Please send ur cv to: WA : 089514603810 - Ms Aulia",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-30",
+"uk": "",
+"title": "need rank 2E ,   2O ,  OLR,,",
+"url": "https://t.me/seamans_groupinfo/25388",
+"source": "Telegram: @seamans_groupinfo",
+"found": [],
+"fp": "fp-5ed246a5c8ced4ab",
+"offshore": false,
+"info": {
+"rank": "2nd Officer",
+"vessel": "General cargo",
+"joining": "JAN.04th"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-30T04:10:23+00:00",
 "entry_seen": true,
 "junior_dp": false,
 "dp_officer": false,
@@ -2761,19 +2822,19 @@
 }
 ],
 "msg_ids": [
-17703,
-17704,
-17705,
-17706,
-17707,
-17708
+17709,
+17710,
+17711,
+17712,
+17713,
+17714
 ],
-"last_list": "2026-12-30T03:37:56.787002+00:00",
+"last_list": "2026-12-30T04:16:34.829090+00:00",
 "uk_prev": 18,
-"cleared_upto": 17702,
+"cleared_upto": 17708,
 "last_full": "2026-12-30T03:54:04.943212+00:00",
 "alert_ids": [
 17650
 ],
-"last_msg_id": 17708
+"last_msg_id": 17714
 }
