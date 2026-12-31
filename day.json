@@ -3375,7 +3375,7 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": false,
 "time": "2026-12-31T01:09:03.651234+00:00",
 "entry_seen": true,
@@ -3405,7 +3405,7 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": false,
 "time": "2026-12-31T01:07:17+00:00",
 "entry_seen": true,
@@ -3413,19 +3413,52 @@
 "dp_officer": false,
 "non_dp": true,
 "dp_hours": false
+},
+{
+"full": "*🚢 URGENT HIRING - OIL CHEMICAL TANKER GT 30.000* Join Mid Of Jan 2027! Dibutuhkan: 2/O - 4200 USD, 3/E - 4200 USD, 3/O - 3200 USD, 4/E - 3200 USD, AB - 1300 USD, OLR - 1300 USD, OS - 800 USD Passing Warzone Get Bonus HRA! Syarat: Fluent English, pengalaman di rank & kapal yang sama, pengalaman kerja dengan crew multinational, COC/COP valid min. 18 bulan, max. age 40. 📲 WA: Mr. +6281235584852 Ms. +6281113039033 ⚠️ Beware of scammer. Kami hanya terima crew Indonesia & laki-laki.",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-30",
+"uk": "",
+"title": "URGENT HIRING - OIL CHEMICAL TANKER GT 30.000",
+"url": "https://t.me/shipcrewing/15057",
+"source": "Telegram: @shipcrewing",
+"found": [
+"2/o"
+],
+"fp": "fp-0d139ffac37b11c8",
+"offshore": false,
+"info": {
+"rank": "2nd Officer / 3rd Officer / AB",
+"vessel": "Chemical tanker",
+"salary": "4200 USD"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": true,
+"time": "2026-12-31T01:17:14+00:00",
+"also": [
+"Telegram: @seamans_groupinfo"
+],
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": false
 }
 ],
 "msg_ids": [
-17958,
-17959,
-17960,
-17961,
-17962,
-17963
+17964,
+17965,
+17966,
+17967,
+17968,
+17969
 ],
-"last_list": "2026-12-31T00:52:02.169958+00:00",
+"last_list": "2026-12-31T01:30:28.382060+00:00",
 "uk_prev": 21,
-"cleared_upto": 17957,
+"cleared_upto": 17963,
 "last_full": "2026-12-31T01:08:08.746964+00:00",
-"last_msg_id": 17963
+"last_msg_id": 17969
 }
