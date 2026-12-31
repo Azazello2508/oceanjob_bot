@@ -5937,7 +5937,7 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": true,
 "time": "2026-12-31T06:14:03+00:00",
 "entry_seen": true,
@@ -5969,7 +5969,7 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": false,
 "time": "2026-12-31T06:08:42+00:00",
 "entry_seen": true,
@@ -6002,7 +6002,7 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": true,
 "time": "2026-12-31T06:05:17+00:00",
 "entry_seen": true,
@@ -6010,22 +6010,145 @@
 "dp_officer": false,
 "non_dp": false,
 "dp_hours": false
+},
+{
+"full": "Vacancy 2nd Officer on Bulk Carrier — 25 years of experience, P&I Club certificates, yellow fever vaccination, special offers for seafarers from other countries: transfer service, accommodation",
+"req": [
+{
+"kind": "exp",
+"need": 25,
+"text": "2nd Officer on Bulk Carrier — 25 years of experience, P&I Club certificates, yello"
+}
+],
+"flags": [],
+"first_seen": "2026-12-29",
+"uk": "",
+"title": "Vacancy 2nd Officer on Bulk Carrier",
+"url": "https://ukrcrewing.com.ua/en/vacancy/374886",
+"source": "Поиск в интернете",
+"found": [],
+"fp": null,
+"offshore": false,
+"info": {
+"rank": "2nd Officer",
+"vessel": "Bulk carrier"
+},
+"company": "ukrcrewing.com.ua",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-31T06:37:01.439086+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": false
+},
+{
+"full": "Senior DP Operator (SDPO) - Duties and Responsibilities — Supervises DPOs and trainees at the desk and plans their sea time · Runs DP drills: reference loss, thruster failure, blackout, drive-off · Familiarises new DPOs",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-31",
+"uk": "",
+"title": "Senior DP Operator (SDPO) - Duties and Responsibilities",
+"url": "https://www.marinepublic.com/crew-duties/offshore-vessel/sdpo",
+"source": "Поиск в интернете",
+"found": [],
+"fp": null,
+"offshore": true,
+"info": {
+"rank": "SDPO"
+},
+"company": "marinepublic.com",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-31T06:37:01.441549+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": false
+},
+{
+"full": "🚢 ⚓ Urgent vacancies — dry cargo vessel RSD 59 Company: ООО «СК АСТРОЛ» — direct employer 🌊 Black Sea, joining in Novorossiysk 💰 Master — 352 000 RUB + danger area bonus 💰 Chief Officer — 297 000 RUB + danger area bonus 🔧 Chief Engineer — 297 000 RUB + danger area bonus ⚙️ 2nd Engineer — 253 000 RUB + danger area bonus 🛠 3rd Engineer — 181 500 RUB + danger area bonus 🧑‍✈️ Watch-keeping AB — 132 000 RUB + danger area bonus 🍳 Cook — 165 000 RUB + danger area bonus, joining in January 🌊 Caspian Sea, joining in Astrakhan 🛠 3rd Engineer — 181 500 RUB 🧑‍✈️ Watch-keeping AB — 132 000 RUB 🍳 Cook — 165 000 RUB 📋 Requirement: proven experience on similar vessels is a must ✅ Conditions: official employment under the Labour Code of the RF, salaries net 📧 Send your application forms to: personal@sc-astrol.ru ✍️ Please mark your application as «ASTROL» #MaritimeJobs #SeafarerJobs #DryCargo",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-31",
+"uk": "",
+"title": "Urgent vacancies — dry cargo vessel",
+"url": "https://t.me/marinejobs/45762",
+"source": "Telegram: @marinejobs",
+"found": [
+"chief officer"
+],
+"fp": "fp-6a0d1f3f0a7c8ad7",
+"offshore": false,
+"info": {
+"rank": "Chief Officer / AB",
+"joining": "in Novorossiysk",
+"email": "personal@sc-astrol.ru",
+"company": "sc-astrol.ru"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-31T06:31:00+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": false
+},
+{
+"full": "❗ ❗ ❗ ❗ ❗ ❗ ❗ ❗ ❗ ❗ 🚢 Position: Second Officer ⚓ Vessel type: AHTS Non-DP 📅 Joining date: Mid-January 🌍 Region: Nigeria ✅ Requirements: Indonesian crew only; real experience on AHTS vessel – 2 years; previous towing operation experience is mandatory. 📩 Contacts: +62 813-1955-0813 📝 Notes: Interested candidates are requested to share their updated CVs. 🔗 Source: https://t.me/seamans_groupinfo/25405 #SecondOfficer #AHTSNonDP",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-31",
+"uk": "",
+"title": "Position: Second Officer",
+"url": "https://t.me/offshorejobatsea/14147",
+"source": "Telegram: @offshorejobatsea",
+"found": [
+"second officer"
+],
+"fp": "fp-b2d5d420c5e8d691",
+"offshore": true,
+"info": {
+"rank": "2nd Officer",
+"vessel": "AHTS",
+"joining": "Mid-January"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-31T06:33:30+00:00",
+"also": [
+"Telegram: @seamans_groupinfo"
+],
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": true,
+"dp_hours": false
 }
 ],
 "msg_ids": [
-18001,
-18002,
-18003,
-18004,
-18005,
-18006,
-18007
+18008,
+18009,
+18010,
+18011,
+18012,
+18013,
+18014
 ],
-"last_list": "2026-12-31T05:58:55.707723+00:00",
+"last_list": "2026-12-31T06:38:16.641716+00:00",
 "uk_prev": 21,
-"cleared_upto": 18000,
+"cleared_upto": 18007,
 "last_full": "2026-12-31T05:55:25.905466+00:00",
-"last_msg_id": 18007,
+"last_msg_id": 18014,
 "alert_ids": [
 18000
 ]
