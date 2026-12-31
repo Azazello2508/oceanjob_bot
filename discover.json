@@ -3256,10 +3256,10 @@
   }
  },
  "upto": {
-  "maritimeforum": 266964,
+  "maritimeforum": 266992,
   "seajobfinder": 43273,
   "onboard_su": 21130,
-  "marinejobs": 45760,
+  "marinejobs": 45761,
   "crewingua": 45743,
   "jobfor_seamen": 13104,
   "seamenjob": 107740,
@@ -3295,7 +3295,7 @@
   "ismira_agency": 440,
   "cruiseshipjobs": 25,
   "marinejobz": 194160,
-  "rekamore_su": 168935,
+  "rekamore_su": 168956,
   "shipjobsindia": 1,
   "ukrcrewing_official": 2443,
   "tsmexp": 906,
@@ -3320,7 +3320,7 @@
   "teamlscofficial": 228,
   "danicacrewing": 1803,
   "official_ssa": 20596,
-  "crewjoin": 5978,
+  "crewjoin": 5984,
   "vak261": 4416,
   "offshorejobatsea": 14145,
   "lng_seafarer_jobs_channel": 235,
@@ -5468,7 +5468,8 @@
    "2026-12-27": 1,
    "2026-12-28": 14,
    "2026-12-29": 12,
-   "2026-12-30": 12
+   "2026-12-30": 12,
+   "2026-12-31": 0
   },
   "offshorevacancies": {
    "2026-12-08": 0,
@@ -5531,7 +5532,8 @@
    "2026-12-27": 3,
    "2026-12-28": 35,
    "2026-12-29": 27,
-   "2026-12-30": 39
+   "2026-12-30": 39,
+   "2026-12-31": 12
   },
   "alla_mariner_vacancies": {
    "2026-12-08": 1,
@@ -5681,7 +5683,7 @@
    "2026-12-28": 56,
    "2026-12-29": 42,
    "2026-12-30": 44,
-   "2026-12-31": 0
+   "2026-12-31": 7
   },
   "seamenjob": {
    "2026-12-08": 0,
@@ -6290,7 +6292,7 @@
    "2026-12-28": 21,
    "2026-12-29": 19,
    "2026-12-30": 30,
-   "2026-12-31": 2
+   "2026-12-31": 3
   },
   "vak261": {
    "2026-12-09": 1,
@@ -7229,9 +7231,9 @@
  },
  "dir_day": "2026-12-31",
  "search_cnt": {
-  "2026-12-31": 10
+  "2026-12-31": 11
  },
- "search_i": 114,
+ "search_i": 115,
  "user_chans": [
   "vak261",
   "vacanciess_at_sea",
