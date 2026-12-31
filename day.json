@@ -8986,7 +8986,7 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": false,
 "time": "2026-12-31T11:07:21.651712+00:00",
 "entry_seen": true,
@@ -9020,7 +9020,7 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": false,
 "time": "2026-12-31T11:00:58+00:00",
 "entry_seen": true,
@@ -9050,7 +9050,7 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": false,
 "time": "2026-12-31T10:51:13+00:00",
 "entry_seen": true,
@@ -9081,7 +9081,7 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": false,
 "time": "2026-12-31T10:56:29+00:00",
 "entry_seen": true,
@@ -9111,7 +9111,7 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": false,
 "time": "2026-12-31T10:56:42+00:00",
 "entry_seen": true,
@@ -9142,7 +9142,7 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": true,
 "time": "2026-12-31T11:06:49+00:00",
 "also": [
@@ -9176,7 +9176,7 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": false,
 "time": "2026-12-31T10:54:30+00:00",
 "entry_seen": true,
@@ -9184,24 +9184,203 @@
 "dp_officer": true,
 "non_dp": false,
 "dp_hours": false
+},
+{
+"full": "CHIEF OFFICER - CHEMICAL TANKER FLEET at XT Ships Management SRL — Location: Description: ASM Maritime, an Amsterdam-based shipping company, is recruiting experienced Chief Officer for its fleet of modern, double-class chemical tankers. REQUIREMENTS - Chemical tanker experience with MARPOL Annex II cargoes (X, Y and Z). - Minimum 12 months of sea service as Master. - Strong leadership and communication skills. - Good command of English. EMPLOYMENT & BENEFITS - 4 months on / 4 months off. - Competitive salary and attractive bonuses. - Joining Bonus upon first contract, replaced with Rejoining Bonus for each consecutive contract. - Personal Savings Fund (PSF) with monthly company contributions, annual interest and long-term loyalty rewards. - Rank and Company seniority bonuses increasing with years of service. - Additional savings bonus within the first five years, subject to eligibility. - Medical insurance for seafarers & family, after two full contracts. - Benefits for newborn babies, weddings, seafarer's and spouse's birthdays, as well as support during medical recovery. ONBOARD WELFARE - Monthly internet allowance. - PlayStation, Netflix and gym equipment. - Improved onboard din",
+"req": [
+{
+"kind": "exp",
+"need": 1,
+"text": "rgoes (X, Y and Z). - Minimum 12 months of sea service as Master. - Strong leadershi"
+}
+],
+"flags": [],
+"first_seen": "2026-12-31",
+"uk": "",
+"title": "CHIEF OFFICER - CHEMICAL TANKER FLEET at XT Ships Management SRL",
+"url": "http://jobatsea.online/job/628985/chief-officer-chemical-tanker-fleet-at-xt-ships-management-srl/",
+"source": "jobatsea.online",
+"found": [],
+"fp": null,
+"offshore": false,
+"info": {
+"rank": "Chief Officer",
+"vessel": "Chemical tanker",
+"company": "CHIEF OFFICER - CHEMICAL TANKER FLE…"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-31T11:27:07.843001+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": false
+},
+{
+"full": "🧭 CHIEF OFFICER Vessel General Cargo DWT 17287 Company Staff Centre Salary 7520–7900 USD Contract 4+/-1 months Joining 08.01.2027 Crew mixed Area World wide 📋 Vacancy details • Valid US visa • Experience in the rank on similar vessel types • Good English • Worldwide sailing area • Mixed crew ✉️ apply@staff-centre.com #ChiefOfficer #GeneralCargo #Merchant 🔗 www.wayatsea.com 📢 @cvsenderseaman",
+"req": [
+{
+"kind": "visa",
+"need": "US",
+"text": "ide 📋 Vacancy details • Valid US visa • Experience in the rank on s"
+}
+],
+"flags": [],
+"first_seen": "2026-12-31",
+"uk": "",
+"title": "CHIEF OFFICER",
+"url": "https://t.me/cvsenderseaman/19723",
+"source": "Telegram: @cvsenderseaman",
+"found": [
+"chief officer"
+],
+"fp": "fp-7deeca3be819f346",
+"offshore": false,
+"info": {
+"rank": "Chief Officer",
+"vessel": "General cargo",
+"salary": "7520–7900 USD",
+"joining": "08.01.2027",
+"contract": "4+/-1",
+"email": "apply@staff-centre.com",
+"company": "staff-centre.com"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-31T11:11:15+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": false
+},
+{
+"full": "🧭 CHIEF OFFICER Vessel Bulk Carrier DWT 37630 Built 2008 Company Staff Centre Salary 7958 USD / month Joining 14.01.2027 Crew Poland, Ukraine Area World wide 📋 Vacancy details • Valid US visa required (assistance with application provided if absent) • Experience in the rank required • Good English required • Crew: Poland, Ukraine • Sailing area: worldwide ✉️ apply@staff-centre.com #ChiefOfficer #Bulk #Merchant 🔗 www.wayatsea.com 📢 @cvsenderseaman",
+"req": [
+{
+"kind": "visa",
+"need": "US",
+"text": "ide 📋 Vacancy details • Valid US visa required (assistance with app"
+}
+],
+"flags": [],
+"first_seen": "2026-12-21",
+"uk": "",
+"title": "CHIEF OFFICER",
+"url": "https://t.me/cvsenderseaman/19724",
+"source": "Telegram: @cvsenderseaman",
+"found": [
+"chief officer"
+],
+"fp": "fp-9fe162bd68ce00b5",
+"offshore": false,
+"info": {
+"rank": "Chief Officer",
+"vessel": "Bulk carrier",
+"salary": "7958 USD / month",
+"joining": "14.01.2027",
+"email": "apply@staff-centre.com",
+"company": "staff-centre.com"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-31T11:15:14+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": false
+},
+{
+"full": "🧭 CHIEF OFFICER Vessel Container Ship DWT 13555 Company Staff Centre Salary 7313 USD / month Joining 12.01.2027 Crew mixed Area World wide 📋 Vacancy details Requirements: • Experience in the rank on similar vessel types • Good English ✉️ apply@staff-centre.com #ChiefOfficer #Container #Merchant 🔗 www.wayatsea.com 📢 @cvsenderseaman",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-25",
+"uk": "",
+"title": "CHIEF OFFICER",
+"url": "https://t.me/cvsenderseaman/19728",
+"source": "Telegram: @cvsenderseaman",
+"found": [
+"chief officer"
+],
+"fp": "fp-5ddede09b592acd0",
+"offshore": false,
+"info": {
+"rank": "Chief Officer",
+"vessel": "Container",
+"salary": "7313 USD / month",
+"joining": "12.01.2027",
+"email": "apply@staff-centre.com",
+"company": "staff-centre.com"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-31T11:19:52+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": false
+},
+{
+"full": "⚓ Master / Barge Master — Crane Vessel 👨‍✈️ Rank: Master, Chief Officer, 2nd Officer, 3rd Officer 🚢 Vessel: Crane Vessel 💰 Salary: от 700 000 р./мес. 🗓 Posted: 31.12.2026 📅 Joining: mid/end of January 2027 ✅ Контакт менеджера проверен · Verified recruiter contact 📩 Отклик в 1 клик через бота · Apply in 1 click via the bot 🔥 Хочешь больше вакансий? В боте — все свежие вакансии под твою должность и тип судна, каждый день. 🔥 Want more jobs? The bot sends you every new vacancy for your rank and vessel type, daily. #Offshore #Crane #Master",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-31",
+"uk": "",
+"title": "Master / Barge Master — Crane Vessel",
+"url": "https://t.me/maritimejobcv/341",
+"source": "Telegram: @maritimejobcv",
+"found": [
+"chief officer",
+"2nd officer",
+"2nd off"
+],
+"fp": "fp-1b9323e784fb849d",
+"offshore": true,
+"info": {
+"rank": "Chief Officer / 2nd Officer / 3rd Officer",
+"vessel": "Heavy lift / crane, Barge",
+"salary": "от 700 000 р./мес",
+"joining": "mid/end of January 2027"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-31T11:26:33+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": false
 }
 ],
 "msg_ids": [
-18053,
-18054,
-18055,
-18056,
-18057,
-18058,
-18059,
-18060,
-18061
+18062,
+18063,
+18064,
+18065,
+18066,
+18067,
+18068,
+18069,
+18070
 ],
-"last_list": "2026-12-31T10:50:29.545406+00:00",
+"last_list": "2026-12-31T11:30:28.985642+00:00",
 "uk_prev": 21,
-"cleared_upto": 18052,
-"last_full": "2026-12-31T10:26:37.363856+00:00",
-"last_msg_id": 18061,
+"cleared_upto": 18061,
+"last_full": "2026-12-31T11:26:24.265844+00:00",
+"last_msg_id": 18070,
 "alert_ids": [
 18000
 ]
