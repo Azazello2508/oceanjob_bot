@@ -9363,6 +9363,114 @@
 "dp_officer": false,
 "non_dp": false,
 "dp_hours": false
+},
+{
+"full": "Co Sdpo For W2W Vessel 330 Eur D — ← Go back to vacancies INFO ABOUT THE JOB CO SDPO OJ Crew € 3300 Eur/d Netherlands 2 weeks ID: 82840 Posted date: December 31, 2026 Expiry date: January 8, 2027 Minimum experience: 12 months Contract type: Temporary Type of vessel: W2W Job Description Our respective client is looking for Chief Officer/SDPO to work on W2W vessel. Good conditions, strong company. Requirements: Experience on W2W/ERRV vessels Full DP Valid all STCW Certificates, Medical Certificate Good English Only EU passport holders Conditions: Salary: 330 EUR/d NET Duration: 2 weeks Joining: December 22 Vessel info: DWT: 4065 GT: 4191 ME: Diesel, 4400 kW Please apply directly online: https://ojcrew.crewinspector.com/public/vacancy or send your CV to: cv@ojcrew.com APPLY FOR THIS JOB Warning : Trying to access array offset on false in /home/procreo/domains/ojcrew.com/public_html/wp-content/themes/oj/single-vacancies.php on line 124",
+"req": [
+{
+"kind": "nation",
+"need": "Only EU passport holders",
+"text": "ical Certificate Good English Only EU passport holders Conditions: Salary: 330 EUR/d"
+},
+{
+"kind": "dp",
+"need": "unlimited",
+"text": "xperience on W2W/ERRV vessels Full DP Valid all STCW Certificates"
+}
+],
+"flags": [],
+"first_seen": "2026-12-31",
+"uk": "",
+"title": "Co Sdpo For W2W Vessel 330 Eur D",
+"url": "https://ojcrew.com/vacancies/co-sdpo-for-w2w-vessel-330-eur-d/",
+"source": "ojcrew.com",
+"found": [],
+"fp": null,
+"offshore": true,
+"info": {
+"rank": "SDPO",
+"vessel": "SOV / CSOV",
+"salary": "330 Eur"
+},
+"company": "",
+"place": "",
+"new": true,
+"repeat": false,
+"time": "2026-12-31T11:48:31.456169+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": false
+},
+{
+"full": "👤 Full Crew for Offshore Vessel Asia Marine, part of TEMAS Group, is currently recruiting qualified and motivated maritime professionals to join its fleet. Applications are invited from deck officers, engineering officers, technical personnel, deck ratings, and catering crew. Candidates must hold the relevant Indonesian maritime qualifications and certificates for their applied positions. The company also welcomes vocational high school graduates specialising in Electrical Engineering for the Electrician position. Available Positions Deck Officers Master – ANT I / ANT II Chief Officer – ANT II / ANT III Second Officer – ANT III Third Officer – ANT III Engine Officers Chief Engineer – ATT I / ATT II Second Engineer – ATT II / ATT III Third Engineer – ATT II / ATT III Deck Department Boatswain (Bosun) – ANT IV / ANT V / ABLE Able Seaman (AB) – Rating Forming Part of a Navigational Watch (RFPNW) Engine Department Foreman – ATT IV / ATT V / ABLE Oiler – Rating Forming Part of an Engineering Watch (RFPEW) Electrician – ETO / ETR Catering Department Cook – Relevant Rating Certificate / MLC Food Handling Certificate 📧 Email: corp.sec@temasline.com",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-31",
+"uk": "",
+"title": "Full Crew for Offshore Vessel",
+"url": "https://t.me/seamenjob/107760",
+"source": "Telegram: @seamenjob",
+"found": [
+"chief officer",
+"second officer"
+],
+"fp": "fp-8d7f2615884088fd",
+"offshore": true,
+"info": {
+"rank": "Chief Officer / 2nd Officer / 3rd Officer",
+"email": "corp.sec@temasline.com",
+"company": "temasline.com"
+},
+"company": "",
+"place": "",
+"new": true,
+"repeat": false,
+"time": "2026-12-31T11:30:40+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": false
+},
+{
+"full": "📋 VACANCY: CHIEF OFFICER 💰 Salary: 9000-9500 ⠀ 🚢 Vessel: Oil/Chemical Tanker 📅 Built: 2005 ⚓ DWT: 19000 ⠀ CONDITIONS: 📆 Contract: 4 +/- 1 months 🕓 Joining: 23.12.2026 ⠀ REQUIREMENTS: ✅ English: Good working level ✅ Documents: Valid for at least 1 year ⠀ 📩 CONTACTS: Telegram: @ArtemRayMarine Email: crew@raymarinecrewing.com Vacancies: https://t.me/Ukrainianseafarers ⠀ Отправить Вашу анкету: @RayMarineBot",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-12",
+"uk": "",
+"title": "VACANCY: CHIEF OFFICER",
+"url": "https://t.me/raymarinecrewing/3578",
+"source": "Telegram: @raymarinecrewing",
+"found": [
+"chief officer"
+],
+"fp": "fp-21208ae0142d44d0",
+"offshore": false,
+"info": {
+"rank": "Chief Officer",
+"vessel": "Chemical tanker",
+"salary": "9000-9500",
+"joining": "23.12.2026",
+"contract": "4 +/- 1 months",
+"email": "crew@raymarinecrewing.com",
+"tg": "ArtemRayMarine",
+"company": "raymarinecrewing.com"
+},
+"company": "",
+"place": "",
+"new": true,
+"repeat": true,
+"time": "2026-12-31T11:44:04+00:00",
+"also": [
+"Telegram: @Ukrainianseafarers"
+],
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": false
 }
 ],
 "msg_ids": [
