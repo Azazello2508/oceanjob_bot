@@ -2664,8 +2664,8 @@
   },
   "allseacrew": {
    "name": "allseacrew",
-   "n": 7,
-   "last": "2026-12-29",
+   "n": 9,
+   "last": "2027-01-01",
    "how": [
     "пересылка",
     "упоминание"
@@ -3269,16 +3269,24 @@
    "how": [
     "упоминание"
    ]
+  },
+  "addlist": {
+   "name": "addlist",
+   "n": 1,
+   "last": "2027-01-01",
+   "how": [
+    "упоминание"
+   ]
   }
  },
  "upto": {
   "maritimeforum": 267065,
   "seajobfinder": 43275,
-  "onboard_su": 21132,
+  "onboard_su": 21133,
   "marinejobs": 45800,
   "crewingua": 45747,
   "jobfor_seamen": 13105,
-  "seamenjob": 107770,
+  "seamenjob": 107771,
   "andreeyvstart": 1531,
   "job_for_seaman": 17354,
   "marineman_ltd": 48790,
@@ -3336,7 +3344,7 @@
   "teamlscofficial": 228,
   "danicacrewing": 1803,
   "official_ssa": 20607,
-  "crewjoin": 6078,
+  "crewjoin": 6082,
   "vak261": 4439,
   "offshorejobatsea": 14215,
   "lng_seafarer_jobs_channel": 235,
@@ -3375,7 +3383,7 @@
   "marinemanindia": 895,
   "marinemanindonesia": 9091,
   "vesselwork1": 59906,
-  "denizcilim": 3931,
+  "denizcilim": 3932,
   "elektroteknikofficer": 9021,
   "viramaritime": 245,
   "yacht_vacancies": 386,
@@ -4919,9 +4927,9 @@
    "jobs": 0,
    "jdpo": 0,
    "off": 0,
-   "posts": 8,
+   "posts": 0,
    "via": "user",
-   "date": "2026-12-17"
+   "date": "2027-01-01"
   },
   "right_choice_jobs": {
    "jobs": 0,
@@ -5476,7 +5484,8 @@
    "2026-12-28": 1,
    "2026-12-29": 1,
    "2026-12-30": 1,
-   "2026-12-31": 1
+   "2026-12-31": 1,
+   "2027-01-01": 0
   },
   "marinejobs": {
    "2026-12-08": 3,
@@ -7119,7 +7128,8 @@
    "2026-12-28": 1,
    "2026-12-29": 0,
    "2026-12-30": 4,
-   "2026-12-31": 0
+   "2026-12-31": 0,
+   "2027-01-01": 1
   },
   "elektroteknikofficer": {
    "2026-12-17": 1,
@@ -7326,9 +7336,9 @@
  },
  "dir_day": "2027-01-01",
  "search_cnt": {
-  "2027-01-01": 2
+  "2027-01-01": 3
  },
- "search_i": 118,
+ "search_i": 119,
  "user_chans": [
   "vak261",
   "vacanciess_at_sea",
