@@ -6567,7 +6567,7 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": false,
 "time": "2026-12-31T07:35:51.908021+00:00",
 "entry_seen": true,
@@ -6606,7 +6606,7 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": false,
 "time": "2026-12-31T07:33:55+00:00",
 "entry_seen": true,
@@ -6640,7 +6640,7 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": true,
 "time": "2026-12-31T07:18:03+00:00",
 "entry_seen": true,
@@ -6672,7 +6672,7 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": true,
 "time": "2026-12-31T07:18:19+00:00",
 "entry_seen": true,
@@ -6705,7 +6705,7 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": false,
 "time": "2026-12-31T07:18:32+00:00",
 "entry_seen": true,
@@ -6737,7 +6737,7 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": false,
 "time": "2026-12-31T07:22:33+00:00",
 "also": [
@@ -6771,9 +6771,158 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": false,
 "time": "2026-12-31T07:29:13+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": false
+},
+{
+"full": "🚢 Вакансия №1 — LPG Tanker (Новое судно 2025 г.) Рассмотрим в старт с чистым паспортом моряка Only Ukrainian 🇺🇦 • Должность: 2nd Officer (2-й помощник капитана) • Тип судна: LPG Tanker • Год постройки: 2025 • DWT: 34 000 • Зарплата: 5 200 USD / мес. • Контракт: 2+2 месяца • Посадка: 04.01.2027 (в Европе) • Район работы: Безопасный регион (вне зоны HRA, судно без санкций) 🚢 Вакансия №2 — LPG Tanker (2007 г.) Рассмотрим в страт с чистым паспортом моряка Only Ukrainian 🇺🇦 • Должность: 2nd Officer (2-й помощник капитана) • Тип судна: LPG Tanker • Год постройки: 2007 • DWT: 27 000 • Зарплата: 5 200 USD / мес. • Контракт: 2+2 месяца • Посадка: 04.01.2027 • Требования: Возраст до 40 лет • Телефон / WhatsApp / Telegram: +380635287905",
+"req": [
+{
+"kind": "age",
+"need": 40,
+"text": "дка: 04.01.2027 • Требования: Возраст до 40 лет • Телефон / WhatsApp / Te"
+}
+],
+"flags": [],
+"first_seen": "2026-12-29",
+"uk": "",
+"title": "Вакансия №1 — LPG Tanker (Новое судно 2025 г.)",
+"url": "https://t.me/maritimeforum/267003",
+"source": "Telegram: @maritimeforum",
+"found": [
+"2nd officer",
+"2nd off"
+],
+"fp": "fp-2508be6b7c9494f8",
+"offshore": false,
+"info": {
+"rank": "2nd Officer",
+"vessel": "LPG",
+"salary": "5 200 USD / мес",
+"joining": "04.01.2027 (в Европе)",
+"contract": "2+2 месяца"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": true,
+"time": "2026-12-31T07:37:16+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": false
+},
+{
+"full": "🔥 ВАКАНСИЯ: Chief Officer (CO) Рассмотрим в старт либо смена флота с чистым паспортом моряка 🚢 О судне: • Тип: LPG Tanker • Год постройки: 2010 • DWT: 49 999 т 💼 Условия: • Должность: Chief Officer (CO) • Зарплата: 11 000 – 12 000 USD • Контракт: 4 ± 1 мес. • Посадка: ASAP (срочная) • Телефон / WhatsApp / Telegram: +380635287905",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-27",
+"uk": "",
+"title": "ВАКАНСИЯ: Chief Officer (CO)",
+"url": "https://t.me/maritimeforum/267006",
+"source": "Telegram: @maritimeforum",
+"found": [
+"chief officer"
+],
+"fp": "fp-01e820d037994c35",
+"offshore": false,
+"info": {
+"rank": "Chief Officer",
+"vessel": "LPG",
+"salary": "11 000 – 12 000 USD",
+"joining": "ASAP (срочная)",
+"contract": "4 ± 1 мес"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": true,
+"time": "2026-12-31T07:40:06+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": false
+},
+{
+"full": "🔥 ОТКРЫТА ВАКАНСИЯ: CHIEF OFFICER (Старший помощник капитана) 🔥 Рассмотрим в старт либо смена флота с чистым паспортом моряка 🚢 О судне: • Тип судна: Chemical Tanker • Год постройки: 1999 • Дедвейт (DWT): 20 000 т 📋 Условия работы: • Должность: Chief Officer (CO) • Заработная плата: 12 000 USD • Контракт: 4 ± 1 месяц • Посадка: 10–15 января • Телефон / WhatsApp / Telegram: +380635287905",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-28",
+"uk": "",
+"title": "ОТКРЫТА ВАКАНСИЯ: CHIEF OFFICER (Старший помощник капитана)",
+"url": "https://t.me/maritimeforum/267008",
+"source": "Telegram: @maritimeforum",
+"found": [
+"chief officer",
+"старший помощник"
+],
+"fp": "fp-49869a7d4c105ba8",
+"offshore": false,
+"info": {
+"rank": "Chief Officer",
+"vessel": "Chemical tanker",
+"joining": "10–15 января",
+"contract": "4 ± 1 месяц",
+"salary": "12 000 USD"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": true,
+"time": "2026-12-31T07:41:37+00:00",
+"also": [
+"Telegram: @Official_SSA"
+],
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": false
+},
+{
+"full": "🚢 Вакансия №1 — LPG Tanker (Новое судно 2025 г.) Рассмотрим в старт с чистым паспортом моряка Only Ukrainian 🇺🇦 • Должность: 2nd Officer (2-й помощник капитана) • Тип судна: LPG Tanker • Год постройки: 2025 • DWT: 34 000 • Зарплата: 5 200 USD / мес. • Контракт: 2+2 месяца • Посадка: asap (в Европе) • Район работы: Безопасный регион (вне зоны HRA, судно без санкций) 🚢 Вакансия №2 — LPG Tanker (2007 г.) Рассмотрим в страт с чистым паспортом моряка Only Ukrainian 🇺🇦 • Должность: 2nd Officer (2-й помощник капитана) • Тип судна: LPG Tanker • Год постройки: 2007 • DWT: 27 000 • Зарплата: 5 200 USD / мес. • Контракт: 2+2 месяца • Посадка: asap • Требования: Возраст до 40 лет • Телефон / WhatsApp / Telegram: +380638355644",
+"req": [
+{
+"kind": "age",
+"need": 40,
+"text": "• Посадка: asap • Требования: Возраст до 40 лет • Телефон / WhatsApp / T"
+}
+],
+"flags": [],
+"first_seen": "2026-12-31",
+"uk": "",
+"title": "Вакансия №1 — LPG Tanker (Новое судно 2025 г.)",
+"url": "https://t.me/Official_SSA/20601",
+"source": "Telegram: @Official_SSA",
+"found": [
+"2nd officer",
+"2nd off"
+],
+"fp": "fp-dd081b301185561e",
+"offshore": false,
+"info": {
+"rank": "2nd Officer",
+"vessel": "LPG",
+"salary": "5 200 USD / мес",
+"joining": "asap (в Европе)",
+"contract": "2+2 месяца"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2026-12-31T07:44:51+00:00",
+"also": [
+"Telegram: @sealander_crewing"
+],
 "entry_seen": true,
 "junior_dp": false,
 "dp_officer": false,
@@ -6782,19 +6931,19 @@
 }
 ],
 "msg_ids": [
-18015,
-18016,
-18017,
-18018,
-18019,
-18020,
-18021
+18022,
+18023,
+18024,
+18025,
+18026,
+18027,
+18028
 ],
-"last_list": "2026-12-31T07:18:34.872870+00:00",
+"last_list": "2026-12-31T07:58:02.212176+00:00",
 "uk_prev": 21,
-"cleared_upto": 18014,
+"cleared_upto": 18021,
 "last_full": "2026-12-31T07:34:42.316441+00:00",
-"last_msg_id": 18021,
+"last_msg_id": 18028,
 "alert_ids": [
 18000
 ]
