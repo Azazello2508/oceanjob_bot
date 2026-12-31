@@ -131,8 +131,8 @@
   },
   "marinemanapply": {
    "name": "marinemanapply",
-   "n": 36,
-   "last": "2026-12-30",
+   "n": 38,
+   "last": "2026-12-31",
    "how": [
     "справочник",
     "упоминание"
@@ -3324,7 +3324,7 @@
   "vak261": 4416,
   "offshorejobatsea": 14142,
   "lng_seafarer_jobs_channel": 235,
-  "marinemaneuseafarers": 15172,
+  "marinemaneuseafarers": 15174,
   "mca_7_seas": 3624,
   "vacanciess_at_sea": 151952,
   "rabota_v_more2": 137278,
@@ -3351,14 +3351,14 @@
   "crewingservices": 42635,
   "ukrcrewingsgroup": 46352,
   "seavacancies": 25568,
-  "off23_vacancy": 46981,
+  "off23_vacancy": 47010,
   "shipcrewing": 15055,
   "seamans_groupinfo": 25392,
   "jobspelaut": 15238,
   "marinemanwetfleet": 8138,
   "marinemanindia": 889,
   "marinemanindonesia": 9085,
-  "vesselwork1": 59772,
+  "vesselwork1": 59773,
   "denizcilim": 3924,
   "elektroteknikofficer": 9020,
   "viramaritime": 245,
@@ -6367,7 +6367,8 @@
    "2026-12-27": 5,
    "2026-12-28": 5,
    "2026-12-29": 1,
-   "2026-12-30": 5
+   "2026-12-30": 5,
+   "2026-12-31": 0
   },
   "mca_7_seas": {
    "2026-12-10": 4,
@@ -6883,7 +6884,7 @@
    "2026-12-28": 10,
    "2026-12-29": 27,
    "2026-12-30": 16,
-   "2026-12-31": 8
+   "2026-12-31": 15
   },
   "shipcrewing": {
    "2026-12-14": 1,
@@ -7226,9 +7227,9 @@
  },
  "dir_day": "2026-12-31",
  "search_cnt": {
-  "2026-12-31": 5
+  "2026-12-31": 6
  },
- "search_i": 109,
+ "search_i": 110,
  "user_chans": [
   "vak261",
   "vacanciess_at_sea",
