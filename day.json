@@ -13526,6 +13526,67 @@
 "dp_officer": false,
 "non_dp": false,
 "dp_hours": true
+},
+{
+"full": "Position publishing service was stopped for the night. Next 18 position(s) were not posted in main channel: 1. Electrical Engineer on Oil Chemical Tanker 2. Electrician on Oil Chemical Tanker 3. 3rd Engineer on Oil Chemical Tanker 4. 3rd Officer on Oil Chemical Tanker 5. Electrician on General Cargo 6. Chief Officer on General Cargo 7. Electrical Engineer on Container 8. 2nd Engineer on Container 9. Chief Officer on Container 10. 2nd Engineer on Container and more 8 positions... If you dont want to miss any intresting position, join our bot @MarineCareerOfficialBot for free mailing service about new jobs in database. See you tomorrow.",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-31",
+"uk": "",
+"title": "Position publishing service was stopped for the night.",
+"url": "https://t.me/marinecareerorg/17811",
+"source": "Telegram: @marinecareerorg",
+"found": [
+"chief officer"
+],
+"fp": "fp-1618bd52be072b12",
+"offshore": false,
+"info": {
+"rank": "Chief Officer / 3rd Officer",
+"vessel": "Chemical tanker, Container"
+},
+"company": "",
+"place": "",
+"new": true,
+"repeat": false,
+"time": "2026-12-31T19:00:43+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": false
+},
+{
+"full": "CHIEF OFFICER · General cargo 💵 Wage not stated 🏢 vmsmarineservices.com ✉️ crew@vmsmarineservices.com 🔗 t.me/marinejobs/45513 ↗ Open or share this berth 🔎 Your rank, vessel, region and wage: @crewjoin_bot",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-31",
+"uk": "",
+"title": "CHIEF OFFICER",
+"url": "https://t.me/crewjoin/6068",
+"source": "Telegram: @crewjoin",
+"found": [
+"chief officer"
+],
+"fp": "fp-0004f7f297a6515a",
+"offshore": false,
+"info": {
+"rank": "Chief Officer",
+"vessel": "General cargo",
+"salary": "not stated",
+"email": "crew@vmsmarineservices.com",
+"company": "vmsmarineservices.com"
+},
+"company": "",
+"place": "",
+"new": true,
+"repeat": false,
+"time": "2026-12-31T19:04:02+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": false
 }
 ],
 "msg_ids": [
@@ -13544,7 +13605,7 @@
 "last_list": "2026-12-31T18:48:43.183517+00:00",
 "uk_prev": 21,
 "cleared_upto": 18179,
-"last_full": "2026-12-31T18:06:46.695497+00:00",
+"last_full": "2026-12-31T19:04:50.783444+00:00",
 "last_msg_id": 18190,
 "alert_ids": [
 18000,

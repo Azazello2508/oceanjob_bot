@@ -3261,13 +3261,21 @@
    "how": [
     "упоминание"
    ]
+  },
+  "globalcrewing": {
+   "name": "GlobalCrewing",
+   "n": 1,
+   "last": "2026-12-31",
+   "how": [
+    "упоминание"
+   ]
   }
  },
  "upto": {
   "maritimeforum": 267065,
   "seajobfinder": 43275,
   "onboard_su": 21132,
-  "marinejobs": 45799,
+  "marinejobs": 45800,
   "crewingua": 45747,
   "jobfor_seamen": 13105,
   "seamenjob": 107769,
@@ -3307,7 +3315,7 @@
   "shipjobsindia": 1,
   "ukrcrewing_official": 2445,
   "tsmexp": 906,
-  "marinecareerorg": 17810,
+  "marinecareerorg": 17811,
   "findseajobs": 32590,
   "morehod_ru": 32219,
   "offshoreatsea": 27703,
@@ -3328,9 +3336,9 @@
   "teamlscofficial": 228,
   "danicacrewing": 1803,
   "official_ssa": 20607,
-  "crewjoin": 6062,
+  "crewjoin": 6068,
   "vak261": 4439,
-  "offshorejobatsea": 14213,
+  "offshorejobatsea": 14215,
   "lng_seafarer_jobs_channel": 235,
   "marinemaneuseafarers": 15174,
   "mca_7_seas": 3624,
@@ -3388,7 +3396,7 @@
   "maritimejobcv": 348,
   "o7czvp1_df0znwu0": 11276,
   "ocean_armada": 1128,
-  "worldwidecrewing1": 52695
+  "worldwidecrewing1": 52697
  },
  "checked": {
   "univisltd": {
@@ -5788,7 +5796,8 @@
    "2026-12-27": 1,
    "2026-12-28": 1,
    "2026-12-29": 1,
-   "2026-12-30": 1
+   "2026-12-30": 1,
+   "2026-12-31": 1
   },
   "onlyyacht": {
    "2026-12-09": 0,
@@ -6340,7 +6349,7 @@
    "2026-12-28": 21,
    "2026-12-29": 19,
    "2026-12-30": 30,
-   "2026-12-31": 20
+   "2026-12-31": 21
   },
   "vak261": {
    "2026-12-09": 1,
