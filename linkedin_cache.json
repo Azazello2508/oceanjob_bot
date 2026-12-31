@@ -1,6 +1,14 @@
 {
- "ok": "2026-12-30T00:51:51.984379+00:00",
+ "ok": "2026-12-31T00:09:18.357190+00:00",
  "jobs": [
+  {
+   "id": "linkedin-4505341509",
+   "title": "Chief Officer for Crude Oil Tanker · VR Maritime Services Private Limited · Mumbai Metropolitan Region",
+   "url": "https://www.linkedin.com/jobs/view/4505341509",
+   "company": "VR Maritime Services Private Limited",
+   "place": "Mumbai Metropolitan Region",
+   "found_at": "2026-12-31T00:09:18.357190+00:00"
+  },
   {
    "id": "linkedin-4507028899",
    "title": "2nd Offshore Shift Supervisor (Nationals Only) · Airswift · Baku, Baku Ekonomic Zone, Azerbaijan",
@@ -56,14 +64,6 @@
    "company": "WWS Energies",
    "place": "Luanda Province, Angola",
    "found_at": "2026-12-24T10:16:02.083265+00:00"
-  },
-  {
-   "id": "linkedin-4505684470",
-   "title": "1st Officer · Subsea7 · Singapore",
-   "url": "https://www.linkedin.com/jobs/view/4505684470",
-   "company": "Subsea7",
-   "place": "Singapore",
-   "found_at": "2026-12-23T07:53:52.458428+00:00"
   }
  ],
  "cards": [
@@ -248,11 +248,18 @@
    "title": "2nd Offshore Shift Supervisor (Nationals Only)",
    "place": "Baku, Baku Ekonomic Zone, Azerbaijan",
    "link": "https://www.linkedin.com/company/airswift"
+  },
+  {
+   "id": "4505341509",
+   "company": "VR Maritime Services Private Limited",
+   "title": "Chief Officer for Crude Oil Tanker",
+   "place": "Mumbai Metropolitan Region",
+   "link": "https://in.linkedin.com/company/vr-maritime-services-private-limited"
   }
  ],
  "last": {
-  "time": "2026-12-30T00:51:51.984379+00:00",
-  "answered": 23,
+  "time": "2026-12-31T00:09:18.357190+00:00",
+  "answered": 41,
   "total": 41
  },
  "start": 47
