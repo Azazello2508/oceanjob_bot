@@ -18279,7 +18279,7 @@
 "viktoria.tkachenko@denmax-ua.com"
 ],
 "first": "2026-11-03",
-"last": "2026-12-31",
+"last": "2027-01-01",
 "links": {},
 "name": "Denmax Maritime",
 "off": 0,
@@ -18291,6 +18291,7 @@
 "so": 1,
 "sources": [
 "@SM_job_center",
+"@crewjoin",
 "@cvsenderseaman",
 "@denmax_ua",
 "@id2144892448",
@@ -18299,7 +18300,7 @@
 "@maritimeforum"
 ],
 "telegram": [],
-"total": 32,
+"total": 33,
 "vessels": [
 "Bulk",
 "Chemical",
@@ -22895,7 +22896,7 @@
 "office.ph@globalmar.nl"
 ],
 "first": "2026-12-23",
-"last": "2026-12-31",
+"last": "2027-01-01",
 "links": {},
 "name": "",
 "off": 0,
@@ -22909,7 +22910,7 @@
 "@seamenjob"
 ],
 "telegram": [],
-"total": 12,
+"total": 13,
 "vessels": [
 "Passenger",
 "Ro-Ro/PCTC",
@@ -59159,14 +59160,14 @@
 "pttm.co.id": {
 "address": "",
 "city": "",
-"co": 8,
+"co": 9,
 "country": "",
 "emails": [
 "recruitmentopaz@pttm.co.id",
 "recruitmenttopaz@pttm.co.id"
 ],
 "first": "2026-11-13",
-"last": "2026-12-25",
+"last": "2027-01-01",
 "links": {},
 "name": "Tanker Vessel PT Topaz Maritime",
 "off": 0,
@@ -59174,12 +59175,13 @@
 "phones": [],
 "so": 4,
 "sources": [
+"@crewjoin",
 "@marinejobs",
 "@maritimeforum",
 "@seamenjob"
 ],
 "telegram": [],
-"total": 8,
+"total": 11,
 "vessels": [
 "Chemical",
 "Tanker"
@@ -64791,13 +64793,13 @@
 "seazone.app": {
 "address": "",
 "city": "",
-"co": 0,
+"co": 1,
 "country": "",
 "emails": [
 "crew@seazone.app"
 ],
 "first": "2026-12-25",
-"last": "2026-12-25",
+"last": "2027-01-01",
 "links": {},
 "name": "",
 "off": 0,
@@ -64805,11 +64807,12 @@
 "phones": [],
 "so": 0,
 "sources": [
+"@crewjoin",
 "@marinejobs",
 "@seamenjob"
 ],
 "telegram": [],
-"total": 2,
+"total": 3,
 "vessels": [],
 "website": ""
 },
@@ -75057,7 +75060,7 @@
 "crewell.net"
 ],
 "telegram": [],
-"total": 8,
+"total": 9,
 "vessels": [
 "Tanker"
 ],
@@ -79192,9 +79195,9 @@
 "TSMexp": 906,
 "Tanker_Vacancies": 629,
 "Ukrainianseafarers": 5834,
-"Vesselwork1": 59920,
+"Vesselwork1": 59925,
 "VshipsOffshoreOpenings": 331,
-"WORLDWIDECREWING1": 52697,
+"WORLDWIDECREWING1": 52699,
 "Yacht_Vacancies": 386,
 "alla_mariner_vacancies": 1559,
 "allcrewing": 3879,
@@ -79205,7 +79208,7 @@
 "balticcareer": 7192,
 "crewingservices": 42641,
 "crewingua": 45747,
-"crewjoin": 6107,
+"crewjoin": 6114,
 "crewtrud": 15254,
 "crs_vacancies": 3626,
 "cruiseshipjobs": 25,
