@@ -4161,7 +4161,7 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": false,
 "time": "2027-01-01T10:32:00.604795+00:00",
 "entry_seen": true,
@@ -4193,7 +4193,7 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": false,
 "time": "2027-01-01T10:30:40+00:00",
 "entry_seen": true,
@@ -4222,7 +4222,7 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": false,
 "time": "2027-01-01T10:19:53+00:00",
 "entry_seen": true,
@@ -4251,9 +4251,79 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": false,
 "time": "2027-01-01T10:29:57+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": false
+},
+{
+"full": "📋 VACANCY: CHIEF OFFICER 💰 Salary: 11000-12000 USD ⠀ 🚢 Vessel: VLGC 📅 Built: 2010 ⚓ DWT: 50000 🔧 Engine: Mitsubishi 7UEC60LSII ⠀ CONDITIONS: 📆 Contract: 4+-1 🕓 Joining: ASAP ⠀ REQUIREMENTS: ✅ English: Good working level ✅ Documents: Valid for at least 1 year ⠀ 📩 CONTACTS: Telegram: @igorraymarine Email: crew@raymarinecrewing.com Vacancies: https://t.me/Ukrainianseafarers ⠀ Отправить Вашу анкету: @RayMarineBot",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-27",
+"uk": "",
+"title": "VACANCY: CHIEF OFFICER",
+"url": "https://t.me/raymarinecrewing/3594",
+"source": "Telegram: @raymarinecrewing",
+"found": [
+"chief officer"
+],
+"fp": "fp-512b384c8105c607",
+"offshore": false,
+"info": {
+"rank": "Chief Officer",
+"salary": "11000-12000 USD",
+"joining": "ASAP",
+"contract": "4+-1",
+"email": "crew@raymarinecrewing.com",
+"tg": "igorraymarine",
+"company": "raymarinecrewing.com"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": true,
+"time": "2027-01-01T10:34:19+00:00",
+"also": [
+"Telegram: @Ukrainianseafarers"
+],
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": false
+},
+{
+"full": "*🚢 URGENT HIRING - OIL CHEMICAL (MT Sino Source)* Join 09 Jan 2027! Dibutuhkan: 2/O - 4200 USD, OLR - 1300 USD Bonus Warzone Syarat: Fluent English, pengalaman di rank & kapal yang sama, pengalaman kerja dengan crew multinational, COC/COP valid min. 18 bulan, max. age 40. 📲 WA: Mr. +6281235584852 Ms. +6281113039033 ⚠️ Beware of scammer. Kami hanya terima crew Indonesia & laki-laki.",
+"req": [],
+"flags": [],
+"first_seen": "2027-01-01",
+"uk": "",
+"title": "URGENT HIRING - OIL CHEMICAL (MT Sino Source)",
+"url": "https://t.me/shipcrewing/15073",
+"source": "Telegram: @shipcrewing",
+"found": [
+"2/o"
+],
+"fp": "fp-3c1e743c141aa8f1",
+"offshore": false,
+"info": {
+"rank": "2nd Officer",
+"vessel": "Chemical tanker",
+"salary": "4200 USD"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2027-01-01T10:50:30+00:00",
+"also": [
+"Telegram: @seamans_groupinfo"
+],
 "entry_seen": true,
 "junior_dp": false,
 "dp_officer": false,
@@ -4262,18 +4332,18 @@
 }
 ],
 "msg_ids": [
-18273,
-18274,
-18275,
-18276,
-18277
+18278,
+18279,
+18280,
+18281,
+18282
 ],
-"last_list": "2027-01-01T10:15:22.026837+00:00",
+"last_list": "2027-01-01T10:53:24.620142+00:00",
 "uk_prev": 9,
-"cleared_upto": 18272,
+"cleared_upto": 18277,
 "last_full": "2027-01-01T10:31:29.437105+00:00",
 "alert_ids": [
 18203
 ],
-"last_msg_id": 18277
+"last_msg_id": 18282
 }
