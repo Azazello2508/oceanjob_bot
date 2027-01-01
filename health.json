@@ -31,7 +31,6 @@
 "ok": "2027-01-01"
 },
 "crewell": {
-"fail_since": "2027-01-01",
 "ok": "2027-01-01"
 },
 "crewing.rynda.io": {
@@ -74,6 +73,7 @@
 "ok": "2027-01-01"
 },
 "jandenul.com": {
+"fail_since": "2027-01-01",
 "ok": "2027-01-01"
 },
 "jobapi": {
@@ -120,6 +120,7 @@
 "ok": "2026-12-09"
 },
 "portalmorski.pl": {
+"fail_since": "2027-01-01",
 "ok": "2027-01-01"
 },
 "rigzone.com": {
@@ -135,6 +136,7 @@
 "ok": "2026-12-09"
 },
 "seafarerjobs.com": {
+"fail_since": "2027-01-01",
 "ok": "2027-01-01"
 },
 "seajobs.pro": {

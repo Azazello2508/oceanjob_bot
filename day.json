@@ -1244,6 +1244,38 @@
 "dp_officer": false,
 "non_dp": false,
 "dp_hours": false
+},
+{
+"full": "CHIEF OFFICER · Yacht 💵 Wage not stated 📅 Joining Immediate 🏢 seazone.app ✉️ crew@seazone.app 🔗 t.me/marinejobs/45564 ↗ Open or share this berth 🔎 Your rank, vessel, region and wage: @crewjoin_bot",
+"req": [],
+"flags": [],
+"first_seen": "2027-01-01",
+"uk": "",
+"title": "CHIEF OFFICER",
+"url": "https://t.me/crewjoin/6108",
+"source": "Telegram: @crewjoin",
+"found": [
+"chief officer"
+],
+"fp": "fp-363aff46a4c645da",
+"offshore": false,
+"info": {
+"rank": "Chief Officer",
+"salary": "not stated",
+"joining": "Immediate",
+"email": "crew@seazone.app",
+"company": "seazone.app"
+},
+"company": "",
+"place": "",
+"new": true,
+"repeat": false,
+"time": "2027-01-01T01:46:27+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": false
 }
 ],
 "msg_ids": [
