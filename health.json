@@ -9,6 +9,7 @@
 "ok": "2027-01-01"
 },
 "atlasnextwave.com": {
+"fail_since": "2027-01-01",
 "ok": "2027-01-01"
 },
 "balticcareer.eu": {
@@ -30,7 +31,6 @@
 "ok": "2027-01-01"
 },
 "crewell": {
-"fail_since": "2027-01-01",
 "ok": "2027-01-01"
 },
 "crewing.rynda.io": {
@@ -73,6 +73,7 @@
 "ok": "2027-01-01"
 },
 "jandenul.com": {
+"fail_since": "2027-01-01",
 "ok": "2027-01-01"
 },
 "jobapi": {
@@ -134,12 +135,14 @@
 "ok": "2026-12-09"
 },
 "seafarerjobs.com": {
+"fail_since": "2027-01-01",
 "ok": "2027-01-01"
 },
 "seajobs.pro": {
 "ok": "2027-01-01"
 },
 "seajobs.ru": {
+"fail_since": "2027-01-01",
 "ok": "2027-01-01"
 },
 "serco.com": {
