@@ -5597,22 +5597,95 @@
 "dp_officer": false,
 "non_dp": false,
 "dp_hours": false
+},
+{
+"full": "We are seeking experienced marine professionals with a stronbackground in DP2 Supply Vessel operations MASTER SDPO -24 months experience in rank, 2000 DP hrs CHIEF OFFICER SDPO - 24 months experience in rank, 2000 DP hrs SECOND OFFICER (DPO / JDPO) at least 1 year experience in rank, 500 DP hrs or more CHIEF ENGINEER-24 months experience in rank, 1000 DP hrs SECOND ENGINEER- 24 months experience in rank, 1000 DP hrs THIRD ENGINEER -1 year experience in rank, 500 DP hrs ETO -24 months experience in rank, 1000 DP hrs GENERAL REQUIREMENTS Proven experience onboard DP2 Supply Vessels x Valid National Certificate of Competency (CoC) DP License / DPVM, as applicable IMCA DP Logbook with verified DP hours Valid STCW Certificates Valid ILO Medical Certificate HOW TO APPLY Interested and qualified candidates are invited to submit their updated CVs and relevant supporting documents to: alvin.estonactoc@zmiglobal.com",
+"req": [
+{
+"kind": "exp",
+"need": 1,
+"text": "OFFICER (DPO / JDPO) at least 1 year experience in rank, 500 DP hrs or more C"
+}
+],
+"flags": [],
+"first_seen": "2027-01-01",
+"uk": "",
+"title": "We are seeking experienced marine professionals with a stronbackground in DP2 Supply Vessel operations",
+"url": "https://t.me/offshoreoffer/10312",
+"source": "Telegram: @offshoreoffer",
+"found": [
+"chief officer",
+"jdpo",
+"second officer",
+"sdpo",
+"dpo",
+"jdpo"
+],
+"fp": "fp-600b01c32fa51bcd",
+"offshore": true,
+"info": {
+"rank": "Chief Officer / 2nd Officer / JDPO / SDPO",
+"email": "alvin.estonactoc@zmiglobal.com",
+"company": "zmiglobal.com"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2027-01-01T17:50:55+00:00",
+"entry_seen": true,
+"junior_dp": true,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": true,
+"alerted": true
+},
+{
+"full": "Ogenus Offshore is currently seeking the crew to join one of our trusted clients on an offshore project Vessel: RSV, DP-2 Project: Delivery of the vessel from Mersin, Turkey to Mogadishu with further work there Mobilization in Turkey on about 08-10 January Requirements: -valid Healh Certificate -valid full set of documents according to the rank OPEN POSITIONS -Chief Officer -Chief Engineer -2nd Engineer -3rd Engineer -ETO -AB X3 -OS -Oiler To apply, send your CV oreznikova@ogenusoffshore.com",
+"req": [],
+"flags": [],
+"first_seen": "2027-01-01",
+"uk": "",
+"title": "Ogenus Offshore is currently seeking the crew to join one of our trusted clients on an offshore project",
+"url": "https://t.me/offshoreoffer/10313",
+"source": "Telegram: @offshoreoffer",
+"found": [
+"chief officer"
+],
+"fp": "fp-b677dbbb453053b1",
+"offshore": true,
+"info": {
+"rank": "Chief Officer / AB",
+"email": "oreznikova@ogenusoffshore.com",
+"company": "ogenusoffshore.com"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2027-01-01T17:53:24+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": false
 }
 ],
 "msg_ids": [
-18314,
-18315,
-18316,
-18317,
-18318
+18320,
+18321,
+18322,
+18323,
+18324
 ],
-"last_list": "2027-01-01T16:52:26.873853+00:00",
+"last_list": "2027-01-01T18:09:11.541195+00:00",
 "uk_prev": 9,
-"cleared_upto": 18313,
+"cleared_upto": 18319,
 "last_full": "2027-01-01T17:35:17.853584+00:00",
 "alert_ids": [
 18203,
-18313
+18313,
+18319
 ],
-"last_msg_id": 18318
+"last_msg_id": 18324
 }
