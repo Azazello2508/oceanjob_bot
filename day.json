@@ -4393,7 +4393,7 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": true,
 "time": "2027-01-01T12:00:21+00:00",
 "also": [
@@ -4404,21 +4404,75 @@
 "dp_officer": false,
 "non_dp": false,
 "dp_hours": false
+},
+{
+"full": "Chief Officer — Oil/Chemical Tanker — ojcrew Chief Officer — Oil/Chemical Tanker Chief Officer Oil Tanker Salary 12 000 USD per month Contract 3 months ( ± 1 month) Posted 1 Jan 2027 Views 0 Compare contract pay Share Job description We are recruiting a Chief Officer for an oil/chemical tanker trading worldwide. The contract runs for about three months, with a tolerance of one month either way, and pays 12,000 USD per month. Requirements Previous rank experience as Chief Officer on oil or chemical tankers. At least 12 months served in the Chief Officer rank. Good command of English. How to apply Apply by e-mail: your mail app opens a ready letter to the crewing manager; just attach your CV. Apply for this Position How to apply — step by step Never pay for a job, medical, certificates or a contract — a request for money is a scam. Crewing agency contacts E-mail crewing@agency-mail.com Sign in to apply. Each week three vacancies are free — the agency's e-mail and phone, and applying; a subscription removes the limit. A free vacancy and sending your CV through the portal need a profile with a first name, last name, phone and rank. Sign in Create a free account",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-22",
+"uk": "",
+"title": "Chief Officer — Oil/Chemical Tanker",
+"url": "https://seajobs.pro/jobs/chief-officer-oil-chemical-tanker-f4258761-531f-4d6e-976e-bfebb2c51826",
+"source": "seajobs.pro",
+"found": [],
+"fp": null,
+"offshore": false,
+"info": {
+"rank": "Chief Officer",
+"vessel": "Chemical tanker"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2027-01-01T12:26:39.844462+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": false
+},
+{
+"full": "İngilis dili bilən referansli 2 ci kapitana ehtiyyacim var. Maaş 4000 usd Yalnız geri dönüş bileti qarşılanır Gəmi Ukraniyanin yaxin limanlarina girir. Not: İlk 2 ayliq maaş gecikməkdədir nəzərə alın Gəmidə toplan 10 nəfər olacaq Mirələm Miriyev Tel: +994702099495",
+"req": [],
+"flags": [],
+"first_seen": "2027-01-01",
+"uk": "",
+"title": "İngilis dili bilən referansli 2 ci kapitana ehtiyyacim var.",
+"url": "https://t.me/denizcilim/3935",
+"source": "Telegram: @denizcilim",
+"found": [],
+"fp": "fp-6bac70e025314cbc",
+"offshore": false,
+"info": {
+"rank": "Chief Officer",
+"salary": "4000 usd"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2027-01-01T12:11:45+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": false
 }
 ],
 "msg_ids": [
-18283,
-18284,
-18285,
-18286,
-18287
+18288,
+18289,
+18290,
+18291,
+18292
 ],
-"last_list": "2027-01-01T11:50:30.651976+00:00",
+"last_list": "2027-01-01T12:28:44.966178+00:00",
 "uk_prev": 9,
-"cleared_upto": 18282,
-"last_full": "2027-01-01T11:28:26.350320+00:00",
+"cleared_upto": 18287,
+"last_full": "2027-01-01T12:25:41.058951+00:00",
 "alert_ids": [
 18203
 ],
-"last_msg_id": 18287
+"last_msg_id": 18292
 }
