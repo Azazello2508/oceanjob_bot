@@ -2705,7 +2705,10 @@
 "junior_dp": false,
 "dp_officer": false,
 "non_dp": false,
-"dp_hours": false
+"dp_hours": false,
+"also": [
+"Telegram: @the_first_nautical"
+]
 },
 {
 "full": "⚓️ ООО «Строительная дноуглубительная компания» приглашает на работу: 🚢 На грунтовоз/шаланда \"Скрунда\" ✅ Капитан с СОЛП ❗ ⚠️ Требования: Рассматриваем кандидатов с опытом работы на дноуглубительных шаландах Приоритет с Северо-Западного региона ❗ ⚠️ Прочее: Контракт: 2 месяца ✅ Старший помощник капитана ✅ Матрос 1 класса ⚠️ Прочее: Посадка: 12 января 2027г Контракт: 2 месяца 🚢 На караван дноуглубительных судов ✅ Групповой электромеханик ❗ Рассматриваем кандидатов из Санкт-Петербурга ❗ 🚢 На одночерпаковый земснаряд ✅ Старший механик ⚠️ Требования: Опыт работы с либхер ❗ ⚠️ Прочее: Посадка: 12 января 2027г Контракт: 2 месяца ⚠️ Условия: Район работ: Усть-Луга В компании предусмотрена надбавка за выслугу лет и возвратный бонус Официальное трудоустройство Зарплата на руки ежемесячно Спецодежда за счет работодателя Оплата мед.комиссии и проезда Обеспечение СИЗ ☎️ Телефон: 8 (921) 782-56-77 📩 Анкеты направлять в МАХ по номеру телефона или на электронную почту: personal@cdc.business 📢 Уважаемые соискатели, пожалуйста, сообщайте работодателю, что увидели вакансию на рекаморе.су ID:WePnW6dGep",
@@ -2828,7 +2831,7 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": false,
 "time": "2027-01-01T07:00:40+00:00",
 "entry_seen": true,
@@ -2860,7 +2863,7 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": false,
 "time": "2027-01-01T07:00:37+00:00",
 "entry_seen": true,
@@ -2893,7 +2896,7 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": false,
 "time": "2027-01-01T07:03:57+00:00",
 "entry_seen": true,
@@ -2933,7 +2936,7 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": false,
 "time": "2027-01-01T07:16:36+00:00",
 "entry_seen": true,
@@ -2969,7 +2972,7 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": false,
 "time": "2027-01-01T07:09:13+00:00",
 "entry_seen": true,
@@ -3000,7 +3003,7 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": false,
 "time": "2027-01-01T06:58:27+00:00",
 "entry_seen": true,
@@ -3034,7 +3037,7 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": false,
 "time": "2027-01-01T07:23:56+00:00",
 "entry_seen": true,
@@ -3065,9 +3068,115 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": false,
 "time": "2027-01-01T07:18:36+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": false
+},
+{
+"full": "⚓ CHIEF OFFICER — Oil/Chemical Tanker 🛢 🌊 Sailing area: Worldwide 💰 Salary: 12,000 USD / month 📅 Contract: 3 months (± 1 month) 📋 Requirements: ✅ Rank experience on oil/chem tankers ✅ Minimum 12 months in rank ✅ Good command of English 📧 Apply now: riga@ojcrew.com #ChiefOfficer #TankerJobs #MaritimeJobs",
+"req": [
+{
+"kind": "exp",
+"need": 1,
+"text": "on oil/chem tankers ✅ Minimum 12 months in rank ✅ Good command of English 📧 A"
+}
+],
+"flags": [],
+"first_seen": "2027-01-01",
+"uk": "",
+"title": "CHIEF OFFICER — Oil/Chemical Tanker",
+"url": "https://t.me/marinejobs/45805",
+"source": "Telegram: @marinejobs",
+"found": [
+"chief officer"
+],
+"fp": "fp-37667ee2182e2f59",
+"offshore": false,
+"info": {
+"rank": "Chief Officer",
+"vessel": "Chemical tanker",
+"salary": "12,000 USD / month",
+"contract": "3 months",
+"email": "riga@ojcrew.com",
+"company": "ojcrew.com"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2027-01-01T07:30:31+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": false
+},
+{
+"full": "🧭 SECOND OFFICER Vessel AHTS Company Jesseena Marine Services Pvt. Salary Negotiable Joining ASAP 📋 Vacancy details • Minimum 24 months on AHTS vessel in the respective rank • Free and direct recruitment • Government of India – Ministry of Shipping licensed recruiter (RPSL-MUM-006, valid till 09/02/2031) ✉️ seafarer@jesseena.com #2ndOfficer #AHTS #Offshore 🔗 www.wayatsea.com 📢 @cvsenderseaman",
+"req": [],
+"flags": [],
+"first_seen": "2027-01-01",
+"uk": "",
+"title": "SECOND OFFICER",
+"url": "https://t.me/cvsenderseaman/19744",
+"source": "Telegram: @cvsenderseaman",
+"found": [
+"second officer"
+],
+"fp": "fp-cf22c64b78408005",
+"offshore": true,
+"info": {
+"rank": "2nd Officer",
+"vessel": "AHTS",
+"salary": "Negotiable",
+"joining": "ASAP",
+"email": "seafarer@jesseena.com",
+"company": "jesseena.com"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2027-01-01T07:42:35+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": true,
+"dp_hours": false
+},
+{
+"full": "🚢 Position: Second Officer 💰 Salary: Negotiable ⚓ Vessel type: PSV 📄 Contract: 4 weeks 📅 Joining date: 10 January 2027 📩 Contacts: jobin.thomas@selectoffshore.com 📝 Notes: Company: Select Offshore 🔗 Source: https://www.wayatsea.com/vacancies?position=Second%20Officer #SecondOfficer #PSV",
+"req": [],
+"flags": [],
+"first_seen": "2027-01-01",
+"uk": "",
+"title": "Position: Second Officer",
+"url": "https://t.me/offshorejobatsea/14219",
+"source": "Telegram: @offshorejobatsea",
+"found": [
+"second officer"
+],
+"fp": "fp-27592b9562352af3",
+"offshore": true,
+"info": {
+"rank": "2nd Officer",
+"vessel": "PSV",
+"salary": "Negotiable",
+"joining": "10 January 2027",
+"contract": "4 weeks",
+"email": "jobin.thomas@selectoffshore.com",
+"company": "selectoffshore.com"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2027-01-01T07:28:16+00:00",
 "entry_seen": true,
 "junior_dp": false,
 "dp_officer": false,
@@ -3076,18 +3185,18 @@
 }
 ],
 "msg_ids": [
-18248,
-18249,
-18250,
-18251,
-18252
+18253,
+18254,
+18255,
+18256,
+18257
 ],
-"last_list": "2027-01-01T06:52:58.253143+00:00",
+"last_list": "2027-01-01T07:43:34.686924+00:00",
 "uk_prev": 9,
-"cleared_upto": 18247,
-"last_full": "2027-01-01T06:44:39.941080+00:00",
+"cleared_upto": 18252,
+"last_full": "2027-01-01T07:40:40.848959+00:00",
 "alert_ids": [
 18203
 ],
-"last_msg_id": 18252
+"last_msg_id": 18257
 }
