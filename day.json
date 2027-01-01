@@ -2728,7 +2728,7 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": false,
 "time": "2027-01-01T22:55:13.883063+00:00",
 "entry_seen": true,
@@ -2757,9 +2757,42 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": false,
 "time": "2027-01-01T22:55:14.066926+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": false
+},
+{
+"full": "SECOND OFFICER · Ro-ro cargo 💵 Wage not stated 📅 Joining Immediate 👥 Only RU 📍 Employer in Asia 🏢 vrmaritime.net 🇮🇳 ✉️ cv@vrmaritime.net · 📞 +918657496806 🔗 vrmaritime.net ↗ Open or share this berth 🔎 Your rank, vessel, region and wage: @crewjoin_bot",
+"req": [],
+"flags": [],
+"first_seen": "2027-01-02",
+"uk": "",
+"title": "SECOND OFFICER",
+"url": "https://t.me/crewjoin/6236",
+"source": "Telegram: @crewjoin",
+"found": [
+"second officer"
+],
+"fp": "fp-bf4da3cc0f368c4a",
+"offshore": false,
+"info": {
+"rank": "2nd Officer",
+"vessel": "Ro-Ro",
+"salary": "not stated",
+"joining": "Immediate",
+"email": "cv@vrmaritime.net",
+"company": "vrmaritime.net"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2027-01-01T23:14:49+00:00",
 "entry_seen": true,
 "junior_dp": false,
 "dp_officer": false,
@@ -2768,14 +2801,14 @@
 }
 ],
 "msg_ids": [
-18350,
-18351,
-18352,
-18353
+18354,
+18355,
+18356,
+18357
 ],
-"last_list": "2027-01-01T22:38:10.866744+00:00",
+"last_list": "2027-01-01T23:17:01.093017+00:00",
 "uk_prev": 1,
-"cleared_upto": 18349,
-"last_full": "2027-01-01T22:15:24.136544+00:00",
-"last_msg_id": 18353
+"cleared_upto": 18353,
+"last_full": "2027-01-01T23:13:17.082725+00:00",
+"last_msg_id": 18357
 }
