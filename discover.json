@@ -2174,8 +2174,8 @@
   },
   "dm_elexusdtool": {
    "name": "DM_ELEXUSDTOOL",
-   "n": 46,
-   "last": "2026-12-31",
+   "n": 47,
+   "last": "2027-01-01",
    "how": [
     "упоминание"
    ]
@@ -3344,14 +3344,14 @@
   "teamlscofficial": 228,
   "danicacrewing": 1803,
   "official_ssa": 20607,
-  "crewjoin": 6103,
+  "crewjoin": 6107,
   "vak261": 4441,
   "offshorejobatsea": 14215,
   "lng_seafarer_jobs_channel": 235,
   "marinemaneuseafarers": 15174,
   "mca_7_seas": 3624,
   "vacanciess_at_sea": 151963,
-  "rabota_v_more2": 137287,
+  "rabota_v_more2": 137288,
   "crewtrud": 15254,
   "sea111work": 358,
   "crew_aria": 14656,
@@ -3376,7 +3376,7 @@
   "ukrcrewingsgroup": 46357,
   "seavacancies": 25575,
   "off23_vacancy": 47020,
-  "shipcrewing": 15066,
+  "shipcrewing": 15069,
   "seamans_groupinfo": 25392,
   "jobspelaut": 15239,
   "marinemanwetfleet": 8138,
@@ -6365,7 +6365,7 @@
    "2026-12-29": 19,
    "2026-12-30": 30,
    "2026-12-31": 21,
-   "2027-01-01": 5
+   "2027-01-01": 7
   },
   "vak261": {
    "2026-12-09": 1,
@@ -6510,7 +6510,8 @@
    "2026-12-28": 4,
    "2026-12-29": 5,
    "2026-12-30": 1,
-   "2026-12-31": 0
+   "2026-12-31": 0,
+   "2027-01-01": 0
   },
   "cruiseshipjobs": {
    "2026-12-10": 0,
@@ -7004,7 +7005,8 @@
    "2026-12-28": 1,
    "2026-12-29": 1,
    "2026-12-30": 0,
-   "2026-12-31": 0
+   "2026-12-31": 0,
+   "2027-01-01": 0
   },
   "help_seafarers": {
    "2026-12-14": 2,
@@ -7345,9 +7347,9 @@
  },
  "dir_day": "2027-01-01",
  "search_cnt": {
-  "2027-01-01": 8
+  "2027-01-01": 9
  },
- "search_i": 124,
+ "search_i": 125,
  "user_chans": [
   "vak261",
   "vacanciess_at_sea",
