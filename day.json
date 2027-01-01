@@ -5696,23 +5696,88 @@
 "dp_officer": false,
 "non_dp": false,
 "dp_hours": false
+},
+{
+"full": "SECOND OFFICER · Offshore / supply 💵 $300 / day 📅 Joining 25 Jan · 1 months 🏢 alphacrew.com 🇺🇦 ✉️ cv@alphacrew.com · 📞 +380974006633 🔗 t.me/marinejobs/45633 ↗ Open or share this berth 🔎 Your rank, vessel, region and wage: @crewjoin_bot",
+"req": [],
+"flags": [],
+"first_seen": "2027-01-01",
+"uk": "",
+"title": "SECOND OFFICER",
+"url": "https://t.me/crewjoin/6212",
+"source": "Telegram: @crewjoin",
+"found": [
+"second officer"
+],
+"fp": "fp-18584ec11657ab0d",
+"offshore": true,
+"info": {
+"rank": "2nd Officer",
+"salary": "@crewjoinbot 6212",
+"joining": "25 Jan · 1 months",
+"email": "cv@alphacrew.com",
+"company": "alphacrew.com"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2027-01-01T19:13:24+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": false
+},
+{
+"full": "*⚓ Type RSD 59: General cargo DWT: 8.500 Built year: 2026 Date : 04.01.27 / Rostov Flags : Liberia 🇱🇷 Sailing area: Azov sea - İstanbul ⚡️2nd.mate - 3000 USD ⚡️3rd.Eng - 2500 USD ⚡️Bosun ( AB 2.5) - 2500 USD ⚡️OS ( 2.4) - 2000 USD ⚡️Cook - 2200 USD ‼️ + Бонус за переход с Азова в Стамбул. Компания Azimuth Shipping: ☎️:/Wha-tsApp/MAX: +79881771415, CV высылать на почту ✉️ crewazimuth@gmail.com В теме письма: Имя, фамилия, должность. Указывать номер телефона, вакансию.",
+"req": [],
+"flags": [],
+"first_seen": "2027-01-01",
+"uk": "",
+"title": "Type RSD 59: General cargo",
+"url": "https://t.me/vacanciess_at_sea/151999",
+"source": "Telegram: @vacanciess_at_sea",
+"found": [],
+"fp": "fp-72ad519c21985a8e",
+"offshore": false,
+"info": {
+"rank": "2nd Officer / AB",
+"vessel": "General cargo",
+"salary": "3000 USD",
+"email": "crewazimuth@gmail.com"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2027-01-01T19:12:21+00:00",
+"also": [
+"Telegram: @the_first_nautical",
+"Telegram: @morskievakansiitop"
+],
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": false
 }
 ],
 "msg_ids": [
-18325,
-18326,
-18327,
-18328,
-18329
+18330,
+18331,
+18332,
+18333,
+18334
 ],
-"last_list": "2027-01-01T18:44:36.614049+00:00",
+"last_list": "2027-01-01T19:23:47.755497+00:00",
 "uk_prev": 9,
-"cleared_upto": 18324,
-"last_full": "2027-01-01T18:21:37.707606+00:00",
+"cleared_upto": 18329,
+"last_full": "2027-01-01T19:20:16.445589+00:00",
 "alert_ids": [
 18203,
 18313,
 18319
 ],
-"last_msg_id": 18329
+"last_msg_id": 18334
 }
