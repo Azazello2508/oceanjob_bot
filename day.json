@@ -4044,21 +4044,120 @@
 "dp_officer": false,
 "non_dp": false,
 "dp_hours": true
+},
+{
+"full": "👤 Hiring Offshore Vacancies KSA HIRING OFFSHORE VACANCIES KSA Location: Saudi Arabia Vessel Type: Maintenance and Survey Vessel OPEN POSITIONS Master Chief Engineer Chief Mate Second Engineer Electrician Coxswain / Boat Handler Mechanic Boatswain Seaman Crane Operator Second Mate Marine ETO Cook Watchkeeping Engineer (3rd Engineer) MANDATORY REQUIREMENTS National COC is mandatory for Officers. National COP is mandatory for Ratings. Minimum 2–3 years of experience on the same type of Maintenance and Survey Vessel for all ranks. MAIL YOUR UPDATED CV: seafarer@jesseena.com / seafarercok@jesseena.com WHATSAPP YOUR CV: +91 82912 63223 / +91 90720 77122 Website: www.jesseena.com RPSL DETAILS: Government of India, Ministry of Shipping RPSL No.: RPSL-MUM-006 Licence Valid Till: 09/02/2031",
+"req": [
+{
+"kind": "exp",
+"need": 3,
+"text": "datory for Ratings. Minimum 2–3 years of experience on the same type of Maintenan"
+}
+],
+"flags": [],
+"first_seen": "2027-01-01",
+"uk": "",
+"title": "Hiring Offshore Vacancies KSA",
+"url": "https://t.me/seamenjob/107783",
+"source": "Telegram: @seamenjob",
+"found": [],
+"fp": "fp-f6b190424b4fb16f",
+"offshore": true,
+"info": {
+"rank": "Chief Officer / 2nd Officer",
+"vessel": "Seismic / survey",
+"email": "seafarer@jesseena.com",
+"company": "jesseena.com"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2027-01-01T10:00:41+00:00",
+"also": [
+"Telegram: @offshorejobatsea"
+],
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": false
+},
+{
+"full": "🔹 DECK OFFICERS (10) 🔹 ✅ Master (2) Chemical/Oil Products Tanker (1) General Cargo Ship (1) ✅ Chief Officer (2) Bulk Carrier (1) General Cargo Ship (1) ✅ Second Officer (2) Container Ship (1) Chemical/Oil Products Tanker (1) ✅ Third Officer (4) Bulk Carrier (1) Container Ship (1) Chemical/Oil Products Tanker (1) General Cargo Ship (1)",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-29",
+"uk": "",
+"title": "DECK OFFICERS (10)",
+"url": "https://t.me/marinemanindia/898",
+"source": "Telegram: @marinemanindia",
+"found": [
+"chief officer",
+"second officer"
+],
+"fp": "fp-5be808d5d1eeb4fd",
+"offshore": false,
+"info": {
+"rank": "Chief Officer / 2nd Officer / 3rd Officer",
+"vessel": "Chemical tanker, Bulk carrier"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": true,
+"time": "2027-01-01T10:00:03+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": false
+},
+{
+"full": "SECOND OFFICER · LPG carrier 💵 $5,500–5,700 / month 📅 Joining 25 Jan · 4 months 🔗 t.me/balticcareer/7094 ↗ Open or share this berth 🔎 Your rank, vessel, region and wage: @crewjoin_bot",
+"req": [],
+"flags": [],
+"first_seen": "2027-01-01",
+"uk": "",
+"title": "SECOND OFFICER",
+"url": "https://t.me/crewjoin/6157",
+"source": "Telegram: @crewjoin",
+"found": [
+"second officer"
+],
+"fp": "fp-ed781d0ca163138b",
+"offshore": false,
+"info": {
+"rank": "2nd Officer",
+"vessel": "LPG",
+"salary": "@crewjoinbot 6157",
+"joining": "25 Jan · 4 months"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2027-01-01T09:59:43+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": false
 }
 ],
 "msg_ids": [
-18268,
-18269,
-18270,
-18271,
-18272
+18273,
+18274,
+18275,
+18276,
+18277
 ],
-"last_list": "2027-01-01T09:37:21.413937+00:00",
+"last_list": "2027-01-01T10:15:22.026837+00:00",
 "uk_prev": 9,
-"cleared_upto": 18267,
+"cleared_upto": 18272,
 "last_full": "2027-01-01T09:34:33.877391+00:00",
 "alert_ids": [
 18203
 ],
-"last_msg_id": 18272
+"last_msg_id": 18277
 }
