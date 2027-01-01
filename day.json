@@ -1268,9 +1268,41 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": false,
 "time": "2027-01-01T01:46:27+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": false
+},
+{
+"full": "CHIEF OFFICER · Oil tanker 💵 Wage not stated 📍 Employer in Asia 🏢 pttm.co.id 🇮🇩 ✉️ recruitmenttopaz@pttm.co.id 🔗 t.me/marinejobs/45566 ↗ Open or share this berth 🔎 Your rank, vessel, region and wage: @crewjoin_bot",
+"req": [],
+"flags": [],
+"first_seen": "2027-01-01",
+"uk": "",
+"title": "CHIEF OFFICER",
+"url": "https://t.me/crewjoin/6110",
+"source": "Telegram: @crewjoin",
+"found": [
+"chief officer"
+],
+"fp": "fp-7cabf4a1ab729a02",
+"offshore": false,
+"info": {
+"rank": "Chief Officer",
+"vessel": "Tanker",
+"salary": "not stated",
+"email": "recruitmenttopaz@pttm.co.id",
+"company": "pttm.co.id"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2027-01-01T02:06:34+00:00",
 "entry_seen": true,
 "junior_dp": false,
 "dp_officer": false,
@@ -1279,17 +1311,17 @@
 }
 ],
 "msg_ids": [
-18219,
-18220,
-18221,
-18222
+18223,
+18224,
+18225,
+18226
 ],
-"last_list": "2027-01-01T01:45:44.807668+00:00",
+"last_list": "2027-01-01T02:24:30.598429+00:00",
 "uk_prev": 9,
-"cleared_upto": 18218,
+"cleared_upto": 18222,
 "last_full": "2027-01-01T01:40:42.174257+00:00",
 "alert_ids": [
 18203
 ],
-"last_msg_id": 18222
+"last_msg_id": 18226
 }
