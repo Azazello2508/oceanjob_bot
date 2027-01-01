@@ -29,7 +29,7 @@
   },
   "artemraymarine": {
    "name": "ArtemRayMarine",
-   "n": 355,
+   "n": 357,
    "last": "2027-01-01",
    "how": [
     "справочник",
@@ -122,8 +122,8 @@
   },
   "help_for_seafarers": {
    "name": "Help_for_seafarers",
-   "n": 39,
-   "last": "2026-12-31",
+   "n": 40,
+   "last": "2027-01-01",
    "how": [
     "справочник",
     "упоминание"
@@ -167,8 +167,8 @@
   },
   "balanadar": {
    "name": "Balanadar",
-   "n": 46,
-   "last": "2026-12-31",
+   "n": 47,
+   "last": "2027-01-01",
    "how": [
     "справочник",
     "упоминание"
@@ -3277,6 +3277,22 @@
    "how": [
     "упоминание"
    ]
+  },
+  "medical_centers_ukraine_sailors": {
+   "name": "medical_centers_ukraine_sailors",
+   "n": 1,
+   "last": "2027-01-01",
+   "how": [
+    "упоминание"
+   ]
+  },
+  "v_b_kuznetsov": {
+   "name": "v_b_kuznetsov",
+   "n": 1,
+   "last": "2027-01-01",
+   "how": [
+    "упоминание"
+   ]
   }
  },
  "upto": {
@@ -3286,9 +3302,9 @@
   "marinejobs": 45811,
   "crewingua": 45747,
   "jobfor_seamen": 13105,
-  "seamenjob": 107782,
+  "seamenjob": 107784,
   "andreeyvstart": 1531,
-  "job_for_seaman": 17354,
+  "job_for_seaman": 17355,
   "marineman_ltd": 48791,
   "balticcareer": 7192,
   "bsmcscukraine": 4743,
@@ -3298,8 +3314,8 @@
   "seamenvacancy": 1450,
   "merchantnavyrealjob": 269,
   "shipscreweu": 16878,
-  "supermariner_ua": 4115,
-  "sm_job_center": 2635,
+  "supermariner_ua": 4116,
+  "sm_job_center": 2636,
   "offshorecv": 1664,
   "offshorevacancies": 48268,
   "help_seafarers": 4976,
@@ -3344,9 +3360,9 @@
   "teamlscofficial": 228,
   "danicacrewing": 1803,
   "official_ssa": 20607,
-  "crewjoin": 6154,
+  "crewjoin": 6160,
   "vak261": 4441,
-  "offshorejobatsea": 14221,
+  "offshorejobatsea": 14222,
   "lng_seafarer_jobs_channel": 235,
   "marinemaneuseafarers": 15219,
   "mca_7_seas": 3624,
@@ -3370,7 +3386,7 @@
   "mariscrew_jobs": 140,
   "offshoreoffer": 10307,
   "sealander_crewing": 29618,
-  "raymarinecrewing": 3591,
+  "raymarinecrewing": 3593,
   "shiprecruitelegram": 7386,
   "crewingservices": 42641,
   "ukrcrewingsgroup": 46357,
@@ -3380,7 +3396,7 @@
   "seamans_groupinfo": 25412,
   "jobspelaut": 15239,
   "marinemanwetfleet": 8158,
-  "marinemanindia": 896,
+  "marinemanindia": 902,
   "marinemanindonesia": 9091,
   "vesselwork1": 59965,
   "denizcilim": 3934,
@@ -3395,16 +3411,16 @@
   "ultramarinvacancies": 382,
   "asapcrewing": 609,
   "vshipsoffshoreopenings": 331,
-  "the_first_nautical": 67953,
+  "the_first_nautical": 67955,
   "ukrcrewing_chat": 2560,
   "skcrewing1": 13109,
   "tankerjobatsea": 4371,
   "morskievakansiitop": 1736,
   "ukrainianseafarers": 5844,
-  "maritimejobcv": 354,
+  "maritimejobcv": 356,
   "o7czvp1_df0znwu0": 11276,
   "ocean_armada": 1128,
-  "worldwidecrewing1": 52699
+  "worldwidecrewing1": 52704
  },
  "checked": {
   "univisltd": {
@@ -5763,7 +5779,7 @@
    "2026-12-29": 10,
    "2026-12-30": 8,
    "2026-12-31": 8,
-   "2027-01-01": 2
+   "2027-01-01": 4
   },
   "supermariner_ua": {
    "2026-12-08": 0,
@@ -5992,7 +6008,8 @@
    "2026-12-28": 3,
    "2026-12-29": 1,
    "2026-12-30": 0,
-   "2026-12-31": 1
+   "2026-12-31": 1,
+   "2027-01-01": 0
   },
   "olive_crew": {
    "2026-12-09": 0,
@@ -6373,7 +6390,7 @@
    "2026-12-29": 19,
    "2026-12-30": 30,
    "2026-12-31": 21,
-   "2027-01-01": 17
+   "2027-01-01": 20
   },
   "vak261": {
    "2026-12-09": 1,
@@ -6424,7 +6441,7 @@
    "2026-12-29": 36,
    "2026-12-30": 28,
    "2026-12-31": 17,
-   "2027-01-01": 3
+   "2027-01-01": 4
   },
   "lng_seafarer_jobs_channel": {
    "2026-12-09": 6,
@@ -7100,7 +7117,7 @@
    "2026-12-29": 1,
    "2026-12-30": 1,
    "2026-12-31": 1,
-   "2027-01-01": 0
+   "2027-01-01": 1
   },
   "marinemanindonesia": {
    "2026-12-16": 3,
@@ -7522,7 +7539,7 @@
  "off_day": "2027-01-01",
  "invites": {
   "9vVPYYA6PGE0ODUy": {
-   "n": 51,
+   "n": 52,
    "ch": [
     "supermariner_ua",
     "sm_job_center",
@@ -7531,7 +7548,7 @@
    "last": "2027-01-01"
   },
   "jN3TmFXsSShmZTY6": {
-   "n": 53,
+   "n": 54,
    "ch": [
     "supermariner_ua",
     "sm_job_center",
@@ -7540,11 +7557,11 @@
    "last": "2027-01-01"
   },
   "BYbIZBwp46UyODhi": {
-   "n": 37,
+   "n": 38,
    "ch": [
     "supermariner_ua"
    ],
-   "last": "2026-12-31"
+   "last": "2027-01-01"
   },
   "o7czVP1_Df0zNWU0": {
    "n": 1,

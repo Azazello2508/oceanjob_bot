@@ -4143,6 +4143,122 @@
 "dp_officer": false,
 "non_dp": false,
 "dp_hours": false
+},
+{
+"full": "First Mate Job on 36m Motor Yacht Found 01 Jan — A role for a First Mate is available on a private 36m motor yacht, with opportunities to cruise in Norway and Spain. This position is suitable for someone progressing towards their OOW qualifications. Vessel: 36m private motor yacht Joining: Italy Contract: 45 days' leave Salary: US dollars, to be confirmed Start: to be confirmed Crew: 7 on board Requirements for this role include: Working towards OOW Strong navigation skills",
+"req": [],
+"flags": [],
+"first_seen": "2027-01-01",
+"uk": "",
+"title": "First Mate Job on 36m Motor Yacht Found 01 Jan",
+"url": "https://maritime-union.com/job/267707",
+"source": "maritime-union.com",
+"found": [],
+"fp": null,
+"offshore": false,
+"info": {
+"rank": "Chief Officer"
+},
+"company": "",
+"place": "",
+"new": true,
+"repeat": false,
+"time": "2027-01-01T10:32:00.604795+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": false
+},
+{
+"full": "👤 Bosun – 40m M/Y New Build Start Date: 3 June 2026 We are seeking an experienced Bosun to join a 40m new-build motor yacht, joining the vessel in a European shipyard on 3 June 2026. This position is open to male candidates due to cabin-sharing arrangements and offers a starting salary of €4,500 per month, along with 60 days of annual leave. Working closely with the Captain and Chief Officer during the build and setup phase, the successful candidate will play a key role in establishing deck operations and helping to build a strong, professional team from the ground up. We are looking for a motivated self-starter with a positive attitude, strong leadership skills, and the ability to take ownership of the vessel’s chase boat operation. This opportunity would suit an established Lead Deckhand or Bosun seeking their first dedicated Chase Boat Operator role. A passion for watersports, extensive knowledge of deck toys, and a hands-on approach to deck management will be highly valued. The planned itinerary includes cruising throughout the UK, the Baltics, Denmark, Northern France, Portugal, and Monaco during the upcoming season. Candidates must hold a Yachtmaster Offshore, STCW, and ENG1 ",
+"req": [],
+"flags": [],
+"first_seen": "2027-01-01",
+"uk": "",
+"title": "Bosun – 40m M/Y New Build",
+"url": "https://t.me/seamenjob/107784",
+"source": "Telegram: @seamenjob",
+"found": [
+"chief officer"
+],
+"fp": "fp-c2f1a06e0c01d53e",
+"offshore": true,
+"info": {
+"rank": "Chief Officer",
+"vessel": "Tug",
+"salary": "of €4,500 per month, along wit…",
+"joining": "the vessel in a European shipy",
+"company": "This opportunity would suit an esta…"
+},
+"company": "",
+"place": "",
+"new": true,
+"repeat": false,
+"time": "2027-01-01T10:30:40+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": true,
+"dp_hours": false
+},
+{
+"full": "CHIEF OFFICER · Offshore / supply 💵 Wage not stated 📅 8 months 🔗 t.me/balticcareer/7095 ↗ Open or share this berth 🔎 Your rank, vessel, region and wage: @crewjoin_bot",
+"req": [],
+"flags": [],
+"first_seen": "2027-01-01",
+"uk": "",
+"title": "CHIEF OFFICER",
+"url": "https://t.me/crewjoin/6159",
+"source": "Telegram: @crewjoin",
+"found": [
+"chief officer"
+],
+"fp": "fp-7aa9e0764533a283",
+"offshore": true,
+"info": {
+"rank": "Chief Officer",
+"salary": "not stated"
+},
+"company": "",
+"place": "",
+"new": true,
+"repeat": false,
+"time": "2027-01-01T10:19:53+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": false
+},
+{
+"full": "SECOND OFFICER · Offshore / supply 💵 Wage not stated 📅 8 months 🔗 t.me/balticcareer/7095 ↗ Open or share this berth 🔎 Your rank, vessel, region and wage: @crewjoin_bot",
+"req": [],
+"flags": [],
+"first_seen": "2027-01-01",
+"uk": "",
+"title": "SECOND OFFICER",
+"url": "https://t.me/crewjoin/6160",
+"source": "Telegram: @crewjoin",
+"found": [
+"second officer"
+],
+"fp": "fp-c2e3826caca0cf71",
+"offshore": true,
+"info": {
+"rank": "2nd Officer",
+"salary": "not stated"
+},
+"company": "",
+"place": "",
+"new": true,
+"repeat": false,
+"time": "2027-01-01T10:29:57+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": false
 }
 ],
 "msg_ids": [
@@ -4155,7 +4271,7 @@
 "last_list": "2027-01-01T10:15:22.026837+00:00",
 "uk_prev": 9,
 "cleared_upto": 18272,
-"last_full": "2027-01-01T09:34:33.877391+00:00",
+"last_full": "2027-01-01T10:31:29.437105+00:00",
 "alert_ids": [
 18203
 ],
