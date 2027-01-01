@@ -5005,21 +5005,58 @@
 "dp_officer": false,
 "non_dp": false,
 "dp_hours": false
+},
+{
+"full": "📆 Bulkers. Job selection for 01/01/2027 ______________________________ Rank: Chief Officer Salary: $8,000/month Learn more 👈 apply@olivecrew.com ______________________________ Rank: 3rd Engineer Salary: $3,500/month Learn more 👈 apply@staff-centre.com ______________________________ Rank: 2nd Officer Salary: $3,500/month Learn more 👈 crew@armada-holding.com ______________________________ Rank: ETO Salary: $6,300/month Learn more 👈 info@thalpis-crs.com ______________________________ Rank: Ordinary Seaman Salary: $2,019/month Learn more 👈 crewing@libra.od.ua 👉 SM JobCenter | #Bulkers",
+"req": [],
+"flags": [],
+"first_seen": "2027-01-01",
+"uk": "",
+"title": "Bulkers. Job selection for 01/01/2027",
+"url": "https://t.me/SM_job_center/2637",
+"source": "Telegram: @SM_job_center",
+"found": [
+"chief officer",
+"2nd officer",
+"2nd off"
+],
+"fp": "fp-5ec32da502486d1d",
+"offshore": false,
+"info": {
+"rank": "Chief Officer / 2nd Officer",
+"vessel": "Bulk carrier",
+"salary": "$8,000/month",
+"email": "apply@olivecrew.com",
+"company": "olivecrew.com"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2027-01-01T15:01:51+00:00",
+"also": [
+"Telegram: «SM JobCenter | UA»"
+],
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": false
 }
 ],
 "msg_ids": [
-18298,
-18299,
-18300,
-18301,
-18302
+18303,
+18304,
+18305,
+18306,
+18307
 ],
-"last_list": "2027-01-01T14:19:28.047421+00:00",
+"last_list": "2027-01-01T15:09:14.076547+00:00",
 "uk_prev": 9,
-"cleared_upto": 18297,
-"last_full": "2027-01-01T14:08:45.100003+00:00",
+"cleared_upto": 18302,
+"last_full": "2027-01-01T15:00:25.466614+00:00",
 "alert_ids": [
 18203
 ],
-"last_msg_id": 18302
+"last_msg_id": 18307
 }
