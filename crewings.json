@@ -7243,7 +7243,7 @@
 "last": "2027-01-02",
 "links": {},
 "name": "",
-"off": 9,
+"off": 11,
 "offshore_hint": false,
 "phones": [],
 "so": 4,
@@ -7254,7 +7254,7 @@
 "@seamenjob"
 ],
 "telegram": [],
-"total": 9,
+"total": 11,
 "vessels": [
 "Offshore",
 "Tug"
@@ -31274,7 +31274,7 @@
 "recruitment@magsaysay.com.ph"
 ],
 "first": "2026-12-28",
-"last": "2026-12-28",
+"last": "2027-01-02",
 "links": {},
 "name": "Magsaysay Maritime",
 "off": 0,
@@ -31282,11 +31282,12 @@
 "phones": [],
 "so": 0,
 "sources": [
+"@crewjoin",
 "@marinejobs",
 "@seamenjob"
 ],
 "telegram": [],
-"total": 2,
+"total": 3,
 "vessels": [
 "Bulk"
 ],
@@ -58758,7 +58759,7 @@
 "anastasiia.martynova@prime-crew.com"
 ],
 "first": "2026-12-28",
-"last": "2026-12-28",
+"last": "2027-01-02",
 "links": {},
 "name": "",
 "off": 0,
@@ -58768,11 +58769,12 @@
 ],
 "so": 0,
 "sources": [
+"@crewjoin",
 "@job_for_seaman",
 "@marinejobs"
 ],
 "telegram": [],
-"total": 2,
+"total": 3,
 "vessels": [
 "Tanker"
 ],
@@ -68155,7 +68157,7 @@
 "techmarine@te.net.ua"
 ],
 "first": "2026-11-03",
-"last": "2026-12-31",
+"last": "2027-01-02",
 "links": {
 "crewell": "https://crewell.net/en/companies/262151/"
 },
@@ -68172,9 +68174,10 @@
 "+380972133695",
 "+380987724224"
 ],
-"so": 22,
+"so": 23,
 "sources": [
 "@SM_job_center",
+"@crewjoin",
 "@cvsenderseaman",
 "@job_for_seaman",
 "@marinejobs",
@@ -68182,7 +68185,7 @@
 "crewell.net"
 ],
 "telegram": [],
-"total": 73,
+"total": 74,
 "vessels": [
 "Bulk",
 "Chemical",
@@ -79303,7 +79306,7 @@
 "Crew_Radar": 4806,
 "JobForMariners": 1234,
 "MCA_7_SEAS": 3624,
-"MarineOdessa": 6424,
+"MarineOdessa": 6428,
 "MaritimeUkraine": 350212,
 "Merchant_Fleet": 771,
 "Navis_NCM": 5571,
@@ -79333,7 +79336,7 @@
 "balticcareer": 7192,
 "crewingservices": 42641,
 "crewingua": 45748,
-"crewjoin": 6218,
+"crewjoin": 6224,
 "crewtrud": 15254,
 "crs_vacancies": 3626,
 "cruiseshipjobs": 25,
@@ -79400,7 +79403,7 @@
 "seamenjob": 107797,
 "seamenvacancy": 1450,
 "seavacancies": 25580,
-"shipcrewing": 15077,
+"shipcrewing": 15078,
 "shipjobsindia": 420,
 "shiprecruitelegram": 7387,
 "shipscreweu": 16878,
