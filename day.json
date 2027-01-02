@@ -4012,6 +4012,416 @@
 "dp_officer": false,
 "non_dp": false,
 "dp_hours": false
+},
+{
+"full": "🚢 Вакансия №1 — LPG Tanker (Новое судно 2025 г.) Рассмотрим в старт с чистым паспортом моряка Only Ukrainian 🇺🇦 • Должность: 2nd Officer (2-й помощник капитана) • Тип судна: LPG Tanker • Год постройки: 2025 • DWT: 34 000 • Зарплата: 5 200 USD / мес. • Контракт: 2+2 месяца • Посадка: 04.01.2027 (в Европе) • Район работы: Безопасный регион (вне зоны HRA, судно без санкций) 🚢 Вакансия №2 — LPG Tanker (2007 г.) Рассмотрим в страт с чистым паспортом моряка Only Ukrainian 🇺🇦 • Должность: 2nd Officer (2-й помощник капитана) • Тип судна: LPG Tanker • Год постройки: 2007 • DWT: 27 000 • Зарплата: 5 200 USD / мес. • Контракт: 2+2 месяца • Посадка: 04.01.2027 • Требования: Возраст до 40 лет • Телефон / WhatsApp / Telegram: +380635287905",
+"req": [
+{
+"kind": "age",
+"need": 40,
+"text": "дка: 04.01.2027 • Требования: Возраст до 40 лет • Телефон / WhatsApp / Te"
+}
+],
+"flags": [],
+"first_seen": "2026-12-29",
+"uk": "",
+"title": "Вакансия №1 — LPG Tanker (Новое судно 2025 г.)",
+"url": "https://t.me/maritimeforum/267135",
+"source": "Telegram: @maritimeforum",
+"found": [
+"2nd officer",
+"2nd off"
+],
+"fp": "fp-2508be6b7c9494f8",
+"offshore": false,
+"info": {
+"rank": "2nd Officer",
+"vessel": "LPG",
+"salary": "5 200 USD / мес",
+"joining": "04.01.2027 (в Европе)",
+"contract": "2+2 месяца"
+},
+"company": "",
+"place": "",
+"new": true,
+"repeat": true,
+"time": "2027-01-02T08:13:29+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": false
+},
+{
+"full": "🔥 ВАКАНСИЯ: Chief Officer (CO) Рассмотрим в старт либо смена флота с чистым паспортом моряка 🚢 О судне: • Тип: LPG Tanker • Год постройки: 2010 • DWT: 49 999 т 💼 Условия: • Должность: Chief Officer (CO) • Зарплата: 11 000 – 12 000 USD • Контракт: 4 ± 1 мес. • Посадка: ASAP (срочная) • Телефон / WhatsApp / Telegram: +380635287905",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-27",
+"uk": "",
+"title": "ВАКАНСИЯ: Chief Officer (CO)",
+"url": "https://t.me/maritimeforum/267138",
+"source": "Telegram: @maritimeforum",
+"found": [
+"chief officer"
+],
+"fp": "fp-01e820d037994c35",
+"offshore": false,
+"info": {
+"rank": "Chief Officer",
+"vessel": "LPG",
+"salary": "11 000 – 12 000 USD",
+"joining": "ASAP (срочная)",
+"contract": "4 ± 1 мес"
+},
+"company": "",
+"place": "",
+"new": true,
+"repeat": true,
+"time": "2027-01-02T08:16:09+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": false
+},
+{
+"full": "⚡ Chief Officer 🚢 LPG Carrier 🏢 @maritimeforum 🌐 Telegram/ @maritimeforum View Vacancy on CrewRadar #CrewRadar #MaritimeJobs",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-31",
+"uk": "",
+"title": "Chief Officer",
+"url": "https://t.me/Crew_Radar/4807",
+"source": "Telegram: @Crew_Radar",
+"found": [
+"chief officer"
+],
+"fp": "fp-99f48ff397fa777e",
+"offshore": false,
+"info": {
+"rank": "Chief Officer",
+"vessel": "LPG"
+},
+"company": "",
+"place": "",
+"new": true,
+"repeat": true,
+"time": "2027-01-02T08:00:06+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": false
+},
+{
+"full": "⚡ 2nd Officer 🚢 LPG Carrier 🏢 @maritimeforum 🌐 Telegram/ @maritimeforum View Vacancy on CrewRadar #CrewRadar #MaritimeJobs",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-31",
+"uk": "",
+"title": "2nd Officer",
+"url": "https://t.me/Crew_Radar/4809",
+"source": "Telegram: @Crew_Radar",
+"found": [
+"2nd officer",
+"2nd off"
+],
+"fp": "fp-2aa20d487595e6f5",
+"offshore": false,
+"info": {
+"rank": "2nd Officer",
+"vessel": "LPG"
+},
+"company": "",
+"place": "",
+"new": true,
+"repeat": true,
+"time": "2027-01-02T08:00:07+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": false
+},
+{
+"full": "⚡ CHIEF OFFICER 🚢 Offshore 🏢 @cvsenderseaman 🌐 Telegram/ @cvsenderseaman Apply Directly via CrewRadar #CrewRadar #MaritimeJobs",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-29",
+"uk": "",
+"title": "CHIEF OFFICER",
+"url": "https://t.me/Crew_Radar/4813",
+"source": "Telegram: @Crew_Radar",
+"found": [
+"chief officer"
+],
+"fp": "fp-c3a3bd9dbfdd95a6",
+"offshore": true,
+"info": {
+"rank": "Chief Officer"
+},
+"company": "",
+"place": "",
+"new": true,
+"repeat": true,
+"time": "2027-01-02T08:00:13+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": false
+},
+{
+"full": "⚡ 3RD OFFICER 🚢 MPSV 🏢 @cvsenderseaman 🌐 Telegram/ @cvsenderseaman Apply Directly via CrewRadar #CrewRadar #MaritimeJobs",
+"req": [],
+"flags": [],
+"first_seen": "2027-01-02",
+"uk": "",
+"title": "3RD OFFICER",
+"url": "https://t.me/Crew_Radar/4815",
+"source": "Telegram: @Crew_Radar",
+"found": [],
+"fp": "fp-222a6de7e1a182f6",
+"offshore": true,
+"info": {
+"rank": "3rd Officer",
+"vessel": "MPSV"
+},
+"company": "",
+"place": "",
+"new": true,
+"repeat": false,
+"time": "2027-01-02T08:00:14+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": false
+},
+{
+"full": "⚓ Morning Vacancy Digest — 2027-01-02 📌 LNG / Gas Carrier Positions: 1. Chief Officer — LPG Carrier — @maritimeforum 2. 4th Engineer — LPG Carrier — @maritimeforum 3. 2nd Officer — LPG Carrier — @maritimeforum 📌 Other Positions: 4. 3RD ENGINEER — DSV — @cvsenderseaman 5. ETO — DP2 — @cvsenderseaman 6. CHIEF ENGINEER — AHTS — @cvsenderseaman 7. CHIEF OFFICER — Offshore — @cvsenderseaman 8. MASTER — Offshore — @cvsenderseaman 9. 3RD OFFICER — MPSV — @cvsenderseaman 10. Managing Director – Ship Management — — Safesea Group 11. Master — VLCC — @marinejobs 🌐 crewradar.net — Maritime Jobs Platform #CrewRadar #MaritimeJobs",
+"req": [],
+"flags": [],
+"first_seen": "2027-01-02",
+"uk": "",
+"title": "Morning Vacancy Digest — 2027-01-02",
+"url": "https://t.me/Crew_Radar/4818",
+"source": "Telegram: @Crew_Radar",
+"found": [
+"chief officer",
+"2nd officer",
+"2nd off"
+],
+"fp": "fp-e91725158d225fc2",
+"offshore": true,
+"info": {
+"rank": "Chief Officer / 2nd Officer / 3rd Officer",
+"vessel": "AHTS, MPSV"
+},
+"company": "",
+"place": "",
+"new": true,
+"repeat": false,
+"time": "2027-01-02T08:00:19+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": true
+},
+{
+"full": "⚡ Chief Officer 🚢 🏢 @marinejobs 🌐 Telegram/ @marinejobs Apply Directly via CrewRadar #CrewRadar #MaritimeJobs",
+"req": [],
+"flags": [],
+"first_seen": "2027-01-02",
+"uk": "",
+"title": "Chief Officer",
+"url": "https://t.me/Crew_Radar/4821",
+"source": "Telegram: @Crew_Radar",
+"found": [
+"chief officer"
+],
+"fp": "fp-6dc096700f58fea4",
+"offshore": false,
+"info": {
+"rank": "Chief Officer"
+},
+"company": "",
+"place": "",
+"new": true,
+"repeat": false,
+"time": "2027-01-02T08:01:07+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": false
+},
+{
+"full": "⚡ CHIEF OFFICER 🚢 Chemical Tanker 🏢 @marinejobs 🌐 Telegram/ @marinejobs Apply Directly via CrewRadar #CrewRadar #MaritimeJobs",
+"req": [],
+"flags": [],
+"first_seen": "2027-01-02",
+"uk": "",
+"title": "CHIEF OFFICER",
+"url": "https://t.me/Crew_Radar/4822",
+"source": "Telegram: @Crew_Radar",
+"found": [
+"chief officer"
+],
+"fp": "fp-6cedba5d2ed21018",
+"offshore": false,
+"info": {
+"rank": "Chief Officer",
+"vessel": "Chemical tanker"
+},
+"company": "",
+"place": "",
+"new": true,
+"repeat": false,
+"time": "2027-01-02T08:01:08+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": false
+},
+{
+"full": "⚓ Morning Vacancy Digest — 2027-01-02 📌 Other Positions: 1. CHIEF ENGINEER — AHTS — @cvsenderseaman 2. 3rd Officer — — @marinejobs 3. Chief Officer — — @marinejobs 4. CHIEF OFFICER — Chemical Tanker — @marinejobs 5. ETO — — @marinejobs 6. 2nd Engineer — — @marinejobs 7. 3rd Engineer — Tanker — @maritimeforum 8. Chief Engineer — Tanker — @maritimeforum 9. MASTER — Chemical Tanker — @maritimeforum 10. Chief Engineer — Crude Oil Tanker — @maritimeforum 11. CHIEF ENGINEER — — @maritimeforum 🌐 crewradar.net — Maritime Jobs Platform #CrewRadar #MaritimeJobs",
+"req": [],
+"flags": [],
+"first_seen": "2027-01-02",
+"uk": "",
+"title": "Morning Vacancy Digest — 2027-01-02",
+"url": "https://t.me/Crew_Radar/4830",
+"source": "Telegram: @Crew_Radar",
+"found": [
+"chief officer"
+],
+"fp": "fp-f56bbbd7720a7bbe",
+"offshore": true,
+"info": {
+"rank": "Chief Officer / 3rd Officer",
+"vessel": "AHTS, Chemical tanker"
+},
+"company": "",
+"place": "",
+"new": true,
+"repeat": false,
+"time": "2027-01-02T08:01:19+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": true,
+"dp_hours": false
+},
+{
+"full": "☑️ TANKER 📌 BAŞMÜHENDİS 12000 usd 📌 KAPTAN 12000 usd 📌 İKiNCİ MÜH 10000 usd 📌 İKiNCi KPT 10000 usd 📌 ÜÇÜNÇÜ KPT 4250 usd 📌 ÜÇüNÇÜ MÜH 4250 usd 📌 USTA GEMİCİ 2000 usd 📌 YAĞÇI 2000 usd 📌 FİTER 2500 usd 📌 REİS 2500 usd 📌 AŞÇI 2500 usd 10 bın dwt ,yabancı ehlıyetler uygundur.katılım 4 ocak İrt:0541-816-88-46 sadece whatsaptan cv atabılırsınız",
+"req": [],
+"flags": [],
+"first_seen": "2027-01-02",
+"uk": "",
+"title": "TANKER",
+"url": "https://t.me/denizcilim/3939",
+"source": "Telegram: @denizcilim",
+"found": [],
+"fp": "fp-bad4a175a47baa3b",
+"offshore": false,
+"info": {
+"rank": "Chief Officer / 2nd Officer",
+"vessel": "Tanker",
+"salary": "12000 usd"
+},
+"company": "",
+"place": "",
+"new": true,
+"repeat": false,
+"time": "2027-01-02T07:59:17+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": false
+},
+{
+"full": "📋 VACANCY: SECOND OFFICER 💰 Salary: 5200 ⠀ 📋 VACANCY: SECOND OFFICER 💰 Salary: 5200 ⠀ 📋 VACANCY: GAS ENGINEER 💰 Salary: 7000+бонус за стаж ⠀ 🚢 Vessel: LPG Carrier 📅 Built: 2007 ⚓ DWT: 26000 ⠀ CONDITIONS: 📆 Contract: 2+2 🕓 Joining: 04.01.2027, asap ⠀ REQUIREMENTS: ✅ English: Good working level ✅ Documents: Valid for at least 1 year ⠀ 📩 CONTACTS: Telegram: @igorraymarine Email: crew@raymarinecrewing.com Vacancies: https://t.me/Ukrainianseafarers ⠀ Отправить Вашу анкету: @RayMarineBot",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-09",
+"uk": "",
+"title": "VACANCY: SECOND OFFICER",
+"url": "https://t.me/raymarinecrewing/3608",
+"source": "Telegram: @raymarinecrewing",
+"found": [
+"second officer"
+],
+"fp": "fp-7a33aaf535dde868",
+"offshore": false,
+"info": {
+"rank": "2nd Officer",
+"vessel": "LPG",
+"salary": "5200",
+"joining": "04.01.2027, asap",
+"contract": "2+2",
+"email": "crew@raymarinecrewing.com",
+"tg": "igorraymarine",
+"company": "raymarinecrewing.com"
+},
+"company": "",
+"place": "",
+"new": true,
+"repeat": true,
+"time": "2027-01-02T08:05:43+00:00",
+"also": [
+"Telegram: @Ukrainianseafarers"
+],
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": false
+},
+{
+"full": "🚢 Вакансия №1 — LPG Tanker (Новое судно 2025 г.) Рассмотрим в старт с чистым паспортом моряка Only Ukrainian 🇺🇦 • Должность: 2nd Officer (2-й помощник капитана) • Тип судна: LPG Tanker • Год постройки: 2025 • DWT: 34 000 • Зарплата: 5 200 USD / мес. • Контракт: 2+2 месяца • Посадка: asap (в Европе) • Район работы: Безопасный регион (вне зоны HRA, судно без санкций) 🚢 Вакансия №2 — LPG Tanker (2007 г.) Рассмотрим в страт с чистым паспортом моряка Only Ukrainian 🇺🇦 • Должность: 2nd Officer (2-й помощник капитана) • Тип судна: LPG Tanker • Год постройки: 2007 • DWT: 27 000 • Зарплата: 5 200 USD / мес. • Контракт: 2+2 месяца • Посадка: asap • Требования: Возраст до 40 лет • Телефон / WhatsApp / Telegram: +380638355644",
+"req": [
+{
+"kind": "age",
+"need": 40,
+"text": "• Посадка: asap • Требования: Возраст до 40 лет • Телефон / WhatsApp / T"
+}
+],
+"flags": [],
+"first_seen": "2026-12-31",
+"uk": "",
+"title": "Вакансия №1 — LPG Tanker (Новое судно 2025 г.)",
+"url": "https://t.me/Official_SSA/20610",
+"source": "Telegram: @Official_SSA",
+"found": [
+"2nd officer",
+"2nd off"
+],
+"fp": "fp-dd081b301185561e",
+"offshore": false,
+"info": {
+"rank": "2nd Officer",
+"vessel": "LPG",
+"salary": "5 200 USD / мес",
+"joining": "asap (в Европе)",
+"contract": "2+2 месяца"
+},
+"company": "",
+"place": "",
+"new": true,
+"repeat": true,
+"time": "2027-01-02T08:07:00+00:00",
+"also": [
+"Telegram: @sealander_crewing"
+],
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": false
 }
 ],
 "msg_ids": [
