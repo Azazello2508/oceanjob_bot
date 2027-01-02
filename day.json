@@ -3817,7 +3817,7 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": true,
 "time": "2027-01-02T06:54:28+00:00",
 "also": [
@@ -3853,7 +3853,7 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": true,
 "time": "2027-01-02T06:54:29+00:00",
 "also": [
@@ -3889,7 +3889,7 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": true,
 "time": "2027-01-02T06:53:37+00:00",
 "also": [
@@ -3901,20 +3901,53 @@
 "dp_officer": false,
 "non_dp": false,
 "dp_hours": false
+},
+{
+"full": "⚓️ OPENINGS FOR TANKER FLEET • Cook — USD 2,080 | Joining February 👉 Details / Apply • AB — USD 2,500–2,600 | Joining December/January 👉 Details / Apply • Cook — USD 2,500 | Joining ASAP 👉 Details / Apply • Master — USD 13,000, Motorman — USD 2,500 | Joining 27.12 👉 Details / Apply • Fitter — USD 2,500 | Joining 30.12 👉 Details / Apply • ETO — USD 6,500, Fitter — USD 2,500 | Joining End of December 👉 Details / Apply …and 1 more ⚓️ OPENINGS FOR GENERAL CARGO & MPP FLEET • AB — USD 1,650 | Joining ASAP 👉 Details / Apply • 3/E — USD 3,500 | Joining ASAP 👉 Details / Apply • Oiler — USD 1,655 | Joining ASAP 👉 Details / Apply • 2/O — EUR 2,200 | Joining ASAP 👉 Details / Apply ⚓️ OPENINGS FOR CONTAINER FLEET • 2/O — USD 4,000, 3/O — USD 3,200, Cook — USD 2,500, ETO — USD 6,500 | Joining 22 Dec 👉 Details / Apply 📩 READY TO JOIN? Tap Details on any vacancy to view full requirements and apply. 📧 You can also send your CV to cv@ariesnav.com Aries Navigation — Your next contract starts here.",
+"req": [],
+"flags": [],
+"first_seen": "2027-01-02",
+"uk": "",
+"title": "OPENINGS FOR TANKER FLEET",
+"url": "https://t.me/ariesnav/5431",
+"source": "Telegram: @ariesnav",
+"found": [
+"2/o"
+],
+"fp": "fp-0d321be0993f887d",
+"offshore": false,
+"info": {
+"rank": "2nd Officer / 3rd Officer / AB",
+"vessel": "Container, General cargo",
+"joining": "February",
+"contract": "starts here. 5431",
+"email": "cv@ariesnav.com",
+"company": "ariesnav.com"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2027-01-02T07:09:11+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": false
 }
 ],
 "msg_ids": [
-18414,
-18415,
-18416,
-18417,
-18418,
-18419,
-18420
+18421,
+18422,
+18423,
+18424,
+18425,
+18426,
+18427
 ],
-"last_list": "2027-01-02T06:39:12.985401+00:00",
+"last_list": "2027-01-02T07:18:59.162952+00:00",
 "uk_prev": 1,
-"cleared_upto": 18413,
+"cleared_upto": 18420,
 "last_full": "2027-01-02T06:35:18.698201+00:00",
-"last_msg_id": 18420
+"last_msg_id": 18427
 }
