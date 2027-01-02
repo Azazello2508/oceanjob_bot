@@ -3410,7 +3410,7 @@
   "seamenvacancy": 1450,
   "merchantnavyrealjob": 269,
   "shipscreweu": 16879,
-  "supermariner_ua": 4117,
+  "supermariner_ua": 4118,
   "sm_job_center": 2637,
   "offshorecv": 1664,
   "offshorevacancies": 48268,
@@ -3513,7 +3513,7 @@
   "tankerjobatsea": 4371,
   "morskievakansiitop": 1746,
   "ukrainianseafarers": 5857,
-  "maritimejobcv": 365,
+  "maritimejobcv": 366,
   "o7czvp1_df0znwu0": 11276,
   "ocean_armada": 1128,
   "worldwidecrewing1": 52705
@@ -5914,7 +5914,8 @@
    "2026-12-29": 0,
    "2026-12-30": 0,
    "2026-12-31": 1,
-   "2027-01-01": 0
+   "2027-01-01": 0,
+   "2027-01-02": 0
   },
   "marinecareerorg": {
    "2026-12-08": 1,
@@ -7471,7 +7472,8 @@
    "2026-12-29": 7,
    "2026-12-30": 4,
    "2026-12-31": 6,
-   "2027-01-01": 5
+   "2027-01-01": 5,
+   "2027-01-02": 0
   },
   "o7czvp1_df0znwu0": {
    "2026-12-26": 0,
@@ -7519,9 +7521,9 @@
  },
  "dir_day": "2027-01-02",
  "search_cnt": {
-  "2027-01-02": 10
+  "2027-01-02": 11
  },
- "search_i": 1,
+ "search_i": 2,
  "user_chans": [
   "vak261",
   "vacanciess_at_sea",
@@ -7690,11 +7692,11 @@
    "last": "2027-01-01"
   },
   "BYbIZBwp46UyODhi": {
-   "n": 39,
+   "n": 40,
    "ch": [
     "supermariner_ua"
    ],
-   "last": "2027-01-01"
+   "last": "2027-01-02"
   },
   "o7czVP1_Df0zNWU0": {
    "n": 1,
