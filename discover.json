@@ -29,7 +29,7 @@
   },
   "artemraymarine": {
    "name": "ArtemRayMarine",
-   "n": 371,
+   "n": 372,
    "last": "2027-01-02",
    "how": [
     "справочник",
@@ -54,7 +54,7 @@
   },
   "igorraymarine": {
    "name": "igorraymarine",
-   "n": 235,
+   "n": 238,
    "last": "2027-01-02",
    "how": [
     "справочник",
@@ -2059,7 +2059,7 @@
   },
   "gloapnet": {
    "name": "gloapnet",
-   "n": 64,
+   "n": 65,
    "last": "2027-01-02",
    "how": [
     "упоминание"
@@ -2664,8 +2664,8 @@
   },
   "allseacrew": {
    "name": "allseacrew",
-   "n": 13,
-   "last": "2027-01-01",
+   "n": 15,
+   "last": "2027-01-02",
    "how": [
     "пересылка",
     "упоминание"
@@ -3448,7 +3448,7 @@
   "vshipsoffshore": 1070,
   "onlyyacht": 2436,
   "truemalina_offshore": 963,
-  "crew_radar": 4830,
+  "crew_radar": 4842,
   "sea_format": 12398,
   "univis_crewing": 5108,
   "sidantey": 399,
@@ -3480,7 +3480,7 @@
   "teamlscofficial": 228,
   "danicacrewing": 1803,
   "official_ssa": 20607,
-  "crewjoin": 6297,
+  "crewjoin": 6303,
   "vak261": 4453,
   "offshorejobatsea": 14236,
   "lng_seafarer_jobs_channel": 235,
@@ -3506,12 +3506,12 @@
   "mariscrew_jobs": 140,
   "offshoreoffer": 10307,
   "sealander_crewing": 29621,
-  "raymarinecrewing": 3617,
-  "shiprecruitelegram": 7387,
+  "raymarinecrewing": 3620,
+  "shiprecruitelegram": 7388,
   "crewingservices": 42641,
   "ukrcrewingsgroup": 46357,
   "seavacancies": 25580,
-  "off23_vacancy": 47029,
+  "off23_vacancy": 47030,
   "shipcrewing": 15084,
   "seamans_groupinfo": 25417,
   "jobspelaut": 15240,
@@ -3519,7 +3519,7 @@
   "marinemanindia": 908,
   "marinemanindonesia": 9097,
   "vesselwork1": 59985,
-  "denizcilim": 3939,
+  "denizcilim": 3940,
   "elektroteknikofficer": 9023,
   "viramaritime": 245,
   "yacht_vacancies": 390,
@@ -3536,8 +3536,8 @@
   "skcrewing1": 13109,
   "tankerjobatsea": 4371,
   "morskievakansiitop": 1749,
-  "ukrainianseafarers": 5870,
-  "maritimejobcv": 374,
+  "ukrainianseafarers": 5873,
+  "maritimejobcv": 375,
   "o7czvp1_df0znwu0": 11276,
   "ocean_armada": 1128,
   "worldwidecrewing1": 52705
@@ -5787,7 +5787,7 @@
    "2026-12-30": 14,
    "2026-12-31": 12,
    "2027-01-01": 4,
-   "2027-01-02": 6
+   "2027-01-02": 8
   },
   "oceancrewjobs": {
    "2026-12-08": 0,
@@ -6546,7 +6546,7 @@
    "2026-12-30": 30,
    "2026-12-31": 21,
    "2027-01-01": 22,
-   "2027-01-02": 15
+   "2027-01-02": 16
   },
   "vak261": {
    "2026-12-09": 1,
@@ -7078,7 +7078,7 @@
    "2026-12-30": 4,
    "2026-12-31": 4,
    "2027-01-01": 5,
-   "2027-01-02": 3
+   "2027-01-02": 4
   },
   "shiprecruitelegram": {
    "2026-12-12": 5,
@@ -7101,7 +7101,8 @@
    "2026-12-29": 5,
    "2026-12-30": 1,
    "2026-12-31": 2,
-   "2027-01-01": 1
+   "2027-01-01": 1,
+   "2027-01-02": 0
   },
   "crewingservices": {
    "2026-12-12": 3,
@@ -7523,7 +7524,7 @@
    "2026-12-30": 4,
    "2026-12-31": 6,
    "2027-01-01": 5,
-   "2027-01-02": 1
+   "2027-01-02": 2
   },
   "o7czvp1_df0znwu0": {
    "2026-12-26": 0,
