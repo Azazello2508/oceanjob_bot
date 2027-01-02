@@ -19005,13 +19005,13 @@
 "doninturflot.com": {
 "address": "",
 "city": "",
-"co": 8,
+"co": 9,
 "country": "",
 "emails": [
 "hr@doninturflot.com"
 ],
 "first": "2026-12-28",
-"last": "2027-01-01",
+"last": "2027-01-02",
 "links": {},
 "name": "АО \"Донинтурфлот\"",
 "off": 0,
@@ -19024,7 +19024,7 @@
 "@rekamore_su"
 ],
 "telegram": [],
-"total": 8,
+"total": 9,
 "vessels": [
 "Passenger"
 ],
@@ -21552,7 +21552,7 @@
 "n.gunchenko@fersol.pro"
 ],
 "first": "2026-12-01",
-"last": "2027-01-01",
+"last": "2027-01-02",
 "links": {},
 "name": "Rocktri VGC Stevedore LLC",
 "off": 0,
@@ -21569,7 +21569,7 @@
 "@seamenjob"
 ],
 "telegram": [],
-"total": 29,
+"total": 30,
 "vessels": [],
 "website": ""
 },
@@ -22797,10 +22797,10 @@
 "country": "",
 "emails": [],
 "first": "2026-12-22",
-"last": "2026-12-22",
+"last": "2027-01-02",
 "links": {},
 "name": "Great Eastern Shipping",
-"off": 0,
+"off": 1,
 "offshore_hint": false,
 "phones": [],
 "so": 0,
@@ -22808,8 +22808,10 @@
 "@off23_vacancy"
 ],
 "telegram": [],
-"total": 1,
+"total": 2,
 "vessels": [
+"Container",
+"Offshore",
 "Passenger",
 "Tanker"
 ],
@@ -61753,7 +61755,7 @@
 "hr@sakhpasflot.ru"
 ],
 "first": "2026-11-19",
-"last": "2027-01-01",
+"last": "2027-01-02",
 "links": {},
 "name": "АО “СахПасФлот”",
 "off": 0,
@@ -61770,7 +61772,7 @@
 "@seamenjob"
 ],
 "telegram": [],
-"total": 58,
+"total": 59,
 "vessels": [
 "Passenger"
 ],
@@ -72864,6 +72866,32 @@
 ],
 "website": ""
 },
+"vgroupasia.com": {
+"address": "",
+"city": "",
+"co": 0,
+"country": "",
+"emails": [
+"crewing@vgroupasia.com"
+],
+"first": "2027-01-02",
+"last": "2027-01-02",
+"links": {},
+"name": "",
+"off": 0,
+"offshore_hint": false,
+"phones": [],
+"so": 0,
+"sources": [
+"@jobspelaut"
+],
+"telegram": [],
+"total": 1,
+"vessels": [
+"Passenger"
+],
+"website": ""
+},
 "vgrouplimited.co.uk": {
 "address": "",
 "city": "",
@@ -79362,11 +79390,11 @@
 "ismira_agency": 440,
 "job_for_seaman": 17355,
 "jobfor_seamen": 13105,
-"jobspelaut": 15239,
+"jobspelaut": 15240,
 "lng_seafarer_jobs_channel": 235,
 "marine_vacancy": 6072,
 "marinecareerorg": 17811,
-"marinejobs": 45818,
+"marinejobs": 45819,
 "marinejobz": 194160,
 "marineman_ltd": 48798,
 "marinemaneuseafarers": 15219,
@@ -79383,7 +79411,7 @@
 "o7czVP1_Df0zNWU0": 11276,
 "ocean_armada": 1128,
 "oceancrewjobs": 33631,
-"off23_vacancy": 47027,
+"off23_vacancy": 47028,
 "offshoreatsea": 27704,
 "offshorecv": 1664,
 "offshorejobatsea": 14224,
@@ -79399,7 +79427,7 @@
 "rabota_v_more4": 14468,
 "rabota_v_more_russia": 18520,
 "raymarinecrewing": 3604,
-"rekamore_su": 169044,
+"rekamore_su": 169047,
 "roster_marine": 1768,
 "sea111work": 358,
 "seajobfinder": 43277,

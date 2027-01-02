@@ -3373,13 +3373,29 @@
    "how": [
     "пересылка"
    ]
+  },
+  "all_fast_group_crewing": {
+   "name": "all_fast_group_crewing",
+   "n": 2,
+   "last": "2027-01-02",
+   "how": [
+    "поиск Telegram"
+   ]
+  },
+  "jobatseatanker": {
+   "name": "jobatseatanker",
+   "n": 2,
+   "last": "2027-01-02",
+   "how": [
+    "поиск Telegram"
+   ]
   }
  },
  "upto": {
   "maritimeforum": 267120,
   "seajobfinder": 43277,
   "onboard_su": 21136,
-  "marinejobs": 45818,
+  "marinejobs": 45819,
   "crewingua": 45748,
   "jobfor_seamen": 13105,
   "seamenjob": 107797,
@@ -3415,7 +3431,7 @@
   "ismira_agency": 440,
   "cruiseshipjobs": 25,
   "marinejobz": 194160,
-  "rekamore_su": 169044,
+  "rekamore_su": 169047,
   "shipjobsindia": 1,
   "ukrcrewing_official": 2446,
   "tsmexp": 906,
@@ -3471,10 +3487,10 @@
   "crewingservices": 42641,
   "ukrcrewingsgroup": 46357,
   "seavacancies": 25580,
-  "off23_vacancy": 47027,
+  "off23_vacancy": 47028,
   "shipcrewing": 15079,
   "seamans_groupinfo": 25417,
-  "jobspelaut": 15239,
+  "jobspelaut": 15240,
   "marinemanwetfleet": 8158,
   "marinemanindia": 902,
   "marinemanindonesia": 9097,
@@ -5684,7 +5700,8 @@
    "2026-12-29": 27,
    "2026-12-30": 39,
    "2026-12-31": 23,
-   "2027-01-01": 23
+   "2027-01-01": 23,
+   "2027-01-02": 1
   },
   "alla_mariner_vacancies": {
    "2026-12-08": 1,
@@ -7192,7 +7209,8 @@
    "2026-12-28": 3,
    "2026-12-29": 7,
    "2026-12-30": 2,
-   "2026-12-31": 1
+   "2026-12-31": 1,
+   "2027-01-02": 0
   },
   "marinemanwetfleet": {
    "2026-12-16": 4,
@@ -7501,9 +7519,9 @@
  },
  "dir_day": "2027-01-02",
  "search_cnt": {
-  "2027-01-02": 9
+  "2027-01-02": 10
  },
- "search_i": 137,
+ "search_i": 1,
  "user_chans": [
   "vak261",
   "vacanciess_at_sea",
