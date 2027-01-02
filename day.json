@@ -5361,21 +5361,127 @@
 "dp_officer": false,
 "non_dp": false,
 "dp_hours": false
+},
+{
+"full": "⚓ CHIEF OFFICER — Oil/Chemical Tanker 🛢 🌊 Sailing area: Worldwide 💰 Salary: 12,000 USD / month 📅 Contract: 3 months (± 1 month) 📋 Requirements: ✅ Rank experience on oil/chem tankers ✅ Minimum 12 months in rank ✅ Good command of English 📧 Apply now: riga@ojcrew.com #ChiefOfficer #TankerJobs #MaritimeJobs",
+"req": [
+{
+"kind": "exp",
+"need": 1,
+"text": "on oil/chem tankers ✅ Minimum 12 months in rank ✅ Good command of English 📧 A"
+}
+],
+"flags": [],
+"first_seen": "2027-01-01",
+"uk": "",
+"title": "CHIEF OFFICER — Oil/Chemical Tanker",
+"url": "https://t.me/maritimeforum/267180",
+"source": "Telegram: @maritimeforum",
+"found": [
+"chief officer"
+],
+"fp": "fp-37667ee2182e2f59",
+"offshore": false,
+"info": {
+"rank": "Chief Officer",
+"vessel": "Chemical tanker",
+"salary": "12,000 USD / month",
+"contract": "3 months (± 1 month)",
+"email": "riga@ojcrew.com",
+"company": "ojcrew.com"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": true,
+"time": "2027-01-02T11:12:59+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": false
+},
+{
+"full": "🚢 ⚓ Urgent Marine & Support Hiring – NEOM, Saudi Arabia 🏗 Project: NEOM – multiple marine & support roles 📍 Location: NEOM, Saudi Arabia 🛳 Key Positions: • Technical Superintendent (2) • HSE Officer (4) • Admin/Finance Officer (2) • Chief Officer (7) • Assistant Engineer (7) • Able Seaman – Tugs (7) • Cook (7) • Boat Master (9) • Marine Mechanic (9) • Able Seaman – Pilot & Mooring Boats (9) • Relief Class 1 Marine Pilot (2) • Mooring Team Leader (5) • Mooring Personnel (8) • Marine Welder/Fabricator (5) • Marine Electrician (4) • Light Driver (5) ✅ Requirements: • Relevant experience per role • Marine/port ops background mandatory for marine positions • Valid licences & certificates • Immediate joiners or short notice preferred • Saudi driving licence a plus for Light Driver 📧 Apply: Send CV to prashant.raut@trustarabia.qa 📋 Subject: Position Applied For – NEOM Project 💰 Include current location, notice period & expected salary #MarineJobs #SeafarerCareers #OffshoreHiring",
+"req": [],
+"flags": [],
+"first_seen": "2027-01-01",
+"uk": "",
+"title": "Urgent Marine & Support Hiring – NEOM, Saudi Arabia",
+"url": "https://t.me/maritimeforum/267181",
+"source": "Telegram: @maritimeforum",
+"found": [
+"chief officer"
+],
+"fp": "fp-f9706681fce00c60",
+"offshore": true,
+"info": {
+"rank": "Chief Officer / AB",
+"vessel": "Tug",
+"salary": "#MarineJobs",
+"email": "prashant.raut@trustarabia.qa",
+"company": "trustarabia.qa"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": true,
+"time": "2027-01-02T11:13:05+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": true,
+"dp_hours": false
+},
+{
+"full": "⚓ CO/SDPO – GUARD VESSEL 🚢 💸 Salary: 330 Eur/day NET 📅 Joining: 5 January 2027 ⌛ Duration: 2 Weeks Requirements: ☑ Good command of English ☑ Experience in rank on similar vessel type ☑ Valid STCW & Medical Certificates 📩 Kindly send your CV to: cv@ojcrew.com",
+"req": [],
+"flags": [],
+"first_seen": "2026-12-31",
+"uk": "",
+"title": "CO/SDPO – GUARD VESSEL",
+"url": "https://t.me/maritimeforum/267184",
+"source": "Telegram: @maritimeforum",
+"found": [
+"sdpo",
+"dpo",
+"co/sdpo"
+],
+"fp": "fp-409504352d39f20d",
+"offshore": true,
+"info": {
+"rank": "Chief Officer / SDPO",
+"salary": "330 Eur/day NET",
+"joining": "5 January 2027",
+"contract": "2 Weeks",
+"email": "cv@ojcrew.com",
+"company": "ojcrew.com"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": true,
+"time": "2027-01-02T11:13:26+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": false
 }
 ],
 "msg_ids": [
-18456,
-18457,
-18458,
-18459,
-18460,
-18461,
-18462,
-18463
+18464,
+18465,
+18466,
+18467,
+18468,
+18469,
+18470,
+18471
 ],
-"last_list": "2027-01-02T10:38:52.312156+00:00",
+"last_list": "2027-01-02T11:26:42.507384+00:00",
 "uk_prev": 1,
-"cleared_upto": 18455,
-"last_full": "2027-01-02T10:34:55.825423+00:00",
-"last_msg_id": 18463
+"cleared_upto": 18463,
+"last_full": "2027-01-02T11:22:49.291661+00:00",
+"last_msg_id": 18471
 }
