@@ -4417,6 +4417,36 @@
 "vessels": [],
 "website": ""
 },
+"akiracrewing@mail.ru": {
+"address": "",
+"city": "",
+"co": 3,
+"country": "",
+"emails": [
+"akiracrewing@mail.ru"
+],
+"first": "2027-01-02",
+"last": "2027-01-02",
+"links": {},
+"name": "",
+"off": 0,
+"offshore_hint": false,
+"phones": [
+"+79937698330"
+],
+"so": 3,
+"sources": [
+"@morskievakansiitop",
+"@rabota_v_more2",
+"@vacanciess_at_sea"
+],
+"telegram": [],
+"total": 3,
+"vessels": [
+"Tanker"
+],
+"website": ""
+},
 "akiraship.com": {
 "address": "",
 "city": "",
@@ -6973,7 +7003,7 @@
 "andrsokol1@gmail.com": {
 "address": "",
 "city": "",
-"co": 2,
+"co": 3,
 "country": "",
 "emails": [
 "andrsokol1@gmail.com"
@@ -6991,7 +7021,7 @@
 "@marinejobs"
 ],
 "telegram": [],
-"total": 4,
+"total": 8,
 "vessels": [
 "Tanker"
 ],
@@ -59770,7 +59800,7 @@
 "raymarinecrewing.com": {
 "address": "",
 "city": "Odessa",
-"co": 347,
+"co": 349,
 "country": "Ukraine",
 "emails": [
 "crew@raymarinecrewing.com",
@@ -59823,7 +59853,7 @@
 "@igorraymarine",
 "@tankerjobatsea"
 ],
-"total": 1545,
+"total": 1549,
 "vessels": [
 "Bulk",
 "Chemical",
@@ -68238,9 +68268,10 @@
 "+380972133695",
 "+380987724224"
 ],
-"so": 23,
+"so": 24,
 "sources": [
 "@SM_job_center",
+"@WORLDWIDECREWING1",
 "@crewjoin",
 "@cvsenderseaman",
 "@job_for_seaman",
@@ -68248,8 +68279,10 @@
 "@maritimeforum",
 "crewell.net"
 ],
-"telegram": [],
-"total": 74,
+"telegram": [
+"@stmaeurope"
+],
+"total": 75,
 "vessels": [
 "Bulk",
 "Chemical",
@@ -71146,7 +71179,7 @@
 "udyashipping.com": {
 "address": "Belapur",
 "city": "Mumbai",
-"co": 13,
+"co": 14,
 "country": "India",
 "emails": [
 "crew3@udyashipping.com",
@@ -71158,7 +71191,7 @@
 "crewell": "https://crewell.net/en/companies/208402/"
 },
 "name": "UDYA SHIPPING SERVICES PVT. LTD",
-"off": 74,
+"off": 75,
 "offshore_hint": false,
 "phones": [
 "+919326626527"
@@ -71175,7 +71208,7 @@
 "crewell.net"
 ],
 "telegram": [],
-"total": 84,
+"total": 85,
 "vessels": [
 "Container",
 "Offshore",
@@ -78881,6 +78914,7 @@
 "ucps": "ucps.sc",
 "uds": "ultradeepsolutions.com",
 "udya shipping": "udyashipping.com",
+"udya shipping services": "udyashipping.com",
 "udya shipping services pvt": "udyashipping.com",
 "uk at advance global recruitment": "jobatsea.online",
 "uk maritime": "jobatsea.online",
@@ -79449,10 +79483,10 @@
 "Seamanwork": 37723,
 "TSMexp": 906,
 "Tanker_Vacancies": 630,
-"Ukrainianseafarers": 5873,
-"Vesselwork1": 59985,
+"Ukrainianseafarers": 5875,
+"Vesselwork1": 60004,
 "VshipsOffshoreOpenings": 331,
-"WORLDWIDECREWING1": 52705,
+"WORLDWIDECREWING1": 52714,
 "Yacht_Vacancies": 390,
 "alla_mariner_vacancies": 1559,
 "allcrewing": 3879,
@@ -79463,7 +79497,7 @@
 "balticcareer": 7192,
 "crewingservices": 42641,
 "crewingua": 45748,
-"crewjoin": 6303,
+"crewjoin": 6307,
 "crewtrud": 15254,
 "crs_vacancies": 3626,
 "cruiseshipjobs": 25,
@@ -79488,7 +79522,7 @@
 "lng_seafarer_jobs_channel": 235,
 "marine_vacancy": 6072,
 "marinecareerorg": 17811,
-"marinejobs": 45819,
+"marinejobs": 45820,
 "marinejobz": 194160,
 "marineman_ltd": 48798,
 "marinemaneuseafarers": 15219,
@@ -79501,14 +79535,14 @@
 "merchantFleetJob": 80611,
 "merchantNavyrealjob": 269,
 "morehod_ru": 32219,
-"morskievakansiitop": 1749,
+"morskievakansiitop": 1753,
 "o7czVP1_Df0zNWU0": 11276,
 "ocean_armada": 1128,
 "oceancrewjobs": 33631,
 "off23_vacancy": 47030,
-"offshoreatsea": 27718,
+"offshoreatsea": 27719,
 "offshorecv": 1664,
-"offshorejobatsea": 14236,
+"offshorejobatsea": 14237,
 "offshoreoffer": 10307,
 "offshorevacancies": 48268,
 "oilrigs": 778,
@@ -79517,10 +79551,10 @@
 "osg_sm": 1437,
 "passengerFleetJob": 3306,
 "pervoemorskoe": 4581,
-"rabota_v_more2": 137304,
+"rabota_v_more2": 137309,
 "rabota_v_more4": 14469,
 "rabota_v_more_russia": 18520,
-"raymarinecrewing": 3620,
+"raymarinecrewing": 3622,
 "rekamore_su": 169052,
 "roster_marine": 1768,
 "sea111work": 358,
@@ -79538,16 +79572,16 @@
 "skcrewing1": 13109,
 "stellamarine_public": 466,
 "supermariner_ua": 4119,
-"tankerjobatsea": 4371,
+"tankerjobatsea": 4377,
 "teamLSCofficial": 228,
-"the_first_nautical": 67968,
+"the_first_nautical": 67974,
 "truemalina_offshore": 963,
 "ukrcrewing_chat": 2560,
 "ukrcrewing_official": 2446,
 "ukrcrewingsgroup": 46357,
 "ultramarinvacancies": 382,
 "univis_crewing": 5108,
-"vacanciess_at_sea": 152007,
+"vacanciess_at_sea": 152035,
 "vak261": 4453,
 "vesselsea": 3243,
 "viramaritime": 245,
