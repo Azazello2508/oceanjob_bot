@@ -29,7 +29,7 @@
   },
   "artemraymarine": {
    "name": "ArtemRayMarine",
-   "n": 374,
+   "n": 375,
    "last": "2027-01-02",
    "how": [
     "справочник",
@@ -54,7 +54,7 @@
   },
   "igorraymarine": {
    "name": "igorraymarine",
-   "n": 240,
+   "n": 242,
    "last": "2027-01-02",
    "how": [
     "справочник",
@@ -3434,7 +3434,7 @@
  },
  "upto": {
   "maritimeforum": 267186,
-  "seajobfinder": 43277,
+  "seajobfinder": 43278,
   "onboard_su": 21137,
   "marinejobs": 45820,
   "crewingua": 45748,
@@ -3450,7 +3450,7 @@
   "jobformariners": 1234,
   "seamenvacancy": 1450,
   "merchantnavyrealjob": 269,
-  "shipscreweu": 16879,
+  "shipscreweu": 16880,
   "supermariner_ua": 4119,
   "sm_job_center": 2637,
   "offshorecv": 1664,
@@ -3464,7 +3464,7 @@
   "oilrigs": 778,
   "vshipsoffshore": 1070,
   "onlyyacht": 2436,
-  "truemalina_offshore": 963,
+  "truemalina_offshore": 965,
   "crew_radar": 4842,
   "sea_format": 12398,
   "univis_crewing": 5108,
@@ -3483,7 +3483,7 @@
   "gm_seaman_cv": 2915,
   "cvcrewcom": 12938,
   "vesselsea": 3243,
-  "cvsenderseaman": 19756,
+  "cvsenderseaman": 19757,
   "oceancrewjobs": 33631,
   "crs_vacancies": 3626,
   "pervoemorskoe": 4581,
@@ -3497,8 +3497,8 @@
   "teamlscofficial": 228,
   "danicacrewing": 1803,
   "official_ssa": 20607,
-  "crewjoin": 6311,
-  "vak261": 4453,
+  "crewjoin": 6315,
+  "vak261": 4465,
   "offshorejobatsea": 14237,
   "lng_seafarer_jobs_channel": 235,
   "marinemaneuseafarers": 15219,
@@ -3511,7 +3511,7 @@
   "offshore_vacancies": 1239,
   "marineodessa": 6428,
   "seamanwork": 37723,
-  "maritimeukraine": 350212,
+  "maritimeukraine": 350234,
   "merchantfleetjob": 80611,
   "passengerfleetjob": 3306,
   "stellamarine_public": 466,
@@ -3523,14 +3523,14 @@
   "mariscrew_jobs": 140,
   "offshoreoffer": 10307,
   "sealander_crewing": 29621,
-  "raymarinecrewing": 3623,
+  "raymarinecrewing": 3625,
   "shiprecruitelegram": 7388,
-  "crewingservices": 42641,
+  "crewingservices": 42651,
   "ukrcrewingsgroup": 46357,
   "seavacancies": 25580,
   "off23_vacancy": 47030,
   "shipcrewing": 15084,
-  "seamans_groupinfo": 25417,
+  "seamans_groupinfo": 25421,
   "jobspelaut": 15240,
   "marinemanwetfleet": 8158,
   "marinemanindia": 908,
@@ -3551,13 +3551,13 @@
   "the_first_nautical": 67974,
   "ukrcrewing_chat": 2560,
   "skcrewing1": 13109,
-  "tankerjobatsea": 4377,
+  "tankerjobatsea": 4378,
   "morskievakansiitop": 1754,
-  "ukrainianseafarers": 5875,
-  "maritimejobcv": 376,
+  "ukrainianseafarers": 5878,
+  "maritimejobcv": 377,
   "o7czvp1_df0znwu0": 11276,
   "ocean_armada": 1128,
-  "worldwidecrewing1": 52714
+  "worldwidecrewing1": 52716
  },
  "checked": {
   "univisltd": {
@@ -6570,7 +6570,7 @@
    "2026-12-30": 30,
    "2026-12-31": 21,
    "2027-01-01": 22,
-   "2027-01-02": 18
+   "2027-01-02": 19
   },
   "vak261": {
    "2026-12-09": 1,
@@ -6595,7 +6595,8 @@
    "2026-12-29": 2,
    "2026-12-30": 1,
    "2026-12-31": 2,
-   "2027-01-01": 2
+   "2027-01-01": 2,
+   "2027-01-02": 1
   },
   "offshorejobatsea": {
    "2026-12-09": 9,
@@ -6918,7 +6919,8 @@
    "2026-12-29": 3,
    "2026-12-30": 1,
    "2026-12-31": 6,
-   "2027-01-01": 0
+   "2027-01-01": 0,
+   "2027-01-02": 0
   },
   "merchantfleetjob": {
    "2026-12-11": 14,
@@ -7147,7 +7149,8 @@
    "2026-12-28": 2,
    "2026-12-29": 5,
    "2026-12-30": 0,
-   "2026-12-31": 0
+   "2026-12-31": 0,
+   "2027-01-02": 1
   },
   "ukrcrewingsgroup": {
    "2026-12-12": 0,
@@ -7563,7 +7566,7 @@
    "2026-12-30": 1,
    "2026-12-31": 0,
    "2027-01-01": 0,
-   "2027-01-02": 1
+   "2027-01-02": 2
   }
  },
  "removed": {
