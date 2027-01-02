@@ -10636,10 +10636,10 @@
 "country": "",
 "emails": [],
 "first": "2026-12-15",
-"last": "2026-12-28",
+"last": "2027-01-02",
 "links": {},
 "name": "",
-"off": 9,
+"off": 11,
 "offshore_hint": false,
 "phones": [],
 "so": 0,
@@ -10650,7 +10650,7 @@
 "telegram": [
 "@AndreyEnglish"
 ],
-"total": 9,
+"total": 11,
 "vessels": [
 "Bulk",
 "LPG/LNG",
@@ -34667,7 +34667,7 @@
 "kuznetsova@midvolga.com"
 ],
 "first": "2026-11-03",
-"last": "2027-01-01",
+"last": "2027-01-02",
 "links": {},
 "name": "",
 "off": 0,
@@ -34684,7 +34684,7 @@
 "@seamenjob"
 ],
 "telegram": [],
-"total": 104,
+"total": 105,
 "vessels": [
 "Bulk",
 "General cargo",
@@ -57285,7 +57285,7 @@
 "tatyana@panomarix.ru"
 ],
 "first": "2026-12-10",
-"last": "2027-01-01",
+"last": "2027-01-02",
 "links": {},
 "name": "",
 "off": 0,
@@ -57298,7 +57298,7 @@
 "@vacanciess_at_sea"
 ],
 "telegram": [],
-"total": 9,
+"total": 10,
 "vessels": [],
 "website": ""
 },
@@ -72509,6 +72509,35 @@
 "vessels": [],
 "website": "vastshipping.com"
 },
+"vaxismaritime.com": {
+"address": "",
+"city": "",
+"co": 0,
+"country": "",
+"emails": [
+"crewing@vaxismaritime.com"
+],
+"first": "2027-01-02",
+"last": "2027-01-02",
+"links": {},
+"name": "",
+"off": 0,
+"offshore_hint": false,
+"phones": [],
+"so": 0,
+"sources": [
+"@morskievakansiitop"
+],
+"telegram": [
+"@operations_vaxis"
+],
+"total": 1,
+"vessels": [
+"LPG/LNG",
+"Tanker"
+],
+"website": ""
+},
 "vcc-shipping.com.vn": {
 "address": "duyên hải",
 "city": "Hải Phòng",
@@ -76112,22 +76141,23 @@
 "hannah@yoacrew.com"
 ],
 "first": "2026-11-03",
-"last": "2026-12-31",
+"last": "2027-01-02",
 "links": {},
 "name": "Safe Manning",
 "off": 17,
 "offshore_hint": false,
 "phones": [],
-"so": 11,
+"so": 12,
 "sources": [
 "@CREW_ARIA",
 "@OnlyYacht",
 "@Yacht_Vacancies",
+"@crewjoin",
 "@marinejobs",
 "@seamenjob"
 ],
 "telegram": [],
-"total": 112,
+"total": 115,
 "vessels": [
 "Chemical",
 "Offshore",
@@ -79369,7 +79399,7 @@
 "balticcareer": 7192,
 "crewingservices": 42641,
 "crewingua": 45748,
-"crewjoin": 6262,
+"crewjoin": 6268,
 "crewtrud": 15254,
 "crs_vacancies": 3626,
 "cruiseshipjobs": 25,
@@ -79403,11 +79433,11 @@
 "marinemanwetfleet": 8158,
 "mariscrew_jobs": 140,
 "maritimeforum": 267120,
-"maritimejobcv": 366,
+"maritimejobcv": 367,
 "merchantFleetJob": 80611,
 "merchantNavyrealjob": 269,
 "morehod_ru": 32219,
-"morskievakansiitop": 1746,
+"morskievakansiitop": 1749,
 "o7czVP1_Df0zNWU0": 11276,
 "ocean_armada": 1128,
 "oceancrewjobs": 33631,
@@ -79419,7 +79449,7 @@
 "offshorevacancies": 48268,
 "oilrigs": 778,
 "olive_crew": 3112,
-"onboard_su": 21136,
+"onboard_su": 21137,
 "osg_sm": 1437,
 "passengerFleetJob": 3306,
 "pervoemorskoe": 4581,
@@ -79427,7 +79457,7 @@
 "rabota_v_more4": 14468,
 "rabota_v_more_russia": 18520,
 "raymarinecrewing": 3604,
-"rekamore_su": 169047,
+"rekamore_su": 169048,
 "roster_marine": 1768,
 "sea111work": 358,
 "seajobfinder": 43277,
@@ -79447,13 +79477,13 @@
 "tankerjobatsea": 4371,
 "teamLSCofficial": 228,
 "the_first_nautical": 67963,
-"truemalina_offshore": 961,
+"truemalina_offshore": 963,
 "ukrcrewing_chat": 2560,
 "ukrcrewing_official": 2446,
 "ukrcrewingsgroup": 46357,
 "ultramarinvacancies": 382,
 "univis_crewing": 5108,
-"vacanciess_at_sea": 152000,
+"vacanciess_at_sea": 152003,
 "vak261": 4453,
 "vesselsea": 3241,
 "viramaritime": 245,
