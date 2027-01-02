@@ -5760,7 +5760,7 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": true,
 "time": "2027-01-02T13:04:16+00:00",
 "also": [
@@ -5795,7 +5795,7 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": true,
 "time": "2027-01-02T13:02:40+00:00",
 "also": [
@@ -5829,9 +5829,40 @@
 },
 "company": "",
 "place": "",
-"new": true,
+"new": false,
 "repeat": false,
 "time": "2027-01-02T12:53:04+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": false
+},
+{
+"full": "CHIEF OFFICER · Chemical tanker, 4,999 dwt 💵 €7,000 / month 📅 Joining ASAP · 2 months 👥 Only EU 🔗 t.me/balticcareer/7132 ↗ Open or share this berth 🔎 Your rank, vessel, region and wage: @crewjoin_bot",
+"req": [],
+"flags": [],
+"first_seen": "2027-01-02",
+"uk": "",
+"title": "CHIEF OFFICER",
+"url": "https://t.me/crewjoin/6308",
+"source": "Telegram: @crewjoin",
+"found": [
+"chief officer"
+],
+"fp": "fp-98cb88191df369cb",
+"offshore": false,
+"info": {
+"rank": "Chief Officer",
+"vessel": "Chemical tanker",
+"salary": "@crewjoinbot 6308",
+"joining": "ASAP · 2 months"
+},
+"company": "",
+"place": "",
+"new": false,
+"repeat": false,
+"time": "2027-01-02T13:15:11+00:00",
 "entry_seen": true,
 "junior_dp": false,
 "dp_officer": false,
@@ -5840,18 +5871,18 @@
 }
 ],
 "msg_ids": [
-18480,
-18481,
-18482,
-18483,
-18484,
-18485,
-18486,
-18487
+18488,
+18489,
+18490,
+18491,
+18492,
+18493,
+18494,
+18495
 ],
-"last_list": "2027-01-02T12:46:46.161170+00:00",
+"last_list": "2027-01-02T13:27:01.213010+00:00",
 "uk_prev": 1,
-"cleared_upto": 18479,
+"cleared_upto": 18487,
 "last_full": "2027-01-02T13:02:57.739809+00:00",
-"last_msg_id": 18487
+"last_msg_id": 18495
 }
