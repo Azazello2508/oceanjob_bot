@@ -6296,6 +6296,69 @@
 "dp_officer": false,
 "non_dp": false,
 "dp_hours": false
+},
+{
+"full": "🔥 $14,500/MONTH — START IN RANK! 🌊 OFFSHORE WITHOUT PREVIOUS OFFSHORE EXPERIENCE! While many are still enjoying their New Year holidays, others are already securing their next contracts. ⭐ TODAY’S HOT MARITIME JOBS | 02 JAN 💰 TOP SALARIES ▪️ Chief Engineer — up to $14,500 (Start in Rank possible) ▪️ Master — up to $14,000 ▪️ Chief Officer — up to $11,000 ▪️ 2nd Engineer — up to $10,500 ▪️ 3rd Engineer — $6,700 (LNG) 👇 Explore vacancies and recruiter contacts: 📲 https://t.me/SeaformatBot 🌐 https://seaformat.app 🚀 LOOKING FOR A CAREER BREAKTHROUGH? ▪️ Offshore Entry — PSV DP2, €130/day for Cook without offshore experience ▪️ LPG → LNG — 3/O & 3/E ▪️ Start in Rank & Fleet Transition ▪️ Merchant Fleet → Floating Power Plant ▪️ Deck Cadet — $500/month 👉 Find your next career opportunity: https://t.me/SeaformatBot 🌊 OFFSHORE & GAS FLEET RECRUITMENT ▪️ LNG — Steam, X-DF & DFDE ▪️ AHTS DP2 — North Sea ▪️ DSV DP2 — ADNOC ▪️ Jack-Up Barges ▪️ Crude Oil Tanker — full crew ⚡ Make 2027 the year you finally change your fleet, get promoted or increase your salary. Don’t spend another year waiting for an opportunity. Access SeaFormat Selected , Career Transition and Offshore Entry opportunities in",
+"req": [],
+"flags": [],
+"first_seen": "2027-01-02",
+"uk": "",
+"title": "$14,500/MONTH — START IN RANK!",
+"url": "https://t.me/Sea_format/12399",
+"source": "Telegram: @Sea_format",
+"found": [
+"chief officer"
+],
+"fp": "fp-c1a32b122c33894e",
+"offshore": true,
+"info": {
+"rank": "Chief Officer / 3rd Officer",
+"vessel": "AHTS, PSV",
+"contract": "s",
+"salary": "$14,500"
+},
+"company": "",
+"place": "",
+"new": true,
+"repeat": false,
+"time": "2027-01-02T16:58:01+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": true,
+"alerted": true
+},
+{
+"full": "❗ ❗ ❗ ❗ ❗ ❗ ❗ ❗ ❗ ❗ 🚢 Position: Chief Engineer, Master, Chief Officer, 2nd Engineer, 3rd Engineer, Cook, 3rd Officer, 3rd Engineer, Deck Cadet 💰 Salary: Chief Engineer up to $14,500/month; Master up to $14,000/month; Chief Officer up to $11,000/month; 2nd Engineer up to $10,500/month; 3rd Engineer $6,700/month (LNG); Cook €130/day (PSV DP2, offshore entry); Deck Cadet $500/month ⚓ Vessel type: PSV DP2, AHTS DP2 (North Sea), DSV DP2 (ADNOC), Jack-Up Barges, Floating Power Plant, LNG (Steam, X-DF & DFDE), Crude Oil Tanker (full crew) 🌍 Region: North Sea (AHTS DP2), ADNOC (DSV DP2) ✅ Requirements: Start in Rank possible for Chief Engineer; offshore entry for Cook without previous offshore experience; LPG → LNG transition for 3/O & 3/E; Start in Rank & Fleet Transition; Merchant Fleet → Floating Power Plant 📩 Contacts: https://t.me/SeaformatBot 📝 Notes: Top salaries list: Chief Engineer up to $14,500 (Start in Rank possible), Master up to $14,000, Chief Officer up to $11,000, 2nd Engineer up to $10,500, 3rd Engineer $6,700 (LNG). Career breakthrough options: Offshore Entry — PSV DP2, €130/day for Cook without offshore experience; LPG → LNG — 3/O & 3/E; Start in Rank & Fleet Transition;",
+"req": [],
+"flags": [],
+"first_seen": "2027-01-02",
+"uk": "",
+"title": "Position: Chief Engineer, Master, Chief Officer, 2nd Engineer, 3rd Engineer, Cook, 3rd Officer, 3rd Engineer, Deck Cadet",
+"url": "https://t.me/offshorejobatsea/14239",
+"source": "Telegram: @offshorejobatsea",
+"found": [
+"chief officer"
+],
+"fp": "fp-379d3776b4f93633",
+"offshore": true,
+"info": {
+"rank": "Chief Officer / 3rd Officer",
+"vessel": "AHTS, PSV",
+"salary": "Chief Engineer up to $14,500/m…"
+},
+"company": "",
+"place": "",
+"new": true,
+"repeat": false,
+"time": "2027-01-02T17:02:06+00:00",
+"entry_seen": true,
+"junior_dp": false,
+"dp_officer": false,
+"non_dp": false,
+"dp_hours": true,
+"alerted": true
 }
 ],
 "msg_ids": [
@@ -6312,5 +6375,9 @@
 "uk_prev": 1,
 "cleared_upto": 18527,
 "last_full": "2027-01-02T16:39:32.584219+00:00",
-"last_msg_id": 18535
+"last_msg_id": 18537,
+"alert_ids": [
+18536,
+18537
+]
 }
